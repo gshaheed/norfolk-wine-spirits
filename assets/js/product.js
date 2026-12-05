@@ -33,14 +33,15 @@
   var fields = Object.entries(known).filter(function (fact) { return fact[1]; }).map(function (fact) {
     return '<div><dt>' + esc(fact[0]) + '</dt><dd>' + esc(fact[1]) + '</dd></div>';
   }).join('');
+  var summary = [item.origin, item.abv && item.abv + ' ABV', item.size && item.size.replace(/\s+(?=(?:mL|cl|L|oz)\b)/gi, ' ')].filter(Boolean).join(' · ');
   var available = item.stock === 'in' && item.price != null;
   var image = item.img ? '<img src="' + esc(item.img) + '" alt="' + esc(item.name) +
     '" width="420" height="420" fetchpriority="high" decoding="async">' : N.subject(item);
 
-  page.innerHTML = '<div class="pdp"><div class="pdp-shelf"><div class="shelf"><div class="pack"><div class="pk">' + image +
-    '</div></div></div><div class="ledge"></div></div><div class="pdp-main"><article class="sheet pdp-card">' +
-    '<div class="p-head">' + (item.pick ? '<span class="stamp stamp--lg">Norfolk Pick</span>' : '') + N.callRow(item) + '</div>' +
-    '<h1>' + esc(item.shortName || item.name) + '</h1><div class="buy"><div class="price-row">' +
+  page.innerHTML = '<div class="pdp"><div class="pdp-shelf">' + image + '</div><div class="pdp-main"><article class="pdp-card">' +
+    (item.pick ? '<p class="product-note">Norfolk Pick</p>' : '') +
+    '<h1>' + esc(item.shortName || item.name) + '</h1>' +
+    (summary ? '<p class="bottle-summary">' + esc(summary) + '</p>' : '') + '<div class="buy"><div class="price-row">' +
     '<span class="price">' + (item.price == null ? 'Price unavailable' : N.money(item.price)) + '</span>' +
     (item.wasPrice ? '<s>' + N.money(item.wasPrice) + '</s>' : '') + '</div>' +
     (available ? '<div class="product-actions"><div class="stepper" role="group" aria-label="Quantity"><button type="button" id="q-minus" aria-label="Decrease quantity" disabled>' +
@@ -78,7 +79,7 @@
   }).slice(0, 4);
   if (related.length) {
     $('#more').hidden = false;
-    $('#more-h').textContent = 'More from the ' + department.label.toLowerCase() + ' drawer';
+    $('#more-h').textContent = 'More ' + department.label.toLowerCase();
     $('#more-grid').innerHTML = related.map(function (candidate) { return N.card(candidate); }).join('');
   }
 })();

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop the drawers — Norfolk Wine &amp; Spirits</title>
+<title>Shop — Norfolk Wine &amp; Spirits</title>
 <meta name="description" content="Browse whisky, wine, beer and spirits from Norfolk Wine &amp; Spirits. Order for in-store or curbside pickup, or ship within Massachusetts.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#3e2112">
-<link rel="icon" href="assets/img/material/site-icon.png">
+<meta name="theme-color" content="#243a30">
+<link rel="icon" href="assets/img/editorial/brand-mark.png">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-surface="shop">
@@ -16,22 +16,20 @@
 
 <main tabindex="-1" id="main">
   <div class="wrap drawer-head">
-    <div class="dh-face oak-face">
-      <h1 class="brass-label"><span id="dh-title">Whisky</span></h1>
+    <div class="dh-face">
+      <h1><span id="dh-title">Whisky</span></h1>
       <p id="dh-desc"></p>
-      <div class="count" id="dh-count" aria-live="polite"></div>
     </div>
-    <nav class="tabs tabs-rail dh-tabs" id="dh-tabs" aria-label="Other drawers"></nav>
+    <nav class="tabs tabs-rail dh-tabs" id="dh-tabs" aria-label="Product categories"></nav>
     <details class="category-index" id="category-index"><summary>Browse all subcategories</summary><ul id="category-results"></ul></details>
   </div>
 
   <div class="wrap shop-body">
     <aside class="rail" id="rail" aria-label="Filters">
-      <div class="rail-head"><h2 id="filter-title">Filters</h2><button type="button" class="icon-btn rail-close" id="close-filters" aria-label="Close filters"><span data-icon="x"></span></button></div>
+      <div class="rail-head"><h2 id="filter-title">Filters</h2><button type="button" class="text-button" id="clear-filters">Clear filters</button><button type="button" class="icon-btn rail-close" id="close-filters" aria-label="Close filters"><span data-icon="x"></span></button></div>
       <form id="filters" onsubmit="return false"></form>
       <div class="rail-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="clear-filters">Clear filters</button>
-        <button type="button" class="btn btn-brass btn-sm apply" id="apply-filters">Show cards</button>
+        <button type="button" class="btn btn-brass btn-sm apply" id="apply-filters">Show products</button>
       </div>
     </aside>
     <dialog id="filter-dialog" aria-labelledby="filter-title"></dialog>
@@ -39,7 +37,7 @@
     <section aria-labelledby="results-heading"><h2 class="vh" id="results-heading">Products</h2>
       <div class="results-bar">
         <p class="n" id="result-n" tabindex="-1" aria-live="polite"></p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <div class="result-controls">
           <button type="button" class="btn btn-ghost btn-sm filters-btn" id="open-filters" aria-controls="filter-dialog" aria-expanded="false"><span data-icon="filter"></span><span id="fbtn-label">Filters</span></button>
           <label class="sortbox" for="sort">Sort
             <select id="sort">

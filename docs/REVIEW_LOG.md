@@ -1,4 +1,4 @@
-﻿# Review log
+# Review log
 
 See the screenshots and measurements for the recorded revision. The first draft was kept as a diagnostic record, including an initialization error that was corrected before functional testing.
 
@@ -25,3 +25,7 @@ See the screenshots and measurements for the recorded revision. The first draft 
 | Production integrations, full record-level import, carrier conflict and a full WCAG manual review | Open release gates | Technical architecture, QA report and migration plan |
 
 Independent roles covered creative direction and UI/UX, commerce and engineering, and accessibility/QA. Each recorded reproducible findings and closure criteria. [Design review](INDEPENDENT_DESIGN_REVIEW.md) · [Commerce and engineering review](INDEPENDENT_COMMERCE_REVIEW.md) · [Accessibility and QA review](INDEPENDENT_ACCESSIBILITY_QA.md).
+
+## Merchant storefront revision
+
+The owner rejected the cabinet execution after staging handoff. The visual critique and comparison are in [design reassessment](DESIGN_REASSESSMENT.md). The new branch retains storefront data and commerce behavior. The revised website uses merchant photographs and lighter working surfaces, with a category bar and more compact product information.

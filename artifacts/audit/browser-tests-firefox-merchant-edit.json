@@ -1,0 +1,14 @@
+{
+  "passed": [
+    "age modal rejects Escape and underage confirmation; adult consent persists",
+    "skip link and mobile menu keyboard flow",
+    "mobile filters modal and transition to desktop",
+    "sort, pagination and browser Back preserve catalog state",
+    "legacy search, no-match recovery and comma-containing facet survival",
+    "700 mL verified product, cart, MA restriction, test decline, cross-tab eligibility, approval and empty state",
+    "fixture account persistence and sign-out, real event archive and detail",
+    "local newsletter feedback, true 404, catalog alias redirects",
+    "320px reflow, no sampled runtime errors and no preview egress"
+  ],
+  "axe": []
+}

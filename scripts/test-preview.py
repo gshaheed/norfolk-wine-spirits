@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("--url", default="http://127.0.0.1:8767/")
 parser.add_argument("--axe", type=Path)
+parser.add_argument("--label", default="", help="Optional report filename label")
 parser.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
 args = parser.parse_args()
 origin = args.url
@@ -91,7 +92,7 @@ with sync_playwright() as playwright:
     go("?s=Speymalt+Macallan&post_type=product")
     expect(page.locator(".grid h3")).not_to_have_count(0)
     go("shop.html?q=flounder+in+a+teapot")
-    expect(page.locator("#grid")).to_contain_text("No cards")
+    expect(page.locator("#grid")).to_contain_text("No products")
     passed("legacy search, no-match recovery and comma-containing facet survival")
     go("product.html?id=gm-speymalt-19")
     expect(page.locator(".product-facts").first).to_contain_text("700 mL")
@@ -168,7 +169,7 @@ with sync_playwright() as playwright:
                              "violations":[{"id":v["id"],"impact":v["impact"],"nodes":[n["target"] for n in v["nodes"]]} for v in audit["violations"]],
                              "incomplete": {v["id"]:len(v["nodes"]) for v in audit["incomplete"]}})
     browser.close()
-out = ROOT / "artifacts/audit" / f"browser-tests-{args.engine}.json"
+out = ROOT / "artifacts/audit" / f"browser-tests-{args.engine}{('-' + args.label) if args.label else ''}.json"
 out.write_text(json.dumps({"passed":results,"axe":data}, ensure_ascii=False, indent=2), encoding="utf8")
 for row in data:
     if row["violations"]:

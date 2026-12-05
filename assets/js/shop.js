@@ -108,10 +108,10 @@
   /* ----- header ----- */
   function renderHead() {
     var d = D[state.drawer];
-    var title = state.q && state.drawer === 'all' ? 'Search: ' + state.q : d.label;
+    var title = state.q && state.drawer === 'all' ? 'Search results' : d.label;
     $('#dh-title').textContent = title;
-    $('#dh-desc').textContent = state.q && state.drawer === 'all' ? 'Matches across every drawer, by name, distillery, region, age and style.' : (state.q ? d.desc + ' Filtered by “' + state.q + '”.' : d.desc);
-    document.title = title + ' — Norfolk Wine & Spirits';
+    $('#dh-desc').textContent = state.q && state.drawer === 'all' ? 'Find a bottle by name, distillery, region or style.' : (state.q ? d.desc + ' Filtered by “' + state.q + '”.' : d.desc);
+    document.title = (state.q ? title + ' for ' + state.q : title) + ' — Norfolk Wine & Spirits';
     var fam = d.cat ? FAM[d.cat] : ['whisky', 'wine', 'beer', 'spirits'];
     if (state.drawer === 'all') fam = ['all'].concat(fam);
     var extra = Object.keys(D).filter(function (key) {
@@ -120,7 +120,7 @@
     var q = state.q ? '&q=' + encodeURIComponent(state.q) : '';
     $('#dh-tabs').innerHTML = fam.map(function (k) {
       var href = k === 'all' ? 'shop.html' + (state.q ? '?q=' + encodeURIComponent(state.q) : '?drawer=all') : 'shop.html?drawer=' + k + q;
-      var label = k === 'all' ? 'Everything' : (k === d.cat ? 'All ' + D[k].label : D[k].label);
+      var label = k === 'all' ? 'All products' : (k === d.cat ? 'All ' + D[k].label : D[k].label);
       if (k === 'all' && !state.q) href = 'shop.html?drawer=all';
       return '<a class="tab-chip" href="' + href + '"' + (k === state.drawer ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
     }).join('');
@@ -137,16 +137,7 @@
 
   /* ----- rail ----- */
   function railHTML(items) {
-    var d = D[state.drawer], h = '';
-    var scopeDrawers = d.cat ? FAM[d.cat] : ['whisky', 'wine', 'beer', 'spirits'];
-    h += '<fieldset><legend>' + (d.cat === 'whisky' || !d.cat ? 'Category / Country' : 'Category') + '</legend>';
-    var opts = (d.cat ? [] : ['all']).concat(scopeDrawers);
-    if (d.cat && scopeDrawers.indexOf(state.drawer) < 0) opts.push(state.drawer);
-    h += opts.map(function (k) {
-      var label = k === 'all' ? 'Everything' : (k === d.cat ? 'All ' + D[k].label : D[k].label);
-      return '<label class="opt"><input type="radio" name="drawer" value="' + k + '"' + (k === state.drawer ? ' checked' : '') + '>' + esc(label) + '</label>';
-    }).join('') + '</fieldset>';
-
+    var h = '';
     Object.keys(facets).forEach(function (key) {
       var values = Array.from(new Set(items.map(function (item) { return facetValue(key, item[key]); }).filter(Boolean).concat(state[key]))).sort();
       if (!values.length) return;
@@ -182,13 +173,12 @@
     $('#page-controls').hidden = pages < 2;
     $('#page-controls').innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-page="' + (state.page - 1) + '"' + (state.page === 1 ? ' disabled' : '') + '>Previous</button><span>Page ' + state.page + ' of ' + pages + '</span><button type="button" class="btn btn-ghost btn-sm" data-page="' + (state.page + 1) + '"' + (state.page === pages ? ' disabled' : '') + '>Next</button>';
     $('#grid').innerHTML = n ? items.slice(start, start + pageSize).map(function (i) { return N.card(i); }).join('') :
-      '<div class="sheet empty"><p class="typed-head">Drawer search</p><p class="typed">' + (total === 0 && !activeCount() && !state.q ? 'No products from this category are included in this preview.' : 'No cards in this drawer match those filters.') + '</p>' +
-      '<div class="join-form"><button type="button" class="btn" id="empty-clear">' + (activeCount() ? 'Clear filters' : 'Browse all ' + (D[state.drawer].cat ? D[D[state.drawer].cat].label.toLowerCase() : 'drawers')) + '</button></div></div>';
-    $('#result-n').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'card' : 'cards') + (state.q ? ' for “' + esc(state.q) + '”' : '');
-    $('#dh-count').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'card' : 'cards') + ' in this drawer';
+      '<div class="sheet empty"><h3>No matching products</h3><p>' + (total === 0 && !activeCount() && !state.q ? 'No products from this category are included in this preview.' : 'No products match your search or filters.') + '</p>' +
+      '<div class="join-form"><button type="button" class="btn btn-ghost" id="empty-clear">' + (activeCount() ? 'Clear filters' : 'Browse all ' + (D[state.drawer].cat ? D[D[state.drawer].cat].label.toLowerCase() : 'products')) + '</button></div></div>';
+    $('#result-n').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'product' : 'products') + (state.q ? ' for “' + esc(state.q) + '”' : '');
     var c = activeCount();
     $('#fbtn-label').textContent = 'Filters' + (c ? ' (' + c + ')' : '');
-    $('#apply-filters').textContent = 'Show ' + n + ' ' + (n === 1 ? 'card' : 'cards');
+    $('#apply-filters').textContent = 'Show ' + n + ' ' + (n === 1 ? 'product' : 'products');
     $('#sort').value = state.sort;
     // active chips
     var chips = [];
@@ -213,12 +203,6 @@
   $('#filters').addEventListener('change', function (e) {
     var t = e.target;
     state.page = 1;
-    if (t.name === 'drawer') {
-      state.drawer = t.value; state.region = []; state.maker = []; state.origin = []; state.independent = false; state.style = [];
-      renderHead(); renderRail(); renderResults(); syncUrl(true);
-      var again = $('#filters input[name="drawer"][value="' + t.value + '"]'); if (again) again.focus();
-      return;
-    }
     if (['picks','stock','independent'].includes(t.name)) state[t.name] = t.checked;
     else {
       var vals = $$('#filters input[name="' + t.name + '"]:checked').map(function (x) { return x.value; });

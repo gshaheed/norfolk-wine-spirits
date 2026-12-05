@@ -1,757 +1,87 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T12:00:00Z",
+  "generatedAt": "2026-12-05T22:53:50.771873+00:00",
   "title": "Design System: Norfolk Wine & Spirits",
   "extensions": {
     "colorMeta": {
-      "brass-200": {
+      "merchant": {
         "role": "primary",
-        "displayName": "Pale Brass",
-        "canonical": "oklch(88.8% 0.091 90.1)",
-        "tonalRamp": [
-          "#100a01",
-          "#302502",
-          "#8a5f22",
-          "#c2913f",
-          "#e6c274",
-          "#f1d894",
-          "#e7cf8d",
-          "#fceec8"
-        ]
+        "displayName": "Merchant Green"
       },
-      "brass-300": {
-        "role": "primary",
-        "displayName": "Polished Brass",
-        "canonical": "oklch(82.9% 0.105 85.4)",
-        "tonalRamp": [
-          "#110a00",
-          "#342300",
-          "#8a5f22",
-          "#c2913f",
-          "#e6c274",
-          "#f1d894",
-          "#f0cc80",
-          "#ffecc3"
-        ]
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper"
       },
-      "brass-500": {
-        "role": "primary",
-        "displayName": "Workshop Brass",
-        "canonical": "oklch(68.8% 0.115 77.5)",
-        "tonalRamp": [
-          "#130900",
-          "#3a2000",
-          "#8a5f22",
-          "#c2913f",
-          "#e6c274",
-          "#f1d894",
-          "#f5c987",
-          "#ffebc7"
-        ]
-      },
-      "brass-700": {
-        "role": "primary",
-        "displayName": "Tarnished Brass",
-        "canonical": "oklch(52.0% 0.094 72.1)",
-        "tonalRamp": [
-          "#130900",
-          "#3a2000",
-          "#8a5f22",
-          "#c2913f",
-          "#e6c274",
-          "#f1d894",
-          "#e9cca8",
-          "#fbecda"
-        ]
-      },
-      "guide-whisky": {
+      "accent": {
         "role": "secondary",
-        "displayName": "Whisky Green",
-        "canonical": "oklch(39.4% 0.057 166.0)",
-        "tonalRamp": [
-          "#020f09",
-          "#062e21",
-          "#234f3e",
-          "#49705f",
-          "#709283",
-          "#99b6a9",
-          "#bfd8cc",
-          "#e5f2ec"
-        ]
-      },
-      "guide-wine": {
-        "role": "secondary",
-        "displayName": "Wine Claret",
-        "canonical": "oklch(36.2% 0.117 16.0)",
-        "tonalRamp": [
-          "#1d0104",
-          "#4e0114",
-          "#762430",
-          "#974c52",
-          "#b87377",
-          "#d99b9e",
-          "#f7c1c3",
-          "#ffe7e7"
-        ]
-      },
-      "guide-beer": {
-        "role": "secondary",
-        "displayName": "Beer Ochre",
-        "canonical": "oklch(67.5% 0.131 76.3)",
-        "tonalRamp": [
-          "#150800",
-          "#3d1e00",
-          "#623c00",
-          "#8a5b00",
-          "#b47d16",
-          "#daa34b",
-          "#fac77c",
-          "#ffeac3"
-        ]
-      },
-      "guide-spirits": {
-        "role": "secondary",
-        "displayName": "Spirits Blue",
-        "canonical": "oklch(35.9% 0.080 256.7)",
-        "tonalRamp": [
-          "#020b1b",
-          "#0b2649",
-          "#28466e",
-          "#4c678d",
-          "#728bad",
-          "#9ab0ce",
-          "#c0d3ed",
-          "#e6effd"
-        ]
-      },
-      "guide-tastings": {
-        "role": "secondary",
-        "displayName": "Tastings Red",
-        "canonical": "oklch(49.4% 0.155 28.1)",
-        "tonalRamp": [
-          "#1d0101",
-          "#510000",
-          "#7e1a15",
-          "#ac3930",
-          "#cc675b",
-          "#eb9387",
-          "#ffbbb1",
-          "#ffe4df"
-        ]
-      },
-      "rule-red": {
-        "role": "tertiary",
-        "displayName": "Header-Rule Red",
-        "canonical": "oklch(56.3% 0.161 28.7)",
-        "tonalRamp": [
-          "#1d0201",
-          "#500001",
-          "#7c1d16",
-          "#ac392f",
-          "#d46052",
-          "#f58d7e",
-          "#ffb5a8",
-          "#ffe1d9"
-        ]
-      },
-      "rule-blue": {
-        "role": "tertiary",
-        "displayName": "Ruling Blue",
-        "canonical": "rgba(110,140,190,.28)",
-        "tonalRamp": [
-          "#050b16",
-          "#162641",
-          "#314567",
-          "#4e6690",
-          "#6c8abb",
-          "#93afde",
-          "#b9d2fd",
-          "#e1efff"
-        ],
-        "note": "Used translucent at 28% over card stock; the ramp is from the opaque hue."
-      },
-      "stamp": {
-        "role": "tertiary",
-        "displayName": "Rubber-Stamp Red",
-        "canonical": "oklch(48.3% 0.166 28.9)",
-        "tonalRamp": [
-          "#1f0000",
-          "#540000",
-          "#82100b",
-          "#af352a",
-          "#cf6557",
-          "#ee9184",
-          "#ffbaae",
-          "#ffe4dd"
-        ]
-      },
-      "oak-950": {
-        "role": "neutral",
-        "displayName": "Shadow Oak",
-        "canonical": "oklch(20.2% 0.031 47.0)",
-        "tonalRamp": [
-          "#22120a",
-          "#2b160c",
-          "#3e2112",
-          "#55301b",
-          "#6e4026",
-          "#b8aba4",
-          "#dacec8",
-          "#f3edea"
-        ]
-      },
-      "oak-900": {
-        "role": "neutral",
-        "displayName": "Deep Stain",
-        "canonical": "oklch(22.7% 0.039 45.7)",
-        "tonalRamp": [
-          "#22120a",
-          "#2b160c",
-          "#3e2112",
-          "#55301b",
-          "#6e4026",
-          "#bbaaa2",
-          "#ddcdc6",
-          "#f5ece9"
-        ]
-      },
-      "oak-800": {
-        "role": "neutral",
-        "displayName": "Ground Stain",
-        "canonical": "oklch(28.3% 0.051 47.2)",
-        "tonalRamp": [
-          "#22120a",
-          "#2b160c",
-          "#3e2112",
-          "#55301b",
-          "#6e4026",
-          "#c0a89d",
-          "#e1ccc2",
-          "#f7ece7"
-        ]
-      },
-      "oak-700": {
-        "role": "neutral",
-        "displayName": "Face Stain",
-        "canonical": "oklch(35.1% 0.063 49.2)",
-        "tonalRamp": [
-          "#22120a",
-          "#2b160c",
-          "#3e2112",
-          "#55301b",
-          "#6e4026",
-          "#c4a798",
-          "#e4cbbe",
-          "#f9ebe5"
-        ]
-      },
-      "oak-600": {
-        "role": "neutral",
-        "displayName": "Oak Highlight",
-        "canonical": "oklch(42.1% 0.075 49.2)",
-        "tonalRamp": [
-          "#22120a",
-          "#2b160c",
-          "#3e2112",
-          "#55301b",
-          "#6e4026",
-          "#c9a593",
-          "#e8caba",
-          "#fbebe3"
-        ]
-      },
-      "card": {
-        "role": "neutral",
-        "displayName": "Index Stock",
-        "canonical": "oklch(93.3% 0.036 87.8)",
-        "tonalRamp": [
-          "#0d0b06",
-          "#2b261b",
-          "#4a4437",
-          "#6c6555",
-          "#918875",
-          "#b6ad97",
-          "#dad0b8",
-          "#f4eedf"
-        ]
-      },
-      "card-2": {
-        "role": "neutral",
-        "displayName": "Aged Stock",
-        "canonical": "oklch(89.7% 0.043 88.0)",
-        "tonalRamp": [
-          "#0d0b06",
-          "#2c2618",
-          "#4b4433",
-          "#6e6551",
-          "#928871",
-          "#b8ad92",
-          "#ddd0b2",
-          "#f5eedc"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Typewriter Ink",
-        "canonical": "oklch(21.3% 0.012 67.1)",
-        "tonalRamp": [
-          "#0d0b08",
-          "#2a2520",
-          "#49443f",
-          "#6a6560",
-          "#8d8884",
-          "#b1ada9",
-          "#d4d0cd",
-          "#f0eeec"
-        ]
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Faded Ink",
-        "canonical": "oklch(37.5% 0.025 69.4)",
-        "tonalRamp": [
-          "#0e0a06",
-          "#2e251b",
-          "#4e4337",
-          "#6e6459",
-          "#91877d",
-          "#b5aca3",
-          "#d7d0c8",
-          "#f1eeea"
-        ]
-      },
-      "on-oak": {
-        "role": "neutral",
-        "displayName": "Cream on Oak",
-        "canonical": "oklch(93.3% 0.036 87.8)",
-        "tonalRamp": [
-          "#0d0b06",
-          "#2b261b",
-          "#4a4437",
-          "#6c6555",
-          "#918875",
-          "#b6ad97",
-          "#dad0b8",
-          "#f4eedf"
-        ]
-      },
-      "on-oak-2": {
-        "role": "neutral",
-        "displayName": "Dim Cream",
-        "canonical": "oklch(82.5% 0.057 82.9)",
-        "tonalRamp": [
-          "#0f0a04",
-          "#2f2512",
-          "#4f432d",
-          "#736449",
-          "#988767",
-          "#bfab87",
-          "#e3cea8",
-          "#f9edd8"
-        ]
-      },
-      "status-open": {
-        "role": "neutral",
-        "displayName": "Open Green",
-        "canonical": "oklch(75.5% 0.121 145.2)",
-        "tonalRamp": [
-          "#020f03",
-          "#072f0c",
-          "#235126",
-          "#3f7542",
-          "#5c9b5f",
-          "#7bc27e",
-          "#a2e5a4",
-          "#d6fad6"
-        ]
-      },
-      "status-closed": {
-        "role": "neutral",
-        "displayName": "Closed Coral",
-        "canonical": "oklch(68.7% 0.131 27.3)",
-        "tonalRamp": [
-          "#190403",
-          "#47110e",
-          "#702d27",
-          "#9c4a42",
-          "#c9695f",
-          "#f28e82",
-          "#ffb5a9",
-          "#ffe0d9"
-        ]
+        "displayName": "Muted Red"
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "Page h1 on oak; home hero uses clamp(2.6rem, 1.5rem + 3.3vw, 4.5rem) at 11ch."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section h2, max 16ch."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "h3, filter-rail heading, hours caption."
-      },
-      "card-title": {
-        "displayName": "Card Title",
-        "purpose": "Bottle names on index cards, two lines on the pitch."
+        "displayName": "Instrument Serif",
+        "purpose": "Wordmark, editorial headings and product names on detail."
       },
       "body": {
-        "displayName": "Body",
-        "purpose": "Prose; paragraphs max 68ch."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Brass-label inserts, rail legends, footer column heads. Not for eyebrows."
-      },
-      "stamp": {
-        "displayName": "Stamp",
-        "purpose": "Rubber stamps."
-      },
-      "typed": {
-        "displayName": "Typed",
-        "purpose": "Catalogue entries on card stock; line-height follows the card pitch."
-      },
-      "typed-label": {
-        "displayName": "Typed Label",
-        "purpose": "Card field names (ORIGIN, STYLE, AGE, SIZE)."
+        "displayName": "Libre Franklin",
+        "purpose": "Product cards, filters, reading, prices and controls."
       }
     },
     "materials": [
       {
-        "name": "oak-ground",
-        "file": "assets/img/material/oak-ground.jpg",
-        "size": "640px tile (560px on dark faces)",
-        "purpose": "Page ground on oak-800; dark stain on oak-900 for cabinet, rail, menu, footer, shelf, and copy-carrying drawer fronts."
+        "name": "Norfolk barrel selection",
+        "file": "assets/img/editorial/norfolk-barrel-selection.webp",
+        "size": "615 × 548",
+        "purpose": "Homepage merchant photograph"
       },
       {
-        "name": "oak-face",
-        "file": "assets/img/material/oak-face.jpg",
-        "size": "560px, offset per drawer via --gx/--gy",
-        "purpose": "Standard drawer faces and the product ledge on oak-700."
-      },
-      {
-        "name": "brass",
-        "file": "assets/img/material/brass.jpg",
-        "size": "480-560px",
-        "purpose": "Brass surfaces over brass-500: buttons, search slot, badge, switch knob, today row, map frame."
-      },
-      {
-        "name": "label-frame",
-        "file": "assets/img/material/label-frame.png",
-        "size": "border-image slice 21 / 7px (5px on no-photo)",
-        "purpose": "9-slice brass frame around drawer labels."
-      },
-      {
-        "name": "label-frame-tall",
-        "file": "assets/img/material/label-frame-tall.png",
-        "size": "border-image slice 21 / 10px",
-        "purpose": "Larger frame for the shop drawer-head label."
-      },
-      {
-        "name": "cup-pull",
-        "file": "assets/img/material/cup-pull.png",
-        "size": "40px wide (52px on Picks front), 300:110",
-        "purpose": "Drawer cup pull."
-      },
-      {
-        "name": "paper",
-        "file": "inline SVG feTurbulence (--paper)",
-        "size": "240px",
-        "purpose": "Paper tooth on card stock, tabs, and guide fields (soft-light)."
-      },
-      {
-        "name": "speck",
-        "file": "inline SVG mask (--speck)",
-        "size": "160px",
-        "purpose": "Inked speckle mask on stamps."
+        "name": "Tasting glasses",
+        "file": "assets/img/editorial/tasting-glasses.webp",
+        "size": "620 × 333",
+        "purpose": "Homepage events feature"
       }
     ],
-    "shadows": [
-      {
-        "name": "drawer-rest",
-        "value": "0 0 0 1px rgba(0,0,0,.5), 0 4px 7px -2px rgba(0,0,0,.55)",
-        "purpose": "Standard oak drawer face sitting proud of its recess."
-      },
-      {
-        "name": "drawer-lifted",
-        "value": "0 0 0 1px rgba(0,0,0,.5), 0 9px 12px -4px rgba(0,0,0,.65)",
-        "purpose": "Drawer hover/focus, paired with the 6px oak-950 gap."
-      },
-      {
-        "name": "face-dark-stain",
-        "value": "0 0 0 1px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,220,170,.12), 0 10px 22px -8px rgba(0,0,0,.75)",
-        "purpose": "Copy-carrying dark-stained faces (Picks front, shop drawer head)."
-      },
-      {
-        "name": "card-rest",
-        "value": "0 1px 0 rgba(0,0,0,.08), 0 10px 24px -10px rgba(20,8,2,.55)",
-        "purpose": "Index cards and sheets on wood."
-      },
-      {
-        "name": "card-lifted",
-        "value": "0 1px 0 rgba(0,0,0,.08), 0 18px 30px -10px rgba(20,8,2,.7)",
-        "purpose": "Index card hover (with translateY(-3px))."
-      },
-      {
-        "name": "brass-label",
-        "value": "0 2px 3px rgba(0,0,0,.55)",
-        "purpose": "Framed label insert on a drawer face."
-      },
-      {
-        "name": "label-well",
-        "value": "inset 0 1px 3px rgba(40,20,5,.4)",
-        "purpose": "Paper insert recessed inside a brass frame or slot."
-      },
-      {
-        "name": "cabinet",
-        "value": "inset 0 0 0 1px rgba(0,0,0,.6), 0 30px 50px -24px rgba(0,0,0,.75)",
-        "purpose": "Cabinet carcass on the oak ground."
-      },
-      {
-        "name": "tab-up",
-        "value": "0 -2px 6px -2px rgba(0,0,0,.4)",
-        "purpose": "Guide tabs standing above their card."
-      },
-      {
-        "name": "brass-button",
-        "value": "0 6px 12px -6px rgba(0,0,0,.7), 0 1px 2px rgba(0,0,0,.45)",
-        "purpose": "Brass buttons and the search slot."
-      },
-      {
-        "name": "pull",
-        "value": "drop-shadow(0 2px 1.5px rgba(0,0,0,.6))",
-        "purpose": "Cup pull PNG (filter, not box-shadow)."
-      }
-    ],
-    "motion": [
-      {
-        "name": "ease-out",
-        "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "The single easing curve for every transition and the intro."
-      },
-      {
-        "name": "picks-intro",
-        "value": "900ms ease-out; face-open translateY(-96px)->0; interior-reveal clip-path; card-rise translateY(190px)->rotate(--r); delays 60/150/240ms",
-        "purpose": "The one authored moment: the Norfolk Picks drawer opens on home. Gated by html.intro (no reduced motion); replayed after age-gate acceptance."
-      },
-      {
-        "name": "drawer-hover",
-        "value": "380ms ease-out; translateY(-2px) scale(1.015); ::after gap scaleY 0->1",
-        "purpose": "Drawer pull on hover/focus."
-      },
-      {
-        "name": "tab-lift",
-        "value": "300ms ease-out; translateY(-4px)",
-        "purpose": "Guide tab chip hover and current state."
-      },
-      {
-        "name": "card-lift",
-        "value": "350ms ease-out; translateY(-3px)",
-        "purpose": "Index card hover."
-      },
-      {
-        "name": "nav-underline",
-        "value": "350ms ease-out; scaleX 0->1 from left",
-        "purpose": "Nav link hover/current."
-      },
-      {
-        "name": "sheet-slide",
-        "value": "450ms ease-out; translateY(104%)->0",
-        "purpose": "Mobile filter sheet and menu panel (clip-path)."
-      },
-      {
-        "name": "slip-in",
-        "value": "500ms ease-out; translateX(40px)->0 with fade",
-        "purpose": "Cart slip dialog entry; toast uses translateY(14px)."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "durations .001ms",
-        "purpose": "prefers-reduced-motion: reduce collapses all animation and transitions."
-      }
-    ],
+    "shadows": [],
+    "motion": [],
     "breakpoints": [
       {
-        "name": "xs",
-        "value": "420px"
+        "name": "compact",
+        "value": "650px"
       },
       {
-        "name": "sm",
-        "value": "560px"
-      },
-      {
-        "name": "md",
-        "value": "700px"
-      },
-      {
-        "name": "nav",
+        "name": "navigation",
         "value": "900px"
       },
       {
-        "name": "lg",
-        "value": "960px"
-      },
-      {
-        "name": "fields",
-        "value": "1000px"
-      },
-      {
-        "name": "hero",
-        "value": "1080px"
-      },
-      {
-        "name": "xl",
-        "value": "1200px"
+        "name": "collections",
+        "value": "1040px"
       }
     ]
   },
-  "components": [
-    {
-      "name": "Brass Button",
-      "kind": "button",
-      "refersTo": "button-brass",
-      "description": "Primary call on oak: brass raster with a cream wash, ink text.",
-      "html": "<button class=\"ds-btn ds-btn-brass\">Shop the cabinet</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:3px;font:700 1rem/1 \"Libre Franklin\",system-ui,sans-serif;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),filter .25s}.ds-btn-brass{background:linear-gradient(rgba(255,238,190,.2),rgba(255,238,190,.2)),url(\"../assets/img/material/brass.jpg\") 20% 40%/560px 560px,#c2913f;color:#1d1813;box-shadow:0 6px 12px -6px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.45)}.ds-btn-brass:hover{filter:brightness(1.12) saturate(1.05)}.ds-btn-brass:active{transform:translateY(1px)}.ds-btn-brass:focus-visible{outline:2px solid #e6c274;outline-offset:3px}"
-    },
-    {
-      "name": "Ink Button",
-      "kind": "button",
-      "refersTo": "button-ink",
-      "description": "Primary action on card stock (Add for pickup, submit, checkout).",
-      "html": "<button class=\"ds-btn-ink\">Add for pickup</button>",
-      "css": ".ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:3px;background:#1d1813;color:#f3e8ce;font:700 1rem/1 \"Libre Franklin\",system-ui,sans-serif;cursor:pointer;transition:background-color .25s}.ds-btn-ink:hover{background:#55301b}.ds-btn-ink:focus-visible{outline:2px solid #1d1813;outline-offset:3px}.ds-btn-ink.added{background:#24503f}.ds-btn-ink[disabled]{opacity:.5;cursor:not-allowed}"
-    },
-    {
-      "name": "Guide Tab Chip",
-      "kind": "chip",
-      "refersTo": "tab-chip",
-      "description": "Quick-pull tab in a guide colour; current tab turns to card stock and stays raised.",
-      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab\" href=\"#\">Islay</a><a class=\"ds-tab ds-tab--red\" href=\"#\">Single barrel</a><a class=\"ds-tab ds-tab--ochre\" href=\"#\">Japanese</a><a class=\"ds-tab\" aria-current=\"page\" href=\"#\">Norfolk picks</a></nav>",
-      "css": ".ds-tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;padding-top:8px}.ds-tab{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:9px 9px 0 0;background:#24503f;color:#f3e8ce;font:600 .9375rem/1 \"Libre Franklin\",system-ui,sans-serif;text-decoration:none;box-shadow:0 -2px 6px -2px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-tab--red{background:#a8322a}.ds-tab--ochre{background:#c48a22;color:#1d1813}.ds-tab:hover{transform:translateY(-4px)}.ds-tab:focus-visible{outline:2px solid #e6c274;outline-offset:3px}.ds-tab[aria-current=\"page\"]{transform:translateY(-4px);background:#f3e8ce;color:#1d1813}"
-    },
-    {
-      "name": "Index Card",
-      "kind": "card",
-      "refersTo": "index-card",
-      "description": "Bottle as a typed catalogue entry: call number + SAMPLE label, stamp, red header rule, blue ruling on a 1.5rem pitch, category field set.",
-      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><span class=\"ds-stamp\">Norfolk Pick</span><span class=\"ds-callno\">WSK·SCO·ISL·0116<span class=\"ds-sample\">Sample</span></span></div><h3 class=\"ds-card-name\">Lagavulin 16 Year</h3><dl class=\"ds-fields\"><div><dt>Origin</dt><dd>Scotland</dd></div><div><dt>Style</dt><dd>Peated</dd></div><div><dt>Age</dt><dd>16 yr</dd></div><div><dt>Size</dt><dd>750 ml</dd></div></dl><div class=\"ds-price\"><b>$109.99</b><span>On shelf</span></div><button class=\"ds-add\">Add for pickup</button></article>",
-      "css": ".ds-card{--ln:1.5rem;position:relative;isolation:isolate;max-width:300px;border-radius:3px;background:#f3e8ce;color:#1d1813;font-family:\"Courier Prime\",\"Courier New\",monospace;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 24px -10px rgba(20,8,2,.55);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}.ds-card::before{content:\"\";position:absolute;z-index:-1;inset:calc(var(--ln)*2) 0 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--ln) - 6px),rgba(110,140,190,.28) calc(var(--ln) - 6px),rgba(110,140,190,.28) calc(var(--ln) - 5px),transparent calc(var(--ln) - 5px),transparent var(--ln))}.ds-card::after{content:\"\";position:absolute;z-index:-1;left:0;right:0;top:calc(var(--ln)*2 - 6px);height:1.5px;background:#c2463a}.ds-card:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 30px -10px rgba(20,8,2,.7)}.ds-card-head{position:relative;height:calc(var(--ln)*2);padding:0 16px 3px;display:flex;flex-direction:column;justify-content:flex-end}.ds-callno{font:700 .78rem/var(--ln) \"Courier Prime\",monospace;color:#4a3f33}.ds-sample{margin-left:.8em;text-transform:uppercase;letter-spacing:.1em}.ds-stamp{position:absolute;top:3px;right:12px;font:800 .64rem/1 \"Libre Franklin\",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a8281f;border:2px solid #a8281f;border-radius:2px;padding:.32em .55em .3em;transform:rotate(-6deg);opacity:.85}.ds-card-name{margin:var(--ln) 0 0;padding:0 16px;font:700 1.15rem/var(--ln) Besley,Georgia,serif}.ds-fields{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:calc(var(--ln)*2);margin:0;padding:0 16px;column-gap:12px}.ds-fields dt{font:400 .7rem/var(--ln) \"Courier Prime\",monospace;text-transform:uppercase;letter-spacing:.08em;color:#4a3f33}.ds-fields dd{margin:0;font:400 .9rem/var(--ln) \"Courier Prime\",monospace}.ds-price{display:flex;align-items:baseline;gap:10px;padding:0 16px;height:var(--ln);font-family:\"Libre Franklin\",sans-serif}.ds-price b{font-size:1.25rem;line-height:var(--ln)}.ds-price span{margin-left:auto;font-size:.78rem;font-weight:600;color:#4a3f33}.ds-add{display:flex;align-items:center;justify-content:center;width:calc(100% - 32px);min-height:44px;margin:10px 16px 16px;border:0;border-radius:3px;background:#1d1813;color:#f3e8ce;font:700 .95rem/1 \"Libre Franklin\",sans-serif;cursor:pointer}.ds-add:hover{background:#55301b}.ds-add:focus-visible{outline:2px solid #1d1813;outline-offset:3px}"
-    },
-    {
-      "name": "Drawer",
-      "kind": "custom",
-      "refersTo": "brass-label",
-      "description": "Oak drawer face with a 9-slice brass label frame and cup pull; lifts on hover with a dark gap opening.",
-      "html": "<a class=\"ds-drawer\" href=\"#\"><span class=\"ds-label\"><span>Scotch</span></span><img class=\"ds-pull\" src=\"../assets/img/material/cup-pull.png\" alt=\"\" width=\"300\" height=\"110\"></a>",
-      "css": ".ds-drawer{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:220px;aspect-ratio:2.4/1;text-decoration:none;border-radius:3px;background:linear-gradient(180deg,rgba(255,214,160,.06),transparent 45%,rgba(0,0,0,.16)),url(\"../assets/img/material/oak-face.jpg\") -210px -90px/560px 560px,#55301b;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 4px 7px -2px rgba(0,0,0,.55);transition:transform .38s cubic-bezier(.16,1,.3,1),box-shadow .38s cubic-bezier(.16,1,.3,1)}.ds-drawer:hover,.ds-drawer:focus-visible{transform:translateY(-2px) scale(1.015);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 9px 12px -4px rgba(0,0,0,.65)}.ds-drawer:focus-visible{outline:2px solid #e6c274;outline-offset:3px}.ds-label{display:block;min-width:64%;border:7px solid transparent;border-image:url(\"../assets/img/material/label-frame.png\") 21/7px stretch;box-shadow:0 2px 3px rgba(0,0,0,.55)}.ds-label>span{display:block;padding:5px 6px;text-align:center;background:#f3e8ce;color:#1d1813;font:700 .78rem/1.15 \"Libre Franklin\",sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 1px 3px rgba(40,20,5,.4)}.ds-pull{width:40px;height:auto;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.6))}"
-    },
-    {
-      "name": "Search Slot",
-      "kind": "input",
-      "refersTo": "search-slot-input",
-      "description": "Brass-raster slot holding a recessed card-stock input and an attached ink button.",
-      "html": "<form class=\"ds-slot\" onsubmit=\"return false\"><input type=\"search\" placeholder=\"Search distillery, region, age...\" aria-label=\"Search\"><button type=\"submit\">Search</button></form>",
-      "css": ".ds-slot{display:flex;max-width:520px;padding:5px;border-radius:4px;background:url(\"../assets/img/material/brass.jpg\") 0 0/480px 480px,#c2913f;box-shadow:0 10px 20px -10px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.4)}.ds-slot input{flex:1;min-width:0;min-height:52px;border:0;padding:0 16px;background:#f3e8ce;color:#1d1813;font:400 1rem \"Libre Franklin\",sans-serif;border-radius:2px 0 0 2px;box-shadow:inset 0 2px 5px rgba(40,20,5,.45)}.ds-slot input::placeholder{color:#66594a}.ds-slot input:focus-visible{outline:2px solid #1d1813;outline-offset:-4px}.ds-slot button{min-height:52px;padding:0 22px;border:0;border-radius:0 2px 2px 0;background:#1d1813;color:#f3e8ce;font:700 1rem \"Libre Franklin\",sans-serif;cursor:pointer}.ds-slot button:hover{background:#55301b}.ds-slot button:focus-visible{outline:2px solid #f3e8ce;outline-offset:-5px}"
-    },
-    {
-      "name": "Status Strip",
-      "kind": "nav",
-      "refersTo": "status-strip",
-      "description": "Live store presence above the header: open dot, hours, address, pickup note.",
-      "html": "<div class=\"ds-strip is-open\"><span class=\"ds-status\"><span class=\"ds-dot\"></span>Open now · until 10 PM</span><a href=\"#\">206 Dedham St, Norfolk, MA</a><span class=\"ds-r\">Pickup in 24 business hrs · Shipping within MA</span></div>",
-      "css": ".ds-strip{display:flex;gap:20px;align-items:center;justify-content:space-between;min-height:44px;padding:0 24px;background:#22120a;color:#d8c39c;font:400 .8125rem/1.3 \"Libre Franklin\",sans-serif}.ds-strip a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.ds-strip a:hover{text-decoration:underline}.ds-strip a:focus-visible{outline:2px solid #e6c274;outline-offset:3px}.ds-status{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#f3e8ce}.ds-dot{width:9px;height:9px;border-radius:50%;background:#e0786d;box-shadow:0 0 0 3px rgba(224,120,109,.2)}.is-open .ds-dot{background:#7cc47f;box-shadow:0 0 0 3px rgba(124,196,127,.2)}"
-    },
-    {
-      "name": "Header Nav",
-      "kind": "nav",
-      "description": "Oak header with Besley wordmark and brass underline that draws in on hover/current.",
-      "html": "<header class=\"ds-hdr\"><a class=\"ds-wm\" href=\"#\"><b>Norfolk</b><span>Wine &amp; Spirits</span></a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Whisky</a><a href=\"#\">Wine</a><a href=\"#\">Beer</a><a href=\"#\">Tastings</a></nav></header>",
-      "css": ".ds-hdr{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 24px;background:url(\"../assets/img/material/oak-ground.jpg\") 0 0/640px 640px,#3e2112;border-bottom:1px solid #c2913f}.ds-wm{display:inline-flex;flex-direction:column;text-decoration:none}.ds-wm b{font:800 1.85rem/.95 Besley,Georgia,serif;letter-spacing:-.015em;color:#f3e8ce}.ds-wm span{margin-top:5px;font:600 .66rem/1 \"Libre Franklin\",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e6c274}.ds-nav{display:flex;gap:2px;margin-left:auto}.ds-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#f3e8ce;text-decoration:none;font:600 .98rem \"Libre Franklin\",sans-serif}.ds-nav a::after{content:\"\";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:#e6c274;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover::after,.ds-nav a[aria-current=\"page\"]::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid #e6c274;outline-offset:3px}"
-    },
-    {
-      "name": "Rubber Stamp",
-      "kind": "chip",
-      "refersTo": "stamp",
-      "description": "Inked status stamp (NORFOLK PICK, SALE, date) rotated -6deg.",
-      "html": "<span class=\"ds-stamp-lg\">Norfolk Pick</span>",
-      "css": ".ds-stamp-lg{display:inline-block;font:800 .8rem/1 \"Libre Franklin\",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a8281f;border:2px solid #a8281f;border-radius:2px;padding:.4em .7em .36em;transform:rotate(-6deg);opacity:.85;background:#f3e8ce}"
-    }
-  ],
+  "components": [],
   "narrative": {
-    "northStar": "The Card-Catalogue Cabinet",
-    "overview": "The store is a whisky library. The whole site is a stained quarter-sawn oak cabinet. Brass-framed drawers are the navigation, and every bottle is a typed catalogue card on cream index stock. The catalogue is the shop. The system rejects the category default of a black-and-gold hero with a bottle photo over a row of category tiles. Depth (1,400+ whiskies) is shown as drawers and cards, not as a generic product grid.\n\nThe materials are real rasters, not CSS imitations. Oak is a photographed veneer in two stains, and brass is a photographed metal texture. The label frames and cup pulls are embossed brass PNGs. Index cards carry paper tooth, a red header rule, and blue ruling registered to the typed line pitch. Saturated guide-card colours (whisky green, wine claret, beer ochre, spirits blue, tastings red) fill whole section fields, as the coloured tabs of a card file would. Type is in three voices: a Clarendon slab for display, a Franklin grotesque for the interface, and a typewriter for anything written on a card.\n\nDensity is collector-grade but calm. Sections breathe on 120px of vertical rhythm, and the cards hold a fixed field layout so a wall of them reads like a drawer of catalogue entries. Drawer open/closed is the single state vocabulary. Only one moment is authored as motion: on the home page the Norfolk Picks drawer opens and its three cards rise.",
+    "northStar": "Norfolk as an independent merchant",
+    "overview": "The merchant photograph establishes place and product. The storefront makes it easy to choose a department or scan a collection.",
     "keyCharacteristics": [
-      "Stained oak ground everywhere. Copy sits directly on the wood in `on-oak` cream.",
-      "Brass comes only from rasters (brass.jpg, label-frame 9-slice, cup-pull.png).",
-      "Index cards hold typewriter entries on a fixed line pitch, with category-aware fields.",
-      "Guide-card colour fields own whole sections. Tabs name the categories.",
-      "Solid ink is a surface only in the open Picks drawer.",
-      "One authored motion: the Picks drawer opening."
+      "Editorial typography on flat paper",
+      "Real photography",
+      "Plain rules and grouped controls"
     ],
     "rules": [
       {
-        "name": "The Real Brass Rule",
-        "body": "Brass is the brass.jpg raster over `brass-500`, a label-frame PNG used as a 9-slice border-image, or cup-pull.png. Never draw brass with a CSS gradient. A translucent cream wash over the raster (as on brass buttons and the \"today\" hours row) is allowed. A gradient that replaces the raster is not.",
-        "section": "colors"
+        "name": "Merchandise hierarchy",
+        "body": "Show the photograph, title and price in groups that compare easily."
       },
       {
-        "name": "The Cream-on-Oak Rule",
-        "body": "Body copy on wood is always `on-oak`. `on-oak-2` is for short meta-text (strip, footnotes, legal line), never for paragraphs.",
-        "section": "colors"
-      },
-      {
-        "name": "The Ink-Drawer Rule",
-        "body": "Solid ink as a surface or field belongs only to the open Picks drawer interior. Elsewhere ink is a text colour and a control fill (Add buttons, ink buttons, the search button, the toast). It is never a section background or a panel.",
-        "section": "colors"
-      },
-      {
-        "name": "The Typed-Means-Catalogue Rule",
-        "body": "Courier Prime is the voice of catalogue entries. It appears on card stock (index cards, info sheets, the cart slip, the age gate, card forms, the map fallback card) and in the typed region index inside guide fields. Prices and buttons on cards switch back to Libre Franklin.",
-        "section": "typography"
-      },
-      {
-        "name": "The Pitch Rule",
-        "body": "Text on a ruled card sets its line-height to the card's `--ln` pitch, so typed lines sit on the blue ruling. When a card changes pitch (compact 1.25rem, form 1.75rem, pickup 2.05rem), all its typed text follows.",
-        "section": "typography"
-      },
-      {
-        "name": "The Tabular Figures Rule",
-        "body": "Prices, times, hours, counts and badges always use tabular numerals.",
-        "section": "typography"
-      },
-      {
-        "name": "The Stain-Not-Plate Rule",
-        "body": "To put copy on wood, change the stain. A copy-carrying face uses oak-ground.jpg on `oak-900` (the dark stain) instead of oak-face.jpg on `oak-700`. Never put a translucent plate, scrim box or frosted panel behind copy on wood. Modal backdrops are the only scrims.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Material-Shadow Rule",
-        "body": "Every shadow belongs to an object (a face, card, tab, label or pull) and falls downward. Tabs cast upward because they stand above their card.",
-        "section": "elevation"
+        "name": "One category control",
+        "body": "Use category navigation for scope and the filter rail for product facets."
       }
     ],
     "dos": [
-      "**Do** set body copy on oak in `on-oak` (#f3e8ce). Keep `on-oak-2` for meta-text.",
-      "**Do** put copy-carrying drawer fronts on the dark stain (oak-ground.jpg on `oak-900`). Use the standard face stain (oak-face.jpg on `oak-700`) only for label-and-pull faces.",
-      "**Do** build brass from brass.jpg over `brass-500`, label-frame.png or label-frame-tall.png as a 9-slice border-image (slice 21), and cup-pull.png.",
-      "**Do** register blue ruling and typed text to the card's line pitch, with the red header rule under the header band.",
-      "**Do** use the category field set on index cards (whisky ORIGIN/STYLE/AGE/SIZE, wine ORIGIN/GRAPE/VINTAGE/SIZE, beer ORIGIN/STYLE/PACK). Omit unknown values, and mark synthetic entries SAMPLE.",
-      "**Do** let a guide colour own a whole section field, with every child inheriting `--fg`/`--fg-2` from it.",
-      "**Do** keep every target at 44px or more and use tabular figures for prices, hours and counts.",
-      "**Do** give state changes a physical behaviour: drawers lift, tabs rise, cards lift."
+      "Make search, product details and purchase actions easy to identify."
     ],
     "donts": [
-      "**Don't** place translucent overlay plates, scrim boxes or frosted panels behind copy on wood. Change the stain instead.",
-      "**Don't** draw brass with CSS gradients.",
-      "**Don't** use solid ink as a surface anywhere but the open Picks drawer interior.",
-      "**Don't** add eyebrows or kickers (small letterspaced labels above headings). Headings stand alone, and the uppercase Label voice is for brass inserts, legends and footer column heads.",
-      "**Don't** fill an empty card field with \"—\" or any other placeholder glyph.",
-      "**Don't** add a second authored motion moment. Other movement is short, functional state change.",
-      "**Don't** set prose, navigation or buttons in Courier Prime. It is reserved for catalogue entries."
+      "Avoid cabinet furniture, faux finishes and decorative retail badges."
     ]
   }
 }

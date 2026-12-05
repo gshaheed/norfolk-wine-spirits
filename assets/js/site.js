@@ -119,7 +119,7 @@
     var lines = Cart.get().map(function (l) { return { l: l, it: find(l.id) }; }).filter(function (x) { return x.it; });
     var sub = lines.reduce(function (a, x) { return a + x.it.price * x.l.qty; }, 0);
     if (!lines.length) {
-      box.innerHTML = '<div class="lines"><p class="empty-msg">Your order is empty. Pull a drawer to start.</p><a class="btn btn-ink" href="shop.html">Browse the drawers</a></div>';
+      box.innerHTML = '<div class="lines"><p class="empty-msg">Your cart is empty. Browse the catalog to get started.</p><a class="btn btn-ink" href="shop.html">Browse the catalog</a></div>';
       return;
     }
     box.innerHTML = '<div class="lines">' + lines.map(function (x) {
@@ -153,26 +153,6 @@
 
   /* ---------- Index card renderer ---------- */
   function isNum(a) { return a != null && a !== '' && !isNaN(parseFloat(a)); }
-  function ageLabel(it) {
-    if (isNum(it.age)) return it.age + ' yr';
-    return null;
-  }
-  /* Category-aware typed fields, same order inside each category; unknown values are omitted. */
-  function fieldsFor(it) {
-    var f = [], o = it.origin, sz = it.size;
-    function add(k, v) { if (v != null && v !== '') f.push([k, v]); }
-    if (it.category === 'wine') {
-      add('Origin', o); add('Grape', it.grape); add('Vintage', it.vintage); add('Size', sz);
-    } else if (it.category === 'beer') {
-      add('Origin', o); add('Style', it.style && it.style[0]); add('Pack', it.pack);
-    } else {
-      add('Origin', o); add('Style', it.style && it.style[0]); add('Age', ageLabel(it)); add('Size', sz);
-    }
-    return f;
-  }
-  function callRow(it) {
-    return '<span class="callno">' + esc(it.wooId ? 'No. ' + it.wooId : '') + (it.synthetic ? '<span class="sample">Sample</span>' : '') + '</span>';
-  }
   function subject(it) {
     var head = it.region || it.origin || 'Photo unavailable';
     var sub = it.style && it.style.length ? it.style.join(' · ') : (it.age ? it.age + ' year' : '');
@@ -180,39 +160,27 @@
   }
   function card(it, opts) {
     opts = opts || {};
-    var stamp = it.pick ? 'Norfolk Pick' : (it.wasPrice ? 'Sale' : '');
     var out = it.stock === 'out' || it.price == null;
-    var status = out ? '<span class="status out">Unavailable</span>' : it.stock === 'low' ? '<span class="status low">Low stock</span>' : '';
-    var pack = it.img
-      ? '<img src="' + esc(it.img) + '" alt="" width="150" height="150" decoding="async" loading="' + (opts.compact ? 'eager' : 'lazy') + '">'
-      : subject(it);
-    return '<article class="sheet icard' + (opts.compact ? ' icard--compact' : '') + '" data-id="' + esc(it.id) + '">' +
-      '<div class="icard-head">' + (stamp ? '<span class="stamp">' + stamp + '</span>' : '') + callRow(it) + '</div>' +
-      '<div class="icard-pack">' + pack + '</div>' +
-      '<h3 class="icard-name" title="' + esc(it.name) + '"><a href="product.html?id=' + esc(it.id) + '">' + esc(opts.compact && it.shortName ? it.shortName : it.name) + '</a></h3>' +
-      '<dl class="icard-fields">' + fieldsFor(it).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      '<div class="icard-price"><span class="price">' + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' + (it.wasPrice ? '<s aria-label="was ' + money(it.wasPrice) + '">' + money(it.wasPrice) + '</s>' : '') + status + '</div>' +
-      '<button type="button" class="btn-add" data-add="' + esc(it.id) + '"' + (out ? ' disabled' : '') + ' aria-label="' + (out ? 'Unavailable: ' : 'Add to cart: ') + esc(it.name) + '">' + (out ? 'Unavailable' : 'Add to cart') + '</button>' +
+    var name = it.shortName || it.name;
+    var href = 'product.html?id=' + encodeURIComponent(it.id);
+    var pack = it.img ? '<img src="' + esc(it.img) + '" alt="" width="240" height="240" decoding="async" loading="lazy">' : subject(it);
+    var facts = [it.origin, it.abv && it.abv + ' ABV', it.size && it.size.replace(/\s+(?=(?:mL|cl|L|oz)\b)/gi, ' ')].filter(Boolean).join(' · ');
+    return '<article class="icard" data-id="' + esc(it.id) + '">' +
+      '<a class="icard-pack" href="' + href + '" tabindex="-1" aria-hidden="true">' + pack + '</a>' +
+      '<h3 class="icard-name"><a href="' + href + '">' + esc(name) + '</a></h3>' +
+      (facts ? '<p class="icard-facts">' + esc(facts) + '</p>' : '') +
+      '<div class="icard-price">' + (it.pick && !opts.compact ? '<span class="product-note">Norfolk Pick</span>' : '') +
+      '<span class="price">' + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' +
+      (it.wasPrice ? '<s aria-label="was ' + money(it.wasPrice) + '">' + money(it.wasPrice) + '</s>' : '') + '</div>' +
+      (opts.compact ? '' : '<button type="button" class="btn-add" data-add="' + esc(it.id) + '"' + (out ? ' disabled' : '') +
+        ' aria-label="' + (out ? 'Unavailable: ' : 'Add to cart: ') + esc(it.name) + '">' + (out ? 'Unavailable' : 'Add to cart') + '</button>') +
       '</article>';
-  }
-
-  function ledgerRow(it) {
-    var thumb = it.img ? '<img src="' + esc(it.img) + '" alt="" width="56" height="56">' : '';
-    var detail = [it.region, it.origin].filter(Boolean).join(', ');
-    return '<li><span class="chipthumb">' + thumb + '</span>' +
-      '<div><span class="nm"><a href="product.html?id=' + esc(it.id) + '" title="' + esc(it.name) + '">' + esc(it.name) + '</a></span><span class="dt">' + esc(detail) + '</span></div>' +
-      '<span class="pr">' + (it.wasPrice ? '<s aria-label="was ' + money(it.wasPrice) + '">' + money(it.wasPrice) + '</s>' : '') + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' +
-      '<button type="button" class="btn btn-sm" data-add="' + esc(it.id) + '" data-label="Add" aria-label="Add for pickup: ' + esc(it.name) + '">Add</button></li>';
   }
 
   /* ---------- Events ---------- */
   function fmtDate(s) {
     var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
     return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-  }
-  function stampDate(s) {
-    var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
   }
   function eventCard(event) {
     var href = 'event.html?id=' + encodeURIComponent(event.path);
@@ -287,7 +255,7 @@
       '<a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b> <span>Wine &amp; Spirits</span></a>' +
       '<nav class="nav" aria-label="Primary">' + navLinks() + '</nav>' +
       '<div class="hdr-actions">' +
-      '<button type="button" class="icon-btn search-toggle" aria-expanded="false" aria-controls="searchbar" aria-label="Search the catalogue">' + icon('search') + '</button>' +
+      '<button type="button" class="icon-btn search-toggle" aria-expanded="false" aria-controls="searchbar" aria-label="Search the catalogue">' + icon('search') + '<span class="utility-label">Search</span></button>' +
       '<a class="icon-btn acct" href="account.html" aria-label="Your account">' + icon('user') + '</a>' +
       '<button type="button" class="icon-btn cart-btn" data-open-cart aria-haspopup="dialog">' + icon('shopping-bag') + '<span class="badge cart-badge" data-n="0" aria-hidden="true">0</span></button>' +
       '<button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">' + icon('menu') + '</button></div></div>' +
@@ -432,7 +400,7 @@
       $('#age-yes').addEventListener('click', function () {
         try { localStorage.setItem('nws.age21', '1'); } catch (e) { /* ignore */ }
         dlg.close(); doc.body.style.overflow = '';
-        if (root.classList.contains('intro')) { root.classList.remove('intro'); void root.offsetWidth; root.classList.add('intro'); }
+
       });
       $('#age-no').addEventListener('click', function () {
         $('.gate', dlg).innerHTML = '<div class="g-head"></div><p class="msg" id="gate-msg">Sorry — come back when you’re 21.</p><p class="sorry" style="margin:18px 0 0;font-family:var(--font-ui)"><a href="https://www.responsibility.org/" rel="noopener" id="resp">Visit responsibility.org</a></p>';
@@ -459,5 +427,5 @@
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measureChrome);
   setInterval(paintStatus, 60000);
   ageGate();
-  window.NWS = { $: $, $$: $$, esc: esc, money: money, find: find, icon: icon, hydrateIcons: hydrateIcons, card: card, subject: subject, fieldsFor: fieldsFor, ageLabel: ageLabel, callRow: callRow, isNum: isNum, ledgerRow: ledgerRow, Cart: Cart, toast: toast, renderEvents: renderEvents, flashAdded: flashAdded, paintStatus: paintStatus, params: params, EMAIL_RE: EMAIL_RE };
+  window.NWS = { $: $, $$: $$, esc: esc, money: money, find: find, icon: icon, hydrateIcons: hydrateIcons, card: card, subject: subject, isNum: isNum, Cart: Cart, toast: toast, renderEvents: renderEvents, flashAdded: flashAdded, paintStatus: paintStatus, params: params, EMAIL_RE: EMAIL_RE };
 })();

@@ -8,3 +8,7 @@
 | Site icon | New 64 px raster drawer mark from the preview’s palette | Preview identification. Validate registered brand assets with merchant before public use. |
 | Fonts | Besley, Libre Franklin and Courier Prime self-hosted from the inherited prototype | Preserve the corresponding upstream SIL Open Font License notices in assets/fonts. |
 | Store location | Published address and external directions link | No embedded third-party map requests or synthetic storefront photo. |
+
+## Current editorial storefront
+
+The revised home uses cropped imagery from Norfolk's published barrel selection and tasting features. The new typography uses Instrument Serif with its upstream SIL Open Font License. The previous wood and brass sources are retained in the repository as historical assets. [Editorial source register](../assets/img/editorial/SOURCES.md)

@@ -6,7 +6,8 @@
     'gm-speymalt-19': 'Gordon & MacPhail Speymalt from Macallan, 19 Year',
     'new-riff-17918': 'New Riff Single Barrel Bourbon, No. 17918',
     'macallan-diamonds': 'The Macallan Diamonds Are Forever',
-    '1595255': 'The Single Malts of Scotland Ledaig, 17 Year, Cask 50'
+    '1595255': 'The Single Malts of Scotland Ledaig, 17 Year, Cask 50',
+    '1595256': 'Single Cask Nation Caol Ila, 11 Year, Cask 314029'
   };
   window.CATALOG = snapshot.products.map(function (item) {
     return Object.assign({}, item, { shortName: displayNames[item.id] });
@@ -23,7 +24,7 @@
 
   /* ---- Drawers (shop navigation) ---- */
   var D = {
-    all:       { label: 'All drawers', desc: 'Every card in the cabinet.', cat: null, match: function () { return true; } },
+    all:       { label: 'All products', desc: 'Browse whisky, wine, beer and other spirits.', cat: null, match: function () { return true; } },
     whisky:    { label: 'Whisky', desc: 'Scotch, bourbon, rye, Irish, Japanese and world whisky.', cat: 'whisky', match: function (i) { return i.category === 'whisky'; } },
     scotch:    { label: 'Scotch', desc: 'Single malts and blends, with independent bottlings and Norfolk picks.', cat: 'whisky', match: function (i) { return i.drawer === 'scotch'; } },
     bourbon:   { label: 'Bourbon', desc: 'American bourbon, from everyday pours to single barrels.', cat: 'whisky', match: function (i) { return i.drawer === 'bourbon'; } },

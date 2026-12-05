@@ -1,6 +1,6 @@
-﻿# Norfolk Wine & Spirits staging
+# Norfolk Wine & Spirits staging
 
-The Whisky Library storefront is a static, multi-page preview. All styling, catalog photographs and fonts are local. The preview runs without service credentials or a build step.
+The Norfolk storefront is a static, multi-page preview. All styling, catalog photographs and fonts are local. The preview runs without service credentials or a build step.
 
 ## Run locally
 
@@ -36,3 +36,5 @@ Chrome comes from the host installation. Use `--engine firefox` or `--engine web
 - [Review log](docs/REVIEW_LOG.md)
 - [QA evidence](docs/QA_REPORT.md)
 - [Migration and rollback](docs/MIGRATION_AND_DEPLOYMENT.md)
+
+- [Design reassessment and comparisons](docs/DESIGN_REASSESSMENT.md)

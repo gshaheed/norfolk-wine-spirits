@@ -1,4 +1,6 @@
-﻿# QA report
+# QA report
+
+The cabinet-era results below describe checkpoint 597c87f. See the [design reassessment](DESIGN_REASSESSMENT.md) for the current merchant storefront and browser evidence.
 
 ## Verified in staging
 
