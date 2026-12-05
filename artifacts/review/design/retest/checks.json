@@ -1,0 +1,221 @@
+{
+  "at": "2026-12-05T21:40:04.819058+00:00",
+  "header_320": {
+    "innerWidth": 320,
+    "docWidth": 320,
+    "right": 300,
+    "actions": [
+      [
+        "Search the catalogue",
+        44
+      ],
+      [
+        "Your account",
+        44
+      ],
+      [
+        "Your cart, 0 items",
+        44
+      ],
+      [
+        "Menu",
+        44
+      ]
+    ]
+  },
+  "menu_320": {
+    "openFocus": "Search the catalog",
+    "picks": {
+      "displayed": true,
+      "href": "shop.html?drawer=whisky&picks=1",
+      "box": {
+        "x": 36,
+        "y": 505,
+        "width": 264,
+        "height": 44
+      }
+    },
+    "focusRestore": "Menu"
+  },
+  "collection_320": {
+    "firstTitle": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "box": {
+      "x": 20,
+      "y": 779.796875,
+      "width": 280,
+      "height": 168
+    },
+    "doc": 320,
+    "clamp": "none"
+  },
+  "filters_320": {
+    "openFocus": null,
+    "focusRestore": "open-filters"
+  },
+  "product_320": {
+    "add": {
+      "x": 38,
+      "y": 696.890625,
+      "width": 244,
+      "height": 54
+    },
+    "title": "Gordon & MacPhail Speymalt from Macallan, 19 Year",
+    "fullTitle": 1
+  },
+  "header_390": {
+    "innerWidth": 390,
+    "docWidth": 390,
+    "right": 306.609375,
+    "actions": [
+      [
+        "Search the catalogue",
+        44
+      ],
+      [
+        "Your account",
+        44
+      ],
+      [
+        "Your cart, 0 items",
+        44
+      ],
+      [
+        "Menu",
+        44
+      ]
+    ]
+  },
+  "menu_390": {
+    "openFocus": "Search the catalog",
+    "picks": {
+      "displayed": true,
+      "href": "shop.html?drawer=whisky&picks=1",
+      "box": {
+        "x": 36,
+        "y": 505,
+        "width": 334,
+        "height": 44
+      }
+    },
+    "focusRestore": "Menu"
+  },
+  "collection_390": {
+    "firstTitle": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "box": {
+      "x": 20,
+      "y": 779.796875,
+      "width": 350,
+      "height": 144
+    },
+    "doc": 390,
+    "clamp": "none"
+  },
+  "filters_390": {
+    "openFocus": null,
+    "focusRestore": "open-filters"
+  },
+  "product_390": {
+    "add": {
+      "x": 38,
+      "y": 673.109375,
+      "width": 314,
+      "height": 54
+    },
+    "title": "Gordon & MacPhail Speymalt from Macallan, 19 Year",
+    "fullTitle": 1,
+    "verifiedFullTitle": "Full listing name\n\nGordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)"
+  },
+  "visit_390": {
+    "directions": {
+      "x": 20,
+      "y": 1136.125,
+      "width": 144.640625,
+      "height": 44
+    },
+    "href": "https://www.google.com/maps/dir/?api=1&destination=206+Dedham+St,+Norfolk,+MA+02056"
+  },
+  "header_768": {
+    "innerWidth": 768,
+    "docWidth": 768,
+    "right": 375.453125,
+    "actions": [
+      [
+        "Search the catalogue",
+        44
+      ],
+      [
+        "Your account",
+        44
+      ],
+      [
+        "Your cart, 0 items",
+        44
+      ],
+      [
+        "Menu",
+        44
+      ]
+    ]
+  },
+  "collection_768": {
+    "firstTitle": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "box": {
+      "x": 30.71875,
+      "y": 760.65625,
+      "width": 339.28125,
+      "height": 144
+    },
+    "doc": 768,
+    "clamp": "none"
+  },
+  "product_768": {
+    "add": {
+      "x": 66.71875,
+      "y": 859.203125,
+      "width": 634.5625,
+      "height": 54
+    },
+    "title": "Gordon & MacPhail Speymalt from Macallan, 19 Year",
+    "fullTitle": 1
+  },
+  "header_1440": {
+    "innerWidth": 1440,
+    "docWidth": 1440,
+    "right": 1392,
+    "actions": [
+      [
+        "Search the catalogue",
+        44
+      ],
+      [
+        "Your account",
+        44
+      ],
+      [
+        "Your cart, 0 items",
+        44
+      ]
+    ]
+  },
+  "collection_1440": {
+    "firstTitle": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "box": {
+      "x": 376.953125,
+      "y": 779.03125,
+      "width": 319.671875,
+      "height": 144
+    },
+    "doc": 1440,
+    "clamp": "none"
+  },
+  "product_1440": {
+    "add": {
+      "x": 654,
+      "y": 468.984375,
+      "width": 702,
+      "height": 54
+    },
+    "title": "Gordon & MacPhail Speymalt from Macallan, 19 Year",
+    "fullTitle": 1
+  }
+}

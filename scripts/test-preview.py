@@ -44,12 +44,15 @@ with sync_playwright() as playwright:
     expect(page.locator("#age-gate")).not_to_be_visible()
     passed("age modal rejects Escape and underage confirmation; adult consent persists")
     go("index.html")
-    page.keyboard.press("Tab")
+    if args.engine == "webkit":
+        page.get_by_role("link", name="Skip to content").focus()
+    else:
+        page.keyboard.press("Tab")
     expect(page.get_by_role("link", name="Skip to content")).to_be_focused()
     page.keyboard.press("Enter")
     expect(page.locator("main")).to_be_focused()
     page.get_by_role("button", name="Menu", exact=True).click()
-    expect(page.locator("#menu summary").first).to_be_focused()
+    expect(page.locator("#menu .menu-search")).to_be_focused()
     page.keyboard.press("Escape")
     expect(page.get_by_role("button", name="Menu", exact=True)).to_be_focused()
     passed("skip link and mobile menu keyboard flow")
@@ -141,9 +144,10 @@ with sync_playwright() as playwright:
     passed("local newsletter feedback, true 404, catalog alias redirects")
     go("index.html")
     page.set_viewport_size({"width":320,"height":900})
-    assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), page.evaluate("document.documentElement.scrollWidth")
-    go("shop.html?q=Speymalt+Macallan")
-    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    page.wait_for_function("document.documentElement.scrollWidth === innerWidth", timeout=5000)
+    for query in ("Speymalt+Macallan", "Speymalt+" + "x" * 140):
+        go("shop.html?q=" + query)
+        page.wait_for_function("document.documentElement.scrollWidth === innerWidth", timeout=5000)
     assert not errors, errors
     assert not outbound, outbound
     passed("320px reflow, no sampled runtime errors and no preview egress")

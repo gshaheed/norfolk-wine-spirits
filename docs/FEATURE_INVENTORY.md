@@ -1,6 +1,6 @@
-﻿# Feature and route inventory
+# Feature and route inventory
 
-The public navigation hierarchy, footer and public product URLs are recorded as structured data in artifacts/audit/public-stack.json. The imported taxonomy records WooCommerce ID, parent, count and exact product-category path. WordPress lists and sitemaps remain the port's authoritative source for record-level routes.
+The public navigation hierarchy, footer and public product URLs are recorded as structured data in artifacts/audit/public-stack.json. The imported taxonomy records WooCommerce ID, parent, count and exact product-category path. The public AIOSEO sitemap index exposed 13,406 distinct paths across 18 XML sitemaps. The record-level evidence includes routes outside the preview product snapshot. WordPress remains authoritative at migration. [Sitemap inventory](../artifacts/audit/sitemap-routes.json).
 
 | Existing family | Staging surface | Migration contract |
 |---|---|---|
@@ -12,6 +12,7 @@ The public navigation hierarchy, footer and public product URLs are recorded as 
 | Events calendar and archives, single event | tastings.html, event.html | Existing event-management integration with occurrence ID, status, location, local time and stable links |
 | About, contact, careers, private tastings, loyalty, blog | visit.html, tastings.html and info.html routes | Reuse merchant CMS records, forms and archived content |
 | Pickup, local delivery, shipping, returns, privacy, terms | info.html routes | Use owner-approved full policy wording, preserving original public URLs |
+| WooCommerce extension actions, including wishlist and gift cards | Public signals only | Confirm actual installed configuration and retain production extensions through theme templates |
 | Newsletter | Footer and events | Reconnect provider consent, verification and suppression flows |
 | Invalid/missing URL | 404.html | True HTTP 404 with useful links; no indexing of staging |
 | Sitemaps, robots, old routes | WordPress at port | Existing SEO plugin, staged redirect verification and noindex until release |

@@ -1,0 +1,1036 @@
+{
+  "02-master-of-malt-collection": {
+    "url": "https://www.masterofmalt.com/whiskies/",
+    "status": 200,
+    "title": "Whisky | Master Of Malt",
+    "landed": "https://www.masterofmalt.com/whisky/",
+    "render": {
+      "title": "Whisky | Master Of Malt",
+      "heading": [
+        "Hello!",
+        "WHISKY",
+        "Our favourites",
+        "Popular whisky categories",
+        "Best selling Whisky",
+        "Featured Whisky brands",
+        "Featured whiskies",
+        "Whisky new arrivals",
+        "WHISKY ADVENT CALENDARS",
+        "Whisky Guides",
+        "Top 10 Whiskies",
+        "Whisky by flavour"
+      ],
+      "content": "Looks like you're in the United States Set this as your default delivery country? Yes No Trade £ Log in Basket Show all Christmas Advent Calendars New Offers Scotch Whisky Rum Gin Tequila & Mezcal Liqueurs More Drinks #WhiskySanta's £800,000 giveaway! Over 39,000 5 star reviews! Free delivery over £99 Master of Malt Prime Speak to an expert Price match guarantee Express delivery available Sample before you buy Become a Trade customer #WhiskySanta's £800,000 giveaway! Over 39,000 5 star reviews! Free delivery over £99 MADE BY US Christmas gifts, chosen for them. Our own bottlings, tasting sets and festive surprises. EXPLORE THE COLLECTION WHISKY WITH OVER 40 YEARS OF WHISKY KNOWLEDGE, WE KNOW A THING OR TWO WHEN IT COMES TO CURATING AN INCREDIBLE RANGE – COME AND TAKE A LOOK! Our favourites Best Selling Whisky New Arrivals Whisky Guides Whisky (or whiskey, depending on where you’re sipping) is one of those rare drinks that feels both ancient and endlessly new. At its heart, it’s simple. Just distilled grain, aged in oak. But look a lit",
+      "media": [
+        [
+          "A bottle of Bowmore 15 Year Old Sherry Oak",
+          true,
+          800
+        ],
+        [
+          "A bottle of The Macallan 12 Year Old Sherry Oak",
+          true,
+          800
+        ],
+        [
+          "A bottle of Loch Lomond 12 Year Old",
+          true,
+          800
+        ],
+        [
+          "A bottle of Hibiki Japanese Harmony",
+          true,
+          800
+        ],
+        [
+          "A bottle of Master of Malt Personalised whisky",
+          true,
+          800
+        ],
+        [
+          "Four bottles of whisky",
+          true,
+          1024
+        ]
+      ],
+      "focus": "<body class=\"flex h-screen min-h-screen min-w-[375px] flex-col font-body\" style=\"overflow: auto;\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><!--/$--><!--$--><!--/$--><div class=\"relative w-full bg-mom-neutral-85 text-mom-black\"><div cla",
+      "filters": []
+    }
+  },
+  "02-master-of-malt-detail": {
+    "url": "https://www.masterofmalt.com/whiskies/aberfeldy/aberfeldy-12-year-old-whisky/",
+    "status": 200,
+    "title": "Aberfeldy 12 Year Old 70cl Whisky | Master Of Malt",
+    "landed": "https://www.masterofmalt.com/whiskies/aberfeldy/aberfeldy-12-year-old-whisky/",
+    "render": {
+      "title": "Aberfeldy 12 Year Old 70cl Whisky | Master Of Malt",
+      "heading": [
+        "Hello!",
+        "Aberfeldy 12 Year Old 70cl Whisky",
+        "Description",
+        "SHOP WITH CONFIDENCE"
+      ],
+      "content": "Looks like you're in the United States Set this as your default delivery country? Yes No Trade £ Log in Basket Show all Christmas Advent Calendars New Offers Scotch Whisky Rum Gin Tequila & Mezcal Liqueurs More Drinks #WhiskySanta's £800,000 giveaway! Over 39,000 5 star reviews! Free delivery over £99 Master of Malt Prime Speak to an expert Price match guarantee Express delivery available Sample before you buy Become a Trade customer #WhiskySanta's £800,000 giveaway! Over 39,000 5 star reviews! Free delivery over £99 MADE BY US Christmas gifts, chosen for them. Our own bottlings, tasting sets and festive surprises. EXPLORE THE COLLECTION Home / Whisky / Single Malt Scotch Whisky / Highland Single Malt Whisky / Aberfeldy Whisky Distillery WINNER OF 19 AWARDS THE ABERFELDY RANGE Spend over £99 to enjoy a lucky dip voucher worth £10, £20, or even £50 off your next order! ABERFELDY Aberfeldy 12 Year Old 70cl Whisky Single Malt Scotch Whisky | 70cl | 40% £41.76 70cl 30ml Add to basket Could your order be a lucky one? Full refunds, bottles,",
+      "media": [
+        [
+          "Aberfeldy 12 Year Old 70cl Whisky",
+          true,
+          180
+        ],
+        [
+          "Aberfeldy 12 Year Old 70cl Whisky - image 2",
+          true,
+          180
+        ],
+        [
+          "Aberfeldy 12 Year Old 70cl Whisky - image 3",
+          true,
+          180
+        ],
+        [
+          "Aberfeldy 12 Year Old 70cl Whisky",
+          true,
+          665
+        ],
+        [
+          "Award: Recommended, Master of Malt, 2025",
+          true,
+          96
+        ],
+        [
+          "Aberfeldy 12 Year Old 70cl Whisky - image 2",
+          true,
+          665
+        ]
+      ],
+      "focus": "<body class=\"flex h-screen min-h-screen min-w-[375px] flex-col font-body\" style=\"overflow: auto;\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><!--/$--><!--$--><!--/$--><div class=\"relative w-full bg-mom-neutral-85 text-mom-black\"><div cla",
+      "filters": [
+        ""
+      ]
+    }
+  },
+  "02-master-of-malt-search": {
+    "url": "https://www.masterofmalt.com/",
+    "status": 200,
+    "title": "Buy Whisky, Single Malt and Fine Spirits Online | Master Of Malt",
+    "landed": "https://www.masterofmalt.com/",
+    "gap": "Search field was not visible through sampled accessible controls",
+    "render": {
+      "title": "Buy Whisky, Single Malt and Fine Spirits Online | Master Of Malt",
+      "heading": [
+        "Hello!",
+        "OUR CHRISTMAS GIFT FINDER",
+        "CLASSIC ADVENT OFFERS",
+        "THE ULTIMATE ABERFELDY TRIP"
+      ],
+      "content": "Looks like you're in the United States Set this as your default delivery country? Yes No Trade £ Log in Basket Show all Christmas Advent Calendars New Offers Scotch Whisky Rum Gin Tequila & Mezcal Liqueurs More Drinks #WhiskySanta's £800,000 giveaway! Over 39,000 5 star reviews! Free delivery over £99 Master of Malt Prime Speak to an expert Price match guarantee Express delivery available Sample before you buy Become a Trade customer #WhiskySanta's £800,000 giveaway! Over 39,000 5 star reviews! Free delivery over £99 MADE BY US Christmas gifts, chosen for them. Our own bottlings, tasting sets and festive surprises. EXPLORE THE COLLECTION OUR CHRISTMAS GIFT FINDER Fine single malts, all the other spirits and drinks you need, secret Santa gifts, Master of Malt exclusives, Christmas-y goodies, and more! EXPLORE NOW CLASSIC ADVENT OFFERS Classic calendars from Christmases past - on offer while stocks last! It's never too late... SHOP NOW THE ULTIMATE ABERFELDY TRIP Win an overnight trip for two with a Highland safari, a private distillery",
+      "media": [
+        [
+          "Four bottles of whisky with a christmas tree in the background.",
+          true,
+          844
+        ],
+        [
+          "Three advent calendars on a blue background",
+          false,
+          0
+        ],
+        [
+          "Four bottles of Aberfeldy on a dark background",
+          false,
+          0
+        ],
+        [
+          "Whisky at Master of Malt",
+          false,
+          0
+        ],
+        [
+          "Rum at Master of Malt",
+          false,
+          0
+        ],
+        [
+          "Gin at Master of Malt",
+          false,
+          0
+        ]
+      ],
+      "focus": "<button aria-busy=\"false\" class=\"relative z-0 inline-flex h-fit select-none items-center justify-center overflow-hidden border text-center font-[family-name:var(--button-font-family,var(--font-family-body))] font-semibold leading-normal tra",
+      "filters": []
+    }
+  },
+  "03-royal-mile-collection": {
+    "url": "https://www.royalmilewhiskies.com/new-products",
+    "status": 403,
+    "title": "Establishing a secure connection ...",
+    "landed": "https://www.royalmilewhiskies.com/new-products",
+    "render": {
+      "title": "Establishing a secure connection ...",
+      "heading": [
+        "Hold tight",
+        "We are establishing a secure connection."
+      ],
+      "content": " Hold tight We are establishing a secure connection. This website is using a security service to protect itself from online attacks. We are checking your browser to establish a secure connection and keep you safe. Calculating... 0s remaining Request ID: 064a9537ca76bb7da4d1c53e4a09961c Performance & security by bunny.net",
+      "media": [],
+      "focus": "<body data-pow=\"77c647ffef52d0e845c2d4de833947a9f5334d4e9e29ef5864d88c9558f1e17c#a06ba8b0a5cafe23f9e63c9c5fd77fe3#1796509263#fd9cf46e6f936c1e5aff7ca382eeb0750292b0f8891a6913408e3100e1f45f4a\">\n    <div class=\"body\">\n        <div class=\"conta",
+      "filters": []
+    }
+  },
+  "03-royal-mile-detail": {
+    "url": "https://www.royalmilewhiskies.com/highland-park-2014-11-year-old-rmw-35th-exclusive-port-hh-55-70cl",
+    "status": 403,
+    "title": "Establishing a secure connection ...",
+    "landed": "https://www.royalmilewhiskies.com/highland-park-2014-11-year-old-rmw-35th-exclusive-port-hh-55-70cl",
+    "render": {
+      "title": "Establishing a secure connection ...",
+      "heading": [
+        "Hold tight",
+        "We are establishing a secure connection."
+      ],
+      "content": " Hold tight We are establishing a secure connection. This website is using a security service to protect itself from online attacks. We are checking your browser to establish a secure connection and keep you safe. Submitting... Request ID: 6a466b08a4e487e50ae493e1ff1ebeef Performance & security by bunny.net",
+      "media": [],
+      "focus": "<body data-pow=\"0aefebe886d9d608f4567e8a5d683aab30fdf25199d557c89d1f2efac18f2023#34e210598ae69415cdf4ed4e1d26332d#1796509263#251e295830deace512ea5a21481b8483dbef044c42b105ab8cc22c63500eca2a\">\n    <div class=\"body\">\n        <div class=\"conta",
+      "filters": []
+    }
+  },
+  "03-royal-mile-search": {
+    "url": "https://www.royalmilewhiskies.com/",
+    "status": 200,
+    "title": "Home | Royal Mile Whiskies",
+    "landed": "https://www.royalmilewhiskies.com/",
+    "query": "whisky",
+    "error": "Locator.press: Timeout 2400ms exceeded."
+  },
+  "04-berry-bros-collection": {
+    "url": "https://www.bbr.com/wines",
+    "status": 200,
+    "title": "Fine Wines for Every Table | Berry Bros. & Rudd",
+    "landed": "https://www.bbr.com/wines",
+    "render": {
+      "title": "Fine Wines for Every Table | Berry Bros. & Rudd",
+      "heading": [
+        "Fine wines for every table",
+        "Curated by our experts since 1698",
+        "Shop by occasion",
+        "New arrivals",
+        "Shop by bottle price",
+        "Own Selection",
+        "Shop by region",
+        "Mixed cases",
+        "Weddings",
+        "Frequently asked questions"
+      ],
+      "content": "United Kingdom NEW IN WINE SPIRITS BBX AUCTIONS EVENTS & EDUCATION CELLAR CLUB HOUSE OF 1698 HomeOur world Fine wines for every table Fine wines for every table Curated by our experts since 1698 Berry Bros. & Rudd has been trading from No. 3 St James's Street, London, for over three centuries, making us Britain's oldest fine wine merchant. Our collection spans thousands of wines from the world's greatest regions, including Left Bank Bordeaux and Grand Cru Burgundy, Barolo, Champagne, Rioja, Napa, and beyond. ­ Our expert buyers, including Masters of Wine, select every bottle for its quality, character, and provenance. Whether you are looking for something to open this weekend or a wine worthy of years in the cellar, we are here to help you choose well. ­­ Red | White | Rosé | Own Selection | All wines Shop by occasion Midweek wines Great wine shouldn't wait for the weekend BROWSE NOW Christmas at Berry Bros. & Rudd Discover our complete festive offering BROWSE NOW Dinner party Bottles worthy of your most discerning guests BROWSE NOW N",
+      "media": [
+        [
+          "Wine bottles standing on a wooden table alongside bunches of white grapes, wine corks, a corkscrew, and a filled wine glass in a bright interior setting.",
+          true,
+          0
+        ],
+        [
+          "Three bottles from Berry Bros. & Rudd’s Own Selection displayed on a reflective surface: Pouilly-Fuissé white wine, Berry Bros. & Rudd Grand Cru Champagne, and Pauillac red wine.",
+          false,
+          0
+        ],
+        [
+          "Five bottles of wine and Champagne displayed beside festive greenery and Christmas lights, promoting the Berry Bros. & Rudd Christmas collection.",
+          false,
+          0
+        ],
+        [
+          "A bottle of Château Lafite Rothschild nestled in a wooden gift box with purple tissue, showcasing an elegant luxury gifting presentation.",
+          false,
+          0
+        ],
+        [
+          "Six wine bottles from different producers displayed on a wooden sideboard, styled with books and decorative accessories to showcase new arrivals.",
+          false,
+          0
+        ],
+        [
+          "A bottle of 2024 Liatiko by Domaine Lyrarakis, Crete, displayed between two wine glasses, featured in an under £20 wine offer.",
+          false,
+          0
+        ]
+      ],
+      "focus": "<body>\n    <iframe class=\"CybotCookiebotHiddenIframe\" name=\"__uspapiLocator\" tabindex=\"-1\" role=\"presentation\" aria-hidden=\"true\" title=\"Blank\"></iframe><noscript data-n-head=\"ssr\" data-hid=\"gtm-noscript\" data-pbody=\"true\"><iframe src=\"http",
+      "filters": []
+    }
+  },
+  "04-berry-bros-detail": {
+    "url": "https://www.bbr.com/products-20128146768-",
+    "status": 200,
+    "title": "2012 Champagne Rare, Millésime, Brut",
+    "landed": "https://www.bbr.com/products-20128146768-2012-champagne-rare-millesime-brut",
+    "render": {
+      "title": "2012 Champagne Rare, Millésime, Brut",
+      "heading": [
+        "2012 Champagne Rare, Millésime, Brut",
+        "Critics reviews",
+        "Need help?",
+        "Delivery and Quality Guarantee"
+      ],
+      "content": "Consent Details About This website uses cookies We use cookies for content, service improvement, ads personalisation, to provide social media features, and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Consent Selection Necessary Preferences Statistics Marketing Deny Allow selection Allow all United Kingdom NEW IN WINE SPIRITS BBX AUCTIONS EVENTS & EDUCATION CELLAR CLUB HOUSE OF 1698 Home ... ChampagneMontagne de Reims2012 Champagne Rare, Millésime, Brut 2012 Champagne Rare, Millésime, Brut WHITE • DRY • FULL BODIED • CHARDONNAY (70%), PINOT NOIR (30%) • Read more Ready - at best (Drink 2022 - 2042) Maturity status definitions James Suckling 100/100 Audrey Frick 98/100 Antonio Galloni 96/100 Natalie Earl 96/100 Tom Hewson 96/100 Alison Napjus 96/100 Aldo Fiordelli 96/100 Richard Hemming MW 17/20 Kristaps Karklins 95+/10",
+      "media": [],
+      "focus": "<button id=\"CybotCookiebotDialogBodyButtonDecline\" class=\"CybotCookiebotDialogBodyButton\" tabindex=\"0\" lang=\"en\">Deny</button>",
+      "filters": []
+    }
+  },
+  "04-berry-bros-search": {
+    "url": "https://www.bbr.com/",
+    "status": 200,
+    "title": "Berry Bros. & Rudd | Britain’s oldest fine wine & spirits merchant",
+    "landed": "https://www.bbr.com/",
+    "gap": "Search field was not visible through sampled accessible controls",
+    "render": {
+      "title": "Berry Bros. & Rudd | Britain’s oldest fine wine & spirits merchant",
+      "heading": [
+        "Christmas with Berry Bros. & Rudd",
+        "What's new",
+        "Our gift vouchers",
+        "Our range",
+        "Explore more of our world",
+        "Discover wines & spirits",
+        "Our shops",
+        "Sign up to our emails"
+      ],
+      "content": "Consent Details About This website uses cookies We use cookies for content, service improvement, ads personalisation, to provide social media features, and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Consent Selection Necessary Preferences Statistics Marketing Deny Allow selection Allow all United Kingdom NEW IN WINE SPIRITS BBX AUCTIONS EVENTS & EDUCATION CELLAR CLUB HOUSE OF 1698 Christmas with Berry Bros. & Rudd Discover our complete festive offering BROWSE NOW What's new 2025 Jean-Paul & Benoît Droin Archetypal Chablis – incisive, saline, at times iodine-inflected BROWSE NOW Visit the Champagne Bollinger Bar at No.4 St James's St A unique bar experience in the heart of St James’s, open from Monday 30th November FIND OUT MORE Exceptional value for Christmas Discover a selection of wines from renowned regions and pr",
+      "media": [
+        [
+          "Festive display of four fine-wine bottles beside a Christmas tree with warm lights, accompanied by walnuts and an orange.",
+          true,
+          3840
+        ],
+        [
+          "Bottles of Jean-Paul & Benoît Droin's Grand Cru Chablis in a wooden case.",
+          false,
+          0
+        ],
+        [
+          "A luxurious Champagne bar manned by a bartender, serving Bollinger by the glass.",
+          false,
+          0
+        ],
+        [
+          "5 wines on a marble countertop with a bowl of nuts and sprigs of holly.",
+          false,
+          0
+        ],
+        [
+          "christmas-gifts",
+          false,
+          0
+        ],
+        [
+          "Selection of fine red and white wine bottles displayed alongside wine glasses in an elegant festive setting.",
+          true,
+          842
+        ]
+      ],
+      "focus": "<button id=\"CybotCookiebotDialogBodyLevelButtonLevelOptinAllowallSelection\" class=\"CybotCookiebotDialogBodyButton\" tabindex=\"0\" lang=\"en\">Allow selection</button>",
+      "filters": []
+    }
+  },
+  "06-fine-drams-collection": {
+    "url": "https://www.finedrams.com/whisky/scotland",
+    "status": 200,
+    "title": "Scotch Whisky - Buy in Online Shop - Fine Drams",
+    "landed": "https://www.finedrams.com/whisky/scotland",
+    "render": {
+      "title": "Scotch Whisky - Buy in Online Shop - Fine Drams",
+      "heading": [
+        "Scotch Whisky",
+        "Scotch Whisky History"
+      ],
+      "content": "ShippingUnited States - DHL 15.00 € + 7.19 € /kg Shipping Contact € (EUR) 0.00 € NEWS & OFFERS SCOTCH WHISKY WORLD WHISKY SPIRITS & LIQUEURS ACCESSORIES & GLASSWARE Home Whisky Scotch Whisky Scotch Whisky 1 - 60 of 849 results Sort by Price: lowest first Price: highest first Relevance Newest first Name 1 23...15Next Price (€) Go Age All 3 year old (2) 5 year old (2) 7 year old (7) 8 year old (18) 9 year old (8) 10 year old (55) 11 year old (24) 12 year old (113) 13 year old (17) 14 year old (20) 15 year old (44) 16 year old (17) 17 year old (9) 18 year old (47) 19 year old (5) 20 year old (5) 21 year old (14) 22 year old (3) 23 year old (1) 24 year old (3) 25 year old (14) 26 year old (5) 27 year old (3) 28 year old (3) 29 year old (1) 30 year old (8) 32 year old (1) 34 year old (1) 35 year old (1) 36 year old (1) 40 year old (1) 45 year old (2) Vintage All 2016 (1) 2015 (2) 2014 (3) 2013 (15) 2012 (12) 2011 (19) 2010 (9) 2009 (24) 2008 (15) 2007 (11) 2006 (6) 2005 (8) 2004 (4) 2003 (1) 2002 (1) 2000 (7) 1999 (1) 1998 (1) 1997 (4) 199",
+      "media": [],
+      "focus": "<body itemscope=\"\" itemtype=\"http://schema.org/WebPage\" class=\"touch_disabled\">\n\t<div id=\"page\">\n\t\t<div id=\"page_overlay\"></div>\t\t\n\t\t\t\t<div id=\"context_notice_wrapper\" class=\"row\"><div id=\"context_notice\" style=\"padding-right:5px;\">\n<span>S",
+      "filters": [
+        "Filter",
+        "Reset filters",
+        "Reset filters"
+      ]
+    }
+  },
+  "06-fine-drams-detail": {
+    "url": "https://www.finedrams.com/octomore-10-2-whisky.html",
+    "status": 200,
+    "title": "Octomore 10.2 Whisky",
+    "landed": "https://www.finedrams.com/octomore-10-2-whisky.html",
+    "render": {
+      "title": "Octomore 10.2 Whisky",
+      "heading": [
+        "Octomore 10.2\t\t\t\t70 cl, 56.9 %",
+        "Octomore 10.2\n70 cl, 56.9%"
+      ],
+      "content": "ShippingUnited States - DHL 15.00 € + 7.19 € /kg Shipping Contact € (EUR) 0.00 € NEWS & OFFERS SCOTCH WHISKY WORLD WHISKY SPIRITS & LIQUEURS ACCESSORIES & GLASSWARE Home Whisky Scotch Whisky Scotch Single Malt Whisky Islay Octomore Save 20% 175.12 € 139.92 € Save 35.20 € (20%) Add to cart In stock Delivery with DHL 29.39 € Order before tomorrow at 14:00:00 and we estimate your order to be delivered Between Monday 14th of December and Monday 21st of December Octomore 10.2 70 cl, 56.9% A powerfully smoky whisky from Bruichladdich Distillery’s hyper-peated Octomore range. This single malt whisky has been peated to 96.9ppm – a little softer than other Octomore releases, but still intensely smoky. The spirit was aged for four years in former Bourbon barrels, before a second four year maturation in sweet Sauternes wine casks. The end product is a whisky rich in succulent fruits, powerful smoke and subtle spice. Octomore 10.2 brings flavours of toasted oak, tropical fruits, thick peat smoke, sweet white grapes, cinnamon, black pepper, peache",
+      "media": [],
+      "focus": "<body itemscope=\"\" itemtype=\"http://schema.org/WebPage\" class=\"touch_disabled\">\n\t<div id=\"page\">\n\t\t<div id=\"page_overlay\"></div>\t\t\n\t\t\t\t<div id=\"context_notice_wrapper\" class=\"row\"><div id=\"context_notice\" style=\"padding-right:5px;\">\n<span>S",
+      "filters": []
+    }
+  },
+  "06-fine-drams-search": {
+    "url": "https://www.finedrams.com/",
+    "status": 200,
+    "title": "Buy Whisky & Fine Spirits Online | Fine Drams",
+    "landed": "https://www.finedrams.com/",
+    "query": "whisky",
+    "error": "Locator.press: Timeout 2400ms exceeded."
+  },
+  "16-heddels-collection": {
+    "url": "https://www.heddels.com/education/",
+    "status": 200,
+    "title": "Education",
+    "landed": "https://www.heddels.com/education/",
+    "render": {
+      "title": "Education",
+      "heading": [
+        "HEDDELS",
+        "Education",
+        "The History of Jacquard Weaving with Iron & Resin",
+        "8 Sweater Styles to Know: From Aran to Zip",
+        "Digging into Moleskin – Textile Tales",
+        "Corduroy – Read Between the Lines of the Waled Fabric",
+        "How To Recognize Loopwheeled Products – The “Selvedge” of Knitwear",
+        "Ventile: From Fire Hoses to Fashion",
+        "A Guide to Business Bags with Bleu de Chauffe",
+        "Lee Storm Rider Denim Jackets – The Complete Vintage Guide",
+        "Teacore Leather – What’s it All About?",
+        "Knowing Your Raw Denim: Slub and Nep"
+      ],
+      "content": "close SALES BUYING GUIDES Lists How to Buy Five Plus One Reviews NEWS EDUCATION 101 Primers History How To Op-Ed PROFILES Fades Brand Profiles Interviews Store Profiles PODCAST ··· About Us Editorial Policy Dictionary Contact Advertising Jobs GIVEAWAYS HEDDELS SALES BUYING GUIDES NEWS EDUCATION PROFILES PODCAST ··· GIVEAWAYS START HERE FOLLOW SHOP Education There is a plethora of information that goes into the production and maintenance of your favorite products, learn all about their history, how they’re made, and how to keep them looking their best. HISTORY The History of Jacquard Weaving with Iron & Resin We unravel the history of jacquard weaving, how it works, and why it's such an important part of the textile world. Read More BY KADEEM ROPER 4 DAYS AGO 101 PRIMERS 8 Sweater Styles to Know: From Aran to Zip Get to know the most common sweater styles with this handy rundown that features a range of quality makers for each style. Read More BY JAMES 1 WEEK AGO 101 PRIMERS Digging into Moleskin – Textile Tales A look into the history",
+      "media": [
+        [
+          "",
+          true,
+          1
+        ],
+        [
+          "the-rake-knitwear-feature-steve",
+          true,
+          443
+        ],
+        [
+          "Digging-into-Moleskin---Textile-Tales-Moleskin-close-up-via-S.E.H.-Kelly",
+          true,
+          1
+        ],
+        [
+          "Corduroy---Read-Between-the-Lines-of-the-Waled-Fabric-a-boy",
+          true,
+          1
+        ],
+        [
+          "studio-dartisan-suvin-gold-loopwheel-sweatshirt-selvedge",
+          true,
+          1
+        ],
+        [
+          "The Teamster Tee - Short-Sleeve White",
+          true,
+          480
+        ]
+      ],
+      "focus": "<body class=\"archive category category-education category-4787 wp-theme-flip9-custom-theme overflow-x-hidden\">\n<!-- Google Tag Manager (noscript) -->\n<noscript>\n    <iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-N8625X4\" heigh",
+      "filters": []
+    }
+  },
+  "16-heddels-detail": {
+    "url": "https://www.heddels.com/2018/12/sweater-styles-know/",
+    "status": 200,
+    "title": "8 Sweater Styles to Know: From Aran to Zip",
+    "landed": "https://www.heddels.com/2018/12/sweater-styles-know/",
+    "render": {
+      "title": "8 Sweater Styles to Know: From Aran to Zip",
+      "heading": [
+        "HEDDELS",
+        "8 Sweater Styles to Know: From Aran to Zip",
+        "Crewneck",
+        "V-Neck",
+        "Zip Sweater",
+        "Fair Isle Sweater",
+        "Cardigan",
+        "Shawl Neck Sweater",
+        "Fisherman",
+        "Turtle/Roll Necks",
+        "Most Recent"
+      ],
+      "content": "close SALES BUYING GUIDES Lists How to Buy Five Plus One Reviews NEWS EDUCATION 101 Primers History How To Op-Ed PROFILES Fades Brand Profiles Interviews Store Profiles PODCAST ··· About Us Editorial Policy Dictionary Contact Advertising Jobs GIVEAWAYS HEDDELS SALES BUYING GUIDES NEWS EDUCATION PROFILES PODCAST ··· GIVEAWAYS START HERE FOLLOW SHOP 8 Sweater Styles to Know: From Aran to Zip EDUCATION 101 PRIMERS UPDATED: NOV 23, 2026 | PUBLISHED: DEC 3, 2018 BY JAMES 241 People Shared This Article When it comes to winter layering, the sweater is king. And when the cold starts to set in, it’s time to stop tinkering in T-shirts and start rolling with the roll necks. Knitted for cold-weather comfort, the sweater—like many other staples—comes in many forms. So, with colder seasons in mind, we’re dishing out a rundown of the key types of sweater styles, along with a selection of makers for each style. Crewneck The iconic J. Press Shaggy Dog Crewneck, available for $285 at J. Press. As classic as they come, the crewneck sweater has a crew ne",
+      "media": [
+        [
+          "",
+          true,
+          150
+        ],
+        [
+          "the-rake-knitwear-feature-steve",
+          true,
+          1045
+        ],
+        [
+          "",
+          true,
+          1045
+        ],
+        [
+          "8-Sweater-Styles-to-Know-From-Aran-to-Zip-Malloch's-Steadman-Fine-Lambswool-V-Neck-Sweater,-available-for-$211-from-Malloch's.",
+          true,
+          1045
+        ],
+        [
+          "",
+          true,
+          1
+        ],
+        [
+          "shirt-anatomy-lead-taylor-stitch",
+          true,
+          1
+        ]
+      ],
+      "focus": "<body class=\"wp-singular post-template-default single single-post postid-125831 single-format-standard wp-theme-flip9-custom-theme overflow-x-hidden\">\n<!-- Google Tag Manager (noscript) -->\n<noscript>\n    <iframe src=\"https://www.googletagm",
+      "filters": []
+    }
+  },
+  "16-heddels-search": {
+    "url": "https://www.heddels.com/",
+    "status": 200,
+    "title": "Heddels - Own Things You Want to Use Forever.",
+    "landed": "https://www.heddels.com/",
+    "gap": "Search field was not visible through sampled accessible controls",
+    "render": {
+      "title": "Heddels - Own Things You Want to Use Forever.",
+      "heading": [
+        "HEDDELS",
+        "Raw Denim Jeans for Women: A Directory",
+        "Fade Friday – Iron Heart IH-777-SLB (1 Year, 11 Washes)",
+        "Sales Shortlist – Dec 3",
+        "China’s Sewing Robots Hit Up to 70% of Human Speed, Prompting Investment – The Weekly Rundown",
+        "8 Sweater Styles to Know: From Aran to Zip",
+        "Ralph’s Roster – The Many Faces of Ralph Lauren",
+        "What is Melton Wool? On the Toughest and Arguably Warmest Woolen",
+        "The Full History of Navajo Blankets and Rugs",
+        "Shirt Anatomy 101: Collars, Hems, and All the Parts in Between",
+        "UES is Back with More Fade-Ready Yarn Dyed Sweats",
+        "Sethu Sees Your Five-Pocket Jeans & Raises the Stakes with Eight Pockets & Yarn-Dyed Khadi"
+      ],
+      "content": "close SALES BUYING GUIDES Lists How to Buy Five Plus One Reviews NEWS EDUCATION 101 Primers History How To Op-Ed PROFILES Fades Brand Profiles Interviews Store Profiles PODCAST ··· About Us Editorial Policy Dictionary Contact Advertising Jobs GIVEAWAYS HEDDELS SALES BUYING GUIDES NEWS EDUCATION PROFILES PODCAST ··· GIVEAWAYS START HERE FOLLOW SHOP Raw Denim Jeans for Women: A Directory LISTS Women may be underrepresented in the raw denim world, but there is a whole host of women's raw denim out there. Read More Fade Friday – Iron Heart IH-777-SLB (1 Year, 11 Washes) FADE FRIDAY Read More Sales Shortlist – Dec 3 Read More China’s Sewing Robots Hit Up to 70% of Human Speed, Prompting Investment – The Weekly Rundown WEEKLY RUNDOWN Read More 8 Sweater Styles to Know: From Aran to Zip 101 PRIMERS Read More The Latest Popular NEW RELEASES UES is Back with More Fade-Ready Yarn Dyed Sweats UES indigo-dyes everything and that's a good thing. Read More BY PHILIP FRIEDMAN 5 HOURS AGO NEW RELEASES Sethu Sees Your Five-Pocket Jeans & Raises the St",
+      "media": [
+        [
+          "Ladies-Raw-Denim-Jeans-Directory-Another-version-of-Railcar's-Emily-wide-fit",
+          true,
+          770
+        ],
+        [
+          "Fade-Friday---Iron-Heart-IH-777-SLB-(1-Year,-11-Washes)-front-and-back",
+          true,
+          443
+        ],
+        [
+          "",
+          true,
+          1045
+        ],
+        [
+          "",
+          true,
+          443
+        ],
+        [
+          "the-rake-knitwear-feature-steve",
+          true,
+          443
+        ],
+        [
+          "Ralph's-Roster---The-Many-Faces-of-Ralph-Lauren Lead image via End",
+          false,
+          0
+        ]
+      ],
+      "focus": "<button class=\"toggle_slide_nav_close\">close <span class=\"lines\"></span></button>",
+      "filters": []
+    }
+  },
+  "17-diaspora-collection": {
+    "url": "https://www.diasporaco.com/collections/all",
+    "status": 200,
+    "title": "Shop Spices | Full Collection of Aromatic Blends | Diaspora Co – Diaspora Spice Co.",
+    "landed": "https://www.diasporaco.com/collections/all",
+    "render": {
+      "title": "Shop Spices | Full Collection of Aromatic Blends | Diaspora Co – Diaspora Spice Co.",
+      "heading": [
+        "The Cookbook +  Spice 6-pack Bundle",
+        "The Diaspora Spice Co. Cookbook (signed)",
+        "Felt Christmas Ornament Set",
+        "The Dinner Party Collection",
+        "Frequently Asked Questions"
+      ],
+      "content": "SKIP TO CONTENT Loading FREE SHIPPING FOR DOMESTIC ORDERS $75+. SHOP ALL Shop All Spices Bundle & Save Recipes Gifts Discover Search Home All Products All Products All Spices Gifts Bestsellers Tools & Swag Bundles Cookbook FILTERS 116 products Sort by Featured Most relevant Best selling Alphabetically, A-Z Alphabetically, Z-A Price, low to high Price, high to low Date, old to new Date, new to old Type Ground Spices 12 Whole Spices 24 Spice Blends 22 Swag 11 Tools 11 Flavor Usage Availability NEW! Padma Lakshmi's Gunpowder Regular price $14 Savory, nutty, perfectly spiced—elevates everything from dosa to grilled cheese. ADD TO CART Roshni Mortar & Pestle 19 Regular price $170 Made of the purest grade of bronze, our Roshni Mortar & Pestle is perfect to grind spices, make ginger garlic paste, and more! Low stock! ADD TO CART The Ultimate Popcorn Kit Regular price $44 Everything you need to make the perfect popcorn. Low stock! ADD TO CART NEW! Masala Chai - Tea and Spice Blend Regular price $35 A bold blend of CTC black tea and whole spic",
+      "media": [
+        [
+          "All",
+          true,
+          311
+        ],
+        [
+          "Spices",
+          true,
+          311
+        ],
+        [
+          "Gifts",
+          true,
+          311
+        ],
+        [
+          "Bestsellers",
+          true,
+          311
+        ],
+        [
+          "Tools & Swag",
+          true,
+          311
+        ],
+        [
+          "Bundle & Save",
+          true,
+          311
+        ]
+      ],
+      "focus": "<body class=\"collection animations-enabled page-transitions-enabled \">\n    <a class=\"skip-to-content-link btn btn--secondary\" href=\"#MainContent\">\n  <span class=\"btn__text\">Skip to content</span>\n</a>\n\n\n    \n      <page-transition class=\"pa",
+      "filters": [
+        "Filter & sort",
+        "FILTERS",
+        "Sort by"
+      ]
+    }
+  },
+  "17-diaspora-detail": {
+    "url": "https://www.diasporaco.com/products/padma-lakshmis-gunpowder-podi?variant=52025178030447",
+    "status": 200,
+    "title": "Buy Gunpowder Podi | Spicy & Flavorful Blend | Diaspora Co – Diaspora Spice Co.",
+    "landed": "https://www.diasporaco.com/products/padma-lakshmis-gunpowder-podi?variant=52025178030447",
+    "render": {
+      "title": "Buy Gunpowder Podi | Spicy & Flavorful Blend | Diaspora Co – Diaspora Spice Co.",
+      "heading": [
+        "Padma Lakshmi's Gunpowder",
+        "Padma Lakshmi's Gunpowder",
+        "Recipes For You",
+        "What Sets Us Apart",
+        "Customer Reviews",
+        "Frequently Asked Questions",
+        "Padma Lakshmi's Gunpowder"
+      ],
+      "content": "SKIP TO CONTENT Loading FREE SHIPPING FOR DOMESTIC ORDERS $75+. SHOP ALL Shop All Spices Bundle & Save Recipes Gifts Discover Search NEW! Padma Lakshmi's Gunpowder Regular price $14 55g Gunpowder is a savory, nutty South Indian spice blend made from dry-roasted lentils and spices, co-created with cookbook author and TV host Padma Lakshmi. Mix it with ghee or oil and you get a knockout South Indian dipping condiment for dosa, idli, and rice. Or do what everyone else does and start sprinkling it on roasted vegetables, grilled cheese, and eggs until the tin is empty. Contains sesame. Shop Padma Lakshmi’s Fave Spices here! What we’re cooking Gunpowder Grilled Cheese Gunpowder Dosa Add Spice Spoon ADD TO CART — $14 In stock · Usually ships within 24 - 48 hours Explore: Bestsellers Blends Baking Beverages BUY 6 TINS SAVE $4 FREE GIFT BUY 12 TINS GET 1 TIN FOR FREE \" My only feedback is that I'll need a larger tin than this in the future!\" Read All Reviews Pesticide-free Regeneratively grown No irradiation Cooking Tips Unlock the podi's flav",
+      "media": [
+        [
+          "Padma Lakshmi's Gunpowder",
+          true,
+          697
+        ],
+        [
+          "Padma Lakshmi's Gunpowder",
+          true,
+          697
+        ],
+        [
+          "Padma Lakshmi's Gunpowder",
+          true,
+          697
+        ],
+        [
+          "Padma Lakshmi's Gunpowder",
+          false,
+          0
+        ],
+        [
+          "Padma Lakshmi's Gunpowder",
+          true,
+          100
+        ],
+        [
+          "Padma Lakshmi's Gunpowder",
+          true,
+          100
+        ]
+      ],
+      "focus": "<body class=\"product animations-enabled page-transitions-enabled \">\n    <a class=\"skip-to-content-link btn btn--secondary\" href=\"#MainContent\">\n  <span class=\"btn__text\">Skip to content</span>\n</a>\n\n\n    \n      <page-transition class=\"page-",
+      "filters": []
+    }
+  },
+  "17-diaspora-search": {
+    "url": "https://www.diasporaco.com/",
+    "status": 200,
+    "title": "Diaspora Co. – Diaspora Spice Co.",
+    "landed": "https://www.diasporaco.com/",
+    "query": "vanilla",
+    "error": "Locator.press: Timeout 2400ms exceeded."
+  },
+  "19-king-arthur-collection": {
+    "url": "https://shop.kingarthurbaking.com/collections/best-sellers",
+    "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://shop.kingarthurbaking.com/collections/best-sellers"
+  },
+  "19-king-arthur-detail": {
+    "url": "https://shop.kingarthurbaking.com/items/emile-henry-glazed-long-covered-baker",
+    "status": 200,
+    "title": "Emile Henry Glazed Long Covered Baker - King Arthur Baking Company",
+    "landed": "https://shop.kingarthurbaking.com/items/emile-henry-glazed-long-covered-baker",
+    "render": {
+      "title": "Emile Henry Glazed Long Covered Baker - King Arthur Baking Company",
+      "heading": [
+        "Emile Henry Glazed Long Covered Baker",
+        "Why You'll Love It",
+        "Product information",
+        "Recommended recipes",
+        "You may also like",
+        "Bakers also bought",
+        "Recently viewed",
+        "Connect\nwith us"
+      ],
+      "content": "Skip to main content SAVE UP TO 30% - SHOP SALE NOW Our Locations|Baker’s Rewards SHOP FLOURS INGREDIENTS MIXES GLUTEN-FREE TOOLS PANS SPECIAL SAVINGS COLLECTIONS GIFTS SALE RECIPES LEARN BAKING SCHOOL IMPACT Search MY ACCOUNT Welcome! SIGN IN SIGN UP ACCOUNT OVERVIEW Easy access to your account details. ORDER HISTORY View your previous orders. RECIPE BOX View or print your saved recipes. WISHLIST View or share your favorite products. BAKER’S REWARDS View and redeem your loyalty points. MY CLASSES Easy access to your On-Demand classes. BAKING SCHOOL LOGIN GIFT CARD BALANCE LOOKUP SHOP PANS EMILE HENRY EMILE HENRY GLAZED LONG COVERED BAKER #VG0087 Emile Henry Glazed Long Covered Baker 5 out of 5 stars 12 REVIEWS Original Price was $199.95 Current Price is $99.98 YOU SAVE $99.97 IN STOCK AND READY TO SHIP QTY DECREASE QUANTITY: QTY INCREASE QUANTITY: Baker’s Rewards Members Earn points with this purchase Bonus points awarded separately Why You'll Love It Bake artisan-style loaves with crisp, golden crusts and soft, airy interiors Traps ",
+      "media": [
+        [
+          "Henry Glazed Long Covered Bakers",
+          true,
+          1280
+        ],
+        [
+          "Handkerchief Butterflake Herb Roll made in Poppy Red Emile Henry Glazed Long Covered Baker",
+          false,
+          0
+        ],
+        [
+          "No Knead Sourdough Loaf  made in Poppy Red Emile Henry Glazed Long Covered Baker",
+          false,
+          0
+        ],
+        [
+          "",
+          true,
+          200
+        ],
+        [
+          "",
+          false,
+          0
+        ]
+      ],
+      "focus": "<body class=\"page-type-product template_file-pages_product normalize  \">\n    \t\t<iframe name=\"__uspapiLocator\" style=\"display: none;\"></iframe><div id=\"evenflow\">\n    \t\t<input type=\"hidden\" value=\"eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJjaWQ",
+      "filters": [
+        "All\n              Products\n              Recipes\n              Blogs\n              Classes\n              Other"
+      ]
+    }
+  },
+  "19-king-arthur-search": {
+    "url": "https://shop.kingarthurbaking.com/",
+    "status": 200,
+    "title": "Shop King Arthur Baking | Premium Flours, Mixes & Baking Tools Online",
+    "landed": "https://shop.kingarthurbaking.com/",
+    "gap": "Search field was not visible through sampled accessible controls",
+    "render": {
+      "title": "Shop King Arthur Baking | Premium Flours, Mixes & Baking Tools Online",
+      "heading": [
+        "Free shipping on $75+",
+        "Perfect gifts for cookie bakers",
+        "Gingerbread season is here",
+        "Snowman Pancake Set - on sale now",
+        "Large Slice and Bake Dough Keeper",
+        "Meringue Powder",
+        "On-Demand Baking Classes",
+        "Product Spotlight",
+        "Best sellers",
+        "Save 10% on All Sets & Bundles",
+        "Sourdough Central",
+        "Gluten-Free Pantry"
+      ],
+      "content": "Skip to main content SAVE UP TO 30% - SHOP SALE NOW Our Locations|Baker’s Rewards SHOP FLOURS INGREDIENTS MIXES GLUTEN-FREE TOOLS PANS SPECIAL SAVINGS COLLECTIONS GIFTS SALE RECIPES LEARN BAKING SCHOOL IMPACT Search MY ACCOUNT Welcome! SIGN IN SIGN UP ACCOUNT OVERVIEW Easy access to your account details. ORDER HISTORY View your previous orders. RECIPE BOX View or print your saved recipes. WISHLIST View or share your favorite products. BAKER’S REWARDS View and redeem your loyalty points. MY CLASSES Easy access to your On-Demand classes. BAKING SCHOOL LOGIN GIFT CARD BALANCE LOOKUP LIMITED TIME Free shipping on $75+ PLUS up to 70% off SHOP NOW Thoughtful gifts, ready to give. SHOP READY TO GIVE GIFTS BAKERS GIFT GUIDE Perfect gifts for cookie bakers From easy-to-make mixes to handy tools like cookie scoops and fun finishing touches, find an amazing assortment thoughtful gifts for cookie bakers of all skill levels. SHOP GIFTS FOR COOKIE BAKERS A SWEET TRADITION Gingerbread season is here Fill the kitchen with warm spices, sweet memories,",
+      "media": [
+        [
+          "Recipe Bundles",
+          true,
+          0
+        ],
+        [
+          "Mix & Pan Sets",
+          true,
+          0
+        ],
+        [
+          "Tool & Pan Sets",
+          true,
+          0
+        ],
+        [
+          "Sourdough Central",
+          true,
+          0
+        ],
+        [
+          "Gluten-Free Pantry",
+          true,
+          0
+        ],
+        [
+          "King Arthur Baking School",
+          true,
+          0
+        ]
+      ],
+      "focus": "<a href=\"#main-content\" class=\"skip-to-main-link\" aria-label=\"Skip to main content\">Skip to main content</a>",
+      "filters": [
+        "All\n              Products\n              Recipes\n              Blogs\n              Classes\n              Other"
+      ]
+    }
+  },
+  "24-east-fork-collection": {
+    "url": "https://eastfork.com/collections/pottery",
+    "status": 200,
+    "title": "Pottery | Beautiful, Timeless, Durable Stoneware | East Fork",
+    "landed": "https://eastfork.com/collections/pottery",
+    "render": {
+      "title": "Pottery | Beautiful, Timeless, Durable Stoneware | East Fork",
+      "heading": [
+        "Shop",
+        "Gifts",
+        "New & Noteworthy",
+        "Pottery",
+        "Table",
+        "Kitchen",
+        "Drinkware",
+        "Home & Garden",
+        "About",
+        "Gifts",
+        "New & Noteworthy",
+        "Pottery"
+      ],
+      "content": "Skip to main content New! Shop Sets Holiday Hosting Matisse Sale Previous slide Next slide Enjoy free shipping on all domestic orders $200+* *Order by 12/10 for delivery by 12/24. 1% of sales are donated to our community partner. Search Search the store Account Cart (0) Gifts New & Noteworthy Pottery Table Kitchen Drinkware Home & Garden About Shop All Pottery We make beautiful, durable, ceramic dinnerware made with regional materials in Asheville, North Carolina. Filter All New Forms Mugs & Cups Plates Bowls Serving Platters & Bowls Bakeware Countertop Sets & Packs 90 Products Sort by : Featured Featured Best Selling Price: Low High Price: High Low Date: Newest Best Seller Current Color: Heron Available Color options Heron Black Mountain Amaro Blue Ridge Eggshell Morel Panna Cotta +3 The Mug $44 Save 10% Current Color: Eggshell Available Color options Eggshell Panna Cotta Morel Amaro Blue Ridge Black Mountain Heron +6 Dinner Plate Pack · 4-Pack $173 $192 More pack sizes available Current Color: Nocturne Available Color options Morel ",
+      "media": [
+        [
+          "A medium sized ceramic mug with handle in a blue-grey color featuring iron speckles and unglazed rim.",
+          true,
+          1280
+        ],
+        [
+          "The Mug in a blue-grey color with unglazed base and rim sits on a shelf with a vase of flowers.",
+          true,
+          1280
+        ],
+        [
+          "4 dinner sized ceramic plates in a cool white color featuring iron speckles and an unglazed rim",
+          true,
+          1280
+        ],
+        [
+          "A stack of 4 dinner sized ceramic plates in a cool white color featuring iron speckles and an unglazed rim, with a napkin and lit candle on a countertop",
+          true,
+          1280
+        ],
+        [
+          "A medium sized ceramic plate in a warm pale brown color featuring iron speckles and an unglazed rim.",
+          true,
+          1280
+        ],
+        [
+          "A poptart on a medium sized ceramic plate in a warm pale brown color featuring iron speckles and an unglazed rim.",
+          true,
+          1280
+        ]
+      ],
+      "focus": "<body class=\"bg-(--bg)\" style=\"--bg: #ffffff;\"><svg id=\"oke-star-symbols\" style=\"display:none!important\" data-oke-id=\"oke-star-symbols\"><symbol id=\"oke-star-empty\" style=\"overflow:visible;\"><path id=\"star-default--empty\" fill=\"var(--oke-sta",
+      "filters": [
+        "Filter",
+        "Sort by\n:\nFeatured",
+        "Filter",
+        "Sort by"
+      ]
+    }
+  },
+  "24-east-fork-detail": {
+    "url": "https://eastfork.com/products/east-fork-mug?variant=42737648697423",
+    "status": 200,
+    "title": "The Mug | #TheMug | East Fork Pottery",
+    "landed": "https://eastfork.com/products/east-fork-mug?variant=42737648697423",
+    "render": {
+      "title": "The Mug | #TheMug | East Fork Pottery",
+      "heading": [
+        "Shop",
+        "Gifts",
+        "New & Noteworthy",
+        "Pottery",
+        "Table",
+        "Kitchen",
+        "Drinkware",
+        "Home & Garden",
+        "About",
+        "Gifts",
+        "New & Noteworthy",
+        "Pottery"
+      ],
+      "content": "Skip to main content New! Shop Sets Holiday Hosting Matisse Sale Previous slide Next slide Enjoy free shipping on all domestic orders $200+* *Order by 12/10 for delivery by 12/24. 1% of sales are donated to our community partner. Search Search the store Account Cart (0) Gifts New & Noteworthy Pottery Table Kitchen Drinkware Home & Garden About Shop All Pottery Mugs & Cups The Mug The Mug Rated 4.9 out of 5 stars 1,750 Reviews Read all reviews $44 or 4 interest-free payments of $11.00 with Shop Pay The mug to replace all your other mugs. Made in Asheville, NC from regionally sourced clay. Dishwasher and microwave safe. Pack Size Single 4-Pack Save 10% Color: Heron Core Available Color options Heron Black Mountain Amaro Blue Ridge Eggshell Morel Panna Cotta Longleaf Earthen Riverbank Understory Bittersweet Malibu Wind-bird Malt Decrease Quantity of Quantity 1 Increase Quantity of Quantity ADD TO CART Ships within 7-10 business days. • Return Policy • Shipping Policy \"I've replaced every mug in my cupboard with this one. Six years of dai",
+      "media": [
+        [
+          "A medium sized ceramic mug with handle in a blue-grey color featuring iron speckles and unglazed rim.",
+          true,
+          1280
+        ],
+        [
+          "The Mug in a blue-grey color with unglazed base and rim sits on a shelf with a vase of flowers.",
+          false,
+          0
+        ],
+        [
+          "A video of a hand setting down a medium sized ceramic mug with handle in a warm pale brown color featuring iron speckles and unglazed rim and bottom base, filled with coffee, while another hand pours some cream into The Mug.",
+          true,
+          700
+        ],
+        [
+          "A closeup of a ceramic plate in a blue-grey color with iron speckles throughout",
+          false,
+          0
+        ],
+        [
+          "A ceramic mug in a blue-grey color with an unglazed base and rim, along with a matching cake plate and a similar slope vase, all on a blue-grey crosshatch tablecloth.",
+          false,
+          0
+        ],
+        [
+          "A ceramic mug in a blue-grey color with an unglazed base and rim, next to a tiny cup, along with a small bowl and oval platter.",
+          false,
+          0
+        ]
+      ],
+      "focus": "<body class=\"bg-(--bg)\" style=\"--bg: #ffffff;\"><svg id=\"oke-star-symbols\" style=\"display:none!important\" data-oke-id=\"oke-star-symbols\"><symbol id=\"oke-star-empty\" style=\"overflow:visible;\"><path id=\"star-default--empty\" fill=\"var(--oke-sta",
+      "filters": [
+        "Photos & Videos\nMost Recent\nMost Helpful\nHighest Rating\nOldest\nLowest Rating\nLeast Helpful"
+      ]
+    }
+  },
+  "24-east-fork-search": {
+    "url": "https://www.eastfork.com/",
+    "status": 200,
+    "title": "East Fork | Pottery & Home Goods | Made in Asheville, NC",
+    "landed": "https://eastfork.com/",
+    "gap": "Search field was not visible through sampled accessible controls",
+    "render": {
+      "title": "Search – East Fork",
+      "heading": [
+        "Shop",
+        "Gifts",
+        "New & Noteworthy",
+        "Pottery",
+        "Table",
+        "Kitchen",
+        "Drinkware",
+        "Home & Garden",
+        "About",
+        "Gifts",
+        "New & Noteworthy",
+        "Pottery"
+      ],
+      "content": "Skip to main content New! Shop Sets Holiday Hosting Matisse Sale Previous slide Next slide Enjoy free shipping on all domestic orders $200+* *Order by 12/10 for delivery by 12/24. 1% of sales are donated to our community partner. Search Search the store Account Cart (0) Gifts New & Noteworthy Pottery Table Kitchen Drinkware Home & Garden About Search Results for: \"\" No results found is a vessel for solving problems. Colors Locations Journal Events Shop Pottery Workshop Gift Cards Locations Registry About About Our Impact Careers Our Team Journal Colors Support Contact FAQ Shipping Policy Returns Size Chart Accessibility Terms of Use Privacy Policy More Events Seconds Pop-ups Industry & Trade SMS Sign Up Affiliates Claymates Refer-A-Friend Sign up for our newsletter and we'll send news and updates straight to your inbox. By signing up, you agree to our Privacy Policy and Terms of Use. EMAIL ADDRESS* Open in Instragam Open in Spotify Open in Pinterest 1& For the Community B-Corp Certified Review by Allyant © 2026 East Fork Do Not Sell o",
+      "media": [],
+      "focus": "<a href=\"#MainContent\" class=\"absolute left-5 top-0 z-60 -translate-y-full rounded bg-white p-2.5 transition-transform focus-visible:translate-y-5\">\n  Skip to main content\n</a>",
+      "filters": []
+    }
+  },
+  "27-vinepair-collection": {
+    "url": "https://vinepair.com/buy-this-booze/",
+    "status": 200,
+    "title": "Buy This Booze | VinePair",
+    "landed": "https://vinepair.com/buy-this-booze/",
+    "render": {
+      "title": "Buy This Booze | VinePair",
+      "heading": [
+        "Buy This Booze"
+      ],
+      "content": "articles columns reviews vp pro podcasts recipes learn Buy This Booze Throughout the year, VinePair conducts dozens of tastings for our “Buy This Booze” product roundups, highlighting the best bottles across the world’s most popular wine and spirits categories. The 7 Best Scotches to Gift This Holiday (2026) The 7 Best Red Wines to Gift this Holiday (2026) The 7 Best Bourbons to Gift This Holiday (2026) The 15 Best Allocated Bourbons (and Ryes) of 2026 The 30 Best Wines for Thanksgiving (2026) The 20 Best Proseccos to Drink in 2026 The 30 Best Rums for 2026 The 30 Best Zinfandels for 2026 7 Chardonnays You Should Try if You Like Big, Oaky Wines The 30 Best Rye Whiskeys to Drink in 2026 The 20 Best Merlots for 2026 The 25 Best Scotch Whiskies for 2026 The 30 Best Sauvignon Blancs for 2026 The 30 Best Gins for 2026 9 California Chardonnays You Should Try if You Don’t Like Big, Oaky Wines The 30 Best Chardonnays for 2026 The 8 Best California Pinot Noirs Under $30 The 20 Best Vodkas for 2026 1 2 3 4 5 6 23 © 2014 - 2026 VinePair Inc. — M",
+      "media": [
+        [
+          "The 7 Best Scotches to Gift This Holiday (2026)",
+          true,
+          375
+        ],
+        [
+          "The 7 Best Red Wines to Gift this Holiday (2026)",
+          true,
+          375
+        ],
+        [
+          "The 7 Best Bourbons to Gift This Holiday (2026)",
+          true,
+          375
+        ],
+        [
+          "The 15 Best Allocated Bourbons (and Ryes) of 2026",
+          true,
+          375
+        ],
+        [
+          "The 30 Best Wines for Thanksgiving (2026)",
+          true,
+          375
+        ],
+        [
+          "The 20 Best Proseccos to Drink in 2026",
+          true,
+          375
+        ]
+      ],
+      "focus": "<body class=\"archive category category-buy-this-booze category-726 wp-theme-miladys topbar one-col-archive\">\n\t\t\t\t\n\t\t\n\t\t\t\t\t\t\n\t\t\n\t<header class=\"site-header\" role=\"banner\">\n\t\t<div class=\"site-title-bar title-bar\" data-responsive-toggle=\"mobil",
+      "filters": []
+    }
+  },
+  "27-vinepair-detail": {
+    "url": "https://vinepair.com/articles/wine-101-podcast-american-wine-stories-ducard-vineyards/",
+    "status": 200,
+    "title": "Wine 101: American Wine Stories: Ducard Vineyards — East Coast Urban Exodus Runs Into Wine | VinePair",
+    "landed": "https://vinepair.com/articles/wine-101-podcast-american-wine-stories-ducard-vineyards/",
+    "render": {
+      "title": "Wine 101: American Wine Stories: Ducard Vineyards — East Coast Urban Exodus Runs Into Wine | VinePair",
+      "heading": [
+        "Wine 101: American Wine Stories: Ducard Vineyards — East Coast Urban Exodus Runs Into Wine",
+        "Listen Online"
+      ],
+      "content": "articles columns reviews vp pro podcasts recipes learn Wine 101: American Wine Stories: Ducard Vineyards — East Coast Urban Exodus Runs Into Wine WORDS: VINEPAIR STAFF PUBLISHED: DECEMBER 3, 2026 See more of VinePair in your search results. This episode of Wine 101 is brought to you by Meiomi. Celebrate your holiday season to the fullest by bringing, or hosting with, the bottle that makes a lasting impression even after the last drop. From lush aromas of black cherry to warm notes of toasty mocha, Meiomi Pinot Noir is the perfect finish for all of your holiday moments. Visit Meiomi.com to find a bottle near you today. Today on “Wine 101,” Keith dives into the story of Scott Ellif’s Ducard Vineyards. When Scott needed to get away from the nine-to-five, he found a spot in the Shenandoah Mountains that called to him. Little did he know that an apple orchard would become a vineyard. Listen Online Listen on Apple Podcasts Listen on Spotify Follow Keith on Instagram @VinePairKeith. Rate and review this podcast wherever you get your podcasts",
+      "media": [
+        [
+          "",
+          true,
+          338
+        ]
+      ],
+      "focus": "<body class=\"wp-singular post-template-default single single-post postid-200716 single-format-standard wp-theme-miladys topbar single-standard mobile-chunk\">\n\t\t\t\t\n\t\t\n\t\t\t\t\t\t\n\t\t\n\t<header class=\"site-header\" role=\"banner\">\n\t\t<div class=\"site-t",
+      "filters": []
+    }
+  },
+  "27-vinepair-search": {
+    "url": "https://vinepair.com/",
+    "status": 200,
+    "title": "Drinking Is Culture - Learn About Wine, Beer & Spirits | VinePair",
+    "landed": "https://vinepair.com/",
+    "gap": "Search field was not visible through sampled accessible controls",
+    "render": {
+      "title": "Drinking Is Culture - Learn About Wine, Beer & Spirits | VinePair",
+      "heading": [
+        "How-To Holiday 2026",
+        "DON'T MISS A DROP",
+        "Get the latest in beer, wine, and cocktail culture sent straight to your inbox.",
+        "The Holiday Bottle Shop",
+        "VINEPAIR PODCAST NETWORK",
+        "BOOZE NEWS",
+        "Craft Breweries Roll-Ups Are Coming Unraveled",
+        "VIDEOS",
+        "BUYING GUIDES",
+        "Where to Drink in NYC",
+        "SPIRITS",
+        "WINE"
+      ],
+      "content": "articles columns reviews vp pro podcasts recipes learn How-To Holiday 2026 VINEPAIR STAFF Where To Drink in NYC Right Now (December 2026) BUY THIS BOOZE The 7 Best Scotches to Gift This Holiday (2026) BUY THIS BOOZE The 7 Best Red Wines to Gift this Holiday (2026) PARTNER Give the Gift That’s Meant to Be Shared DON'T MISS A DROP Get the latest in beer, wine, and cocktail culture sent straight to your inbox. The Drop + VP Pro The Drop Only VP Pro Only The Holiday Bottle Shop VINEPAIR PODCAST NETWORK THE VINEPAIR PODCAST The VinePair Podcast: The Best Spirits of 2026 THE BUILDOUT The Buildout Podcast: Theodora WINE 101 Wine 101: American Wine Stories: Ducard Vineyards — East Coast Urban Exodus Runs Into Wine BOOZE NEWS Booze News Weekly Roundup: Empire Merchants Announces Closure, Non-Alcoholic Wine Feels Holiday Season Boost, and More · Booze News Weekly Roundup: Pause Continues at Jim Beam Facility, Global Wine Output Remains at Record Low, and More · The 2026 Buffalo Trace Antique Collection Is Here — With Thomas H. Handy Sazerac Rye",
+      "media": [],
+      "focus": "<a href=\"https://vinepair.com/join-newsletters/\"><svg style=\"height: 16px; width: 21px;\" version=\"1.1\" id=\"Layer_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 138.08 104.74\" xm",
+      "filters": []
+    }
+  }
+}

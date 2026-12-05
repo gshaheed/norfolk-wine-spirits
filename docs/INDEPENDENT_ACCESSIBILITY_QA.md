@@ -40,3 +40,7 @@ The screenshot filenames include viewport width. The QA runner accepts an option
 - A05 passed at 320 and 390 for the menu/skip interaction. The skip link is inert while its destination is inert. Thirty forward Tab movements at each width produced zero skip-link focus transitions. Escape re-enabled the skip link and restored focus to Menu. [Closure measurements](../artifacts/review/accessibility/closure-retest.json).
 - Pixel sampling on 16 visible text targets at both 390 and 1440 compared computed foreground color with screenshot background pixels beneath painted glyphs. Fifth-percentile ratios ranged from 7.71:1 to 15.53:1. Targets included hero title and body, newsletter CTA, result counts, product title and price, shipping copy and a tastings form label. This targeted sampling addresses part of axe’s texture uncertainty. More text and state combinations remain outside the sample. [Contrast samples](../artifacts/review/accessibility/sampled-contrast.json).
 
+- A02 passed after the private tasting introduction explicitly identified the form as a preview and directed readers to call Norfolk. The corrected intro rendered at 320, 390 and 1440. The confirmation call link and the preview-only newsletter and tasting feedback are verified above. [Intro retest](../artifacts/review/accessibility/tastings-intro-retest.json).
+
+All six findings were addressed in the local implementation snapshots retested by this reviewer. A formal assistive-technology pass and unmeasured contrast states remain open as coverage limits.
+

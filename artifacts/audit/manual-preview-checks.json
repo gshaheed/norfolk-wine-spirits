@@ -1,0 +1,43 @@
+{
+  "router_links": 314,
+  "route_status_failures": [],
+  "browser_errors": [],
+  "contact_preview": "pass",
+  "directions_y_390": 373.96875,
+  "featured": [
+    [
+      "new-riff-17918",
+      "Norfolk Pick"
+    ],
+    [
+      "gm-speymalt-19",
+      "Norfolk Pick"
+    ],
+    [
+      "1595255",
+      "Norfolk Pick"
+    ]
+  ],
+  "text_scale_200_percent_supplemental": [
+    [
+      "index.html",
+      640
+    ],
+    [
+      "shop.html?drawer=scotch",
+      640
+    ],
+    [
+      "product.html?id=gm-speymalt-19",
+      640
+    ],
+    [
+      "info.html?page=shipping",
+      640
+    ],
+    [
+      "account.html",
+      640
+    ]
+  ]
+}

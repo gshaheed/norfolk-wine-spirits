@@ -1,0 +1,1877 @@
+{
+  "viewport": 1440,
+  "cases": {
+    "gate": {
+      "open": true,
+      "first": {
+        "id": "age-yes",
+        "tag": "BUTTON",
+        "text": "I’m 21 or older",
+        "classes": "btn btn-ink",
+        "y": 430.28125,
+        "bottom": 484.28125,
+        "visible": true
+      },
+      "tab": [
+        {
+          "id": "age-no",
+          "tag": "BUTTON",
+          "text": "I’m under 21",
+          "classes": "btn btn-ghost",
+          "y": 494.28125,
+          "bottom": 548.28125,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "BODY",
+          "text": "Skip to content\nOpen now · until 10 PM\n206 Dedham St, Norfolk, MA\nPickup · Massachusetts s",
+          "classes": "",
+          "y": 0,
+          "bottom": 6439.46875,
+          "visible": true
+        },
+        {
+          "id": "age-yes",
+          "tag": "BUTTON",
+          "text": "I’m 21 or older",
+          "classes": "btn btn-ink",
+          "y": 430.28125,
+          "bottom": 484.28125,
+          "visible": true
+        },
+        {
+          "id": "age-no",
+          "tag": "BUTTON",
+          "text": "I’m under 21",
+          "classes": "btn btn-ghost",
+          "y": 494.28125,
+          "bottom": 548.28125,
+          "visible": true
+        }
+      ],
+      "escapeLeavesOpen": true,
+      "underageText": "Sorry — come back when you’re 21.\n\nVisit responsibility.org",
+      "underageFocus": {
+        "id": "resp",
+        "tag": "A",
+        "text": "Visit responsibility.org",
+        "classes": "",
+        "y": 474.40625,
+        "bottom": 525.59375,
+        "visible": true
+      },
+      "underageTab": [
+        {
+          "id": "",
+          "tag": "BODY",
+          "text": "Skip to content\nOpen now · until 10 PM\n206 Dedham St, Norfolk, MA\nPickup · Massachusetts s",
+          "classes": "",
+          "y": 0,
+          "bottom": 6439.46875,
+          "visible": true
+        },
+        {
+          "id": "resp",
+          "tag": "A",
+          "text": "Visit responsibility.org",
+          "classes": "",
+          "y": 474.40625,
+          "bottom": 525.59375,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "BODY",
+          "text": "Skip to content\nOpen now · until 10 PM\n206 Dedham St, Norfolk, MA\nPickup · Massachusetts s",
+          "classes": "",
+          "y": 0,
+          "bottom": 6439.46875,
+          "visible": true
+        }
+      ],
+      "approvalFocus": {
+        "id": "",
+        "tag": "BODY",
+        "text": "Skip to content\nOpen now · until 10 PM\n206 Dedham St, Norfolk, MA\nPickup · Massachusetts s",
+        "classes": "",
+        "y": 0,
+        "bottom": 6439.46875,
+        "visible": true
+      },
+      "nextTabAfterApproval": [
+        {
+          "id": "",
+          "tag": "BODY",
+          "text": "Skip to content\nOpen now · until 10 PM\n206 Dedham St, Norfolk, MA\nPickup · Massachusetts s",
+          "classes": "",
+          "y": 0,
+          "bottom": 6439.46875,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "A",
+          "text": "Skip to content",
+          "classes": "skip",
+          "y": 12,
+          "bottom": 63.1875,
+          "visible": true
+        }
+      ],
+      "storedValue": "1"
+    },
+    "desktopNavigation": {
+      "sequence": [
+        {
+          "id": "",
+          "tag": "A",
+          "text": "206 Dedham St, Norfolk, MA",
+          "classes": "",
+          "y": 0,
+          "bottom": 44,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "A",
+          "text": "Norfolk Wine & Spirits, home",
+          "classes": "wordmark",
+          "y": 52.15625,
+          "bottom": 107.828125,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "text": "Whisky",
+          "classes": "",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "text": "Wine",
+          "classes": "",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "text": "Beer",
+          "classes": "",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "text": "Spirits",
+          "classes": "",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "text": "Events",
+          "classes": "",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "text": "Visit",
+          "classes": "",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "BUTTON",
+          "text": "Search the catalogue",
+          "classes": "icon-btn search-toggle",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "A",
+          "text": "Your account",
+          "classes": "icon-btn acct",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "BUTTON",
+          "text": "Your cart, 0 items",
+          "classes": "icon-btn cart-btn",
+          "y": 58,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "id": "hq",
+          "tag": "INPUT",
+          "text": "",
+          "classes": "",
+          "y": 597.796875,
+          "bottom": 649.796875,
+          "visible": true
+        },
+        {
+          "id": "",
+          "tag": "BUTTON",
+          "text": "Search",
+          "classes": "",
+          "y": 597.796875,
+          "bottom": 649.796875,
+          "visible": true
+        }
+      ]
+    },
+    "tastingValidation": {
+      "focus": {
+        "id": "pt-name",
+        "tag": "INPUT",
+        "text": "",
+        "classes": "",
+        "y": 472.609375,
+        "bottom": 522.796875,
+        "visible": true
+      },
+      "invalid": 9,
+      "errors": [
+        "Enter your name so we know who to ask for.",
+        "Enter an email we can reply to, like name@example.com.",
+        "Choose wine, whisky, rum or tequila.",
+        "Choose in person or virtual.",
+        "Enter how many guests, from 1 to 500."
+      ]
+    },
+    "tastingSuccess": {
+      "focus": {
+        "id": "tform-card",
+        "tag": "DIV",
+        "text": "Preview request validated.\n\nWe’ll be in touch to confirm the details.\n\nNAME\nPreview Guest\n",
+        "classes": "sheet tform received",
+        "y": 342.609375,
+        "bottom": 652.84375,
+        "visible": true
+      },
+      "message": "Preview request validated.\n\nWe’ll be in touch to confirm the details.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2"
+    },
+    "newsletterValidation": {
+      "focus": {
+        "id": "",
+        "tag": "INPUT",
+        "text": "Email address",
+        "classes": "",
+        "y": 509.4375,
+        "bottom": 561.4375,
+        "visible": true
+      },
+      "message": "Enter an email address we can send the list to, like name@example.com."
+    },
+    "newsletterSuccess": {
+      "focus": {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Subscribe",
+        "classes": "",
+        "y": 509.4375,
+        "bottom": 561.4375,
+        "visible": true
+      },
+      "message": "You’re on the list."
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Norfolk Wine & Spirits — The Whisky Library in Norfolk, MA",
+      "heads": [
+        "The Norfolk Whisky Library"
+      ],
+      "scrollWidth": 1440,
+      "width": 1440,
+      "links": [
+        [
+          "Islay",
+          "shop.html?drawer=scotch&region=Islay"
+        ],
+        [
+          "Single barrel",
+          "shop.html?drawer=whisky&style=Single+barrel"
+        ],
+        [
+          "Japanese",
+          "shop.html?drawer=japanese"
+        ],
+        [
+          "Bourbon under $60",
+          "shop.html?drawer=bourbon&max=60"
+        ],
+        [
+          "Norfolk picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Beer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "Spirits",
+          "shop.html?drawer=spirits"
+        ],
+        [
+          "Scotch",
+          "shop.html?drawer=scotch"
+        ],
+        [
+          "Bourbon",
+          "shop.html?drawer=bourbon"
+        ],
+        [
+          "Rye",
+          "shop.html?drawer=rye"
+        ],
+        [
+          "Irish",
+          "shop.html?drawer=irish"
+        ],
+        [
+          "Japanese",
+          "shop.html?drawer=japanese"
+        ],
+        [
+          "World Whisky",
+          "shop.html?drawer=world"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Craft Beer",
+          "shop.html?drawer=craft-beer"
+        ],
+        [
+          "Agave",
+          "shop.html?drawer=agave"
+        ],
+        [
+          "Rum & Cane",
+          "shop.html?drawer=rum"
+        ],
+        [
+          "Gin",
+          "shop.html?drawer=gin"
+        ],
+        [
+          "Brandy",
+          "shop.html?drawer=brandy"
+        ],
+        [
+          "New Riff Single Barrel Bourbon, No. 17918",
+          "product.html?id=new-riff-17918"
+        ],
+        [
+          "Gordon & MacPhail Speymalt from Macallan, 19 Year",
+          "product.html?id=gm-speymalt-19"
+        ],
+        [
+          "The Macallan Diamonds Are Forever",
+          "product.html?id=macallan-diamonds"
+        ],
+        [
+          "Browse picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Scotch",
+          "shop.html?drawer=scotch"
+        ],
+        [
+          "American",
+          "shop.html?drawer=american"
+        ],
+        [
+          "Irish",
+          "shop.html?drawer=irish"
+        ],
+        [
+          "Japanese",
+          "shop.html?drawer=japanese"
+        ],
+        [
+          "Canadian",
+          "shop.html?drawer=canadian"
+        ],
+        [
+          "Welsh",
+          "shop.html?drawer=welsh"
+        ],
+        [
+          "Taiwanese",
+          "shop.html?drawer=taiwanese"
+        ],
+        [
+          "Israeli",
+          "shop.html?drawer=israeli"
+        ],
+        [
+          "Lebanese",
+          "shop.html?drawer=lebanese"
+        ],
+        [
+          "Browse whisky origins",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Speyside",
+          "shop.html?drawer=scotch&region=Speyside"
+        ],
+        [
+          "Islay",
+          "shop.html?drawer=scotch&region=Islay"
+        ],
+        [
+          "Highland",
+          "shop.html?drawer=scotch&region=Highland"
+        ],
+        [
+          "Lowland",
+          "shop.html?drawer=scotch&region=Lowland"
+        ],
+        [
+          "Campbeltown",
+          "shop.html?drawer=scotch&region=Campbeltown"
+        ],
+        [
+          "Islands",
+          "shop.html?drawer=scotch&region=Islands"
+        ],
+        [
+          "Staglin Family Vineyards ‘Salus’ Estate Chardonnay 2017",
+          "product.html?id=staglin-salus"
+        ],
+        [
+          "Borgogno No Name Langhe Nebbiolo",
+          "product.html?id=borgogno-no-name"
+        ],
+        [
+          "Chateau Les Clauzots Graves Blanc  2019",
+          "product.html?id=clauzots-graves-blanc"
+        ],
+        [
+          "Duca di Salaparuta Grillo Kados 2018",
+          "product.html?id=kados-grillo"
+        ],
+        [
+          "Open the wine drawer",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Medusa Brewing Company Archaism (4 Pack, 16 Oz, Cans)",
+          "product.html?id=medusa-archaism"
+        ],
+        [
+          "Stoneface Brewing Co. Frostwork (4 Pack, 16 Oz, Cans)",
+          "product.html?id=stoneface-frostwork"
+        ],
+        [
+          "Zero Gravity Evergreen (4 Pack, 16oz, Cans)",
+          "product.html?id=zero-gravity-evergreen"
+        ],
+        [
+          "Lawson’s Finest Liquids Mad River Maple (4 Pack, 16 Oz, Cans)",
+          "product.html?id=lawsons-mad-river-maple"
+        ],
+        [
+          "Open the beer drawer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "AgaveTequila, Mezcal, Sotol, Raicilla, Bacanora",
+          "shop.html?drawer=agave"
+        ],
+        [
+          "Rum & CaneRhum agricole, Cachaça",
+          "shop.html?drawer=rum"
+        ],
+        [
+          "Gin",
+          "shop.html?drawer=gin"
+        ],
+        [
+          "BrandyCognac, Armagnac",
+          "shop.html?drawer=brandy"
+        ],
+        [
+          "Vodka",
+          "shop.html?drawer=vodka"
+        ],
+        [
+          "Liqueurs & Bitters",
+          "shop.html?drawer=liqueurs"
+        ],
+        [
+          "Arak & Baijiu",
+          "shop.html?drawer=arak-baijiu"
+        ],
+        [
+          "Ready to drink",
+          "shop.html?drawer=rtd"
+        ],
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Beers & ciders with Elias Aoude",
+          "event.html?id=%2Fevent%2Fjoin-elias-aoude-for-an-afternoon-tasting-of-local-beers-and-ciders%2F"
+        ],
+        [
+          "IrishAmerican whiskey tasting",
+          "event.html?id=%2Fevent%2F%25F0%259F%25A5%2583-irishamerican-whiskey-tasting-with-distiller-and-director-sean-mckay-and-bikram-singh%2F"
+        ],
+        [
+          "A stroll through independent distilleries",
+          "event.html?id=%2Fevent%2Fsaturday-november-28-2026-1000-1130-am-tasting-with-robert-bob-couto%2F"
+        ],
+        [
+          "Request a private tasting",
+          "tastings.html#private"
+        ],
+        [
+          "(508) 384-0142",
+          "tel:+15083840142"
+        ],
+        [
+          "info@norfolkwineandspirits.com",
+          "mailto:info@norfolkwineandspirits.com"
+        ],
+        [
+          "Contact form preview",
+          "info.html?page=contact-us"
+        ],
+        [
+          "Get directions",
+          "https://www.google.com/maps/dir/?api=1&destination=206+Dedham+St,+Norfolk,+MA+02056"
+        ],
+        [
+          "NorfolkWine & Spirits",
+          "index.html"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Beer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "Spirits",
+          "shop.html?drawer=spirits"
+        ],
+        [
+          "Norfolk Picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Hours & directions",
+          "visit.html#hours"
+        ],
+        [
+          "About Norfolk",
+          "info.html?page=about-us"
+        ],
+        [
+          "Events",
+          "tastings.html"
+        ],
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Loyalty program",
+          "info.html?page=loyalty-program"
+        ],
+        [
+          "Journal",
+          "info.html?page=blog"
+        ],
+        [
+          "Careers",
+          "info.html?page=careers"
+        ],
+        [
+          "Pickup",
+          "info.html?page=in-store-and-curbside-pickup"
+        ],
+        [
+          "Shipping within MA",
+          "info.html?page=shipping"
+        ],
+        [
+          "Local delivery status",
+          "info.html?page=local-delivery"
+        ],
+        [
+          "Returns & refunds",
+          "info.html?page=returns-and-refunds"
+        ],
+        [
+          "Contact",
+          "visit.html#contact"
+        ],
+        [
+          "Privacy",
+          "info.html?page=privacy-policy"
+        ],
+        [
+          "Terms",
+          "info.html?page=terms-and-conditions"
+        ]
+      ],
+      "brokenImages": [],
+      "axe": {
+        "version": "4.11.1",
+        "passes": 32,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "count": 3
+          },
+          {
+            "id": "color-contrast",
+            "count": 174
+          }
+        ],
+        "violations": []
+      },
+      "route": "index.html",
+      "status": 200,
+      "errors": []
+    },
+    "shop": {
+      "title": "Scotch — Norfolk Wine & Spirits",
+      "heads": [
+        "SCOTCH"
+      ],
+      "scrollWidth": 1440,
+      "width": 1440,
+      "links": [
+        [
+          "All Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Scotch",
+          "shop.html?drawer=scotch"
+        ],
+        [
+          "Bourbon",
+          "shop.html?drawer=bourbon"
+        ],
+        [
+          "Rye",
+          "shop.html?drawer=rye"
+        ],
+        [
+          "Irish",
+          "shop.html?drawer=irish"
+        ],
+        [
+          "Japanese",
+          "shop.html?drawer=japanese"
+        ],
+        [
+          "World Whisky",
+          "shop.html?drawer=world"
+        ],
+        [
+          "American",
+          "shop.html?drawer=american"
+        ],
+        [
+          "American Corn Whiskey",
+          "shop.html?drawer=american-corn-whiskey"
+        ],
+        [
+          "American Malt Whiskey",
+          "shop.html?drawer=american-malt-whiskey"
+        ],
+        [
+          "American Rye Whiskey",
+          "shop.html?drawer=american-rye-whiskey"
+        ],
+        [
+          "American Wheat Whiskey",
+          "shop.html?drawer=american-wheat-whiskey"
+        ],
+        [
+          "American Whiskey",
+          "shop.html?drawer=american-whiskey"
+        ],
+        [
+          "American Whiskey",
+          "shop.html?drawer=american-whiskey-american-whiskey"
+        ],
+        [
+          "Australian Whisky",
+          "shop.html?drawer=australian-whisky"
+        ],
+        [
+          "Austrian Whisky",
+          "shop.html?drawer=austrian-whisky"
+        ],
+        [
+          "Belgian Whisky",
+          "shop.html?drawer=belgian-whisky"
+        ],
+        [
+          "Belgian Whisky",
+          "shop.html?drawer=belgian-whisky-belgian-whisky"
+        ],
+        [
+          "Blended American Whiskey",
+          "shop.html?drawer=blended-american-whiskey"
+        ],
+        [
+          "Blended Canadian Whisky",
+          "shop.html?drawer=blended-canadian-whisky"
+        ],
+        [
+          "Blended French Whisky",
+          "shop.html?drawer=blended-french-whisky"
+        ],
+        [
+          "Blended German Whisky",
+          "shop.html?drawer=blended-german-whisky"
+        ],
+        [
+          "Blended Grain Scotch Whisky",
+          "shop.html?drawer=blended-grain-scotch-whisky"
+        ],
+        [
+          "Blended Indian Whisky",
+          "shop.html?drawer=blended-indian-whisky"
+        ],
+        [
+          "Blended Irish Whiskey",
+          "shop.html?drawer=blended-irish-whiskey"
+        ],
+        [
+          "Blended Japanese Whisky",
+          "shop.html?drawer=blended-japanese-whisky"
+        ],
+        [
+          "Blended Malt Japanese Whisky",
+          "shop.html?drawer=blended-malt-japanese-whisky"
+        ],
+        [
+          "Blended Malt Scotch Whisky",
+          "shop.html?drawer=blended-malt-scotch-whisky"
+        ],
+        [
+          "Blended New Zealand Whisky",
+          "shop.html?drawer=blended-new-zealand-whisky"
+        ],
+        [
+          "Blended Scotch Whisky",
+          "shop.html?drawer=blended-scotch-whisky"
+        ],
+        [
+          "Blended Spanish Whisky",
+          "shop.html?drawer=blended-spanish-whisky"
+        ],
+        [
+          "Bourbon",
+          "shop.html?drawer=bourbon"
+        ],
+        [
+          "Bourbon Whiskey",
+          "shop.html?drawer=bourbon-whiskey"
+        ],
+        [
+          "Canadian",
+          "shop.html?drawer=canadian"
+        ],
+        [
+          "Canadian Rye Whisky",
+          "shop.html?drawer=canadian-rye-whisky"
+        ],
+        [
+          "Canadian Single Malt",
+          "shop.html?drawer=canadian-single-malt"
+        ],
+        [
+          "Canadian Whisky",
+          "shop.html?drawer=canadian-whisky"
+        ],
+        [
+          "Dutch Rye Whisky",
+          "shop.html?drawer=dutch-rye-whisky"
+        ],
+        [
+          "Dutch Whisky",
+          "shop.html?drawer=dutch-whisky"
+        ],
+        [
+          "English Rye Whisky",
+          "shop.html?drawer=english-rye-whisky"
+        ],
+        [
+          "English Whisky",
+          "shop.html?drawer=english-whisky"
+        ],
+        [
+          "Finnish Rye Whisky",
+          "shop.html?drawer=finnish-rye-whisky"
+        ],
+        [
+          "Finnish Whisky",
+          "shop.html?drawer=finnish-whisky"
+        ],
+        [
+          "Flavored American Whiskey",
+          "shop.html?drawer=flavored-american-whiskey"
+        ],
+        [
+          "Flavored Bourbon Whiskey",
+          "shop.html?drawer=flavored-bourbon-whiskey"
+        ],
+        [
+          "Flavored Canadian Whisky",
+          "shop.html?drawer=flavored-canadian-whisky"
+        ],
+        [
+          "Flavored Irish Whiskey",
+          "shop.html?drawer=flavored-irish-whiskey"
+        ],
+        [
+          "Flavored Japanese Whisky",
+          "shop.html?drawer=flavored-japanese-whisky"
+        ],
+        [
+          "Flavored Scotch Whisky",
+          "shop.html?drawer=flavored-scotch-whisky"
+        ],
+        [
+          "French Whisky",
+          "shop.html?drawer=french-whisky"
+        ],
+        [
+          "German Rye Whisky",
+          "shop.html?drawer=german-rye-whisky"
+        ],
+        [
+          "German Whisky",
+          "shop.html?drawer=german-whisky"
+        ],
+        [
+          "Icelandic Whisky",
+          "shop.html?drawer=icelandic-whisky"
+        ],
+        [
+          "Indian Whisky",
+          "shop.html?drawer=indian-whisky"
+        ],
+        [
+          "Irish",
+          "shop.html?drawer=irish"
+        ],
+        [
+          "Irish Rye Whiskey",
+          "shop.html?drawer=irish-rye-whiskey"
+        ],
+        [
+          "Irish Whiskey",
+          "shop.html?drawer=irish-whiskey"
+        ],
+        [
+          "Israeli",
+          "shop.html?drawer=israeli"
+        ],
+        [
+          "Israeli Whisky",
+          "shop.html?drawer=israeli-whisky"
+        ],
+        [
+          "Japanese",
+          "shop.html?drawer=japanese"
+        ],
+        [
+          "Japanese Whisky",
+          "shop.html?drawer=japanese-whisky"
+        ],
+        [
+          "Lebanese",
+          "shop.html?drawer=lebanese"
+        ],
+        [
+          "Lebanese Single Malt Whisky",
+          "shop.html?drawer=lebanese-single-malt-whisky"
+        ],
+        [
+          "Lebanese Single Pot Still Whisky",
+          "shop.html?drawer=lebanese-single-pot-still-whisky"
+        ],
+        [
+          "Lebanese Whisky",
+          "shop.html?drawer=lebanese-whisky"
+        ],
+        [
+          "Mexican Corn Whiskey",
+          "shop.html?drawer=mexican-corn-whiskey"
+        ],
+        [
+          "Mexican Whiskey",
+          "shop.html?drawer=mexican-whiskey"
+        ],
+        [
+          "New Zealand Whisky",
+          "shop.html?drawer=new-zealand-whisky"
+        ],
+        [
+          "Peruvian Whisky",
+          "shop.html?drawer=peruvian-whisky"
+        ],
+        [
+          "Rye",
+          "shop.html?drawer=rye"
+        ],
+        [
+          "Scotch",
+          "shop.html?drawer=scotch"
+        ],
+        [
+          "Scotch Whisky",
+          "shop.html?drawer=scotch-whisky"
+        ],
+        [
+          "Single Grain Indian Whisky",
+          "shop.html?drawer=single-grain-indian-whisky"
+        ],
+        [
+          "Single Grain Irish Whiskey",
+          "shop.html?drawer=single-grain-irish-whiskey"
+        ],
+        [
+          "Single Grain Japanese Whisky",
+          "shop.html?drawer=single-grain-japanese-whisky"
+        ],
+        [
+          "Single Grain New Zealand Whisky",
+          "shop.html?drawer=single-grain-new-zealand-whisky"
+        ],
+        [
+          "Single Grain Scotch Whisky",
+          "shop.html?drawer=single-grain-scotch-whisky"
+        ],
+        [
+          "Single Grain South African Whisky",
+          "shop.html?drawer=single-grain-south-african-whisky"
+        ],
+        [
+          "Single Malt",
+          "shop.html?drawer=single-malt"
+        ],
+        [
+          "Single Malt Australian Whisky",
+          "shop.html?drawer=single-malt-australian-whisky"
+        ],
+        [
+          "Single Malt Austrian Whisky",
+          "shop.html?drawer=single-malt-austrian-whisky"
+        ],
+        [
+          "Single Malt Belgian Whisky",
+          "shop.html?drawer=single-malt-belgian-whisky"
+        ],
+        [
+          "Single Malt English Whisky",
+          "shop.html?drawer=single-malt-english-whisky"
+        ],
+        [
+          "Single Malt Finnish Whisky",
+          "shop.html?drawer=single-malt-finnish-whisky"
+        ],
+        [
+          "Single Malt French Whisky",
+          "shop.html?drawer=single-malt-french-whisky"
+        ],
+        [
+          "Single Malt German Whisky",
+          "shop.html?drawer=single-malt-german-whisky"
+        ],
+        [
+          "Single Malt Icelandic Whisky",
+          "shop.html?drawer=single-malt-icelandic-whisky"
+        ],
+        [
+          "Single Malt Indian Whisky",
+          "shop.html?drawer=single-malt-indian-whisky"
+        ],
+        [
+          "Single Malt Irish Whiskey",
+          "shop.html?drawer=single-malt-irish-whiskey"
+        ],
+        [
+          "Single Malt Israeli Whisky",
+          "shop.html?drawer=single-malt-israeli-whisky"
+        ],
+        [
+          "Single Malt Japanese Whisky",
+          "shop.html?drawer=single-malt-japanese-whisky"
+        ],
+        [
+          "Single Malt New Zealand Whisky",
+          "shop.html?drawer=single-malt-new-zealand-whisky"
+        ],
+        [
+          "Single Malt Scotch Whisky",
+          "shop.html?drawer=single-malt-scotch-whisky"
+        ],
+        [
+          "Single Malt South African Whisky",
+          "shop.html?drawer=single-malt-south-african-whisky"
+        ],
+        [
+          "Single Malt Spanish Whisky",
+          "shop.html?drawer=single-malt-spanish-whisky"
+        ],
+        [
+          "Single Malt Swedish Whisky",
+          "shop.html?drawer=single-malt-swedish-whisky"
+        ],
+        [
+          "Single Malt Taiwanese Whisky",
+          "shop.html?drawer=single-malt-taiwanese-whisky"
+        ],
+        [
+          "Single Malt Welsh Whisky",
+          "shop.html?drawer=single-malt-welsh-whisky"
+        ],
+        [
+          "Single Pot Still Irish Whiskey",
+          "shop.html?drawer=single-pot-still-irish-whiskey"
+        ],
+        [
+          "South African Whisky",
+          "shop.html?drawer=south-african-whisky"
+        ],
+        [
+          "Spanish Whisky",
+          "shop.html?drawer=spanish-whisky"
+        ],
+        [
+          "Swedish Whisky",
+          "shop.html?drawer=swedish-whisky"
+        ],
+        [
+          "Swiss Whisky",
+          "shop.html?drawer=swiss-whisky"
+        ],
+        [
+          "Taiwanese",
+          "shop.html?drawer=taiwanese"
+        ],
+        [
+          "Taiwanese Whisky",
+          "shop.html?drawer=taiwanese-whisky"
+        ],
+        [
+          "Welsh",
+          "shop.html?drawer=welsh"
+        ],
+        [
+          "Welsh Whisky",
+          "shop.html?drawer=welsh-whisky"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "World Whisky",
+          "shop.html?drawer=world"
+        ],
+        [
+          "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+          "product.html?id=gm-speymalt-19"
+        ],
+        [
+          "The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)",
+          "product.html?id=1595255"
+        ],
+        [
+          "Single Cask Nation – Caol Ila – 11 Years Old –  Refill Bourbon Hogshead – Cask 314029 (Selected By Norfolk Whisky Group, 56.9% ABV)",
+          "product.html?id=1595256"
+        ],
+        [
+          "The Macallan Diamonds Are Forever 55th Anniversary Release",
+          "product.html?id=macallan-diamonds"
+        ],
+        [
+          "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+          "product.html?id=1791257"
+        ],
+        [
+          "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+          "product.html?id=1711950"
+        ],
+        [
+          "Torabhaig Taigh (46% ABV)",
+          "product.html?id=1877357"
+        ],
+        [
+          "Benromach Peat Smoke Distilled 2007",
+          "product.html?id=1533083"
+        ],
+        [
+          "The Glenturret 12 Years Old (2023 Release)",
+          "product.html?id=1792517"
+        ],
+        [
+          "Torabhaig Cnoc Na Moine (46% ABV)",
+          "product.html?id=1723008"
+        ],
+        [
+          "Torabhaig  – Signature Reserve – Single Cask – FF Madeira Cask – NWG Exclusive (62.3% abv)",
+          "product.html?id=1863476"
+        ],
+        [
+          "Highland Park Valknut",
+          "product.html?id=15643"
+        ],
+        [
+          "View this category on the live site.",
+          "https://norfolkwineandspirits.com/product-category/spirits/whisky/scotch-whisky/"
+        ],
+        [
+          "NorfolkWine & Spirits",
+          "index.html"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Beer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "Spirits",
+          "shop.html?drawer=spirits"
+        ],
+        [
+          "Norfolk Picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Hours & directions",
+          "visit.html#hours"
+        ],
+        [
+          "About Norfolk",
+          "info.html?page=about-us"
+        ],
+        [
+          "Events",
+          "tastings.html"
+        ],
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Loyalty program",
+          "info.html?page=loyalty-program"
+        ],
+        [
+          "Journal",
+          "info.html?page=blog"
+        ],
+        [
+          "Careers",
+          "info.html?page=careers"
+        ],
+        [
+          "Pickup",
+          "info.html?page=in-store-and-curbside-pickup"
+        ],
+        [
+          "Shipping within MA",
+          "info.html?page=shipping"
+        ],
+        [
+          "Local delivery status",
+          "info.html?page=local-delivery"
+        ],
+        [
+          "Returns & refunds",
+          "info.html?page=returns-and-refunds"
+        ],
+        [
+          "Contact",
+          "visit.html#contact"
+        ],
+        [
+          "Privacy",
+          "info.html?page=privacy-policy"
+        ],
+        [
+          "Terms",
+          "info.html?page=terms-and-conditions"
+        ]
+      ],
+      "brokenImages": [],
+      "axe": {
+        "version": "4.11.1",
+        "passes": 32,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "count": 4
+          },
+          {
+            "id": "color-contrast",
+            "count": 129
+          }
+        ],
+        "violations": []
+      },
+      "route": "shop.html?drawer=scotch",
+      "status": 200,
+      "errors": []
+    },
+    "product": {
+      "title": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL) — Norfolk Wine & Spirits",
+      "heads": [
+        "Gordon & MacPhail Speymalt from Macallan, 19 Year"
+      ],
+      "scrollWidth": 1440,
+      "width": 1440,
+      "links": [
+        [
+          "Shop",
+          "shop.html"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Scotch",
+          "shop.html?drawer=scotch"
+        ],
+        [
+          "See current price and availability at Norfolk",
+          "https://norfolkwineandspirits.com/shop/gordon-and-macphail-speymalt-from-macallan-distillery-aged-19-years-sherry-oak-cask-norfolk-wine-and-spirits-exclusive-56-8-abv-700-ml/"
+        ],
+        [
+          "The Macallan Diamonds Are Forever 55th Anniversary Release",
+          "product.html?id=macallan-diamonds"
+        ],
+        [
+          "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+          "product.html?id=1791257"
+        ],
+        [
+          "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+          "product.html?id=1711950"
+        ],
+        [
+          "The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)",
+          "product.html?id=1595255"
+        ],
+        [
+          "NorfolkWine & Spirits",
+          "index.html"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Beer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "Spirits",
+          "shop.html?drawer=spirits"
+        ],
+        [
+          "Norfolk Picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Hours & directions",
+          "visit.html#hours"
+        ],
+        [
+          "About Norfolk",
+          "info.html?page=about-us"
+        ],
+        [
+          "Events",
+          "tastings.html"
+        ],
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Loyalty program",
+          "info.html?page=loyalty-program"
+        ],
+        [
+          "Journal",
+          "info.html?page=blog"
+        ],
+        [
+          "Careers",
+          "info.html?page=careers"
+        ],
+        [
+          "Pickup",
+          "info.html?page=in-store-and-curbside-pickup"
+        ],
+        [
+          "Shipping within MA",
+          "info.html?page=shipping"
+        ],
+        [
+          "Local delivery status",
+          "info.html?page=local-delivery"
+        ],
+        [
+          "Returns & refunds",
+          "info.html?page=returns-and-refunds"
+        ],
+        [
+          "Contact",
+          "visit.html#contact"
+        ],
+        [
+          "Privacy",
+          "info.html?page=privacy-policy"
+        ],
+        [
+          "Terms",
+          "info.html?page=terms-and-conditions"
+        ]
+      ],
+      "brokenImages": [],
+      "axe": {
+        "version": "4.11.1",
+        "passes": 31,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "count": 1
+          },
+          {
+            "id": "color-contrast",
+            "count": 82
+          }
+        ],
+        "violations": []
+      },
+      "route": "product.html?id=gm-speymalt-19",
+      "status": 200,
+      "errors": []
+    },
+    "events": {
+      "title": "Tastings — Norfolk Wine & Spirits",
+      "heads": [
+        "At the tasting table"
+      ],
+      "scrollWidth": 1440,
+      "width": 1440,
+      "links": [
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Beers & ciders with Elias Aoude",
+          "event.html?id=%2Fevent%2Fjoin-elias-aoude-for-an-afternoon-tasting-of-local-beers-and-ciders%2F"
+        ],
+        [
+          "IrishAmerican whiskey tasting",
+          "event.html?id=%2Fevent%2F%25F0%259F%25A5%2583-irishamerican-whiskey-tasting-with-distiller-and-director-sean-mckay-and-bikram-singh%2F"
+        ],
+        [
+          "A stroll through independent distilleries",
+          "event.html?id=%2Fevent%2Fsaturday-november-28-2026-1000-1130-am-tasting-with-robert-bob-couto%2F"
+        ],
+        [
+          "NorfolkWine & Spirits",
+          "index.html"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Beer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "Spirits",
+          "shop.html?drawer=spirits"
+        ],
+        [
+          "Norfolk Picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Hours & directions",
+          "visit.html#hours"
+        ],
+        [
+          "About Norfolk",
+          "info.html?page=about-us"
+        ],
+        [
+          "Events",
+          "tastings.html"
+        ],
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Loyalty program",
+          "info.html?page=loyalty-program"
+        ],
+        [
+          "Journal",
+          "info.html?page=blog"
+        ],
+        [
+          "Careers",
+          "info.html?page=careers"
+        ],
+        [
+          "Pickup",
+          "info.html?page=in-store-and-curbside-pickup"
+        ],
+        [
+          "Shipping within MA",
+          "info.html?page=shipping"
+        ],
+        [
+          "Local delivery status",
+          "info.html?page=local-delivery"
+        ],
+        [
+          "Returns & refunds",
+          "info.html?page=returns-and-refunds"
+        ],
+        [
+          "Contact",
+          "visit.html#contact"
+        ],
+        [
+          "Privacy",
+          "info.html?page=privacy-policy"
+        ],
+        [
+          "Terms",
+          "info.html?page=terms-and-conditions"
+        ]
+      ],
+      "brokenImages": [],
+      "axe": {
+        "version": "4.11.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "count": 64
+          }
+        ],
+        "violations": []
+      },
+      "route": "tastings.html",
+      "status": 200,
+      "errors": []
+    },
+    "checkout": {
+      "title": "Preview checkout ? Norfolk Wine & Spirits",
+      "heads": [
+        "Preview checkout"
+      ],
+      "scrollWidth": 1440,
+      "width": 1440,
+      "links": [
+        [
+          "Home",
+          "index.html"
+        ],
+        [
+          "Cart",
+          "cart.html"
+        ],
+        [
+          "NorfolkWine & Spirits",
+          "index.html"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Beer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "Spirits",
+          "shop.html?drawer=spirits"
+        ],
+        [
+          "Norfolk Picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Hours & directions",
+          "visit.html#hours"
+        ],
+        [
+          "About Norfolk",
+          "info.html?page=about-us"
+        ],
+        [
+          "Events",
+          "tastings.html"
+        ],
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Loyalty program",
+          "info.html?page=loyalty-program"
+        ],
+        [
+          "Journal",
+          "info.html?page=blog"
+        ],
+        [
+          "Careers",
+          "info.html?page=careers"
+        ],
+        [
+          "Pickup",
+          "info.html?page=in-store-and-curbside-pickup"
+        ],
+        [
+          "Shipping within MA",
+          "info.html?page=shipping"
+        ],
+        [
+          "Local delivery status",
+          "info.html?page=local-delivery"
+        ],
+        [
+          "Returns & refunds",
+          "info.html?page=returns-and-refunds"
+        ],
+        [
+          "Contact",
+          "visit.html#contact"
+        ],
+        [
+          "Privacy",
+          "info.html?page=privacy-policy"
+        ],
+        [
+          "Terms",
+          "info.html?page=terms-and-conditions"
+        ]
+      ],
+      "brokenImages": [],
+      "axe": {
+        "version": "4.11.1",
+        "passes": 29,
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "count": 30
+          }
+        ],
+        "violations": []
+      },
+      "route": "checkout.html",
+      "status": 200,
+      "errors": []
+    },
+    "visit": {
+      "title": "Visit — Norfolk Wine & Spirits, 206 Dedham St, Norfolk, MA",
+      "heads": [
+        "Visit the cabinet."
+      ],
+      "scrollWidth": 1440,
+      "width": 1440,
+      "links": [
+        [
+          "(508) 384-0142",
+          "tel:+15083840142"
+        ],
+        [
+          "info@norfolkwineandspirits.com",
+          "mailto:info@norfolkwineandspirits.com"
+        ],
+        [
+          "Contact form preview",
+          "info.html?page=contact-us"
+        ],
+        [
+          "Get directions",
+          "https://www.google.com/maps/dir/?api=1&destination=206+Dedham+St,+Norfolk,+MA+02056"
+        ],
+        [
+          "Shipping policy",
+          "info.html?page=shipping"
+        ],
+        [
+          "Read about the loyalty program",
+          "info.html?page=loyalty-program"
+        ],
+        [
+          "NorfolkWine & Spirits",
+          "index.html"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Beer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "Spirits",
+          "shop.html?drawer=spirits"
+        ],
+        [
+          "Norfolk Picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Hours & directions",
+          "visit.html#hours"
+        ],
+        [
+          "About Norfolk",
+          "info.html?page=about-us"
+        ],
+        [
+          "Events",
+          "tastings.html"
+        ],
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Loyalty program",
+          "info.html?page=loyalty-program"
+        ],
+        [
+          "Journal",
+          "info.html?page=blog"
+        ],
+        [
+          "Careers",
+          "info.html?page=careers"
+        ],
+        [
+          "Pickup",
+          "info.html?page=in-store-and-curbside-pickup"
+        ],
+        [
+          "Shipping within MA",
+          "info.html?page=shipping"
+        ],
+        [
+          "Local delivery status",
+          "info.html?page=local-delivery"
+        ],
+        [
+          "Returns & refunds",
+          "info.html?page=returns-and-refunds"
+        ],
+        [
+          "Contact",
+          "visit.html#contact"
+        ],
+        [
+          "Privacy",
+          "info.html?page=privacy-policy"
+        ],
+        [
+          "Terms",
+          "info.html?page=terms-and-conditions"
+        ]
+      ],
+      "brokenImages": [],
+      "route": "visit.html",
+      "status": 200,
+      "errors": []
+    },
+    "account": {
+      "title": "Your account ? Norfolk Wine & Spirits",
+      "heads": [
+        "Your account"
+      ],
+      "scrollWidth": 1440,
+      "width": 1440,
+      "links": [
+        [
+          "Home",
+          "index.html"
+        ],
+        [
+          "Open Norfolk’s live account site",
+          "https://norfolkwineandspirits.com/my-account/"
+        ],
+        [
+          "NorfolkWine & Spirits",
+          "index.html"
+        ],
+        [
+          "Whisky",
+          "shop.html?drawer=whisky"
+        ],
+        [
+          "Wine",
+          "shop.html?drawer=wine"
+        ],
+        [
+          "Beer",
+          "shop.html?drawer=beer"
+        ],
+        [
+          "Spirits",
+          "shop.html?drawer=spirits"
+        ],
+        [
+          "Norfolk Picks",
+          "shop.html?drawer=whisky&picks=1"
+        ],
+        [
+          "Hours & directions",
+          "visit.html#hours"
+        ],
+        [
+          "About Norfolk",
+          "info.html?page=about-us"
+        ],
+        [
+          "Events",
+          "tastings.html"
+        ],
+        [
+          "Private tastings",
+          "tastings.html#private"
+        ],
+        [
+          "Loyalty program",
+          "info.html?page=loyalty-program"
+        ],
+        [
+          "Journal",
+          "info.html?page=blog"
+        ],
+        [
+          "Careers",
+          "info.html?page=careers"
+        ],
+        [
+          "Pickup",
+          "info.html?page=in-store-and-curbside-pickup"
+        ],
+        [
+          "Shipping within MA",
+          "info.html?page=shipping"
+        ],
+        [
+          "Local delivery status",
+          "info.html?page=local-delivery"
+        ],
+        [
+          "Returns & refunds",
+          "info.html?page=returns-and-refunds"
+        ],
+        [
+          "Contact",
+          "visit.html#contact"
+        ],
+        [
+          "Privacy",
+          "info.html?page=privacy-policy"
+        ],
+        [
+          "Terms",
+          "info.html?page=terms-and-conditions"
+        ]
+      ],
+      "brokenImages": [],
+      "route": "account.html",
+      "status": 200,
+      "errors": []
+    }
+  },
+  "externalRequests": []
+}

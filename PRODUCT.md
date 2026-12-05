@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static multi-page HTML/CSS/JS prototype, chosen by the owner. It is the reference for a later port to the store's existing WordPress/WooCommerce shop (inferred from the live URLs, not confirmed). There is no build step, so pages must open straight from disk.
+Static multi-page HTML/CSS/JS prototype, chosen by the owner. It is the reference for a later port to the store’s public WordPress/WooCommerce shop (verified by public REST and stack evidence). There is no build step, so pages must open straight from disk.
 
 ## Users
 
@@ -37,7 +37,7 @@ Whisky-first, confirmed by the owner. The store has 1,400+ bottles of Scotch, Bo
 - In-store & curbside pickup
 - Shipping within Massachusetts only
 - Private tastings (in-person or virtual; wine, whisky, rum, tequila; family, friends, corporate), booked by inquiry
-- Loyalty program (its details are unknown and must not be invented)
+- Loyalty program (public eligible-spend and raffle rules verified, account balances require the existing merchant integration)
 
 **Not active:** local delivery has been suspended since April 2023. Do not advertise delivery.
 

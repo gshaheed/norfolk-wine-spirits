@@ -1,0 +1,91 @@
+{
+  "snapshot population": {
+    "count": 76,
+    "unknown": [],
+    "nullPrice": []
+  },
+  "home navigation": "The Norfolk Whisky Library.",
+  "PDP add 2": {
+    "name": "The Macallan Diamonds Are Forever 55th Anniversary Release",
+    "cart": [
+      {
+        "id": "macallan-diamonds",
+        "qty": 2,
+        "fulfil": "pickup"
+      }
+    ],
+    "toast": "Added to your cart · The Macallan Diamonds Are Forever 55th Anniversary Release\nView cart"
+  },
+  "header search": {
+    "url": "http://127.0.0.1:8765/shop.html?q=Speymalt+Macallan",
+    "count": "1 card for “Speymalt Macallan”",
+    "sample": ""
+  },
+  "cart route": "Home\nYour cart\n\nItems in this cart are for preview checkout.\n\nThe Macallan Diamonds Are Forever 55th Anniversary Release\n\n$749.99 each\n\n2\nRemove\n\nSubtotal\n$1,499.98\n\nContinue to preview checkout",
+  "quantity edits": {
+    "qty": "3",
+    "focus": "Decrease quantity"
+  },
+  "external tab leaves stale checkout": {
+    "shown": "Items $749.99 · preview subtotal",
+    "oldTotal": "Items $749.99 · preview subtotal",
+    "storage": [
+      {
+        "id": "macallan-diamonds",
+        "qty": 1,
+        "fulfil": "pickup"
+      },
+      {
+        "id": "gm-speymalt-19",
+        "qty": 1,
+        "fulfil": "pickup"
+      }
+    ]
+  },
+  "approval clears unseen cart line": {
+    "cart": [],
+    "skuAddedOnSecondTab": "gm-speymalt-19"
+  },
+  "mobile facet": {
+    "before": "29 cards",
+    "after": "5 cards",
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky&origin=Scotland",
+    "button": "Show 5 cards"
+  },
+  "filters return focus": "open-filters",
+  "cart tab reads latest on load": "Home\nYour cart\n\nItems in this cart are for preview checkout.\n\nYour cart is empty\n\nChoose a bottle in the catalog to try the local checkout.\n\nBrowse the catalog",
+  "RI rejected": {
+    "error": "Choose a Massachusetts test destination or a pickup option.",
+    "focus": "destination",
+    "cart": 3
+  },
+  "decline keeps cart": {
+    "error": "Test payment declined. Choose test approval to continue. Your cart was kept.",
+    "focus": "payment",
+    "cart": 3,
+    "total": "Items $2,249.97 + estimated shipping $45.00"
+  },
+  "simulated approval": {
+    "content": "Home\nCart\nSimulation complete\n\nNo order was placed and no payment was collected.\n\nTest checkout passed\n\nThe preview cart has been cleared.\n\nReturn to the catalog",
+    "cart": 0
+  },
+  "pickup-only sku": {
+    "sku": "medusa-archaism",
+    "disabled": true,
+    "reason": "An item in your cart is available for pickup only."
+  },
+  "local fixture account after reload": "Home\nYour account\n\nExplore the dashboard with Norfolk’s preview account.\n\nTest account\n\ncollector@example.test\n\nOrders\n\nThis fixture has no order history.\n\nSign out of preview",
+  "local fixture signout": true,
+  "pageerrors": [],
+  "nonlocal requests blocked": [],
+  "reviewed file hashes": {
+    "shop.html": "822e577fbab41fa94ad9a4803d49622cfdeebc5093d7b4074567754fcee7b1c1",
+    "product.html": "b79e81b99793e02f695c608e8f2f2939c57d6d45ac828a53071e6607a7cea202",
+    "checkout.html": "bd6d2e073c1eb0c5813e50f4ba279df15e96be59483f331c9939b121a0cd8ebc",
+    "assets/js/shop.js": "fb1c32a5af668c1bbbfce43f551df46ab8048e3c23d25017c505eb240406957c",
+    "assets/js/product.js": "3af2d77337e114a766a32f874f0089f3dd2386f730392566c7e1c42f5467900f",
+    "assets/js/site.js": "f6749bc4928fcd9167e8244ddce393e0df1464f9584ddd457a8d2eb8d385c053",
+    "assets/js/commerce.js": "0502594305d8348f589bfda5ee216cc63269ac7a68a042dce0577a68afa4d5b2",
+    "assets/js/catalog.js": "9f652526f325c5a133a3f048b53a6f3c5f72fc20f8f721df47e6c79549e01641"
+  }
+}

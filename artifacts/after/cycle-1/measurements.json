@@ -1,0 +1,314 @@
+[
+  {
+    "heading": "The Norfolk Whisky Library.",
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "index.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'find')"
+    ]
+  },
+  {
+    "heading": "WHISKY",
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "shop.html?drawer=scotch",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading '$')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "product.html?id=gm-speymalt-19",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading '$')"
+    ]
+  },
+  {
+    "heading": "Taste before you buy.",
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "tastings.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading '$')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "event.html?id=0",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": "Visit the cabinet.",
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "visit.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'hydrateIcons')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "info.html?page=shipping",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "info.html?page=loyalty-program",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "info.html?page=blog",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "cart.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "checkout.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "account.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 390,
+    "width": 390,
+    "failedImages": [],
+    "path": "404.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": "The Norfolk Whisky Library.",
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "index.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'find')"
+    ]
+  },
+  {
+    "heading": "WHISKY",
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "shop.html?drawer=scotch",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading '$')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "product.html?id=gm-speymalt-19",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading '$')"
+    ]
+  },
+  {
+    "heading": "Taste before you buy.",
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "tastings.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading '$')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "event.html?id=0",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": "Visit the cabinet.",
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "visit.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'hydrateIcons')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "info.html?page=shipping",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "info.html?page=loyalty-program",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "info.html?page=blog",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "cart.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "checkout.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "account.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  },
+  {
+    "heading": null,
+    "scrollWidth": 1440,
+    "width": 1440,
+    "failedImages": [],
+    "path": "404.html",
+    "status": 200,
+    "errors": [
+      "EMAIL_RE is not defined",
+      "Cannot read properties of undefined (reading 'esc')"
+    ]
+  }
+]

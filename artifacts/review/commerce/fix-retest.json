@@ -1,0 +1,132 @@
+[
+  {
+    "region single before": {
+      "url": "http://127.0.0.1:8765/shop.html?drawer=scotch&region%5B%5D=Highland%2C+Island",
+      "count": "1 card",
+      "chips": "Highland, Island"
+    },
+    "region single after": {
+      "url": "http://127.0.0.1:8765/shop.html?drawer=scotch&region%5B%5D=Highland%2C+Island",
+      "count": "1 card",
+      "chips": "Highland, Island"
+    }
+  },
+  {
+    "region multiple reload": {
+      "url": "http://127.0.0.1:8765/shop.html?drawer=scotch&region%5B%5D=Highland%2C+Island&region%5B%5D=Speyside",
+      "count": "5 cards",
+      "chips": [
+        "Highland, Island",
+        "Speyside"
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "normal": true,
+    "measurement": {
+      "document": 614,
+      "viewport": 320,
+      "heading": {
+        "width": 550,
+        "scroll": 550,
+        "right": 604
+      },
+      "intro": {
+        "width": 543,
+        "scroll": 543,
+        "right": 587
+      }
+    }
+  },
+  {
+    "width": 320,
+    "normal": false,
+    "measurement": {
+      "document": 3135,
+      "viewport": 320,
+      "heading": {
+        "width": 3071,
+        "scroll": 3071,
+        "right": 3125
+      },
+      "intro": {
+        "width": 543,
+        "scroll": 543,
+        "right": 587
+      }
+    }
+  },
+  {
+    "width": 390,
+    "normal": true,
+    "measurement": {
+      "document": 614,
+      "viewport": 390,
+      "heading": {
+        "width": 550,
+        "scroll": 550,
+        "right": 604
+      },
+      "intro": {
+        "width": 543,
+        "scroll": 543,
+        "right": 587
+      }
+    }
+  },
+  {
+    "width": 390,
+    "normal": false,
+    "measurement": {
+      "document": 3135,
+      "viewport": 390,
+      "heading": {
+        "width": 3071,
+        "scroll": 3071,
+        "right": 3125
+      },
+      "intro": {
+        "width": 543,
+        "scroll": 543,
+        "right": 587
+      }
+    }
+  },
+  {
+    "width": 430,
+    "normal": true,
+    "measurement": {
+      "document": 626,
+      "viewport": 430,
+      "heading": {
+        "width": 562,
+        "scroll": 562,
+        "right": 616
+      },
+      "intro": {
+        "width": 543,
+        "scroll": 543,
+        "right": 587
+      }
+    }
+  },
+  {
+    "width": 430,
+    "normal": false,
+    "measurement": {
+      "document": 3206,
+      "viewport": 430,
+      "heading": {
+        "width": 3142,
+        "scroll": 3142,
+        "right": 3196
+      },
+      "intro": {
+        "width": 543,
+        "scroll": 543,
+        "right": 587
+      }
+    }
+  }
+]

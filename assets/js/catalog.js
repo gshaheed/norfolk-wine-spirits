@@ -5,7 +5,8 @@
   var displayNames = {
     'gm-speymalt-19': 'Gordon & MacPhail Speymalt from Macallan, 19 Year',
     'new-riff-17918': 'New Riff Single Barrel Bourbon, No. 17918',
-    'macallan-diamonds': 'The Macallan Diamonds Are Forever'
+    'macallan-diamonds': 'The Macallan Diamonds Are Forever',
+    '1595255': 'The Single Malts of Scotland Ledaig, 17 Year, Cask 50'
   };
   window.CATALOG = snapshot.products.map(function (item) {
     return Object.assign({}, item, { shortName: displayNames[item.id] });

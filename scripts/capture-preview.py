@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("pass_name")
 parser.add_argument("--all", action="store_true")
-parser.add_argument("--url", default="http://127.0.0.1:8766/")
+parser.add_argument("--url", default="http://127.0.0.1:8767/")
 args = parser.parse_args()
 target = root / "artifacts" / "after" / args.pass_name
 target.mkdir(parents=True, exist_ok=True)
@@ -17,7 +17,12 @@ routes = {
     "events": "tastings.html", "event-detail": "event.html?id=0", "visit": "visit.html",
     "shipping": "info.html?page=shipping", "loyalty": "info.html?page=loyalty-program",
     "journal": "info.html?page=blog", "cart": "cart.html", "checkout": "checkout.html", "account": "account.html",
-    "not-found": "404.html",
+    "not-found": "404.html", "search": "shop.html?q=Speymalt+Macallan",
+    "wine": "shop.html?drawer=wine", "beer": "shop.html?drawer=beer", "spirits": "shop.html?drawer=spirits",
+    "contact": "info.html?page=contact-us", "about": "info.html?page=about-us",
+    "careers": "info.html?page=careers", "pickup": "info.html?page=in-store-and-curbside-pickup",
+    "delivery": "info.html?page=local-delivery", "returns": "info.html?page=returns-and-refunds",
+    "privacy": "info.html?page=privacy-policy", "terms": "info.html?page=terms-and-conditions",
 }
 widths = (320, 390, 430, 768, 1024, 1280, 1440, 1920) if args.all else (390, 1440)
 evidence = []

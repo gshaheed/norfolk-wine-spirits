@@ -1,0 +1,687 @@
+{
+  "headings": [
+    "Wine",
+    "12 e Mezzo (Varvaglione) Chardonnay Puglia Organic 2022 750ml",
+    "14 Hands Winery Bubbles (Single, 12 Oz, Canned)",
+    "A. Christmann Pfalz Riesling Trocken 2018",
+    "Abbe Rous Matifoc Rancio Sec",
+    "Akashi-Tai Honjozo Tokubetsu Japanese Sake (300 mL)",
+    "Akashi-Tai Junmai Daiginjo Genshu (300 ml)",
+    "Akashi-Tai Junmai Ginjo Sparkling Sake (300 mL)",
+    "Akashi-Tai Shiraume Ginjo Umeshu (500ml)",
+    "Almyra Chardonnay 2019",
+    "Altesino Rosso Toscana 2022",
+    "Amore Oro Bio – Antiche Terre Venete White Blend",
+    "Angeline Cabernet Sauvignon California",
+    "Angelini Pergola Rosso 2018",
+    "Animal Natural Vineyards Malbec 2018",
+    "Ansgar Clüsserath Riesling Vom Schiefer Trocken 2020",
+    "Argyle Winery Grower Series Pinot Noir Willamette Valley",
+    "Filter by Price",
+    "Product Categories",
+    "Filter by Country",
+    "Filter by Region",
+    "Upcoming Events",
+    "Shop",
+    "Explore",
+    "Support",
+    "Connect",
+    "Newsletter"
+  ],
+  "links": [
+    {
+      "title": "My Account",
+      "url": "https://norfolkwineandspirits.com/my-account/"
+    },
+    {
+      "title": "Cart",
+      "url": "https://norfolkwineandspirits.com/cart/"
+    },
+    {
+      "title": "Checkout",
+      "url": "https://norfolkwineandspirits.com/checkout/"
+    },
+    {
+      "title": "Norfolk Wine & Spirits",
+      "url": "https://norfolkwineandspirits.com/"
+    },
+    {
+      "title": "Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/spirits/whisky/"
+    },
+    {
+      "title": "American Whiskey",
+      "url": "https://norfolkwineandspirits.com/product-category/american-whiskey/"
+    },
+    {
+      "title": "Australian Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/australian-whisky/"
+    },
+    {
+      "title": "Austrian Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/austrian-whisky/"
+    },
+    {
+      "title": "Belgian Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/belgian-whisky/"
+    },
+    {
+      "title": "Canadian Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/canadian-whisky/"
+    },
+    {
+      "title": "Dutch Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/dutch-whisky/"
+    },
+    {
+      "title": "English Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/english-whisky/"
+    },
+    {
+      "title": "French Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/french-whisky/"
+    },
+    {
+      "title": "German Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/german-whisky/"
+    },
+    {
+      "title": "Indian Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/indian-whisky/"
+    },
+    {
+      "title": "Irish Whiskey",
+      "url": "https://norfolkwineandspirits.com/product-category/irish-whiskey/"
+    },
+    {
+      "title": "Israeli Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/israeli-whisky/"
+    },
+    {
+      "title": "Japanese Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/japanese-whisky/"
+    },
+    {
+      "title": "Lebanese Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/lebanese-whisky/"
+    },
+    {
+      "title": "Scotch Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/scotch-whisky/"
+    },
+    {
+      "title": "South African Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/south-african-whisky/"
+    },
+    {
+      "title": "Spanish Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/spanish-whisky/"
+    },
+    {
+      "title": "Swedish Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/swedish-whisky/"
+    },
+    {
+      "title": "Taiwanese Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/taiwanese-whisky/"
+    },
+    {
+      "title": "Welsh Whisky",
+      "url": "https://norfolkwineandspirits.com/product-category/welsh-whisky/"
+    },
+    {
+      "title": "Wine",
+      "url": "https://norfolkwineandspirits.com/product-category/wine/"
+    },
+    {
+      "title": "Dessert & Fortified Wine",
+      "url": "https://norfolkwineandspirits.com/product-category/dessert-fortified-wine/"
+    },
+    {
+      "title": "Fruit Wine",
+      "url": "https://norfolkwineandspirits.com/product-category/fruit-wine/"
+    },
+    {
+      "title": "Red Wine",
+      "url": "https://norfolkwineandspirits.com/product-category/red-wine/"
+    },
+    {
+      "title": "Rose & Blush Wine",
+      "url": "https://norfolkwineandspirits.com/product-category/rose-blush-wine/"
+    },
+    {
+      "title": "Sparkling Wine",
+      "url": "https://norfolkwineandspirits.com/product-category/sparkling-wine/"
+    },
+    {
+      "title": "White Wine",
+      "url": "https://norfolkwineandspirits.com/product-category/white-wine/"
+    },
+    {
+      "title": "Beer",
+      "url": "https://norfolkwineandspirits.com/product-category/beer/"
+    },
+    {
+      "title": "Big Beer",
+      "url": "https://norfolkwineandspirits.com/product-category/big-beer/"
+    },
+    {
+      "title": "Craft Beer",
+      "url": "https://norfolkwineandspirits.com/product-category/craft-beer/"
+    },
+    {
+      "title": "Hard Cider",
+      "url": "https://norfolkwineandspirits.com/product-category/hard-cider/"
+    },
+    {
+      "title": "Hard Seltzer",
+      "url": "https://norfolkwineandspirits.com/product-category/hard-seltzer/"
+    },
+    {
+      "title": "Malt Beverage",
+      "url": "https://norfolkwineandspirits.com/product-category/malt-beverage/"
+    },
+    {
+      "title": "All Products",
+      "url": "https://norfolkwineandspirits.com/shop/"
+    },
+    {
+      "title": "Arak",
+      "url": "https://norfolkwineandspirits.com/product-category/arak/"
+    },
+    {
+      "title": "Baijiu",
+      "url": "https://norfolkwineandspirits.com/product-category/baijiu/"
+    },
+    {
+      "title": "Brandy",
+      "url": "https://norfolkwineandspirits.com/product-category/brandy/"
+    },
+    {
+      "title": "Armagnac",
+      "url": "https://norfolkwineandspirits.com/product-category/brandy/armagnac/"
+    },
+    {
+      "title": "Cognac",
+      "url": "https://norfolkwineandspirits.com/product-category/brandy/cognac/"
+    },
+    {
+      "title": "Flavored Brandy",
+      "url": "https://norfolkwineandspirits.com/product-category/brandy/flavored-brandy/"
+    },
+    {
+      "title": "Gin",
+      "url": "https://norfolkwineandspirits.com/product-category/gin/"
+    },
+    {
+      "title": "Liqueurs, Cordials, & Schnapps",
+      "url": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/"
+    },
+    {
+      "title": "Absinthe",
+      "url": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/absinthe/"
+    },
+    {
+      "title": "Bitters",
+      "url": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/bitters/"
+    },
+    {
+      "title": "Cream",
+      "url": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/cream/"
+    },
+    {
+      "title": "Liqueurs",
+      "url": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/liqueurs/"
+    },
+    {
+      "title": "Neutral Spirit",
+      "url": "https://norfolkwineandspirits.com/product-category/neutral-spirit/"
+    },
+    {
+      "title": "Ready to Drink",
+      "url": "https://norfolkwineandspirits.com/product-category/ready-to-drink/"
+    },
+    {
+      "title": "Rum & Cane Sugar",
+      "url": "https://norfolkwineandspirits.com/product-category/rum-cane-sugar/"
+    },
+    {
+      "title": "Cachaca",
+      "url": "https://norfolkwineandspirits.com/product-category/rum-agricole/cachaca/"
+    },
+    {
+      "title": "Flavored Rum",
+      "url": "https://norfolkwineandspirits.com/product-category/rum-agricole/flavored-rum/"
+    },
+    {
+      "title": "Rhum Agricole",
+      "url": "https://norfolkwineandspirits.com/product-category/rum-agricole/rhum-agricole/"
+    },
+    {
+      "title": "Rum",
+      "url": "https://norfolkwineandspirits.com/product-category/rum-agricole/rum/"
+    },
+    {
+      "title": "Tequila & Agave",
+      "url": "https://norfolkwineandspirits.com/product-category/tequila-agave/"
+    },
+    {
+      "title": "Bacanora",
+      "url": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/bacanora/"
+    },
+    {
+      "title": "Mezcal",
+      "url": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/mezcal/"
+    },
+    {
+      "title": "Raicilla",
+      "url": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/raicilla/"
+    },
+    {
+      "title": "Sotol",
+      "url": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/sotol/"
+    },
+    {
+      "title": "Tequila",
+      "url": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/tequila/"
+    },
+    {
+      "title": "Vodka",
+      "url": "https://norfolkwineandspirits.com/product-category/vodka/"
+    },
+    {
+      "title": "Events",
+      "url": "https://norfolkwineandspirits.com/events/"
+    },
+    {
+      "title": "Blog",
+      "url": "https://norfolkwineandspirits.com/blog/"
+    },
+    {
+      "title": "Contact Us",
+      "url": "https://norfolkwineandspirits.com/contact-us/"
+    },
+    {
+      "title": "Facebook",
+      "url": "https://www.facebook.com/norfolkwineandspirits/"
+    },
+    {
+      "title": "Instagram",
+      "url": "https://www.instagram.com/norfolkwineandspirits/"
+    },
+    {
+      "title": "Twitter",
+      "url": "https://www.twitter.com/norfolkwine/"
+    },
+    {
+      "title": "12 e Mezzo (Varvaglione) Chardonnay Puglia Organic 2022 750ml\n\t$19.99",
+      "url": "https://norfolkwineandspirits.com/shop/12-e-mezzo-varvaglione-chardonnay-puglia-organic-2022-750ml/"
+    },
+    {
+      "title": "Sale!\n\t14 Hands Winery Bubbles (Single, 12 Oz, Canned)\n\t$12.00 Original price was: $12.00.$6.00Current price is: $6.00.",
+      "url": "https://norfolkwineandspirits.com/shop/14-hands-winery-bubbles-single-12-oz-canned/"
+    },
+    {
+      "title": "A. Christmann Pfalz Riesling Trocken 2018\n\t$21.99",
+      "url": "https://norfolkwineandspirits.com/shop/a-christmann-pfalz-riesling-trocken-2018/"
+    },
+    {
+      "title": "Abbe Rous Matifoc Rancio Sec\n\t$28.99",
+      "url": "https://norfolkwineandspirits.com/shop/abbe-rous-matifoc-rancio-sec/"
+    },
+    {
+      "title": "Sale!\n\tAkashi-Tai Honjozo Tokubetsu Japanese Sake (300 mL)\n\t$16.99 Original price was: $16.99.$14.99Current price is: $14.99.",
+      "url": "https://norfolkwineandspirits.com/shop/akashi-tai-honjozo-tokubetsu-japanese-sake-300-ml/"
+    },
+    {
+      "title": "Sale!\n\tAkashi-Tai Junmai Daiginjo Genshu (300 ml)\n\t$26.99 Original price was: $26.99.$24.99Current price is: $24.99.",
+      "url": "https://norfolkwineandspirits.com/shop/akashi-tai-junmai-daiginjo-genshu-300-ml/"
+    },
+    {
+      "title": "Akashi-Tai Junmai Ginjo Sparkling Sake (300 mL)\n\t$18.99",
+      "url": "https://norfolkwineandspirits.com/shop/akashi-tai-junmai-ginjo-sparkling-sake-300-ml/"
+    },
+    {
+      "title": "Sale!\n\tAkashi-Tai Shiraume Ginjo Umeshu (500ml)\n\t$19.99 Original price was: $19.99.$17.99Current price is: $17.99.",
+      "url": "https://norfolkwineandspirits.com/shop/akashi-tai-shiraume-ginjo-umeshu-500ml/"
+    },
+    {
+      "title": "Almyra Chardonnay 2019\n\t$21.99",
+      "url": "https://norfolkwineandspirits.com/shop/almyra-chardonnay-2019/"
+    },
+    {
+      "title": "Altesino Rosso Toscana 2022\n\t$22.99",
+      "url": "https://norfolkwineandspirits.com/shop/altesino-rosso-toscana-2020/"
+    },
+    {
+      "title": "Sale!\n\tAmore Oro Bio – Antiche Terre Venete White Blend\n\t$11.99 Original price was: $11.99.$4.99Current price is: $4.99.",
+      "url": "https://norfolkwineandspirits.com/shop/amore-oro-bio-antiche-terre-venete-white-blend/"
+    },
+    {
+      "title": "Angeline Cabernet Sauvignon California\n\t$14.99",
+      "url": "https://norfolkwineandspirits.com/shop/angeline-cabernet/"
+    },
+    {
+      "title": "Sale!\n\tAngelini Pergola Rosso 2018\n\t$19.99 Original price was: $19.99.$12.99Current price is: $12.99.",
+      "url": "https://norfolkwineandspirits.com/shop/angelini-pergola-rosso-2018/"
+    },
+    {
+      "title": "Animal Natural Vineyards Malbec 2018\n\t$24.99",
+      "url": "https://norfolkwineandspirits.com/shop/animal-natural-vineyards-malbec-2018/"
+    },
+    {
+      "title": "Sale!\n\tAnsgar Clüsserath Riesling Vom Schiefer Trocken 2020\n\t$19.99 Original price was: $19.99.$11.99Current price is: $11.99.",
+      "url": "https://norfolkwineandspirits.com/shop/ansgar-clusserath-riesling-vom-schiefer-trocken/"
+    },
+    {
+      "title": "Argyle Winery Grower Series Pinot Noir Willamette Valley\n\t$29.99",
+      "url": "https://norfolkwineandspirits.com/shop/argyle-winery-grower-series-pinot-noir-willamette-valley/"
+    },
+    {
+      "title": "→",
+      "url": "https://norfolkwineandspirits.com/product-category/wine/page/2/"
+    },
+    {
+      "title": "3",
+      "url": "https://norfolkwineandspirits.com/product-category/wine/page/3/"
+    },
+    {
+      "title": "4",
+      "url": "https://norfolkwineandspirits.com/product-category/wine/page/4/"
+    },
+    {
+      "title": "39",
+      "url": "https://norfolkwineandspirits.com/product-category/wine/page/39/"
+    },
+    {
+      "title": "40",
+      "url": "https://norfolkwineandspirits.com/product-category/wine/page/40/"
+    },
+    {
+      "title": "41",
+      "url": "https://norfolkwineandspirits.com/product-category/wine/page/41/"
+    },
+    {
+      "title": "About Us",
+      "url": "https://norfolkwineandspirits.com/about-us/"
+    },
+    {
+      "title": "Private Tastings",
+      "url": "https://norfolkwineandspirits.com/private-tastings/"
+    },
+    {
+      "title": "Loyalty Program",
+      "url": "https://norfolkwineandspirits.com/loyalty-program/"
+    },
+    {
+      "title": "Careers",
+      "url": "https://norfolkwineandspirits.com/careers/"
+    },
+    {
+      "title": "In-Store & Curbside Pickup",
+      "url": "https://norfolkwineandspirits.com/in-store-and-curbside-pickup/"
+    },
+    {
+      "title": "Local Delivery",
+      "url": "https://norfolkwineandspirits.com/local-delivery/"
+    },
+    {
+      "title": "Shipping",
+      "url": "https://norfolkwineandspirits.com/shipping/"
+    },
+    {
+      "title": "Returns & Refunds",
+      "url": "https://norfolkwineandspirits.com/returns-and-refunds/"
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://norfolkwineandspirits.com/privacy-policy/"
+    },
+    {
+      "title": "Terms & Conditions",
+      "url": "https://norfolkwineandspirits.com/terms-and-conditions/"
+    }
+  ],
+  "css": [
+    "https://norfolkwineandspirits.com/wp-content/themes/norfolkwineandspirits/style-min.css",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-paypal-payments/assets/ppcp-blocks-css-mini-cart-buttons.css?ver=4.2.2",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-gift-cards/assets/dist/frontend/blocks/inner-blocks/cart-order-summary-gift-card-form/index.css?ver=2.11.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-gift-cards/assets/dist/frontend/blocks/inner-blocks/cart-order-summary-gift-card-totals/index.css?ver=2.11.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-gift-cards/assets/dist/frontend/blocks/inner-blocks/checkout-order-summary-gift-card-form/index.css?ver=2.11.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-gift-cards/assets/dist/frontend/blocks/inner-blocks/checkout-order-summary-gift-card-totals/index.css?ver=2.11.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/age-gate/dist/main.css?ver=3.8.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.2.6",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/wp-loyalty-rules/Assets/Admin/Css/alertify.min.css?ver=1.4.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/wp-loyalty-rules/Assets/Site/Css/wlr-main.min.css?ver=1.4.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/wp-loyalty-rules/Assets/Site/Css/wlr-fonts.min.css?ver=1.4.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-gift-cards/assets/css/frontend/woocommerce.css?ver=2.11.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-wishlists/assets/css/woocommerce-wishlists.min.css?ver=1795905751",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-name-your-price/assets/css/frontend/name-your-price.min.css?ver=4.0.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woo-discount-rules-pro/Assets/Css/awdr_style.css?ver=2.6.18",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/css/select2.css?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/themes/norfolkwineandspirits/style-google-fonts-api-min.css"
+  ],
+  "scripts": [
+    "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+    "https://connect.facebook.net/en_US/fbevents.js",
+    "https://www.googletagmanager.com/gtag/js?id=G-9CBS26MBG7",
+    "https://norfolkwineandspirits.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+    "https://norfolkwineandspirits.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/jquery-blockui/jquery.blockUI.min.js?ver=2.7.0-wc.11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart.min.js?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/js-cookie/js.cookie.min.js?ver=2.1.4-wc.11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/wp-loyalty-rules/Assets/Site/Js/wlr-main.min.js?ver=1.4.1%26t%3D1796505570",
+    "https://secure.trust-provider.com/trustlogo/javascript/trustlogo.js",
+    "https://norfolkwineandspirits.com/wp-content/plugins/age-gate/dist/focus.js?ver=3.8.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/the-events-calendar/common/build/js/user-agent.js?ver=da75d0bdea6dde3898df",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-lightspeed-pos/assets/js/wclsi-admin.min.js?ver=3.4.0",
+    "https://norfolkwineandspirits.com/wp-content/plugins/age-gate/dist/all.js?ver=3.8.1",
+    "https://norfolkwineandspirits.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255",
+    "https://norfolkwineandspirits.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216",
+    "https://norfolkwineandspirits.com/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.2.6",
+    "https://norfolkwineandspirits.com/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.2.6",
+    "https://norfolkwineandspirits.com/wp-content/plugins/wp-loyalty-rules/Assets/Admin/Js/alertify.min.js?ver=1.4.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woo-discount-rules/v2/Assets/Js/site_main.js?ver=2.6.18",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woo-discount-rules/v2/Assets/Js/awdr-dynamic-price.js?ver=2.6.18",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-wishlists/assets/js/woocommerce-wishlists.js?ver=2.5.3",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/sourcebuster/sourcebuster.min.js?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/frontend/order-attribution.min.js?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/age-gate/dist/age-gate.js?ver=3.8.1",
+    "https://www.google.com/recaptcha/api.js?render=6Ldw6uspAAAAAG_Q1mmBG99_XjKEq8_VsoUHqz0J&ver=3.0",
+    "https://norfolkwineandspirits.com/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0",
+    "https://norfolkwineandspirits.com/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=6.2.6",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce-name-your-price/assets/js/frontend/name-your-price.min.js?ver=4.0.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woo-discount-rules-pro/Assets/Js/awdr_pro.js?ver=2.6.18",
+    "https://norfolkwineandspirits.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2",
+    "https://norfolkwineandspirits.com/wp-includes/js/jquery/ui/mouse.min.js?ver=1.14.2",
+    "https://norfolkwineandspirits.com/wp-includes/js/jquery/ui/slider.min.js?ver=1.14.2",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/jquery-ui-touch-punch/jquery-ui-touch-punch.min.js?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/accounting/accounting.min.js?ver=0.4.2",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/frontend/price-slider.min.js?ver=11.3.1",
+    "https://norfolkwineandspirits.com/wp-content/plugins/woocommerce/assets/js/selectWoo/selectWoo.full.min.js?ver=1.0.9-wc.11.3.1"
+  ],
+  "form": [
+    {
+      "action": "https://norfolkwineandspirits.com/",
+      "method": "get",
+      "fields": [
+        [
+          "s",
+          "search"
+        ],
+        [
+          "post_type",
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "action": "https://norfolkwineandspirits.com/product-category/wine/",
+      "method": "get",
+      "fields": [
+        [
+          "orderby",
+          "select-one"
+        ],
+        [
+          "paged",
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "action": "https://norfolkwineandspirits.com/product-category/wine/",
+      "method": "get",
+      "fields": [
+        [
+          "min_price",
+          "text"
+        ],
+        [
+          "max_price",
+          "text"
+        ]
+      ]
+    },
+    {
+      "action": "https://norfolkwineandspirits.com/product-category/wine/",
+      "method": "get",
+      "fields": [
+        [
+          "query_type_country-of-origin",
+          "hidden"
+        ],
+        [
+          "filter_country-of-origin",
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "action": "https://norfolkwineandspirits.com/product-category/wine/",
+      "method": "get",
+      "fields": [
+        [
+          "query_type_region",
+          "hidden"
+        ],
+        [
+          "filter_region",
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+      "method": "post",
+      "fields": [
+        [
+          "EMAIL",
+          "email"
+        ],
+        [
+          "b_e59631bc0b8c5d56b37de13c8_939af83681",
+          "text"
+        ],
+        [
+          "subscribe",
+          "submit"
+        ]
+      ]
+    }
+  ],
+  "images": [
+    [
+      "12 e Mezzo (Varvaglione) Chardonnay Puglia Organic 2022 750ml",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2026/06/12-e-Mezzo-Varvaglione-Chardonnay-Puglia-Organic-2022-750ml.png"
+    ],
+    [
+      "Placeholder",
+      "https://norfolkwineandspirits.com/wp-content/themes/norfolkwineandspirits/images/woocommerce-placeholder-product-image.png"
+    ],
+    [
+      "A. Christmann Pfalz Riesling Trocken 2018",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2022/04/riesling_pfalz-riesling-2018-weingut-christmann-l-d86b-300x300.jpeg"
+    ],
+    [
+      "Abbe Rous Matifoc Rancio Sec",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2021/04/La-Cave-de-lAbbe-Rous-Matifoc-Rancio-Sec-510x510-1-300x300.jpeg"
+    ],
+    [
+      "Akashi-Tai Honjozo Tokubetsu Japanese Sake (720 mL)",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2020/05/akashi-tai-honjozo-tokubetsu-japanese-sake-720-ml-1000x1000-1-300x300.jpg"
+    ],
+    [
+      "Akashi-Tai Junmai Daiginjo Genshu (300 ml)",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2024/09/Akashi-Tai-Junmai-Daiginjo-Genshu-.webp"
+    ],
+    [
+      "Akashi-Tai Junmai Ginjo Sparkling Sake (300 mL)",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2024/09/Akashi-Tai-Junmai-Ginjo-Sparkling-Sake.webp"
+    ],
+    [
+      "Akashi-Tai Shiraume Ginjo Umeshu (500ml)",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2024/09/Akashi-Tai-Shiraume-Ginjo-Umeshu-.webp"
+    ],
+    [
+      "Almyra Chardonnay 2019",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2023/07/skouras-300x300.png"
+    ],
+    [
+      "Altesino Rosso Toscana 2022",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2023/07/altesino-rosso-toscana-igt__87229-300x300.jpeg"
+    ],
+    [
+      "Amore Oro Bio – Antiche Terre Venete White Blend",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2026/11/Amore-Oro-Bio-%E2%80%93-Antiche-Terre-Venete-White-Blend-300x300.jpg"
+    ],
+    [
+      "Angeline Cabernet Sauvignon California",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2018/12/12291781984286-copy-300x300.jpg"
+    ],
+    [
+      "Angelini Pergola Rosso 2018",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2024/12/Angelini-Estate-Pergola-Rosso-DOC-.webp"
+    ],
+    [
+      "Animal Natural Vineyards Malbec 2018",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2022/02/2019-Ernesto-Catena-Malbec-Animal-Natural-Vineyards-300x300.jpeg"
+    ],
+    [
+      "Ansgar Clüsserath Riesling Vom Schiefer Trocken 2020",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2023/04/vom-schiefer-riesling-trocken_1500_1000-300x450.jpeg"
+    ],
+    [
+      "Argyle Winery Grower Series Pinot Noir Willamette Valley",
+      "https://norfolkwineandspirits.com/wp-content/uploads/2026/10/Argyle-Winery-Grower-Series-Pinot-Noir-Willamette-Valley.jpg"
+    ],
+    [
+      "",
+      "https://norfolkwineandspirits.com/wp-content/themes/norfolkwineandspirits/images/instantssl_trust_seal_md_159x42.png"
+    ]
+  ],
+  "overflow": 0,
+  "metrics": [
+    {
+      "ttfb": 3383,
+      "dcl": 10084.599999964237,
+      "load": 0,
+      "bytes": 24056
+    }
+  ],
+  "url": "https://norfolkwineandspirits.com/product-category/wine/",
+  "status": 200,
+  "name": "wine",
+  "width": 1440,
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "link": "<https://norfolkwineandspirits.com/wp-json/>; rel=\"https://api.w.org/\", <https://norfolkwineandspirits.com/wp-json/wp/v2/product_cat/4697>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\"",
+    "server": "nginx"
+  },
+  "errors": [],
+  "failed": []
+}

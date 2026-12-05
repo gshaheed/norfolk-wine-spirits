@@ -1,0 +1,50 @@
+[
+  {
+    "width": 320,
+    "tastingsIntro": "Private tastings\n\nBook a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.\n\nTell us the tasting, the format, your group size and a preferred date, and we’ll be in touch to confirm the details.",
+    "tastingConfirmation": {
+      "cardTop": 300.953125,
+      "headingTop": 257.640625,
+      "headingBottom": 375.515625,
+      "cardLeft": 20,
+      "headingLeft": 44,
+      "headingRight": 211.359375,
+      "cardRight": 300,
+      "contact": "tel:+15083840142",
+      "text": "Preview request validated.\n\nNo message was sent. Call Norfolk to arrange a tasting.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2"
+    },
+    "newsletter": "Preview validated. No subscription was created."
+  },
+  {
+    "width": 390,
+    "tastingsIntro": "Private tastings\n\nBook a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.\n\nTell us the tasting, the format, your group size and a preferred date, and we’ll be in touch to confirm the details.",
+    "tastingConfirmation": {
+      "cardTop": 314.90625,
+      "headingTop": 305.03125,
+      "headingBottom": 389.46875,
+      "cardLeft": 20,
+      "headingLeft": 44,
+      "headingRight": 320.390625,
+      "cardRight": 370,
+      "contact": "tel:+15083840142",
+      "text": "Preview request validated.\n\nNo message was sent. Call Norfolk to arrange a tasting.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2"
+    },
+    "newsletter": "Preview validated. No subscription was created."
+  },
+  {
+    "width": 1440,
+    "tastingsIntro": "Private tastings\n\nBook a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.\n\nTell us the tasting, the format, your group size and a preferred date, and we’ll be in touch to confirm the details.",
+    "tastingConfirmation": {
+      "cardTop": 342.609375,
+      "headingTop": 366.171875,
+      "headingBottom": 417.171875,
+      "cardLeft": 618,
+      "headingLeft": 642,
+      "headingRight": 1094.859375,
+      "cardRight": 1392,
+      "contact": "tel:+15083840142",
+      "text": "Preview request validated.\n\nNo message was sent. Call Norfolk to arrange a tasting.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2"
+    },
+    "newsletter": "Preview validated. No subscription was created."
+  }
+]

@@ -1,0 +1,1286 @@
+[
+  {
+    "path": "/",
+    "url": "https://norfolkwineandspirits.com/",
+    "status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Content-Type": "text/html; charset=UTF-8",
+      "Link": "<https://norfolkwineandspirits.com/wp-json/>; rel=\"https://api.w.org/\", <https://norfolkwineandspirits.com/wp-json/wp/v2/pages/8>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://norfolkwineandspirits.com/>; rel=shortlink"
+    },
+    "navigation": [
+      {
+        "label": "Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/spirits/whisky/",
+        "depth": 1
+      },
+      {
+        "label": "American Whiskey",
+        "href": "https://norfolkwineandspirits.com/product-category/american-whiskey/",
+        "depth": 2
+      },
+      {
+        "label": "Australian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/australian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Austrian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/austrian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Belgian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/belgian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Canadian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/canadian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Dutch Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/dutch-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "English Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/english-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "French Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/french-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "German Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/german-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Indian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/indian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Irish Whiskey",
+        "href": "https://norfolkwineandspirits.com/product-category/irish-whiskey/",
+        "depth": 2
+      },
+      {
+        "label": "Israeli Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/israeli-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Japanese Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/japanese-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Lebanese Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/lebanese-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Scotch Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/scotch-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "South African Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/south-african-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Spanish Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/spanish-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Swedish Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/swedish-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Taiwanese Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/taiwanese-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Welsh Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/welsh-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/wine/",
+        "depth": 1
+      },
+      {
+        "label": "Dessert & Fortified Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/dessert-fortified-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Fruit Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/fruit-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Red Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/red-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Rose & Blush Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/rose-blush-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Sparkling Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/sparkling-wine/",
+        "depth": 2
+      },
+      {
+        "label": "White Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/white-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Beer",
+        "href": "https://norfolkwineandspirits.com/product-category/beer/",
+        "depth": 1
+      },
+      {
+        "label": "Big Beer",
+        "href": "https://norfolkwineandspirits.com/product-category/big-beer/",
+        "depth": 2
+      },
+      {
+        "label": "Craft Beer",
+        "href": "https://norfolkwineandspirits.com/product-category/craft-beer/",
+        "depth": 2
+      },
+      {
+        "label": "Hard Cider",
+        "href": "https://norfolkwineandspirits.com/product-category/hard-cider/",
+        "depth": 2
+      },
+      {
+        "label": "Hard Seltzer",
+        "href": "https://norfolkwineandspirits.com/product-category/hard-seltzer/",
+        "depth": 2
+      },
+      {
+        "label": "Malt Beverage",
+        "href": "https://norfolkwineandspirits.com/product-category/malt-beverage/",
+        "depth": 2
+      },
+      {
+        "label": "All Products",
+        "href": "https://norfolkwineandspirits.com/shop/",
+        "depth": 1
+      },
+      {
+        "label": "Arak",
+        "href": "https://norfolkwineandspirits.com/product-category/arak/",
+        "depth": 2
+      },
+      {
+        "label": "Baijiu",
+        "href": "https://norfolkwineandspirits.com/product-category/baijiu/",
+        "depth": 2
+      },
+      {
+        "label": "Brandy",
+        "href": "https://norfolkwineandspirits.com/product-category/brandy/",
+        "depth": 2
+      },
+      {
+        "label": "Armagnac",
+        "href": "https://norfolkwineandspirits.com/product-category/brandy/armagnac/",
+        "depth": 3
+      },
+      {
+        "label": "Cognac",
+        "href": "https://norfolkwineandspirits.com/product-category/brandy/cognac/",
+        "depth": 3
+      },
+      {
+        "label": "Flavored Brandy",
+        "href": "https://norfolkwineandspirits.com/product-category/brandy/flavored-brandy/",
+        "depth": 3
+      },
+      {
+        "label": "Gin",
+        "href": "https://norfolkwineandspirits.com/product-category/gin/",
+        "depth": 2
+      },
+      {
+        "label": "Liqueurs, Cordials, & Schnapps",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/",
+        "depth": 2
+      },
+      {
+        "label": "Absinthe",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/absinthe/",
+        "depth": 3
+      },
+      {
+        "label": "Bitters",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/bitters/",
+        "depth": 3
+      },
+      {
+        "label": "Cream",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/cream/",
+        "depth": 3
+      },
+      {
+        "label": "Liqueurs",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/liqueurs/",
+        "depth": 3
+      },
+      {
+        "label": "Neutral Spirit",
+        "href": "https://norfolkwineandspirits.com/product-category/neutral-spirit/",
+        "depth": 2
+      },
+      {
+        "label": "Ready to Drink",
+        "href": "https://norfolkwineandspirits.com/product-category/ready-to-drink/",
+        "depth": 2
+      },
+      {
+        "label": "Rum & Cane Sugar",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-cane-sugar/",
+        "depth": 2
+      },
+      {
+        "label": "Cachaca",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-agricole/cachaca/",
+        "depth": 3
+      },
+      {
+        "label": "Flavored Rum",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-agricole/flavored-rum/",
+        "depth": 3
+      },
+      {
+        "label": "Rhum Agricole",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-agricole/rhum-agricole/",
+        "depth": 3
+      },
+      {
+        "label": "Rum",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-agricole/rum/",
+        "depth": 3
+      },
+      {
+        "label": "Tequila & Agave",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-agave/",
+        "depth": 2
+      },
+      {
+        "label": "Bacanora",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/bacanora/",
+        "depth": 3
+      },
+      {
+        "label": "Mezcal",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/mezcal/",
+        "depth": 3
+      },
+      {
+        "label": "Raicilla",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/raicilla/",
+        "depth": 3
+      },
+      {
+        "label": "Sotol",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/sotol/",
+        "depth": 3
+      },
+      {
+        "label": "Tequila",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/tequila/",
+        "depth": 3
+      },
+      {
+        "label": "Vodka",
+        "href": "https://norfolkwineandspirits.com/product-category/vodka/",
+        "depth": 2
+      },
+      {
+        "label": "Events",
+        "href": "https://norfolkwineandspirits.com/events/",
+        "depth": 1
+      },
+      {
+        "label": "Blog",
+        "href": "https://norfolkwineandspirits.com/blog/",
+        "depth": 1
+      },
+      {
+        "label": "Contact Us",
+        "href": "https://norfolkwineandspirits.com/contact-us/",
+        "depth": 1
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/norfolkwineandspirits/",
+        "depth": 1
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/norfolkwineandspirits/",
+        "depth": 1
+      },
+      {
+        "label": "Twitter",
+        "href": "https://www.twitter.com/norfolkwine/",
+        "depth": 1
+      }
+    ],
+    "footer": [
+      {
+        "label": "Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/spirits/whisky/"
+      },
+      {
+        "label": "Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/wine/"
+      },
+      {
+        "label": "Beer",
+        "href": "https://norfolkwineandspirits.com/product-category/beer/"
+      },
+      {
+        "label": "All Products",
+        "href": "https://norfolkwineandspirits.com/shop/"
+      },
+      {
+        "label": "Cart",
+        "href": "https://norfolkwineandspirits.com/cart/"
+      },
+      {
+        "label": "Checkout",
+        "href": "https://norfolkwineandspirits.com/checkout/"
+      },
+      {
+        "label": "About Us",
+        "href": "https://norfolkwineandspirits.com/about-us/"
+      },
+      {
+        "label": "Events",
+        "href": "https://norfolkwineandspirits.com/events/"
+      },
+      {
+        "label": "Private Tastings",
+        "href": "https://norfolkwineandspirits.com/private-tastings/"
+      },
+      {
+        "label": "Loyalty Program",
+        "href": "https://norfolkwineandspirits.com/loyalty-program/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://norfolkwineandspirits.com/blog/"
+      },
+      {
+        "label": "Careers",
+        "href": "https://norfolkwineandspirits.com/careers/"
+      },
+      {
+        "label": "My Account",
+        "href": "https://norfolkwineandspirits.com/my-account/"
+      },
+      {
+        "label": "In-Store & Curbside Pickup",
+        "href": "https://norfolkwineandspirits.com/in-store-and-curbside-pickup/"
+      },
+      {
+        "label": "Local Delivery",
+        "href": "https://norfolkwineandspirits.com/local-delivery/"
+      },
+      {
+        "label": "Shipping",
+        "href": "https://norfolkwineandspirits.com/shipping/"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "https://norfolkwineandspirits.com/returns-and-refunds/"
+      },
+      {
+        "label": "Contact Us",
+        "href": "https://norfolkwineandspirits.com/contact-us/"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/norfolkwineandspirits/"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/norfolkwineandspirits/"
+      },
+      {
+        "label": "Twitter",
+        "href": "https://www.twitter.com/norfolkwine/"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "https://norfolkwineandspirits.com/privacy-policy/"
+      },
+      {
+        "label": "Terms & Conditions",
+        "href": "https://norfolkwineandspirits.com/terms-and-conditions/"
+      }
+    ],
+    "products": [
+      {
+        "label": "The Macallan Diamonds Are Forever 55th Anniversary Release $ 749.99",
+        "href": "https://norfolkwineandspirits.com/shop/the-macallan-diamonds-are-forever-55th-anniversary-release/"
+      },
+      {
+        "label": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL) $ 399.99",
+        "href": "https://norfolkwineandspirits.com/shop/gordon-and-macphail-speymalt-from-macallan-distillery-aged-19-years-sherry-oak-cask-norfolk-wine-and-spirits-exclusive-56-8-abv-700-ml/"
+      },
+      {
+        "label": "Sale! New Riff Single Barrel Bourbon (Barrel No. 17918, Selected by Norfolk Whisky Group) $ 64.99 Original price was: $64.99. $ 59.99 Current price is: $59.99.",
+        "href": "https://norfolkwineandspirits.com/shop/new-riff-kentucky-straight-bourbon-whiskey-nwg-56-3-abv/"
+      },
+      {
+        "label": "Sale! Staglin Family Vineyards ‘Salus’ Estate Chardonnay 2017 $ 69.99 Original price was: $69.99. $ 43.99 Current price is: $43.99.",
+        "href": "https://norfolkwineandspirits.com/shop/staglin-family-vineyards-salus-estate-chardonnay-2017/"
+      },
+      {
+        "label": "Chateau Les Clauzots Graves Blanc  2019 $ 19.99",
+        "href": "https://norfolkwineandspirits.com/shop/chateau-les-clauzots-graves-blanc-2019/"
+      },
+      {
+        "label": "Sale! Duca di Salaparuta Grillo Kados 2018 $ 17.99 Original price was: $17.99. $ 15.99 Current price is: $15.99.",
+        "href": "https://norfolkwineandspirits.com/shop/duca-di-salaparuta-grillo-kados-2018/"
+      },
+      {
+        "label": "Borgogno No Name Langhe Nebbiolo $ 44.99",
+        "href": "https://norfolkwineandspirits.com/shop/borgogno-no-name-langhe-nebbiolo-2015/"
+      },
+      {
+        "label": "Medusa Brewing Company Archaism (4 Pack, 16 Oz, Cans) $ 14.99",
+        "href": "https://norfolkwineandspirits.com/shop/medusa-brewing-company-archaism-4-pack-16-oz-cans/"
+      },
+      {
+        "label": "Stoneface Brewing Co. Frostwork (4 Pack, 16 Oz, Cans) $ 14.99",
+        "href": "https://norfolkwineandspirits.com/shop/stoneface-brewing-co-frostwork-4-pack-16-oz-cans/"
+      },
+      {
+        "label": "Zero Gravity Evergreen (4 Pack, 16oz, Cans) $ 14.99",
+        "href": "https://norfolkwineandspirits.com/shop/zero-gravity-evergreen-4-pack-16oz-cans/"
+      },
+      {
+        "label": "Lawson’s Finest Liquids Mad River Maple (4 Pack, 16 Oz, Cans) $ 18.99",
+        "href": "https://norfolkwineandspirits.com/shop/lawsons-finest-liquids-mad-river-maple-4-pack-16-oz-cans/"
+      }
+    ],
+    "mpn": [
+      "1884016",
+      "1769760",
+      "1662797",
+      "1645322",
+      "1644388",
+      "1620980",
+      "1465319",
+      "1898822",
+      "1898820",
+      "1898210",
+      "1897778"
+    ]
+  },
+  {
+    "path": "/shop/",
+    "url": "https://norfolkwineandspirits.com/shop/",
+    "status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Content-Type": "text/html; charset=UTF-8",
+      "Link": "<https://norfolkwineandspirits.com/wp-json/>; rel=\"https://api.w.org/\""
+    },
+    "navigation": [
+      {
+        "label": "Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/spirits/whisky/",
+        "depth": 1
+      },
+      {
+        "label": "American Whiskey",
+        "href": "https://norfolkwineandspirits.com/product-category/american-whiskey/",
+        "depth": 2
+      },
+      {
+        "label": "Australian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/australian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Austrian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/austrian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Belgian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/belgian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Canadian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/canadian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Dutch Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/dutch-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "English Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/english-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "French Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/french-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "German Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/german-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Indian Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/indian-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Irish Whiskey",
+        "href": "https://norfolkwineandspirits.com/product-category/irish-whiskey/",
+        "depth": 2
+      },
+      {
+        "label": "Israeli Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/israeli-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Japanese Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/japanese-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Lebanese Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/lebanese-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Scotch Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/scotch-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "South African Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/south-african-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Spanish Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/spanish-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Swedish Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/swedish-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Taiwanese Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/taiwanese-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Welsh Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/welsh-whisky/",
+        "depth": 2
+      },
+      {
+        "label": "Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/wine/",
+        "depth": 1
+      },
+      {
+        "label": "Dessert & Fortified Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/dessert-fortified-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Fruit Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/fruit-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Red Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/red-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Rose & Blush Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/rose-blush-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Sparkling Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/sparkling-wine/",
+        "depth": 2
+      },
+      {
+        "label": "White Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/white-wine/",
+        "depth": 2
+      },
+      {
+        "label": "Beer",
+        "href": "https://norfolkwineandspirits.com/product-category/beer/",
+        "depth": 1
+      },
+      {
+        "label": "Big Beer",
+        "href": "https://norfolkwineandspirits.com/product-category/big-beer/",
+        "depth": 2
+      },
+      {
+        "label": "Craft Beer",
+        "href": "https://norfolkwineandspirits.com/product-category/craft-beer/",
+        "depth": 2
+      },
+      {
+        "label": "Hard Cider",
+        "href": "https://norfolkwineandspirits.com/product-category/hard-cider/",
+        "depth": 2
+      },
+      {
+        "label": "Hard Seltzer",
+        "href": "https://norfolkwineandspirits.com/product-category/hard-seltzer/",
+        "depth": 2
+      },
+      {
+        "label": "Malt Beverage",
+        "href": "https://norfolkwineandspirits.com/product-category/malt-beverage/",
+        "depth": 2
+      },
+      {
+        "label": "All Products",
+        "href": "https://norfolkwineandspirits.com/shop/",
+        "depth": 1
+      },
+      {
+        "label": "Arak",
+        "href": "https://norfolkwineandspirits.com/product-category/arak/",
+        "depth": 2
+      },
+      {
+        "label": "Baijiu",
+        "href": "https://norfolkwineandspirits.com/product-category/baijiu/",
+        "depth": 2
+      },
+      {
+        "label": "Brandy",
+        "href": "https://norfolkwineandspirits.com/product-category/brandy/",
+        "depth": 2
+      },
+      {
+        "label": "Armagnac",
+        "href": "https://norfolkwineandspirits.com/product-category/brandy/armagnac/",
+        "depth": 3
+      },
+      {
+        "label": "Cognac",
+        "href": "https://norfolkwineandspirits.com/product-category/brandy/cognac/",
+        "depth": 3
+      },
+      {
+        "label": "Flavored Brandy",
+        "href": "https://norfolkwineandspirits.com/product-category/brandy/flavored-brandy/",
+        "depth": 3
+      },
+      {
+        "label": "Gin",
+        "href": "https://norfolkwineandspirits.com/product-category/gin/",
+        "depth": 2
+      },
+      {
+        "label": "Liqueurs, Cordials, & Schnapps",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/",
+        "depth": 2
+      },
+      {
+        "label": "Absinthe",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/absinthe/",
+        "depth": 3
+      },
+      {
+        "label": "Bitters",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/bitters/",
+        "depth": 3
+      },
+      {
+        "label": "Cream",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/cream/",
+        "depth": 3
+      },
+      {
+        "label": "Liqueurs",
+        "href": "https://norfolkwineandspirits.com/product-category/liqueurs-cordials-schnapps/liqueurs/",
+        "depth": 3
+      },
+      {
+        "label": "Neutral Spirit",
+        "href": "https://norfolkwineandspirits.com/product-category/neutral-spirit/",
+        "depth": 2
+      },
+      {
+        "label": "Ready to Drink",
+        "href": "https://norfolkwineandspirits.com/product-category/ready-to-drink/",
+        "depth": 2
+      },
+      {
+        "label": "Rum & Cane Sugar",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-cane-sugar/",
+        "depth": 2
+      },
+      {
+        "label": "Cachaca",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-agricole/cachaca/",
+        "depth": 3
+      },
+      {
+        "label": "Flavored Rum",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-agricole/flavored-rum/",
+        "depth": 3
+      },
+      {
+        "label": "Rhum Agricole",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-agricole/rhum-agricole/",
+        "depth": 3
+      },
+      {
+        "label": "Rum",
+        "href": "https://norfolkwineandspirits.com/product-category/rum-agricole/rum/",
+        "depth": 3
+      },
+      {
+        "label": "Tequila & Agave",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-agave/",
+        "depth": 2
+      },
+      {
+        "label": "Bacanora",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/bacanora/",
+        "depth": 3
+      },
+      {
+        "label": "Mezcal",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/mezcal/",
+        "depth": 3
+      },
+      {
+        "label": "Raicilla",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/raicilla/",
+        "depth": 3
+      },
+      {
+        "label": "Sotol",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/sotol/",
+        "depth": 3
+      },
+      {
+        "label": "Tequila",
+        "href": "https://norfolkwineandspirits.com/product-category/tequila-mezcal/tequila/",
+        "depth": 3
+      },
+      {
+        "label": "Vodka",
+        "href": "https://norfolkwineandspirits.com/product-category/vodka/",
+        "depth": 2
+      },
+      {
+        "label": "Events",
+        "href": "https://norfolkwineandspirits.com/events/",
+        "depth": 1
+      },
+      {
+        "label": "Blog",
+        "href": "https://norfolkwineandspirits.com/blog/",
+        "depth": 1
+      },
+      {
+        "label": "Contact Us",
+        "href": "https://norfolkwineandspirits.com/contact-us/",
+        "depth": 1
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/norfolkwineandspirits/",
+        "depth": 1
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/norfolkwineandspirits/",
+        "depth": 1
+      },
+      {
+        "label": "Twitter",
+        "href": "https://www.twitter.com/norfolkwine/",
+        "depth": 1
+      }
+    ],
+    "footer": [
+      {
+        "label": "Whisky",
+        "href": "https://norfolkwineandspirits.com/product-category/spirits/whisky/"
+      },
+      {
+        "label": "Wine",
+        "href": "https://norfolkwineandspirits.com/product-category/wine/"
+      },
+      {
+        "label": "Beer",
+        "href": "https://norfolkwineandspirits.com/product-category/beer/"
+      },
+      {
+        "label": "All Products",
+        "href": "https://norfolkwineandspirits.com/shop/"
+      },
+      {
+        "label": "Cart",
+        "href": "https://norfolkwineandspirits.com/cart/"
+      },
+      {
+        "label": "Checkout",
+        "href": "https://norfolkwineandspirits.com/checkout/"
+      },
+      {
+        "label": "About Us",
+        "href": "https://norfolkwineandspirits.com/about-us/"
+      },
+      {
+        "label": "Events",
+        "href": "https://norfolkwineandspirits.com/events/"
+      },
+      {
+        "label": "Private Tastings",
+        "href": "https://norfolkwineandspirits.com/private-tastings/"
+      },
+      {
+        "label": "Loyalty Program",
+        "href": "https://norfolkwineandspirits.com/loyalty-program/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://norfolkwineandspirits.com/blog/"
+      },
+      {
+        "label": "Careers",
+        "href": "https://norfolkwineandspirits.com/careers/"
+      },
+      {
+        "label": "My Account",
+        "href": "https://norfolkwineandspirits.com/my-account/"
+      },
+      {
+        "label": "In-Store & Curbside Pickup",
+        "href": "https://norfolkwineandspirits.com/in-store-and-curbside-pickup/"
+      },
+      {
+        "label": "Local Delivery",
+        "href": "https://norfolkwineandspirits.com/local-delivery/"
+      },
+      {
+        "label": "Shipping",
+        "href": "https://norfolkwineandspirits.com/shipping/"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "https://norfolkwineandspirits.com/returns-and-refunds/"
+      },
+      {
+        "label": "Contact Us",
+        "href": "https://norfolkwineandspirits.com/contact-us/"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/norfolkwineandspirits/"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/norfolkwineandspirits/"
+      },
+      {
+        "label": "Twitter",
+        "href": "https://www.twitter.com/norfolkwine/"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "https://norfolkwineandspirits.com/privacy-policy/"
+      },
+      {
+        "label": "Terms & Conditions",
+        "href": "https://norfolkwineandspirits.com/terms-and-conditions/"
+      }
+    ],
+    "products": [
+      {
+        "label": "12 e Mezzo (Varvaglione) Chardonnay Puglia Organic 2022 750ml $ 19.99",
+        "href": "https://norfolkwineandspirits.com/shop/12-e-mezzo-varvaglione-chardonnay-puglia-organic-2022-750ml/"
+      },
+      {
+        "label": "123 Organic Blanco Tequila $ 59.99",
+        "href": "https://norfolkwineandspirits.com/shop/123-organic-blanco-tequila/"
+      },
+      {
+        "label": "123 Organic Tequila Anejo $ 79.99",
+        "href": "https://norfolkwineandspirits.com/shop/123-organic-tequila-anejo/"
+      },
+      {
+        "label": "Sale! 123 Organic Tequila Extra Anejo Diablito $ 249.99 Original price was: $249.99. $ 194.99 Current price is: $194.99.",
+        "href": "https://norfolkwineandspirits.com/shop/123-organic-tequila-extra-anejo-diablito/"
+      },
+      {
+        "label": "123 Organic Tequila Reposado $ 69.99",
+        "href": "https://norfolkwineandspirits.com/shop/123-organic-tequila-reposado/"
+      },
+      {
+        "label": "135 East Hyogo Dry Gin $ 32.99",
+        "href": "https://norfolkwineandspirits.com/shop/135-east-hyogo-dry-gin/"
+      },
+      {
+        "label": "Sale! 14 Hands Winery Bubbles (Single, 12 Oz, Canned) $ 12.00 Original price was: $12.00. $ 6.00 Current price is: $6.00.",
+        "href": "https://norfolkwineandspirits.com/shop/14-hands-winery-bubbles-single-12-oz-canned/"
+      },
+      {
+        "label": "1792 Aged Twelve Years $ 94.99",
+        "href": "https://norfolkwineandspirits.com/shop/1792-aged-twelve-years/"
+      },
+      {
+        "label": "1792 Full Proof Single Barrel (Barrel #81, October 2023, Selected by Norfolk Wine & Spirits) $ 49.99",
+        "href": "https://norfolkwineandspirits.com/shop/1792-full-proof-single-barrel-barrel-81-selected-by-norfolk-wine-spirits-oct-2023/"
+      },
+      {
+        "label": "1792 Full Proof Single Barrel (Barrel #91, Selected by Norfolk Wine & Spirits) $ 49.99",
+        "href": "https://norfolkwineandspirits.com/shop/1792-full-proof-single-barrel-barrel-91-selected-by-norfolk-wine-spirits/"
+      },
+      {
+        "label": "Sale! 1792 Small Batch (200ml) $ 11.99 Original price was: $11.99. $ 7.99 Current price is: $7.99.",
+        "href": "https://norfolkwineandspirits.com/shop/1792-small-batch-200ml/"
+      },
+      {
+        "label": "1800 Milenio Extra Anejo Tequila $ 189.99",
+        "href": "https://norfolkwineandspirits.com/shop/1800-milenio-extra-anejo-tequila/"
+      },
+      {
+        "label": "Sale! 1800 Reposado Tequila $ 36.99 Original price was: $36.99. $ 19.99 Current price is: $19.99.",
+        "href": "https://norfolkwineandspirits.com/shop/1800-reposado-tequila/"
+      },
+      {
+        "label": "Sale! 2 Bottle Bundle: Barr Hill Gin Tom Cat Limited (1 each of Stout Cask & Rum Cask) $ 149.98 Original price was: $149.98. $ 44.99 Current price is: $44.99.",
+        "href": "https://norfolkwineandspirits.com/shop/2-bottle-bundle-barr-hill-gin-tom-cat-limited-1-each-of-stout-cask-rum-cask/"
+      },
+      {
+        "label": "Sale! 2 Bottle Bundle: Rhum Barbancourt 15 years old  (1 each of Cane Blossom & Volcanic Cane) $ 359.98 Original price was: $359.98. $ 179.99 Current price is: $179.99.",
+        "href": "https://norfolkwineandspirits.com/shop/2-bottle-bundle-rhum-barbancourt-15-years-old-1-each-of-cane-blossom-volcanic-cane/"
+      }
+    ],
+    "mpn": [
+      "1885583",
+      "1573293",
+      "1573294",
+      "1573298",
+      "1573295",
+      "1498150",
+      "1706172",
+      "1516336",
+      "1691717",
+      "1707978",
+      "1897081",
+      "1563692",
+      "1772996",
+      "1894095",
+      "1894097",
+      "1523465"
+    ]
+  },
+  {
+    "path": "/wp-json/",
+    "url": "https://norfolkwineandspirits.com/wp-json/",
+    "status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Content-Type": "application/json; charset=UTF-8",
+      "Link": "<https://norfolkwineandspirits.com/wp-json/>; rel=\"https://api.w.org/\""
+    },
+    "data": {
+      "name": "Norfolk Wine &amp; Spirits",
+      "namespaces": [
+        "oembed/1.0",
+        "nexcess-mapps/v1",
+        "age-gate/v3",
+        "aioseo/v1",
+        "contact-form-7/v1",
+        "redirection/v1",
+        "sowb/v1",
+        "wc/v3",
+        "wc/v1",
+        "woocommerce",
+        "wc/pos/v1/catalog",
+        "wordfence-login-security/v1",
+        "wordfence/v1",
+        "tec/migrations/v1",
+        "tribe/event-aggregator/v1",
+        "tribe/events/v1",
+        "tribe/views/v2",
+        "tec/v2/onboarding",
+        "tec/v1",
+        "jetpack/v4",
+        "mc4wp/v1",
+        "siteorigin-panels/v1",
+        "kestrel/lightspeed_pos/v1",
+        "wc-analytics",
+        "paypal/v1",
+        "wc/v3/wc_paypal",
+        "kestrel/store_credit/v1",
+        "wc-wishlists/v1",
+        "wc-site-health/v1",
+        "wc-admin",
+        "wc/store",
+        "wc/store/v1",
+        "wc/private",
+        "wp-mail-smtp/setup-wizard/v1",
+        "wc/v2",
+        "wc-admin-email",
+        "wc-push-notifications",
+        "wc-telemetry",
+        "wccom-site/v3",
+        "code-snippets/v1",
+        "wp/v2",
+        "wp-site-health/v1",
+        "wp-block-editor/v1",
+        "wp-abilities/v1"
+      ]
+    }
+  },
+  {
+    "path": "/wp-json/wc/store/v1/products?per_page=1",
+    "url": "https://norfolkwineandspirits.com/wp-json/wc/store/v1/products?per_page=1",
+    "status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Content-Type": "application/json; charset=UTF-8",
+      "X-WP-Total": "3537",
+      "X-WP-TotalPages": "3537",
+      "Link": "<https://norfolkwineandspirits.com/wp-json/wc/store/v1/products?per_page=1&page=2>; rel=\"next\""
+    },
+    "data": [
+      {
+        "id": 1899041,
+        "name": "Integrity Malts Staoisha 6 Year Old ex-Garrison Cask Single Malt Scotch Whisky 55.0% ABV",
+        "slug": "integrity-malts-staoisha-6-year-old-ex-garrison-cask-single-malt-scotch-whisky-55-0-abv",
+        "parent": 0,
+        "type": "simple",
+        "variation": "",
+        "permalink": "https://norfolkwineandspirits.com/shop/integrity-malts-staoisha-6-year-old-ex-garrison-cask-single-malt-scotch-whisky-55-0-abv/",
+        "sku": "210000016156",
+        "short_description": "",
+        "description": "",
+        "on_sale": true,
+        "prices": {
+          "price": "9999",
+          "regular_price": "10499",
+          "sale_price": "9999",
+          "price_range": null,
+          "currency_code": "USD",
+          "currency_symbol": "$",
+          "currency_minor_unit": 2,
+          "currency_decimal_separator": ".",
+          "currency_thousand_separator": ",",
+          "currency_prefix": "$",
+          "currency_suffix": ""
+        },
+        "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#036;</span>104.99</span></del> <span class=\"screen-reader-text\">Original price was: &#036;104.99.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#036;</span>99.99</span></ins><span class=\"screen-reader-text\">Current price is: &#036;99.99.</span>",
+        "average_rating": "0",
+        "review_count": 0,
+        "images": [],
+        "categories": [
+          {
+            "id": 5322,
+            "name": "Scotch Whisky",
+            "slug": "scotch-whisky",
+            "link": "https://norfolkwineandspirits.com/product-category/spirits/whisky/scotch-whisky/"
+          },
+          {
+            "id": 5323,
+            "name": "Single Malt Scotch Whisky",
+            "slug": "single-malt-scotch-whisky",
+            "link": "https://norfolkwineandspirits.com/product-category/spirits/whisky/scotch-whisky/single-malt-scotch-whisky/"
+          },
+          {
+            "id": 3845,
+            "name": "Spirits",
+            "slug": "spirits",
+            "link": "https://norfolkwineandspirits.com/product-category/spirits/"
+          },
+          {
+            "id": 4698,
+            "name": "Whisky",
+            "slug": "whisky",
+            "link": "https://norfolkwineandspirits.com/product-category/spirits/whisky/"
+          }
+        ],
+        "tags": [
+          {
+            "id": 9714,
+            "name": "dec2026",
+            "slug": "dec2026",
+            "link": "https://norfolkwineandspirits.com/product-tag/dec2026/"
+          },
+          {
+            "id": 9715,
+            "name": "December 2026 Scotch Arrivals!",
+            "slug": "wldec2026",
+            "link": "https://norfolkwineandspirits.com/product-tag/wldec2026/"
+          },
+          {
+            "id": 9718,
+            "name": "Whisky Lab",
+            "slug": "wl",
+            "link": "https://norfolkwineandspirits.com/product-tag/wl/"
+          }
+        ],
+        "brands": [],
+        "attributes": [],
+        "variations": [],
+        "grouped_products": [],
+        "has_options": false,
+        "is_purchasable": true,
+        "is_in_stock": true,
+        "is_on_backorder": false,
+        "low_stock_remaining": 2,
+        "stock_availability": {
+          "text": "Only 2 left in stock",
+          "class": "in-stock"
+        },
+        "sold_individually": false,
+        "weight": "",
+        "dimensions": {
+          "length": "",
+          "width": "",
+          "height": ""
+        },
+        "formatted_weight": "N/A",
+        "formatted_dimensions": "N/A",
+        "add_to_cart": {
+          "text": "Add to cart",
+          "description": "Add to cart: &ldquo;Integrity Malts Staoisha 6 Year Old ex-Garrison Cask Single Malt Scotch Whisky 55.0% ABV&rdquo;",
+          "url": "/wp-json/wc/store/v1/products?per_page=1&#038;add-to-cart=1899041",
+          "single_text": "Add to cart",
+          "minimum": 1,
+          "maximum": 2,
+          "multiple_of": 1
+        },
+        "is_password_protected": false,
+        "extensions": {
+          "name_your_price": []
+        },
+        "_links": {
+          "self": [
+            {
+              "href": "https://norfolkwineandspirits.com/wp-json/wc/store/v1/products/1899041",
+              "targetHints": {
+                "allow": [
+                  "GET"
+                ]
+              }
+            }
+          ],
+          "collection": [
+            {
+              "href": "https://norfolkwineandspirits.com/wp-json/wc/store/v1/products"
+            }
+          ],
+          "related": [
+            {
+              "embeddable": true,
+              "href": "https://norfolkwineandspirits.com/wp-json/wc/store/v1/products?related=1899041&per_page=10"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "path": "/wp-json/wc/store/v1/products/categories?per_page=1",
+    "url": "https://norfolkwineandspirits.com/wp-json/wc/store/v1/products/categories?per_page=1",
+    "status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Content-Type": "application/json; charset=UTF-8",
+      "X-WP-Total": "239",
+      "X-WP-TotalPages": "239",
+      "Link": "<https://norfolkwineandspirits.com/wp-json/wc/store/v1/products/categories?per_page=1&page=2>; rel=\"next\""
+    },
+    "data": [
+      {
+        "id": 4196,
+        "name": "Absinthe",
+        "slug": "absinthe",
+        "description": "",
+        "parent": 4096,
+        "count": 5,
+        "image": null,
+        "review_count": 0,
+        "permalink": "https://norfolkwineandspirits.com/product-category/spirits/liqueurs-cordials-schnapps/absinthe/"
+      }
+    ]
+  },
+  {
+    "path": "/wp-sitemap.xml",
+    "url": "https://norfolkwineandspirits.com/sitemap.xml",
+    "status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Content-Type": "text/xml; charset=UTF-8"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<!-- This sitemap was dynamically generated on December 5, 2026 at 4:18 pm by All in One SEO Pro v5.0.6.2 - the original SEO plugin for WordPress. -->\r\n\r\n<?xml-stylesheet type=\"text/css\" href=\"//norfolkwineandspirits.com/wp-content/plugins/all-in-one-seo-pack-pro/app/Common/Views/sitemap/assets/sitemap.css?ver=5.0.6.2\"?>\r\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/post-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2024-03-04T23:39:14+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/page-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-09-03T02:23:49+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-12-05T21:15:29+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap2.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-11-20T18:51:05+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap3.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-09-15T15:54:50+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap4.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-05-24T18:45:28+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap5.xml]]></loc>\n\t\t<lastmod><![CDATA[2025-12-20T02:31:36+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap6.xml]]></loc>\n\t\t<lastmod><![CDATA[2025-06-09T22:16:13+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap7.xml]]></loc>\n\t\t<lastmod><![CDATA[2024-12-18T00:55:07+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap8.xml]]></loc>\n\t\t<lastmod><![CDATA[2024-06-20T18:07:16+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap9.xml]]></loc>\n\t\t<lastmod><![CDATA[2023-12-10T23:40:15+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap10.xml]]></loc>\n\t\t<lastmod><![CDATA[2023-02-27T17:55:21+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap11.xml]]></loc>\n\t\t<lastmod><![CDATA[2022-03-12T00:16:26+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap12.xml]]></loc>\n\t\t<lastmod><![CDATA[2021-03-07T01:28:36+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap13.xml]]></loc>\n\t\t<lastmod><![CDATA[2020-04-01T04:40:33+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/tribe_events-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-11-27T16:17:25+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/post-archive-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-11-27T16:17:25+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product_cat-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-12-05T21:15:29+00:00]]></lastmod>\n\t</sitemap>\n</sitemapindex>\n"
+  },
+  {
+    "path": "/sitemap_index.xml",
+    "url": "https://norfolkwineandspirits.com/sitemap.xml",
+    "status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Content-Type": "text/xml; charset=UTF-8"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<!-- This sitemap was dynamically generated on December 5, 2026 at 4:18 pm by All in One SEO Pro v5.0.6.2 - the original SEO plugin for WordPress. -->\r\n\r\n<?xml-stylesheet type=\"text/css\" href=\"//norfolkwineandspirits.com/wp-content/plugins/all-in-one-seo-pack-pro/app/Common/Views/sitemap/assets/sitemap.css?ver=5.0.6.2\"?>\r\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/post-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2024-03-04T23:39:14+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/page-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-09-03T02:23:49+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-12-05T21:15:29+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap2.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-11-20T18:51:05+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap3.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-09-15T15:54:50+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap4.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-05-24T18:45:28+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap5.xml]]></loc>\n\t\t<lastmod><![CDATA[2025-12-20T02:31:36+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap6.xml]]></loc>\n\t\t<lastmod><![CDATA[2025-06-09T22:16:13+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap7.xml]]></loc>\n\t\t<lastmod><![CDATA[2024-12-18T00:55:07+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap8.xml]]></loc>\n\t\t<lastmod><![CDATA[2024-06-20T18:07:16+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap9.xml]]></loc>\n\t\t<lastmod><![CDATA[2023-12-10T23:40:15+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap10.xml]]></loc>\n\t\t<lastmod><![CDATA[2023-02-27T17:55:21+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap11.xml]]></loc>\n\t\t<lastmod><![CDATA[2022-03-12T00:16:26+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap12.xml]]></loc>\n\t\t<lastmod><![CDATA[2021-03-07T01:28:36+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product-sitemap13.xml]]></loc>\n\t\t<lastmod><![CDATA[2020-04-01T04:40:33+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/tribe_events-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-11-27T16:17:25+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/post-archive-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-11-27T16:17:25+00:00]]></lastmod>\n\t</sitemap>\n\t<sitemap>\n\t\t<loc><![CDATA[https://norfolkwineandspirits.com/product_cat-sitemap.xml]]></loc>\n\t\t<lastmod><![CDATA[2026-12-05T21:15:29+00:00]]></lastmod>\n\t</sitemap>\n</sitemapindex>\n"
+  },
+  {
+    "path": "/robots.txt",
+    "url": "https://norfolkwineandspirits.com/robots.txt",
+    "status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Link": "<https://norfolkwineandspirits.com/wp-json/>; rel=\"https://api.w.org/\""
+    },
+    "data": "User-agent: *\r\nDisallow: /wp-content/uploads/wc-logs/\r\nDisallow: /wp-content/uploads/woocommerce_transient_files/\r\nDisallow: /wp-content/uploads/woocommerce_uploads/\r\nDisallow: /*?add-to-cart=\r\nDisallow: /*?*add-to-cart=\r\nDisallow: /wp-admin/\r\nAllow: /wp-admin/admin-ajax.php\r\n\r\nSitemap: https://norfolkwineandspirits.com/sitemap.xml\r\nSitemap: https://norfolkwineandspirits.com/sitemap.rss\n"
+  }
+]

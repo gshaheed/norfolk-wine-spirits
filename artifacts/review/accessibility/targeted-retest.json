@@ -1,0 +1,59 @@
+{
+  "files": {
+    "assets\\js\\shop.js": "022ce9bf4ab634467579adba4a713738f366a0d73776db93ebaeba4d2da6ef46",
+    "assets\\js\\site.js": "a275b83c0aef91df1918ec022a3dd94e0eb20224769a1479dfc7ff12eb4a64f7",
+    "assets\\js\\tastings.js": "494200ca240c954e31171cee040e88cc5baec8097a647da8ff823cb06e28dd7b",
+    "assets\\css\\site.css": "56348f80f665a004d816289573fba068b47707597d72717cc2c5c8e9ed2df7ad",
+    "index.html": "f9aaec5cfd3015cc69199f2a98dd4c9b8ff08dd127b6832aeed205b41eea6073"
+  },
+  "rows": [
+    {
+      "width": 320,
+      "errors": [],
+      "menuBox": {
+        "x": 256,
+        "y": 58,
+        "width": 44,
+        "height": 44
+      },
+      "filtersBackgroundTab": [],
+      "filterCloseFocus": "open-filters",
+      "filterResize": {
+        "railDialog": [],
+        "role": null,
+        "expanded": "false",
+        "inert": [],
+        "lock": false
+      },
+      "tasting": "Preview request validated.\n\nWe’ll be in touch to confirm the details.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2",
+      "newsletter": "You’re on the list."
+    },
+    {
+      "width": 390,
+      "errors": [],
+      "menuBox": {
+        "x": 264.203125,
+        "y": 58,
+        "width": 44,
+        "height": 44
+      },
+      "filtersBackgroundTab": [],
+      "filterCloseFocus": "open-filters",
+      "filterResize": {
+        "railDialog": [],
+        "role": null,
+        "expanded": "false",
+        "inert": [],
+        "lock": false
+      },
+      "tasting": "Preview request validated.\n\nWe’ll be in touch to confirm the details.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2",
+      "newsletter": "You’re on the list."
+    },
+    {
+      "width": 1440,
+      "errors": [],
+      "tasting": "Preview request validated.\n\nWe’ll be in touch to confirm the details.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2",
+      "newsletter": "You’re on the list."
+    }
+  ]
+}

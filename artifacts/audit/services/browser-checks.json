@@ -1,0 +1,2139 @@
+[
+  {
+    "name": "about",
+    "url": "https://norfolkwineandspirits.com/about-us/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/about-us/",
+    "title": "About Us | Norfolk Wine & Spirits",
+    "h1": [
+      "About Us"
+    ],
+    "heading": [],
+    "bodyClass": "wp-singular page-template-default page page-id-9 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "contact",
+    "url": "https://norfolkwineandspirits.com/contact-us/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/contact-us/",
+    "title": "Contact Us | Norfolk Wine & Spirits",
+    "h1": [
+      "Contact Us"
+    ],
+    "heading": [
+      "Address",
+      "Phone",
+      "Hours",
+      "How Can We Help?"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-10 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits siteorigin-panels  woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "siteorigin-panels",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "/contact-us/#wpcf7-f87-p10-o1",
+        "method": "post",
+        "class": "wpcf7-form init",
+        "fields": [
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "Name (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "tel",
+            "required": false,
+            "placeholder": "Phone Number (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "Subject (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "textarea",
+            "required": false,
+            "placeholder": "Message (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "loyalty",
+    "url": "https://norfolkwineandspirits.com/loyalty-program/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/loyalty-program/",
+    "title": "Loyalty Program | Norfolk Wine & Spirits",
+    "h1": [
+      "Loyalty Program"
+    ],
+    "heading": [
+      "How To Join",
+      "How It Works",
+      "Feedback"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-1704884 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "private-tastings",
+    "url": "https://norfolkwineandspirits.com/private-tastings/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/private-tastings/",
+    "title": "Private Tastings | Norfolk Wine & Spirits",
+    "h1": [
+      "Private Tastings"
+    ],
+    "heading": [],
+    "bodyClass": "wp-singular page-template-default page page-id-1454057 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "blog",
+    "url": "https://norfolkwineandspirits.com/blog/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/blog/",
+    "title": "Blog | Norfolk Wine & Spirits",
+    "h1": [],
+    "heading": [
+      "Raffle: Fortaleza Reposado Winter Blend 2023!",
+      "New Riff Distilling Has Arrived!",
+      "Black Friday 2022 Wine & Spirits Guide",
+      "Fidencio, Derrumbes & La Venenosa Tasting with Founder/Importer Arik Torren (July 15, 2022)",
+      "The Silkie Irish Whiskey Tasting with Nick Nastasi (July 13, 2022)",
+      "Ron del Barrilito Five Stars: the Myth, the Legend, the Bottle",
+      "nce upon a time there was a legend about a bottle of rum that not even the makers knew existed…",
+      "Elevage Collection Wine & Spirits Day"
+    ],
+    "bodyClass": "blog wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "siteorigin-panels",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "search-form",
+        "fields": [
+          {
+            "id": "",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search …",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/category/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/category/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/category/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/category/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "article",
+    "url": "https://norfolkwineandspirits.com/2023/03/07/new-riff-distilling-has-arrived/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/2023/03/07/new-riff-distilling-has-arrived/",
+    "title": "New Riff Distilling Has Arrived! | Norfolk Wine & Spirits",
+    "h1": [
+      "New Riff Distilling Has Arrived!"
+    ],
+    "heading": [],
+    "bodyClass": "wp-singular post-template-default single single-post postid-1634422 single-format-standard wp-theme-norfolkwineandspirits theme-norfolkwineandspirits siteorigin-panels  woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "siteorigin-panels",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "search-form",
+        "fields": [
+          {
+            "id": "",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search …",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/category/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "careers",
+    "url": "https://norfolkwineandspirits.com/careers/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/careers/",
+    "title": "Careers | Norfolk Wine & Spirits",
+    "h1": [
+      "Careers"
+    ],
+    "heading": [],
+    "bodyClass": "wp-singular page-template-default page page-id-65 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "pickup",
+    "url": "https://norfolkwineandspirits.com/in-store-and-curbside-pickup/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/in-store-and-curbside-pickup/",
+    "title": "In-Store Pickup | Norfolk Wine & Spirits",
+    "h1": [
+      "In-Store & Curbside Pickup"
+    ],
+    "heading": [
+      "Processing & Confirmation",
+      "Pickup Instructions"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-63 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "delivery",
+    "url": "https://norfolkwineandspirits.com/local-delivery/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/local-delivery/",
+    "title": "Local Delivery | Norfolk Wine & Spirits",
+    "h1": [
+      "Local Delivery"
+    ],
+    "heading": [
+      "Please note that as of April 17, 2023, local delivery services have been indefinitely suspended due to a staffing shortage. We apologize for the inconvenience and thank you for your understanding.",
+      "Eligible Areas",
+      "Selecting Local Delivery",
+      "Scheduling a Delivery",
+      "Adult Signature Required"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-1335214 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "shipping",
+    "url": "https://norfolkwineandspirits.com/shipping/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/shipping/",
+    "title": "Shipping | Norfolk Wine & Spirits",
+    "h1": [
+      "Shipping"
+    ],
+    "heading": [
+      "Eligible Products",
+      "Eligible Locations",
+      "Shipping Rates",
+      "Shipping Times",
+      "Adult Signature Required",
+      "Report a Lost or Stolen Order"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-61 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "returns",
+    "url": "https://norfolkwineandspirits.com/returns-and-refunds/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/returns-and-refunds/",
+    "title": "Returns & Refunds | Norfolk Wine & Spirits",
+    "h1": [
+      "Returns, Refunds & Cancellations"
+    ],
+    "heading": [
+      "Returns",
+      "Refunds",
+      "Cancellations"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-59 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "privacy",
+    "url": "https://norfolkwineandspirits.com/privacy-policy/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/privacy-policy/",
+    "title": "Privacy Policy | Norfolk Wine & Spirits",
+    "h1": [
+      "Privacy Policy"
+    ],
+    "heading": [
+      "Personal Information We Collect",
+      "How Do We Use Your Personal Information?",
+      "Sharing Your Personal Information",
+      "Do Not Track",
+      "Data Retention",
+      "Minors",
+      "Changes",
+      "Contact Us"
+    ],
+    "bodyClass": "privacy-policy wp-singular page-template-default page page-id-3 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "terms",
+    "url": "https://norfolkwineandspirits.com/terms-and-conditions/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/terms-and-conditions/",
+    "title": "Terms & Conditions | Norfolk Wine & Spirits",
+    "h1": [
+      "Terms & Conditions"
+    ],
+    "heading": [
+      "Overview",
+      "Section 1 – Online Store Terms",
+      "Section 2 – General Conditions",
+      "Section 3 – Accuracy, Completeness and Timeliness of Information",
+      "Section 4 – Modifications to the Service and Prices",
+      "Section 5 – Products or Services (if applicable)",
+      "Section 6 – Accuracy of Billing and Account Information",
+      "Section 7 – Optional Tools"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-39 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "events",
+    "url": "https://norfolkwineandspirits.com/events/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/events/",
+    "title": "Events | Norfolk Wine & Spirits",
+    "h1": [],
+    "heading": [
+      "Views Navigation",
+      "Calendar of Events",
+      "Latest Past Events"
+    ],
+    "bodyClass": "archive post-type-archive post-type-archive-tribe_events wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-events-page-template tribe-js",
+    "plugins": [
+      "the-events-calendar",
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "Month",
+        "path": "/events/month/"
+      },
+      {
+        "label": "This Month",
+        "path": "/events/month/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1489
+  },
+  {
+    "name": "event",
+    "url": "https://norfolkwineandspirits.com/event/join-elias-aoude-for-an-afternoon-tasting-of-local-beers-and-ciders/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/event/join-elias-aoude-for-an-afternoon-tasting-of-local-beers-and-ciders/",
+    "title": "Join Elias Aoude for an afternoon tasting of local beers and ciders | Norfolk Wine & Spirits",
+    "h1": [
+      "Join Elias Aoude for an afternoon tasting of local beers and ciders"
+    ],
+    "heading": [
+      "DETAILS",
+      "Beers & Ciders with Elias Aoude"
+    ],
+    "bodyClass": "wp-singular tribe_events-template-default single single-tribe_events postid-1898925 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-events-page-template tribe-js events-single tribe-events-style-full tribe-events-style-theme",
+    "plugins": [
+      "the-events-calendar",
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "EVENTS",
+        "path": "/events/"
+      },
+      {
+        "label": "« All Events",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 1440,
+    "documentWidth": 1440
+  },
+  {
+    "name": "contact",
+    "url": "https://norfolkwineandspirits.com/contact-us/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/contact-us/",
+    "title": "Contact Us | Norfolk Wine & Spirits",
+    "h1": [
+      "Contact Us"
+    ],
+    "heading": [
+      "Address",
+      "Phone",
+      "Hours",
+      "How Can We Help?"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-10 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits siteorigin-panels  woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "siteorigin-panels",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "/contact-us/#wpcf7-f87-p10-o1",
+        "method": "post",
+        "class": "wpcf7-form init",
+        "fields": [
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "Name (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "tel",
+            "required": false,
+            "placeholder": "Phone Number (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "Subject (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "textarea",
+            "required": false,
+            "placeholder": "Message (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "Events",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 768,
+    "documentWidth": 768
+  },
+  {
+    "name": "events",
+    "url": "https://norfolkwineandspirits.com/events/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/events/",
+    "title": "Events | Norfolk Wine & Spirits",
+    "h1": [],
+    "heading": [
+      "Views Navigation",
+      "Calendar of Events",
+      "Latest Past Events"
+    ],
+    "bodyClass": "archive post-type-archive post-type-archive-tribe_events wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-events-page-template tribe-js",
+    "plugins": [
+      "the-events-calendar",
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "Events",
+        "path": "/events/"
+      },
+      {
+        "label": "Month",
+        "path": "/events/month/"
+      },
+      {
+        "label": "This Month",
+        "path": "/events/month/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 768,
+    "documentWidth": 817
+  },
+  {
+    "name": "contact",
+    "url": "https://norfolkwineandspirits.com/contact-us/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/contact-us/",
+    "title": "Contact Us | Norfolk Wine & Spirits",
+    "h1": [
+      "Contact Us"
+    ],
+    "heading": [
+      "Address",
+      "Phone",
+      "Hours",
+      "How Can We Help?"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-10 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits siteorigin-panels  woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "siteorigin-panels",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "/contact-us/#wpcf7-f87-p10-o1",
+        "method": "post",
+        "class": "wpcf7-form init",
+        "fields": [
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "Name (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "tel",
+            "required": false,
+            "placeholder": "Phone Number (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "Subject (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "textarea",
+            "required": false,
+            "placeholder": "Message (required)",
+            "label": ""
+          },
+          {
+            "id": "",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "Events",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 390,
+    "documentWidth": 390
+  },
+  {
+    "name": "events",
+    "url": "https://norfolkwineandspirits.com/events/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/events/",
+    "title": "Events | Norfolk Wine & Spirits",
+    "h1": [],
+    "heading": [
+      "Views Navigation",
+      "Calendar of Events",
+      "Latest Past Events"
+    ],
+    "bodyClass": "archive post-type-archive post-type-archive-tribe_events wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-events-page-template tribe-js",
+    "plugins": [
+      "the-events-calendar",
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "Events",
+        "path": "/events/"
+      },
+      {
+        "label": "Month",
+        "path": "/events/month/"
+      },
+      {
+        "label": "This Month",
+        "path": "/events/month/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 390,
+    "documentWidth": 392
+  },
+  {
+    "name": "event",
+    "url": "https://norfolkwineandspirits.com/event/join-elias-aoude-for-an-afternoon-tasting-of-local-beers-and-ciders/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/event/join-elias-aoude-for-an-afternoon-tasting-of-local-beers-and-ciders/",
+    "title": "Join Elias Aoude for an afternoon tasting of local beers and ciders | Norfolk Wine & Spirits",
+    "h1": [
+      "Join Elias Aoude for an afternoon tasting of local beers and ciders"
+    ],
+    "heading": [
+      "DETAILS",
+      "Beers & Ciders with Elias Aoude"
+    ],
+    "bodyClass": "wp-singular tribe_events-template-default single single-tribe_events postid-1898925 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-events-page-template tribe-js events-single tribe-events-style-full tribe-events-style-theme",
+    "plugins": [
+      "the-events-calendar",
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "Events",
+        "path": "/events/"
+      },
+      {
+        "label": "« All Events",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 390,
+    "documentWidth": 390
+  },
+  {
+    "name": "shipping",
+    "url": "https://norfolkwineandspirits.com/shipping/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/shipping/",
+    "title": "Shipping | Norfolk Wine & Spirits",
+    "h1": [
+      "Shipping"
+    ],
+    "heading": [
+      "Eligible Products",
+      "Eligible Locations",
+      "Shipping Rates",
+      "Shipping Times",
+      "Adult Signature Required",
+      "Report a Lost or Stolen Order"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-61 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "Events",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 390,
+    "documentWidth": 390
+  },
+  {
+    "name": "loyalty",
+    "url": "https://norfolkwineandspirits.com/loyalty-program/",
+    "status": 200,
+    "finalUrl": "https://norfolkwineandspirits.com/loyalty-program/",
+    "title": "Loyalty Program | Norfolk Wine & Spirits",
+    "h1": [
+      "Loyalty Program"
+    ],
+    "heading": [
+      "How To Join",
+      "How It Works",
+      "Feedback"
+    ],
+    "bodyClass": "wp-singular page-template-default page page-id-1704884 wp-theme-norfolkwineandspirits theme-norfolkwineandspirits woocommerce-js tribe-js",
+    "plugins": [
+      "woocommerce-paypal-payments",
+      "woocommerce-gift-cards",
+      "age-gate",
+      "contact-form-7",
+      "woocommerce",
+      "wp-loyalty-rules",
+      "woocommerce-wishlists",
+      "woocommerce-name-your-price",
+      "woo-discount-rules-pro",
+      "the-events-calendar",
+      "woocommerce-lightspeed-pos",
+      "woo-discount-rules"
+    ],
+    "forms": [
+      {
+        "action": "https://norfolkwineandspirits.com/",
+        "method": "get",
+        "class": "woocommerce-product-search",
+        "fields": [
+          {
+            "id": "woocommerce-product-search-field-0",
+            "type": "search",
+            "required": false,
+            "placeholder": "Search products…",
+            "label": "Search for:"
+          }
+        ]
+      },
+      {
+        "action": "https://norfolkwineandspirits.us19.list-manage.com/subscribe/post?u=e59631bc0b8c5d56b37de13c8&id=939af83681",
+        "method": "post",
+        "class": "validate",
+        "fields": [
+          {
+            "id": "mce-EMAIL",
+            "type": "email",
+            "required": false,
+            "placeholder": "Email Address (required)",
+            "label": null
+          },
+          {
+            "id": "",
+            "type": "text",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          },
+          {
+            "id": "mc-embedded-subscribe",
+            "type": "submit",
+            "required": false,
+            "placeholder": "",
+            "label": null
+          }
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "label": "Events",
+        "path": "/events/"
+      },
+      {
+        "label": "Events",
+        "path": "/events/"
+      }
+    ],
+    "viewportWidth": 390,
+    "documentWidth": 390
+  }
+]

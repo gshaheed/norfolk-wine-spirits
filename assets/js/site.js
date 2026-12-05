@@ -5,7 +5,7 @@
   var doc = document, root = doc.documentElement;
   var params = new URLSearchParams(location.search);
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  
+
 
   function $(s, r) { return (r || doc).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
@@ -284,7 +284,7 @@
       '<span class="mid"><a href="visit.html#map">' + icon('map-pin') + '<span class="address-full">206 Dedham St, Norfolk, MA</span><span class="address-short">Norfolk, MA</span></a></span>' +
       '<span class="right">Pickup · Massachusetts shipping</span></div></div>' +
       '<header class="site-header" id="site-header"><div class="wrap hdr">' +
-      '<a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b><span>Wine &amp; Spirits</span></a>' +
+      '<a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b> <span>Wine &amp; Spirits</span></a>' +
       '<nav class="nav" aria-label="Primary">' + navLinks() + '</nav>' +
       '<div class="hdr-actions">' +
       '<button type="button" class="icon-btn search-toggle" aria-expanded="false" aria-controls="searchbar" aria-label="Search the catalogue">' + icon('search') + '</button>' +
@@ -292,7 +292,7 @@
       '<button type="button" class="icon-btn cart-btn" data-open-cart aria-haspopup="dialog">' + icon('shopping-bag') + '<span class="badge cart-badge" data-n="0" aria-hidden="true">0</span></button>' +
       '<button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">' + icon('menu') + '</button></div></div>' +
       '<div class="searchbar" id="searchbar"><div><div class="wrap"><form role="search" action="shop.html" method="get"><div class="slot" style="flex:1"><input type="search" id="hdr-q" name="q" aria-label="Search the catalogue" placeholder="Search distillery, region, age…" autocomplete="off"><button type="submit">' + icon('search') + 'Search</button></div></form></div></div></div>' +
-      '<div class="menu-panel" id="menu"><nav aria-label="Mobile">' + navLinks('big') + '</nav>' +
+      '<div class="menu-panel" id="menu"><button type="button" class="menu-search" data-menu-search>Search the catalog</button><nav aria-label="Mobile">' + navLinks('big') + '</nav>' +
       '<div class="small"><a href="tel:+15083840142">' + icon('phone') + '(508) 384-0142</a><a href="visit.html#map">' + icon('map-pin') + '206 Dedham St, Norfolk, MA</a><a href="account.html">' + icon('user') + 'Your account</a></div></div></header>';
   }
   function buildBottom() {
@@ -301,8 +301,8 @@
       '<footer class="site-footer"><div class="wrap">' +
       '<div class="foot-top"><div class="foot-news"><h2>Get the tasting list</h2><p>Try the email signup in preview. No email will be sent.</p>' +
       '<form class="news-form" id="news-form" novalidate><div class="slot"><input type="email" name="email" autocomplete="email" aria-label="Email address" placeholder="you@example.com" required aria-describedby="news-msg"><button type="submit">Subscribe</button></div></form><p class="news-msg" id="news-msg" role="status" aria-live="polite"></p>' +
-      '<div class="foot-brand"><a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b><span>Wine &amp; Spirits</span></a></div></div>' +
-      '<div class="foot-cols"><nav aria-label="Shop"><h3>Shop</h3><a href="shop.html?drawer=whisky">Whisky</a><a href="shop.html?drawer=wine">Wine</a><a href="shop.html?drawer=beer">Beer</a><a href="shop.html?drawer=spirits">Spirits</a><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a></nav>' +
+      '<div class="foot-brand"><a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b> <span>Wine &amp; Spirits</span></a></div></div>' +
+      '<div class="foot-cols"><nav aria-label="Shop"><h3>Shop</h3><a href="shop.html">All products</a><a href="shop.html?drawer=whisky">Whisky</a><a href="shop.html?drawer=wine">Wine</a><a href="shop.html?drawer=beer">Beer</a><a href="shop.html?drawer=spirits">Spirits</a><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a></nav>' +
       '<nav aria-label="Visit"><h3>Visit</h3><a href="visit.html#hours">Hours &amp; directions</a><a href="info.html?page=about-us">About Norfolk</a><a href="tastings.html">Events</a><a href="tastings.html#private">Private tastings</a><a href="info.html?page=loyalty-program">Loyalty program</a><a href="info.html?page=blog">Journal</a><a href="info.html?page=careers">Careers</a></nav>' +
       '<nav aria-label="Help"><h3>Help</h3><a href="info.html?page=in-store-and-curbside-pickup">Pickup</a><a href="info.html?page=shipping">Shipping within MA</a><a href="info.html?page=local-delivery">Local delivery status</a><a href="info.html?page=returns-and-refunds">Returns &amp; refunds</a><a href="visit.html#contact">Contact</a><a href="info.html?page=privacy-policy">Privacy</a><a href="info.html?page=terms-and-conditions">Terms</a></nav></div></div>' +
       '<div class="foot-bottom"><div><p>You must be 21+ to purchase. Valid ID required at pickup. Please enjoy responsibly.</p><p>© 2016–2026 Norfolk Wine &amp; Spirits</p></div>' +
@@ -316,25 +316,34 @@
   function wire() {
     var tog = $('.search-toggle'), bar = $('#searchbar'), mbtn = $('.menu-btn'), menu = $('#menu');
     function setSearch(open) {
-      bar.classList.toggle('open', open); bar.inert = !open; tog.setAttribute('aria-expanded', open);
-      if (open) { setMenu(false); $('#hdr-q').focus(); }
+      bar.classList.toggle('open', open); bar.hidden = !open; tog.setAttribute('aria-expanded', open);
+      if (open) {
+        setMenu(false);
+        $('#hdr-q').focus({ preventScroll: true });
+      }
     }
-    bar.inert = true;
+    bar.hidden = true;
     tog.addEventListener('click', function () { setSearch(!bar.classList.contains('open')); });
     bar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setSearch(false); tog.focus(); } });
     function setMenu(open) {
       if (open) { menu.style.setProperty('--menu-top', ($('#site-header').getBoundingClientRect().bottom) + 'px'); }
-      menu.classList.toggle('open', open); menu.inert = !open; mbtn.setAttribute('aria-expanded', open);
+      menu.classList.toggle('open', open); menu.hidden = !open; mbtn.setAttribute('aria-expanded', open);
       mbtn.innerHTML = icon(open ? 'x' : 'menu'); mbtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
       doc.body.classList.toggle('lock', open);
       $$('.skip, main, .site-footer').forEach(function (el) { el.inert = open; });
-      if (open) { setSearch(false); menu.querySelector('summary').focus(); }
+      if (open) {
+        setSearch(false);
+        $('.menu-search', menu).focus({ preventScroll: true });
+      }
     }
-    menu.inert = true;
+    menu.hidden = true;
     mbtn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); mbtn.focus(); } });
     matchMedia('(min-width: 900px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('[data-menu-search]')) setSearch(true);
+      if (e.target.closest('a')) setMenu(false);
+    });
 
     var primary = $('.nav');
     var departments = $$('.department', primary);
@@ -416,7 +425,7 @@
     var ok = false; try { ok = localStorage.getItem('nws.age21') === '1'; } catch (e) { /* ignore */ }
     if (ok) return;
     function ask() {
-      dlg.innerHTML = '<div class="sheet gate"><div class="g-head"><a class="wordmark" href="#" tabindex="-1" aria-hidden="true" onclick="return false"><b>Norfolk</b><span>Wine &amp; Spirits</span></a></div>' +
+      dlg.innerHTML = '<div class="sheet gate"><div class="g-head"><a class="wordmark" href="#" tabindex="-1" aria-hidden="true" onclick="return false"><b>Norfolk</b> <span>Wine &amp; Spirits</span></a></div>' +
         '<p class="msg" id="gate-msg">You must be 21 or older to visit.</p>' +
         '<div class="btns"><button type="button" class="btn btn-ink" id="age-yes">I’m 21 or older</button><button type="button" class="btn btn-ghost" id="age-no">I’m under 21</button></div>' +
         '<p class="fine">Valid ID is required at pickup.</p></div>';

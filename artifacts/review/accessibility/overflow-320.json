@@ -1,0 +1,61 @@
+{
+  "view": 320,
+  "width": 320,
+  "edge": [
+    {
+      "element": "A",
+      "text": "",
+      "class": "card-hit",
+      "x": 238.0831756591797,
+      "right": 425.12518310546875
+    },
+    {
+      "element": "A",
+      "text": "Gordon & MacPhail Speymalt from Mac",
+      "class": "",
+      "x": 250.9097900390625,
+      "right": 410.55047607421875
+    },
+    {
+      "element": "A",
+      "text": "",
+      "class": "card-hit",
+      "x": 434.20166015625,
+      "right": 627.109619140625
+    },
+    {
+      "element": "A",
+      "text": "The Macallan Diamonds Are Forever",
+      "class": "",
+      "x": 448.67718505859375,
+      "right": 565.8148193359375
+    }
+  ],
+  "slices": [
+    [
+      "Search the catalogue",
+      124,
+      168,
+      44
+    ],
+    [
+      "Your account",
+      168,
+      212,
+      44
+    ],
+    [
+      "Your cart, 0 items",
+      212,
+      256,
+      44
+    ],
+    [
+      "Menu",
+      256,
+      300,
+      44
+    ]
+  ],
+  "scrollToRight": 0
+}

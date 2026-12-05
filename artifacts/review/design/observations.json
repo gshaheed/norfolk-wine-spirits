@@ -1,0 +1,1981 @@
+[
+  {
+    "name": "home",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:03.027917+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 0,
+    "points": [
+      [
+        "hero",
+        117,
+        1333
+      ],
+      [
+        "hero-h",
+        161,
+        210
+      ],
+      [
+        "sheet icard icard--compact",
+        955,
+        366
+      ],
+      [
+        "sheet icard icard--compact",
+        965,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        956,
+        367
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "home-full",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": null,
+    "captured": "2026-12-05T21:28:03.684203+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 0,
+    "points": [
+      [
+        "hero",
+        117,
+        1333
+      ],
+      [
+        "hero-h",
+        161,
+        210
+      ],
+      [
+        "sheet icard icard--compact",
+        955,
+        366
+      ],
+      [
+        "sheet icard icard--compact",
+        965,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        956,
+        367
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "shop",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": 200,
+    "captured": "2026-12-05T21:28:04.062622+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 0,
+    "points": [
+      [
+        "brass-label",
+        217,
+        91
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        0,
+        0
+      ],
+      [
+        "sheet icard",
+        580,
+        430
+      ],
+      [
+        "sheet icard",
+        580,
+        430
+      ],
+      [
+        "sheet icard",
+        580,
+        430
+      ],
+      [
+        "sheet icard",
+        1038,
+        430
+      ],
+      [
+        "sheet icard",
+        1038,
+        430
+      ],
+      [
+        "sheet icard",
+        1038,
+        430
+      ],
+      [
+        "sheet icard",
+        1496,
+        430
+      ],
+      [
+        "sheet icard",
+        1496,
+        430
+      ],
+      [
+        "sheet icard",
+        1496,
+        430
+      ],
+      [
+        "sheet icard",
+        1954,
+        430
+      ],
+      [
+        "sheet icard",
+        1954,
+        430
+      ],
+      [
+        "sheet icard",
+        1954,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "shop-full",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": null,
+    "captured": "2026-12-05T21:28:04.392323+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 0,
+    "points": [
+      [
+        "brass-label",
+        217,
+        91
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        0,
+        0
+      ],
+      [
+        "sheet icard",
+        580,
+        430
+      ],
+      [
+        "sheet icard",
+        580,
+        430
+      ],
+      [
+        "sheet icard",
+        580,
+        430
+      ],
+      [
+        "sheet icard",
+        1038,
+        430
+      ],
+      [
+        "sheet icard",
+        1038,
+        430
+      ],
+      [
+        "sheet icard",
+        1038,
+        430
+      ],
+      [
+        "sheet icard",
+        1496,
+        430
+      ],
+      [
+        "sheet icard",
+        1496,
+        430
+      ],
+      [
+        "sheet icard",
+        1496,
+        430
+      ],
+      [
+        "sheet icard",
+        1954,
+        430
+      ],
+      [
+        "sheet icard",
+        1954,
+        430
+      ],
+      [
+        "sheet icard",
+        1954,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "product",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/product.html?id=gm-speymalt-19",
+    "status": 200,
+    "captured": "2026-12-05T21:28:04.728323+00:00",
+    "errors": [],
+    "headline": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        249,
+        198
+      ],
+      [
+        "sheet icard",
+        1305,
+        430
+      ],
+      [
+        "sheet icard",
+        1305,
+        430
+      ],
+      [
+        "sheet icard",
+        1305,
+        430
+      ],
+      [
+        "sheet icard",
+        1305,
+        430
+      ]
+    ],
+    "title": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL) — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Shop",
+      "Whisky",
+      "Scotch",
+      "See current price and availability at Norfolk",
+      "",
+      "The Macallan Diamonds Are Forever 55th Anniversary Release",
+      "",
+      "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+      "",
+      "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+      "",
+      "The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "product-full",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/product.html?id=gm-speymalt-19",
+    "status": null,
+    "captured": "2026-12-05T21:28:04.911555+00:00",
+    "errors": [],
+    "headline": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        249,
+        198
+      ],
+      [
+        "sheet icard",
+        1305,
+        430
+      ],
+      [
+        "sheet icard",
+        1305,
+        430
+      ],
+      [
+        "sheet icard",
+        1305,
+        430
+      ],
+      [
+        "sheet icard",
+        1305,
+        430
+      ]
+    ],
+    "title": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL) — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Shop",
+      "Whisky",
+      "Scotch",
+      "See current price and availability at Norfolk",
+      "",
+      "The Macallan Diamonds Are Forever 55th Anniversary Release",
+      "",
+      "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+      "",
+      "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+      "",
+      "The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "shipping",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/info.html?page=shipping",
+    "status": 200,
+    "captured": "2026-12-05T21:28:05.220004+00:00",
+    "errors": [],
+    "headline": "Massachusetts shipping",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        189,
+        84
+      ]
+    ],
+    "title": "Massachusetts shipping — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Home",
+      "Contact the shop",
+      "Read the current page on Norfolk’s website"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "events",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/tastings.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:05.540097+00:00",
+    "errors": [],
+    "headline": "Taste before you buy.",
+    "overflow": 0,
+    "points": [
+      [
+        "t-h1",
+        189,
+        168
+      ]
+    ],
+    "title": "Tastings — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Private tastings",
+      "Beers & ciders with Elias Aoude",
+      "IrishAmerican whiskey tasting",
+      "A stroll through independent distilleries"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "account",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/account.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:05.854341+00:00",
+    "errors": [],
+    "headline": "Your account",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        189,
+        84
+      ]
+    ],
+    "title": "Your account ? Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Home",
+      "Open Norfolk’s live account site"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "visit",
+    "width": 1440,
+    "url": "http://127.0.0.1:8765/visit.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:06.208542+00:00",
+    "errors": [],
+    "headline": "Visit the cabinet.",
+    "overflow": 0,
+    "points": [
+      [
+        "visit-h",
+        237,
+        168
+      ]
+    ],
+    "title": "Visit — Norfolk Wine & Spirits, 206 Dedham St, Norfolk, MA",
+    "linkLabels": [
+      "(508) 384-0142",
+      "info@norfolkwineandspirits.com",
+      "Open in Google Maps",
+      "Get directions",
+      "Shipping policy",
+      "Read about the loyalty program"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "home",
+    "width": 768,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:07.185607+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 0,
+    "points": [
+      [
+        "hero",
+        117,
+        1217
+      ],
+      [
+        "hero-h",
+        145,
+        97
+      ],
+      [
+        "sheet icard icard--compact",
+        859,
+        365
+      ],
+      [
+        "sheet icard icard--compact",
+        869,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        861,
+        366
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "mobile-menu",
+    "width": 768,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": null,
+    "captured": "2026-12-05T21:28:07.359295+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 0,
+    "points": [
+      [
+        "hero",
+        117,
+        1217
+      ],
+      [
+        "hero-h",
+        145,
+        97
+      ],
+      [
+        "sheet icard icard--compact",
+        859,
+        365
+      ],
+      [
+        "sheet icard icard--compact",
+        869,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        861,
+        366
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "shop",
+    "width": 768,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": 200,
+    "captured": "2026-12-05T21:28:07.776049+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 0,
+    "points": [
+      [
+        "brass-label",
+        176,
+        79
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        514,
+        44
+      ],
+      [
+        "sheet icard",
+        598,
+        430
+      ],
+      [
+        "sheet icard",
+        598,
+        430
+      ],
+      [
+        "sheet icard",
+        1056,
+        430
+      ],
+      [
+        "sheet icard",
+        1056,
+        430
+      ],
+      [
+        "sheet icard",
+        1514,
+        430
+      ],
+      [
+        "sheet icard",
+        1514,
+        430
+      ],
+      [
+        "sheet icard",
+        1972,
+        430
+      ],
+      [
+        "sheet icard",
+        1972,
+        430
+      ],
+      [
+        "sheet icard",
+        2430,
+        430
+      ],
+      [
+        "sheet icard",
+        2430,
+        430
+      ],
+      [
+        "sheet icard",
+        2888,
+        430
+      ],
+      [
+        "sheet icard",
+        2888,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "filters",
+    "width": 768,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": null,
+    "captured": "2026-12-05T21:28:08.184759+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 0,
+    "points": [
+      [
+        "brass-label",
+        176,
+        79
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        514,
+        44
+      ],
+      [
+        "sheet icard",
+        598,
+        430
+      ],
+      [
+        "sheet icard",
+        598,
+        430
+      ],
+      [
+        "sheet icard",
+        1056,
+        430
+      ],
+      [
+        "sheet icard",
+        1056,
+        430
+      ],
+      [
+        "sheet icard",
+        1514,
+        430
+      ],
+      [
+        "sheet icard",
+        1514,
+        430
+      ],
+      [
+        "sheet icard",
+        1972,
+        430
+      ],
+      [
+        "sheet icard",
+        1972,
+        430
+      ],
+      [
+        "sheet icard",
+        2430,
+        430
+      ],
+      [
+        "sheet icard",
+        2430,
+        430
+      ],
+      [
+        "sheet icard",
+        2888,
+        430
+      ],
+      [
+        "sheet icard",
+        2888,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "product",
+    "width": 768,
+    "url": "http://127.0.0.1:8765/product.html?id=gm-speymalt-19",
+    "status": 200,
+    "captured": "2026-12-05T21:28:08.493298+00:00",
+    "errors": [],
+    "headline": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        651,
+        138
+      ],
+      [
+        "sheet icard",
+        1537,
+        430
+      ],
+      [
+        "sheet icard",
+        1537,
+        430
+      ],
+      [
+        "sheet icard",
+        1995,
+        430
+      ],
+      [
+        "sheet icard",
+        1995,
+        430
+      ]
+    ],
+    "title": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL) — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Shop",
+      "Whisky",
+      "Scotch",
+      "See current price and availability at Norfolk",
+      "",
+      "The Macallan Diamonds Are Forever 55th Anniversary Release",
+      "",
+      "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+      "",
+      "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+      "",
+      "The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "home",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:09.412698+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 0,
+    "points": [
+      [
+        "hero",
+        117,
+        1659
+      ],
+      [
+        "hero-h",
+        145,
+        122
+      ],
+      [
+        "sheet icard icard--compact",
+        723,
+        366
+      ],
+      [
+        "sheet icard icard--compact",
+        725,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        723,
+        367
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "home-full",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": null,
+    "captured": "2026-12-05T21:28:09.719944+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 0,
+    "points": [
+      [
+        "hero",
+        117,
+        1659
+      ],
+      [
+        "hero-h",
+        145,
+        122
+      ],
+      [
+        "sheet icard icard--compact",
+        723,
+        366
+      ],
+      [
+        "sheet icard icard--compact",
+        725,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        723,
+        367
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "mobile-menu",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": null,
+    "captured": "2026-12-05T21:28:09.850198+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 0,
+    "points": [
+      [
+        "hero",
+        117,
+        1659
+      ],
+      [
+        "hero-h",
+        145,
+        122
+      ],
+      [
+        "sheet icard icard--compact",
+        723,
+        366
+      ],
+      [
+        "sheet icard icard--compact",
+        725,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        723,
+        367
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "shop",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": 200,
+    "captured": "2026-12-05T21:28:10.180265+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 0,
+    "points": [
+      [
+        "brass-label",
+        173,
+        71
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        667,
+        44
+      ],
+      [
+        "sheet icard",
+        807,
+        430
+      ],
+      [
+        "sheet icard",
+        1265,
+        430
+      ],
+      [
+        "sheet icard",
+        1723,
+        430
+      ],
+      [
+        "sheet icard",
+        2181,
+        430
+      ],
+      [
+        "sheet icard",
+        2639,
+        430
+      ],
+      [
+        "sheet icard",
+        3097,
+        430
+      ],
+      [
+        "sheet icard",
+        3555,
+        430
+      ],
+      [
+        "sheet icard",
+        4013,
+        430
+      ],
+      [
+        "sheet icard",
+        4471,
+        430
+      ],
+      [
+        "sheet icard",
+        4929,
+        430
+      ],
+      [
+        "sheet icard",
+        5387,
+        430
+      ],
+      [
+        "sheet icard",
+        5845,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "shop-full",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": null,
+    "captured": "2026-12-05T21:28:10.355367+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 0,
+    "points": [
+      [
+        "brass-label",
+        173,
+        71
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        667,
+        44
+      ],
+      [
+        "sheet icard",
+        807,
+        430
+      ],
+      [
+        "sheet icard",
+        1265,
+        430
+      ],
+      [
+        "sheet icard",
+        1723,
+        430
+      ],
+      [
+        "sheet icard",
+        2181,
+        430
+      ],
+      [
+        "sheet icard",
+        2639,
+        430
+      ],
+      [
+        "sheet icard",
+        3097,
+        430
+      ],
+      [
+        "sheet icard",
+        3555,
+        430
+      ],
+      [
+        "sheet icard",
+        4013,
+        430
+      ],
+      [
+        "sheet icard",
+        4471,
+        430
+      ],
+      [
+        "sheet icard",
+        4929,
+        430
+      ],
+      [
+        "sheet icard",
+        5387,
+        430
+      ],
+      [
+        "sheet icard",
+        5845,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "filters",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": null,
+    "captured": "2026-12-05T21:28:10.539114+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 0,
+    "points": [
+      [
+        "brass-label",
+        173,
+        71
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        667,
+        44
+      ],
+      [
+        "sheet icard",
+        807,
+        430
+      ],
+      [
+        "sheet icard",
+        1265,
+        430
+      ],
+      [
+        "sheet icard",
+        1723,
+        430
+      ],
+      [
+        "sheet icard",
+        2181,
+        430
+      ],
+      [
+        "sheet icard",
+        2639,
+        430
+      ],
+      [
+        "sheet icard",
+        3097,
+        430
+      ],
+      [
+        "sheet icard",
+        3555,
+        430
+      ],
+      [
+        "sheet icard",
+        4013,
+        430
+      ],
+      [
+        "sheet icard",
+        4471,
+        430
+      ],
+      [
+        "sheet icard",
+        4929,
+        430
+      ],
+      [
+        "sheet icard",
+        5387,
+        430
+      ],
+      [
+        "sheet icard",
+        5845,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "product",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/product.html?id=gm-speymalt-19",
+    "status": 200,
+    "captured": "2026-12-05T21:28:10.869452+00:00",
+    "errors": [],
+    "headline": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        651,
+        279
+      ],
+      [
+        "sheet icard",
+        1912,
+        430
+      ],
+      [
+        "sheet icard",
+        2370,
+        430
+      ],
+      [
+        "sheet icard",
+        2828,
+        430
+      ],
+      [
+        "sheet icard",
+        3286,
+        430
+      ]
+    ],
+    "title": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL) — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Shop",
+      "Whisky",
+      "Scotch",
+      "See current price and availability at Norfolk",
+      "",
+      "The Macallan Diamonds Are Forever 55th Anniversary Release",
+      "",
+      "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+      "",
+      "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+      "",
+      "The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "product-full",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/product.html?id=gm-speymalt-19",
+    "status": null,
+    "captured": "2026-12-05T21:28:10.998548+00:00",
+    "errors": [],
+    "headline": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        651,
+        279
+      ],
+      [
+        "sheet icard",
+        1912,
+        430
+      ],
+      [
+        "sheet icard",
+        2370,
+        430
+      ],
+      [
+        "sheet icard",
+        2828,
+        430
+      ],
+      [
+        "sheet icard",
+        3286,
+        430
+      ]
+    ],
+    "title": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL) — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Shop",
+      "Whisky",
+      "Scotch",
+      "See current price and availability at Norfolk",
+      "",
+      "The Macallan Diamonds Are Forever 55th Anniversary Release",
+      "",
+      "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+      "",
+      "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+      "",
+      "The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "shipping",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/info.html?page=shipping",
+    "status": 200,
+    "captured": "2026-12-05T21:28:11.294712+00:00",
+    "errors": [],
+    "headline": "Massachusetts shipping",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        189,
+        82
+      ]
+    ],
+    "title": "Massachusetts shipping — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Home",
+      "Contact the shop",
+      "Read the current page on Norfolk’s website"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "events",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/tastings.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:11.619023+00:00",
+    "errors": [],
+    "headline": "Taste before you buy.",
+    "overflow": 0,
+    "points": [
+      [
+        "t-h1",
+        157,
+        82
+      ]
+    ],
+    "title": "Tastings — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Private tastings",
+      "Beers & ciders with Elias Aoude",
+      "IrishAmerican whiskey tasting",
+      "A stroll through independent distilleries"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "account",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/account.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:11.907475+00:00",
+    "errors": [],
+    "headline": "Your account",
+    "overflow": 0,
+    "points": [
+      [
+        "H1",
+        189,
+        41
+      ]
+    ],
+    "title": "Your account ? Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Home",
+      "Open Norfolk’s live account site"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "visit",
+    "width": 390,
+    "url": "http://127.0.0.1:8765/visit.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:12.256433+00:00",
+    "errors": [],
+    "headline": "Visit the cabinet.",
+    "overflow": 0,
+    "points": [
+      [
+        "visit-h",
+        181,
+        82
+      ]
+    ],
+    "title": "Visit — Norfolk Wine & Spirits, 206 Dedham St, Norfolk, MA",
+    "linkLabels": [
+      "(508) 384-0142",
+      "info@norfolkwineandspirits.com",
+      "Open in Google Maps",
+      "Get directions",
+      "Shipping policy",
+      "Read about the loyalty program"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "home",
+    "width": 320,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": 200,
+    "captured": "2026-12-05T21:28:13.101972+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 12,
+    "points": [
+      [
+        "hero",
+        122,
+        1733
+      ],
+      [
+        "hero-h",
+        150,
+        122
+      ],
+      [
+        "sheet icard icard--compact",
+        783,
+        365
+      ],
+      [
+        "sheet icard icard--compact",
+        784,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        783,
+        366
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "mobile-menu",
+    "width": 320,
+    "url": "http://127.0.0.1:8765/index.html",
+    "status": null,
+    "captured": "2026-12-05T21:28:13.250772+00:00",
+    "errors": [],
+    "headline": "The Norfolk Whisky Library.",
+    "overflow": 12,
+    "points": [
+      [
+        "hero",
+        122,
+        1733
+      ],
+      [
+        "hero-h",
+        150,
+        122
+      ],
+      [
+        "sheet icard icard--compact",
+        783,
+        365
+      ],
+      [
+        "sheet icard icard--compact",
+        784,
+        362
+      ],
+      [
+        "sheet icard icard--compact",
+        783,
+        366
+      ]
+    ],
+    "title": "Norfolk Wine & Spirits — The Norfolk Whisky Library. Norfolk, MA",
+    "linkLabels": [
+      "Islay",
+      "Single barrel",
+      "Japanese",
+      "Bourbon under $60",
+      "Norfolk picks",
+      "Whisky",
+      "Wine",
+      "Beer",
+      "Spirits",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "Wine"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "shop",
+    "width": 320,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": 200,
+    "captured": "2026-12-05T21:28:13.625429+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 12,
+    "points": [
+      [
+        "brass-label",
+        178,
+        71
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        672,
+        44
+      ],
+      [
+        "sheet icard",
+        812,
+        430
+      ],
+      [
+        "sheet icard",
+        1270,
+        430
+      ],
+      [
+        "sheet icard",
+        1728,
+        430
+      ],
+      [
+        "sheet icard",
+        2186,
+        430
+      ],
+      [
+        "sheet icard",
+        2644,
+        430
+      ],
+      [
+        "sheet icard",
+        3102,
+        430
+      ],
+      [
+        "sheet icard",
+        3560,
+        430
+      ],
+      [
+        "sheet icard",
+        4018,
+        430
+      ],
+      [
+        "sheet icard",
+        4476,
+        430
+      ],
+      [
+        "sheet icard",
+        4934,
+        430
+      ],
+      [
+        "sheet icard",
+        5392,
+        430
+      ],
+      [
+        "sheet icard",
+        5850,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "filters",
+    "width": 320,
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "status": null,
+    "captured": "2026-12-05T21:28:13.765080+00:00",
+    "errors": [],
+    "headline": "Whisky",
+    "overflow": 12,
+    "points": [
+      [
+        "brass-label",
+        178,
+        71
+      ],
+      [
+        "btn btn-ghost btn-sm filters-btn",
+        672,
+        44
+      ],
+      [
+        "sheet icard",
+        812,
+        430
+      ],
+      [
+        "sheet icard",
+        1270,
+        430
+      ],
+      [
+        "sheet icard",
+        1728,
+        430
+      ],
+      [
+        "sheet icard",
+        2186,
+        430
+      ],
+      [
+        "sheet icard",
+        2644,
+        430
+      ],
+      [
+        "sheet icard",
+        3102,
+        430
+      ],
+      [
+        "sheet icard",
+        3560,
+        430
+      ],
+      [
+        "sheet icard",
+        4018,
+        430
+      ],
+      [
+        "sheet icard",
+        4476,
+        430
+      ],
+      [
+        "sheet icard",
+        4934,
+        430
+      ],
+      [
+        "sheet icard",
+        5392,
+        430
+      ],
+      [
+        "sheet icard",
+        5850,
+        430
+      ]
+    ],
+    "title": "Whisky — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "All Whisky",
+      "Scotch",
+      "Bourbon",
+      "Rye",
+      "Irish",
+      "Japanese",
+      "World Whisky",
+      "American",
+      "American Corn Whiskey",
+      "American Malt Whiskey",
+      "American Rye Whiskey",
+      "American Wheat Whiskey",
+      "American Whiskey",
+      "American Whiskey",
+      "Australian Whisky",
+      "Austrian Whisky"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  },
+  {
+    "name": "product",
+    "width": 320,
+    "url": "http://127.0.0.1:8765/product.html?id=gm-speymalt-19",
+    "status": 200,
+    "captured": "2026-12-05T21:28:14.066573+00:00",
+    "errors": [],
+    "headline": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)",
+    "overflow": 12,
+    "points": [
+      [
+        "H1",
+        656,
+        367
+      ],
+      [
+        "sheet icard",
+        2005,
+        430
+      ],
+      [
+        "sheet icard",
+        2463,
+        430
+      ],
+      [
+        "sheet icard",
+        2921,
+        430
+      ],
+      [
+        "sheet icard",
+        3379,
+        430
+      ]
+    ],
+    "title": "Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL) — Norfolk Wine & Spirits",
+    "linkLabels": [
+      "Shop",
+      "Whisky",
+      "Scotch",
+      "See current price and availability at Norfolk",
+      "",
+      "The Macallan Diamonds Are Forever 55th Anniversary Release",
+      "",
+      "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+      "",
+      "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+      "",
+      "The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)"
+    ],
+    "dialogs": [],
+    "scroll": 0
+  }
+]

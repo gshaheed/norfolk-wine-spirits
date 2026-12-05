@@ -12,6 +12,16 @@
   ];
   var STYLES = ['Single barrel', 'Cask strength', 'Non-chill filtered', 'Natural color', 'Sherry cask', 'Bourbon cask', 'Peated'];
   var facets = { maker: 'Distillery or brand', origin: 'Country of origin', region: 'Region' };
+  var facetAliases = {
+    maker: { macallan: 'The Macallan' },
+    origin: { usa: 'United States' },
+    region: {}
+  };
+  function facetValue(key, value) {
+    if (!value) return value;
+    var normalized = value.toLowerCase();
+    return Object.hasOwn(facetAliases[key], normalized) ? facetAliases[key][normalized] : value;
+  }
   var pageSize = 12;
   var sortOptions = ['featured', 'price-asc', 'price-desc', 'name', 'newest'];
 
@@ -25,7 +35,8 @@
     return {
       drawer: drawer && Object.hasOwn(D, drawer) ? drawer : 'all',
       q: (params.get('q') || '').trim().slice(0, 160),
-      maker: selections(params, 'maker'), origin: selections(params, 'origin'), region: selections(params, 'region'),
+      maker: selections(params, 'maker').map(function (value) { return facetValue('maker', value); }),
+      origin: selections(params, 'origin').map(function (value) { return facetValue('origin', value); }), region: selections(params, 'region'),
       style: selections(params, 'style').filter(function (item) { return STYLES.includes(item); }),
       price: selections(params, 'price').filter(function (item) { return PRICES.some(function (price) { return price.k === item; }); }),
       picks: params.get('picks') === '1', stock: params.get('stock') === '1',
@@ -52,7 +63,7 @@
   function apply(items) {
     var out = items.filter(function (i) {
       if (Object.keys(facets).some(function (key) {
-        var value = (i[key] || '').toLowerCase();
+        var value = (facetValue(key, i[key]) || '').toLowerCase();
         return state[key].length && !state[key].some(function (selected) { return selected.toLowerCase() === value; });
       })) return false;
       if (state.independent && !i.independent) return false;
@@ -137,7 +148,7 @@
     }).join('') + '</fieldset>';
 
     Object.keys(facets).forEach(function (key) {
-      var values = Array.from(new Set(items.map(function (item) { return item[key]; }).filter(Boolean).concat(state[key]))).sort();
+      var values = Array.from(new Set(items.map(function (item) { return facetValue(key, item[key]); }).filter(Boolean).concat(state[key]))).sort();
       if (!values.length) return;
       h += '<fieldset><legend>' + facets[key] + '</legend>' + values.map(function (value) {
         var on = state[key].some(function (selected) { return selected.toLowerCase() === value.toLowerCase(); });

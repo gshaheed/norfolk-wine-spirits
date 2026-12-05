@@ -48,7 +48,7 @@
     '</button></div><button type="button" class="btn btn-ink" id="add-pdp">Add to cart</button></div>' : '<p role="status">Unavailable in preview.</p>') +
     '<p class="id-note">In-store or curbside pickup. Valid ID required, 21+.</p>' +
     '<p class="id-note">' + (window.shipEligible(item) ? 'Eligible items can ship within Massachusetts.' : 'Available for pickup only.') + '</p>' +
-    '<p class="ask">Catalog snapshot · <a href="' + esc(item.url) + '">See current price and availability at Norfolk</a>.</p></div>' +
+    '<p class="ask">Catalog snapshot · <a href="' + esc(item.url) + '">See current price and availability at Norfolk</a></p></div>' +
     (item.shortName ? '<details class="listing-title"><summary>Full listing name</summary><p>' + esc(item.name) + '</p></details>' : '') +
     (fields ? '<section class="product-facts"><h2>Bottle details</h2><dl class="pf">' + fields + '</dl></section>' : '') +
     (item.description ? '<section class="product-facts"><h2>From the merchant</h2><p>' + esc(item.description) + '</p></section>' : '') +

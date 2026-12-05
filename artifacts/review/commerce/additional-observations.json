@@ -1,0 +1,76 @@
+{
+  "sort and pagination": {
+    "pageOne": "product.html?id=macallan-diamonds",
+    "pageTwo": "product.html?id=13611",
+    "state": "Previous\nPage 2 of 3\nNext",
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky&page=2&sort=price-desc",
+    "prices": [
+      99.99,
+      79.99,
+      79.99,
+      74.98,
+      64.99,
+      59.99,
+      59.99,
+      59.99,
+      59.99,
+      54.99,
+      49.99,
+      49.99
+    ],
+    "descending": true
+  },
+  "product back restores sorted result page": {
+    "matches": true,
+    "state": "Previous\nPage 2 of 3\nNext",
+    "scrollTop": 323
+  },
+  "history between result pages": {
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky&sort=price-desc",
+    "state": "Previous\nPage 1 of 3\nNext"
+  },
+  "filter chip reset": {
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "results": "29 cards",
+    "focus": "sort"
+  },
+  "empty state text": "DRAWER SEARCH\n\nNo cards in this drawer match those filters.\n\nBrowse all whisky",
+  "empty state recovery": {
+    "url": "http://127.0.0.1:8765/shop.html?drawer=whisky",
+    "results": "29 cards"
+  },
+  "comma facet selected": {
+    "url": "http://127.0.0.1:8765/shop.html?drawer=scotch&region=Highland%2C+Island",
+    "results": "1 card",
+    "chosen": "Highland, Island"
+  },
+  "comma facet after reload": {
+    "url": "http://127.0.0.1:8765/shop.html?drawer=scotch&region=Highland%2C+Island",
+    "results": "0 cards",
+    "chosen": "Highland\nIsland"
+  },
+  "responsive dialog close state": {
+    "modal": null,
+    "headerInert": false,
+    "mainInert": false,
+    "dialogOpen": false,
+    "bodyLocked": false,
+    "open": false
+  },
+  "cross-tab beer stale status": {
+    "radio_enabled": false,
+    "currentCart": [
+      {
+        "id": "macallan-diamonds",
+        "qty": 1,
+        "fulfil": "pickup"
+      },
+      {
+        "id": "medusa-archaism",
+        "qty": 1,
+        "fulfil": "pickup"
+      }
+    ]
+  },
+  "pageerrors": []
+}

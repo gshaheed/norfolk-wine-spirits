@@ -247,7 +247,7 @@
 <script>
 (function () {
   var N = window.NWS;
-  var picks = ['new-riff-17918', 'gm-speymalt-19', 'macallan-diamonds'];
+  var picks = ['new-riff-17918', 'gm-speymalt-19', '1595255'];
   document.getElementById('picks-cards').innerHTML = picks.map(function (id) {
     var it = N.find(id); return it ? N.card(it, { compact: true, heading: 'h3' }) : '';
   }).join('');

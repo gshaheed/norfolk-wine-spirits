@@ -199,13 +199,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .searchbar.open { grid-template-rows: 1fr; border-top: 1px solid rgba(0,0,0,.4); }
 .searchbar form { display: flex; gap: 12px; padding-block: 14px; align-items: stretch; }
 .searchbar .slot { flex: 1; }
-.searchbar:not(.open) { visibility: hidden; transition: grid-template-rows .4s var(--ease-out), visibility 0s .4s; }
+.searchbar:not(.open) { transition: grid-template-rows .4s var(--ease-out); }
 
 .menu-panel {
   position: fixed; inset: 0; top: var(--menu-top, 110px); z-index: 55; padding: 20px var(--gutter) 40px; overflow-y: auto;
   background: linear-gradient(rgba(14,6,2,.3), rgba(14,6,2,.3)), var(--oak-ground) 0 0 / 640px 640px, var(--oak-900);
-  transform: translateY(-14px); opacity: 0; visibility: hidden; clip-path: inset(0 0 100% 0);
-  transition: transform .45s var(--ease-out), opacity .3s, clip-path .45s var(--ease-out), visibility 0s .45s;
+  transform: translateY(-14px); opacity: 0; clip-path: inset(0 0 100% 0);
+  transition: transform .45s var(--ease-out), opacity .3s, clip-path .45s var(--ease-out);
 }
 .menu-panel.open { transform: none; opacity: 1; visibility: visible; clip-path: inset(0); transition-delay: 0s; }
 .menu-panel a.big { display: flex; align-items: center; justify-content: space-between; min-height: 64px; font: 700 1.6rem/1 var(--font-display); text-decoration: none; border-bottom: 1px solid rgba(255,230,190,.14); }
@@ -1111,3 +1111,10 @@ body[data-surface="shop"] .dh-face .brass-label > span {
 @media (min-width: 900px) { .picks-cards { min-height: 285px; } }
 
 .tform.received h3 { position: static; display: block; height: auto; padding: 0; }
+.menu-search {
+  display: flex; align-items: center; min-height: 44px; margin-bottom: 8px; padding-inline: 0;
+  color: var(--on-oak); background: transparent; border: 0; text-decoration: underline;
+}
+.results-bar .n { width: auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 699px) { .cabinet { background: var(--oak-900); } }
+.visit-grid .info > .link-arrow { margin-bottom: 12px; }

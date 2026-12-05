@@ -1,4 +1,4 @@
-﻿# Execution plan
+# Execution plan
 
 | Work | Dependency | Evidence and acceptance |
 |---|---|---|
@@ -14,3 +14,7 @@
 | Integration handoff | Verified staging flows | Production port, route map, staging contracts, deployment and rollback gates |
 
 Git baseline is the pre-existing local prototype on main. Work takes place on redesign/staging. Production and private environments are outside this run.
+
+## Staging handoff
+
+Audit, research, concepts, implementation and browser QA are recorded and checked in. The production integration, data and policy reconciliation, accessibility signoff, and authorized cutover remain in the migration plan.

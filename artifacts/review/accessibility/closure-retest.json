@@ -1,0 +1,61 @@
+{
+  "files": {
+    "assets/css/site.css": "d53d2a01fa0ef998d6c1872d2d87b118e8b2cf591605cf3f2fb63d64903dc29e",
+    "assets/js/site.js": "0ca52aecf214f197d9ca899091e7b6ab42ba94ba1f3f2e65b902ffd14fa9d770",
+    "assets/js/tastings.js": "d8a581a69144c7f81158897ee314070ca2c6c58e4e1c4008bb6281ea0ca5f29a",
+    "tastings.html": "abe661dd53ac820887150bd4ab4f2f65ac38a06d4257e5f5e950d8f03c338161"
+  },
+  "results": [
+    {
+      "width": 320,
+      "menuOpen": {
+        "start": "Whisky",
+        "skipInert": true,
+        "skipEscapes": 0
+      },
+      "menuClose": {
+        "focus": "Menu",
+        "skipInert": false
+      },
+      "tastingIntro": "Private tastings\n\nBook a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.\n\nTell us the tasting, the format, your group size and a preferred date, and we’ll be in touch to confirm the details.",
+      "receipt": {
+        "aboveCard": false,
+        "headingTopOffset": 11,
+        "startsInsideHorizontally": true,
+        "text": "Preview request validated.\n\nNo message was sent. Call Norfolk to arrange a tasting.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2"
+      },
+      "newsletter": "Preview validated. No subscription was created."
+    },
+    {
+      "width": 390,
+      "menuOpen": {
+        "start": "Whisky",
+        "skipInert": true,
+        "skipEscapes": 0
+      },
+      "menuClose": {
+        "focus": "Menu",
+        "skipInert": false
+      },
+      "tastingIntro": "Private tastings\n\nBook a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.\n\nTell us the tasting, the format, your group size and a preferred date, and we’ll be in touch to confirm the details.",
+      "receipt": {
+        "aboveCard": false,
+        "headingTopOffset": 11,
+        "startsInsideHorizontally": true,
+        "text": "Preview request validated.\n\nNo message was sent. Call Norfolk to arrange a tasting.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2"
+      },
+      "newsletter": "Preview validated. No subscription was created."
+    },
+    {
+      "width": 1440,
+      "tastingIntro": "Private tastings\n\nBook a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.\n\nTell us the tasting, the format, your group size and a preferred date, and we’ll be in touch to confirm the details.",
+      "receipt": {
+        "aboveCard": false,
+        "headingTopOffset": 11,
+        "startsInsideHorizontally": true,
+        "text": "Preview request validated.\n\nNo message was sent. Call Norfolk to arrange a tasting.\n\nNAME\nPreview Guest\nEMAIL\nqa@example.com\nTASTING\nWine\nFORMAT\nIn person\nGROUP SIZE\n2"
+      },
+      "newsletter": "Preview validated. No subscription was created."
+    }
+  ]
+}
