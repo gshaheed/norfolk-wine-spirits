@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norfolk Wine &amp; Spirits — Over 1,400 whiskies, catalogued. Norfolk, MA</title>
+<meta name="description" content="Independent liquor store in Norfolk, MA. Over 1,400 bottles of Scotch, bourbon, rye and world whisky, plus wine and craft beer. Order online for pickup or MA shipping.">
+<meta name="theme-color" content="#3e2112">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  if (!/[?&]nogate/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-top"></div>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-h">Over 1,400 whiskies, catalogued.</h1>
+          <p>Scotch, bourbon, rye and world whisky from 22 countries — plus wine, craft beer and every spirit in between. Open every day in Norfolk, MA. Order online for pickup, or ship anywhere in Massachusetts.</p>
+          <form class="slot" role="search" action="shop.html" method="get">
+            <label class="vh" for="hq">Search the catalogue</label>
+            <input id="hq" type="search" name="q" placeholder="Search distillery, region, age…" autocomplete="off">
+            <button type="submit"><span data-icon="search"></span>Search</button>
+          </form>
+          <nav class="tabs" aria-label="Quick pulls">
+            <a class="tab-chip" href="shop.html?drawer=scotch&amp;region=Islay">Islay</a>
+            <a class="tab-chip" href="shop.html?drawer=whisky&amp;style=Single+barrel">Single barrel</a>
+            <a class="tab-chip" href="shop.html?drawer=japanese">Japanese</a>
+            <a class="tab-chip" href="shop.html?drawer=bourbon&amp;max=60">Bourbon under $60</a>
+            <a class="tab-chip" href="shop.html?drawer=whisky&amp;picks=1">Norfolk picks</a>
+          </nav>
+        </div>
+
+        <div class="hero-cab">
+          <div class="cabinet">
+            <ul class="drawers" aria-label="Browse the drawers">
+              <li><a class="drawer oak-face" href="shop.html?drawer=scotch"><span class="brass-label"><span>Scotch</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=bourbon"><span class="brass-label"><span>Bourbon</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=rye"><span class="brass-label"><span>Rye</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=irish"><span class="brass-label"><span>Irish</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=japanese"><span class="brass-label"><span>Japanese</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=world"><span class="brass-label"><span>World Whisky</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=wine"><span class="brass-label"><span>Wine</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=craft-beer"><span class="brass-label"><span>Craft Beer</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=agave"><span class="brass-label"><span>Agave</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=rum"><span class="brass-label"><span>Rum &amp; Cane</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=gin"><span class="brass-label"><span>Gin</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+              <li><a class="drawer oak-face" href="shop.html?drawer=brandy"><span class="brass-label"><span>Brandy</span></span><img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110"></a></li>
+            </ul>
+
+            <section class="picks" aria-labelledby="picks-h">
+              <div class="picks-cards" id="picks-cards"></div>
+              <div class="picks-interior" aria-hidden="true"></div>
+              <div class="picks-front oak-face" style="--gx:-300px;--gy:-60px">
+                <h2 id="picks-h" style="margin:0;font:inherit;max-width:none;flex:none"><span class="brass-label" style="margin:0;min-width:0"><span>Norfolk Picks</span></span></h2>
+                <p>Single barrels &amp; exclusives, selected by the Norfolk Whisky Group</p>
+                <a class="vh" href="shop.html?drawer=whisky&amp;picks=1">Browse all Norfolk Picks</a>
+                <img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110">
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Whisky drawers -->
+  <section class="section field field--whisky" aria-labelledby="whisky-h">
+    <div class="wrap">
+      <div class="split">
+        <div class="l prose">
+          <h2 id="whisky-h">Twenty-two countries, one cabinet.</h2>
+          <p class="lead">Whisky is our bread and butter. We carry Scotch, bourbon, rye and world whisky — and what we believe is the largest selection of independent bottlings in Massachusetts.</p>
+          <p>Look for bottles marked Norfolk Pick: single barrels and exclusive casks our whisky group tasted and selected, bottled for this store.</p>
+        </div>
+        <div class="r">
+          <nav aria-label="Whisky by country">
+            <ul class="dividers">
+              <li><a class="divider" href="shop.html?drawer=scotch"><span class="t">Scotch</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=american"><span class="t">American</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=irish"><span class="t">Irish</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=japanese"><span class="t">Japanese</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=canadian"><span class="t">Canadian</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=welsh"><span class="t">Welsh</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=taiwanese"><span class="t">Taiwanese</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=israeli"><span class="t">Israeli</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=lebanese"><span class="t">Lebanese</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=whisky"><span class="t">All 22 countries <span data-icon="arrow-right"></span></span></a></li>
+            </ul>
+          </nav>
+          <p class="regions"><a href="shop.html?drawer=scotch&amp;region=Speyside">Speyside</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Islay">Islay</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Highland">Highland</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Lowland">Lowland</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Campbeltown">Campbeltown</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Islands">Islands</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wine & beer -->
+  <div class="two-fields">
+    <section class="field field--wine" aria-labelledby="wine-h">
+      <div>
+        <h2 id="wine-h">Wine for tonight.</h2>
+        <ul class="ledger" id="ledger-wine"></ul>
+        <a class="link-arrow" href="shop.html?drawer=wine">Open the wine drawer <span data-icon="arrow-right"></span></a>
+      </div>
+    </section>
+    <section class="field field--beer" aria-labelledby="beer-h">
+      <div>
+        <h2 id="beer-h">Fresh from local breweries.</h2>
+        <ul class="ledger" id="ledger-beer"></ul>
+        <a class="link-arrow" href="shop.html?drawer=beer">Open the beer drawer <span data-icon="arrow-right"></span></a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Spirits -->
+  <section class="section field field--spirits" aria-labelledby="spirits-h">
+    <div class="wrap">
+      <div class="split">
+        <div class="l prose">
+          <h2 id="spirits-h">Every spirit in between.</h2>
+          <p class="lead">Agave and cane, brandy, gin, vodka and more. Pull the drawer you want.</p>
+        </div>
+        <div class="r">
+          <nav aria-label="Spirits by drawer">
+            <ul class="dividers dividers--sub">
+              <li><a class="divider" href="shop.html?drawer=agave"><span class="t">Agave<small>Tequila, Mezcal, Sotol, Raicilla, Bacanora</small></span></a></li>
+              <li><a class="divider" href="shop.html?drawer=rum"><span class="t">Rum &amp; Cane<small>Rhum agricole, Cachaça</small></span></a></li>
+              <li><a class="divider" href="shop.html?drawer=gin"><span class="t">Gin</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=brandy"><span class="t">Brandy<small>Cognac, Armagnac</small></span></a></li>
+              <li><a class="divider" href="shop.html?drawer=vodka"><span class="t">Vodka</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=liqueurs"><span class="t">Liqueurs &amp; Bitters</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=arak-baijiu"><span class="t">Arak &amp; Baijiu</span></a></li>
+              <li><a class="divider" href="shop.html?drawer=rtd"><span class="t">Ready to drink</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tastings -->
+  <section class="section field field--tastings" aria-labelledby="taste-h">
+    <div class="wrap">
+      <div class="t-hero-grid">
+        <div class="t-hero-copy">
+          <h2 id="taste-h">Taste before you buy.</h2>
+          <p class="lead">Weekly in-store tastings of beer, wine and spirits — often poured by the distillers and brewers themselves.</p>
+        </div>
+        <div class="t-hero-up">
+          <h3 class="sub-h" style="margin-top:0">Upcoming tastings</h3>
+          <div id="events-up"></div>
+        </div>
+      </div>
+      <h3 class="sub-h">Recently poured</h3>
+      <div class="past" id="events-past"></div>
+      <div class="private-cta">
+        <div>
+          <h3>Book a private tasting</h3>
+          <p>Wine, whisky, rum or tequila — in person or virtual, for family, friends or your company.</p>
+        </div>
+        <a class="btn btn-brass" href="tastings.html#private">Request a private tasting <span data-icon="arrow-right"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How pickup works -->
+  <section class="section pickup oak-ground" aria-labelledby="pickup-h">
+    <div class="wrap">
+      <div class="pk-grid">
+        <div class="sheet pk-main">
+          <h2 id="pickup-h">How pickup works</h2>
+          <ol>
+            <li>Order online and choose in-store or curbside pickup.</li>
+            <li>We pull your bottles within 24 business hours and email you when they&rsquo;re ready.</li>
+            <li>Bring your confirmation email and a valid ID (21+).</li>
+            <li>Orders are held for 21 days.</li>
+          </ol>
+          <p class="aside">Sending someone else? Note their full name at checkout.</p>
+        </div>
+        <div class="pk-notes">
+          <div class="sheet info-sheet"><h3>Shipping within Massachusetts</h3><div class="body"><p>Rates are calculated at checkout.</p></div></div>
+          <div class="sheet info-sheet"><h3>Loyalty program</h3><div class="body"><p>Ask at the counter how regulars are rewarded.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section oak-deep" aria-labelledby="visit-h" id="visit">
+    <div class="wrap">
+      <div class="visit-grid">
+        <div class="info">
+          <h2 id="visit-h">Visit the cabinet.</h2>
+          <p class="live" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></p>
+          <address class="addr">206 Dedham St.<br>Norfolk, MA 02056</address>
+          <div class="contact-list">
+            <a href="tel:+15083840142"><span data-icon="phone"></span>(508) 384-0142</a>
+            <a href="mailto:info@norfolkwineandspirits.com"><span data-icon="mail"></span>info@norfolkwineandspirits.com</a>
+          </div>
+          <table class="hours" id="hours">
+            <caption>Hours</caption>
+            <tbody>
+              <tr data-dow="1"><th scope="row">Monday</th><td>10 AM–10 PM</td></tr>
+              <tr data-dow="2"><th scope="row">Tuesday</th><td>10 AM–10 PM</td></tr>
+              <tr data-dow="3"><th scope="row">Wednesday</th><td>10 AM–10 PM</td></tr>
+              <tr data-dow="4"><th scope="row">Thursday</th><td>10 AM–10 PM</td></tr>
+              <tr data-dow="5"><th scope="row">Friday</th><td>10 AM–10 PM</td></tr>
+              <tr data-dow="6"><th scope="row">Saturday</th><td>10 AM–10 PM</td></tr>
+              <tr data-dow="0"><th scope="row">Sunday</th><td>10 AM–10 PM</td></tr>
+            </tbody>
+          </table>
+          <p class="hours-note">Closed Thanksgiving &amp; Christmas Day.</p>
+        </div>
+        <div class="map" id="map">
+          <div class="brass-frame map-frame">
+            <div class="map-fallback"><p class="mf-addr">206 Dedham St.<br>Norfolk, MA 02056</p><a href="https://www.google.com/maps/search/?api=1&amp;query=206+Dedham+St,+Norfolk,+MA+02056" rel="noopener">Open in Google Maps</a></div>
+            <iframe title="Map: Norfolk Wine &amp; Spirits, 206 Dedham St, Norfolk, MA" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=206+Dedham+St,+Norfolk,+MA+02056&amp;output=embed"></iframe>
+          </div>
+          <a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=206+Dedham+St,+Norfolk,+MA+02056" rel="noopener">Get directions <span data-icon="arrow-right"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-bottom"></div>
+
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var N = window.NWS;
+  var picks = ['new-riff-17918', 'gm-speymalt-19', 'macallan-diamonds'];
+  document.getElementById('picks-cards').innerHTML = picks.map(function (id) {
+    var it = N.find(id); return it ? N.card(it, { compact: true }) : '';
+  }).join('');
+  function ledger(el, ids) { document.getElementById(el).innerHTML = ids.map(function (id) { return N.ledgerRow(N.find(id)); }).join(''); }
+  ledger('ledger-wine', ['staglin-salus', 'borgogno-no-name', 'clauzots-graves-blanc', 'kados-grillo']);
+  ledger('ledger-beer', ['medusa-archaism', 'stoneface-frostwork', 'zero-gravity-evergreen', 'lawsons-mad-river-maple']);
+  N.renderEvents(document.getElementById('events-up'), document.getElementById('events-past'));
+  N.hydrateIcons(document);
+  N.paintStatus();
+})();
+</script>
+</body>
+</html>

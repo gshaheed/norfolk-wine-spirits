@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop the drawers — Norfolk Wine &amp; Spirits</title>
+<meta name="description" content="Browse whisky, wine, beer and spirits from Norfolk Wine &amp; Spirits. Order for in-store or curbside pickup, or ship within Massachusetts.">
+<meta name="theme-color" content="#3e2112">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-top"></div>
+
+<main id="main">
+  <div class="wrap drawer-head">
+    <div class="dh-face oak-face">
+      <h1 class="brass-label"><span id="dh-title">Whisky</span></h1>
+      <p id="dh-desc"></p>
+      <div class="count" id="dh-count" aria-live="polite"></div>
+    </div>
+    <nav class="tabs tabs-rail dh-tabs" id="dh-tabs" aria-label="Other drawers"></nav>
+  </div>
+
+  <div class="wrap shop-body">
+    <aside class="rail" id="rail" aria-label="Filters">
+      <div class="rail-head"><h2>Filters</h2><button type="button" class="icon-btn rail-close" id="close-filters" aria-label="Close filters"><span data-icon="x"></span></button></div>
+      <form id="filters" onsubmit="return false"></form>
+      <div class="rail-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="clear-filters">Clear</button>
+        <button type="button" class="btn btn-brass btn-sm apply" id="apply-filters">Show cards</button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <section aria-label="Results">
+      <div class="results-bar">
+        <p class="n" id="result-n" aria-live="polite"></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-ghost btn-sm filters-btn" id="open-filters" aria-controls="rail" aria-expanded="false"><span data-icon="filter"></span><span id="fbtn-label">Filters</span></button>
+          <label class="sortbox" for="sort">Sort
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="active-chips" id="active-chips"></div>
+      <div class="grid" id="grid"></div>
+      <p class="footnote">Prototype catalogue: product range, prices and stock shown here are sample data.</p>
+    </section>
+  </div>
+</main>
+
+<div id="site-bottom"></div>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>

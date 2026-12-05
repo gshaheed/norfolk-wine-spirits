@@ -1,0 +1,80 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T19:09:12.614Z",
+        "reason": "Opus review: the repeating gradient is the index-card ruled-line material (red header rule + blue rules) that the chosen direction specifies; not decorative stripes"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "shop.html"
+        ],
+        "createdAt": "2026-12-05T19:09:12.944Z",
+        "reason": "Opus review: the repeating gradient is the index-card ruled-line material (red header rule + blue rules) that the chosen direction specifies; not decorative stripes"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "product.html"
+        ],
+        "createdAt": "2026-12-05T19:09:13.272Z",
+        "reason": "Opus review: the repeating gradient is the index-card ruled-line material (red header rule + blue rules) that the chosen direction specifies; not decorative stripes"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "tastings.html"
+        ],
+        "createdAt": "2026-12-05T19:09:13.647Z",
+        "reason": "Opus review: the repeating gradient is the index-card ruled-line material (red header rule + blue rules) that the chosen direction specifies; not decorative stripes"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "visit.html"
+        ],
+        "createdAt": "2026-12-05T19:09:14.004Z",
+        "reason": "Opus review: the repeating gradient is the index-card ruled-line material (red header rule + blue rules) that the chosen direction specifies; not decorative stripes"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T19:09:14.368Z",
+        "reason": "Opus review: remaining hits are full-bleed section fields whose content sits in a padded .container; verified visually in .impeccable/review captures"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tastings.html"
+        ],
+        "createdAt": "2026-12-05T19:09:14.683Z",
+        "reason": "Opus review: remaining hits are full-bleed section fields whose content sits in a padded .container; verified visually in .impeccable/review captures"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "visit.html"
+        ],
+        "createdAt": "2026-12-05T19:47:10.670Z",
+        "reason": "Opus review: hits are full-bleed .section bands whose content sits in a padded .wrap; same verified false positive as index.html/tastings.html"
+      }
+    ]
+  }
+}
