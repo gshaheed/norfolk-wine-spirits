@@ -56,20 +56,10 @@
     var card = $('#tform-card');
     card.className = 'sheet tform received';
     card.setAttribute('tabindex', '-1');
-    card.innerHTML = '<h3 id="rcv">Request received.</h3><p style="font:700 1.1rem/var(--ln) var(--font-type);margin:0 0 var(--ln);max-width:none">We’ll be in touch to confirm the details.</p>' +
+    card.innerHTML = '<h3 id="rcv">Preview request validated.</h3><p style="font:700 1.1rem/var(--ln) var(--font-type);margin:0 0 var(--ln);max-width:none">No message was sent. <a href="tel:+15083840142">Call Norfolk</a> to arrange a tasting.</p>' +
       '<dl>' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
     card.focus();
     card.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 
-  /* Test-only capture hooks (documented in README): ?formerrors, ?formsuccess */
-  if (N.params.has('formerrors')) form.requestSubmit();
-  if (N.params.has('formsuccess')) {
-    form.name.value = 'Sam Rivera'; form.email.value = 'sam@example.com'; form.phone.value = '(508) 555-0142';
-    form.querySelector('input[name="tasting"][value="Whisky"]').checked = true;
-    form.querySelector('input[name="format"][value="In person"]').checked = true;
-    form.size.value = '12'; form.querySelector('input[name="occasion"][value="Corporate"]').checked = true;
-    form.notes.value = 'Interested in a Scotch flight.';
-    form.requestSubmit();
-  }
 })();

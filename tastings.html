@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tastings — Norfolk Wine &amp; Spirits</title>
 <meta name="description" content="Weekly in-store tastings of beer, wine and spirits in Norfolk, MA, and private in-person or virtual tastings for family, friends or your company.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3e2112">
+<link rel="icon" href="assets/img/material/site-icon.png">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
+<body data-surface="tastings">
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-top"></div>
 
-<main id="main">
+<main tabindex="-1" id="main">
   <section class="t-hero field field--tastings" aria-labelledby="t-h1">
     <div class="wrap">
       <div class="t-hero-grid">
         <div class="t-hero-copy">
-          <h1 id="t-h1">Taste before you buy.</h1>
-          <p class="lead" style="margin-top:24px;font-size:1.2rem;max-width:34ch">Weekly tastings in the store &mdash; beer, wine and spirits, often poured by the people who make them.</p>
+          <h1 id="t-h1">At the tasting table</h1>
+          <p class="lead" style="margin-top:24px;font-size:1.2rem;max-width:34ch">Join Norfolk for in-store beer, wine and spirits tastings, sometimes led by the people who make them.</p>
         </div>
         <div class="t-hero-up">
           <h2 id="up-h">Upcoming tastings</h2>
@@ -28,7 +30,7 @@
     </div>
   </section>
 
-  <section class="section oak-ground" aria-labelledby="past-h">
+  <section class="section oak-ground" id="archive" aria-labelledby="past-h">
     <div class="wrap">
       <h2 class="sub-h2" id="past-h" style="margin-top:0">Recently poured</h2>
       <div class="past" id="events-past"></div>
@@ -41,7 +43,7 @@
         <div class="l prose">
           <h2 id="private-h">Private tastings</h2>
           <p class="lead">Book a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.</p>
-          <p>Tell us the tasting, the format, your group size and a preferred date, and we&rsquo;ll be in touch to confirm the details.</p>
+          <p>Use the form to preview an inquiry with your tasting format, group size and preferred date. Call Norfolk to arrange a booking.</p>
         </div>
         <div class="r" id="tform-host">
           <div class="sheet tform" id="tform-card">
@@ -84,7 +86,7 @@
               </fieldset>
               <div class="field-row"><label for="pt-notes">Notes</label><textarea id="pt-notes" name="notes" rows="3"></textarea></div>
               <button type="submit" class="btn btn-ink">Send tasting request</button>
-              <p class="fine">Fields marked * are required. We&rsquo;ll reply by email.</p>
+              <p class="fine">Fields marked * are required. This preview validates details without sending a request.</p>
             </form>
           </div>
         </div>
@@ -94,6 +96,8 @@
 </main>
 
 <div id="site-bottom"></div>
+<script src="assets/data/catalog-snapshot.js"></script>
+<script src="assets/data/services.js"></script>
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/tastings.js"></script>

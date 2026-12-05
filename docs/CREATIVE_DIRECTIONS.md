@@ -1,0 +1,51 @@
+# Norfolk creative directions
+
+2026-12-05 · Design studies prior to the staging refinement. Open the [rendered comparison](../artifacts/concepts/comparison.jpg), then inspect the individual captures at their recorded viewports.
+
+| Direction | Home | Collection | Product | Mobile menu |
+| --- | --- | --- | --- | --- |
+| **A. The Whisky Library** | [1440](../artifacts/concepts/library/home-1440.jpg) · [390](../artifacts/concepts/library/home-390.jpg) | [1440](../artifacts/concepts/library/collection-1440.jpg) · [390](../artifacts/concepts/library/collection-390.jpg) | [1440](../artifacts/concepts/library/product-1440.jpg) · [390](../artifacts/concepts/library/product-390.jpg) | [390](../artifacts/concepts/library/nav-390.jpg) |
+| **B. The Inventory Register** | [1440](../artifacts/concepts/register/home-1440.jpg) · [390](../artifacts/concepts/register/home-390.jpg) | [1440](../artifacts/concepts/register/collection-1440.jpg) · [390](../artifacts/concepts/register/collection-390.jpg) | [1440](../artifacts/concepts/register/product-1440.jpg) · [390](../artifacts/concepts/register/product-390.jpg) | [390](../artifacts/concepts/register/nav-390.jpg) |
+| **C. Tasting Notes** | [1440](../artifacts/concepts/editorial/home-1440.jpg) · [390](../artifacts/concepts/editorial/home-390.jpg) | [1440](../artifacts/concepts/editorial/collection-1440.jpg) · [390](../artifacts/concepts/editorial/collection-390.jpg) | [1440](../artifacts/concepts/editorial/product-1440.jpg) · [390](../artifacts/concepts/editorial/product-390.jpg) | [390](../artifacts/concepts/editorial/nav-390.jpg) |
+
+A uses fresh Playwright captures of the preserved prototype for the six main views and the archived Chromium capture of its open mobile menu from checkpoint ff81e2b. B and C render as separate directions in [the study HTML](../artifacts/concepts/studies.html) with actual Norfolk packshots. Capture used Chrome through Playwright at 1440 × 900 and 390 × 900. B and C are visual studies with a representative three-bottle assortment and illustrative controls. Test shopping across different collection and product states in the staging implementation. Older prices and operational copy in concept imagery are historical design evidence.
+
+## A. The Whisky Library
+
+**Character and hierarchy.** A Massachusetts merchant whose selection is broad enough to warrant an index. Besley makes the offer unmistakable, Libre Franklin helps customers act, and Courier Prime distinguishes facts and indexes from editorial copy. Dark oak, cream stock, physical brass, green whisky tabs, and related department colors are borrowed from the card-catalogue world.
+
+**Layout and assets.** At wide widths a 5:7 introductory panel and cabinet support two paths into the store, search and cabinet drawers. The cabinet opens on an actual Norfolk selection. On collection pages cards live in a repeatable grid with a persistent filter rail and tab index. Detail brings an authentic bottle image beside a factual ruled card. Large stretches of detailed reading are better on stock with generous line spacing. Layout uses the existing 1360 px maximum with clamped page gutters and 24 px grid intervals. Navigation and account, cart and search icons use consistent stroke weights. Only the drawer and card presentation earns authored motion, with a reduced-motion state.
+
+**Mobile.** The search works as a primary route before the index for unfamiliar visitors, with familiar departments accessible through conventional navigation. The original 390 px home shows typography and search holding the first 650 px, then an intentionally partial second product next to the first. That crop hints at horizontal movement but leaves the shelf heading and departments too low. Promote reliable department shortcuts, put an explicit section title over the real selections, and confirm controls at 320 px. In the old collection, the oak competes with small filter labels, the result count repeats, and the first result begins around y=724 at 390 px. A steady warm paper field for working controls would make browsing calmer and reinforce the distinction between cabinet and card. In the original menu, all service links follow the main list. Visible search and expanded, labeled whisky choices make depth discoverable.
+
+## B. The Inventory Register
+
+**Character and hierarchy.** Precise and technical, as if opening a warehouse catalogue of independent bottlings. The color roles are petroleum teal for action and the home field, pale green-gray for operating surfaces, near-black navy for editorial type, and copper for focus. Franklin leads headings and actions. Courier Prime is confined to the register’s printed data labels.
+
+**Layout and assets.** A 1320 px maximum with a left-aligned header and desktop two-column opener. Search is the first action. The fixed-width filter rail and measured catalogue rows align packshot, expression, category or size and price for rapid comparisons. Product detail puts plain-language facts beside the portrait at readable sizes. Low-chroma photograph mounts center label and package silhouettes and remain consistent among square packshots. Thin unboxed rules preserve rhythm, and line icons follow the same search, cart and navigation system as C. Short hover/focus feedback is sufficient.
+
+**Mobile.** The product index becomes a two-column grid and those constrained by longer labels can wrap naturally. A lightweight menu makes the search form and principal whisky entry points visible above the rest of the departments. The earlier mobile detail put the action below the first 900 px. A shorter photo mount and action immediately after price help purchasing journeys maintain momentum. The 1440 px catalogue rows clearly support comparison, though their full-field discipline does less to convey how Norfolk chooses or talks about a bottle.
+
+## C. Tasting Notes
+
+**Character and hierarchy.** A community-facing publication that leads through the merchant’s ability to introduce a bottle and tell customers how to explore it. Off-white stock, claret, brown-black ink and sand-colored mounts. Besley takes a spacious, book-like role while Franklin keeps control labels and prices practical.
+
+**Layout and assets.** A balanced two-part opener frames one real bottling with a printed-style caption naming the retailer’s relationship to it. A small line-arrow system supports reading order. A chapter-like centered catalogue introduction gives way to editorial image-led rows with a filter rail. Product detail starts on the left with the title and reason for inclusion, placing the large packshot to the right on desktop. The same named caption and strong type can work on previously published Norfolk events and notes. Motion is limited to ordinary control transitions.
+
+**Mobile.** Centered wordmark, paper menu, readable typesetting and a stacked opener preserve the print relationship. Department entry remains visible at 390 px. This approach suits events, educational material and a featured selection. Search belongs more visibly on the home and collection pages for readers arriving with a name or style in mind. At scale, the prominent centered introductions and taller packshots can delay scanning.
+
+## Comparison and decision
+
+| Criterion | Evidence used | A. Whisky Library | B. Inventory Register | C. Tasting Notes |
+| --- | --- | --- | --- | --- |
+| Distinct Norfolk point of view | Royal Mile’s real release; Diaspora’s product provenance | Strongest use of Norfolk’s depth and existing owner-selected world | Clear whisky expertise; the look has fewer Norfolk-specific cues | Makes room for Norfolk’s voice; an editorial visual system can travel to other merchants |
+| Product finding and comparison | Royal Mile mobile search; Fine Drams comparable strength, volume and prices | Direct search succeeds visually; product cards and small sidebar labels need care | Fastest side-by-side desktop scan; one obvious home search | Product images receive space; more distance between actual tools |
+| Mobile route clarity | Location, search and meaningful departments near the top | Simple first paths; relies on quicker department access under the opener | Shallow menu shows high-priority paths early | Familiar entries and strong readability; purchase routes yield more space to typography |
+| Community and expertise | Heddels recurring series; Berry Bros. & Rudd learning routes | Recognizable frame for editorial and education with independent compositions | Collection-led design requires intentional variation for events | Warmest field for education and community |
+| Asset economics and provenance | East Fork’s real product finish and coherent retailer imagery | Existing material pack and Norfolk photographs already in place | Reuses the same authentic photographs; neutral mounting easy to maintain | Authentic feature photographs can keep the editorial system specific to the merchant |
+
+The review retains **The Whisky Library**, the previously owner-selected direction. Distinctiveness comes from the cabinet itself, specific Norfolk selections and actual packshots. The design can use the Register’s aligned price and specification rows, legible filters and early search, and apply the Tasting Notes proportion and captioning to editorial material. Those patterns address actual task friction without asking every page to look like the home cabinet.
+
+The first comparison exposed two implementation choices worth reversing. The B and C grids originally produced pale vertical gutters around each square packshot, visible despite consistent image heights. The corrected versions use a separate photograph mount and multiply only the image. The mobile product action originally followed every specification. The current studies bring it immediately after price and shorten the mount. Neither study uses generated bottles or competitor assets. The evidence and criteria build on [competitive research](COMPETITIVE_RESEARCH.md) and [product asset provenance](../assets/img/products/SOURCES.md).
+
+To reproduce B and C, serve the project root on port 8765 and run `python artifacts/concepts/capture.py` with Chrome, Playwright and Pillow installed. Reproducing A assumes the baseline screenshots from the live comparison are present.

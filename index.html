@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Norfolk Wine &amp; Spirits — Over 1,400 whiskies, catalogued. Norfolk, MA</title>
+<title>Norfolk Wine &amp; Spirits — The Whisky Library in Norfolk, MA</title>
 <meta name="description" content="Independent liquor store in Norfolk, MA. Over 1,400 bottles of Scotch, bourbon, rye and world whisky, plus wine and craft beer. Order online for pickup or MA shipping.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3e2112">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LiquorStore","name":"Norfolk Wine & Spirits","url":"https://norfolkwineandspirits.com/","telephone":"+1-508-384-0142","address":{"@type":"PostalAddress","streetAddress":"206 Dedham St.","addressLocality":"Norfolk","addressRegion":"MA","postalCode":"02056","addressCountry":"US"}}</script>
+<link rel="icon" href="assets/img/material/site-icon.png">
+<link rel="preload" href="assets/fonts/besley-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
-  if (!/[?&]nogate/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-top"></div>
 
-<main id="main">
+<main tabindex="-1" id="main">
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-h">Over 1,400 whiskies, catalogued.</h1>
-          <p>Scotch, bourbon, rye and world whisky from 22 countries — plus wine, craft beer and every spirit in between. Open every day in Norfolk, MA. Order online for pickup, or ship anywhere in Massachusetts.</p>
+          <h1 id="hero-h">The Norfolk Whisky Library</h1>
+          <p>An independent Norfolk, Massachusetts shop with more than 1,400 whiskies, alongside wine, craft beer and other spirits.</p>
           <form class="slot" role="search" action="shop.html" method="get">
             <label class="vh" for="hq">Search the catalogue</label>
             <input id="hq" type="search" name="q" placeholder="Search distillery, region, age…" autocomplete="off">
@@ -36,6 +40,10 @@
           </nav>
         </div>
 
+        <nav class="home-departments" aria-label="Shop departments">
+          <a href="shop.html?drawer=whisky">Whisky</a><a href="shop.html?drawer=wine">Wine</a>
+          <a href="shop.html?drawer=beer">Beer</a><a href="shop.html?drawer=spirits">Spirits</a>
+        </nav>
         <div class="hero-cab">
           <div class="cabinet">
             <ul class="drawers" aria-label="Browse the drawers">
@@ -59,7 +67,7 @@
               <div class="picks-front oak-face" style="--gx:-300px;--gy:-60px">
                 <h2 id="picks-h" style="margin:0;font:inherit;max-width:none;flex:none"><span class="brass-label" style="margin:0;min-width:0"><span>Norfolk Picks</span></span></h2>
                 <p>Single barrels &amp; exclusives, selected by the Norfolk Whisky Group</p>
-                <a class="vh" href="shop.html?drawer=whisky&amp;picks=1">Browse all Norfolk Picks</a>
+                <a class="picks-link" href="shop.html?drawer=whisky&amp;picks=1">Browse picks</a>
                 <img class="pull" src="assets/img/material/cup-pull.png" alt="" width="300" height="110">
               </div>
             </section>
@@ -74,7 +82,7 @@
     <div class="wrap">
       <div class="split">
         <div class="l prose">
-          <h2 id="whisky-h">Twenty-two countries, one cabinet.</h2>
+          <h2 id="whisky-h">A world of whisky</h2>
           <p class="lead">Whisky is our bread and butter. We carry Scotch, bourbon, rye and world whisky — and what we believe is the largest selection of independent bottlings in Massachusetts.</p>
           <p>Look for bottles marked Norfolk Pick: single barrels and exclusive casks our whisky group tasted and selected, bottled for this store.</p>
         </div>
@@ -90,7 +98,7 @@
               <li><a class="divider" href="shop.html?drawer=taiwanese"><span class="t">Taiwanese</span></a></li>
               <li><a class="divider" href="shop.html?drawer=israeli"><span class="t">Israeli</span></a></li>
               <li><a class="divider" href="shop.html?drawer=lebanese"><span class="t">Lebanese</span></a></li>
-              <li><a class="divider" href="shop.html?drawer=whisky"><span class="t">All 22 countries <span data-icon="arrow-right"></span></span></a></li>
+              <li><a class="divider" href="shop.html?drawer=whisky"><span class="t">Browse whisky origins <span data-icon="arrow-right"></span></span></a></li>
             </ul>
           </nav>
           <p class="regions"><a href="shop.html?drawer=scotch&amp;region=Speyside">Speyside</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Islay">Islay</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Highland">Highland</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Lowland">Lowland</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Campbeltown">Campbeltown</a><span class="sep" aria-hidden="true">·</span><a href="shop.html?drawer=scotch&amp;region=Islands">Islands</a>
@@ -149,7 +157,7 @@
     <div class="wrap">
       <div class="t-hero-grid">
         <div class="t-hero-copy">
-          <h2 id="taste-h">Taste before you buy.</h2>
+          <h2 id="taste-h">At the tasting table</h2>
           <p class="lead">Weekly in-store tastings of beer, wine and spirits — often poured by the distillers and brewers themselves.</p>
         </div>
         <div class="t-hero-up">
@@ -184,8 +192,8 @@
           <p class="aside">Sending someone else? Note their full name at checkout.</p>
         </div>
         <div class="pk-notes">
-          <div class="sheet info-sheet"><h3>Shipping within Massachusetts</h3><div class="body"><p>Rates are calculated at checkout.</p></div></div>
-          <div class="sheet info-sheet"><h3>Loyalty program</h3><div class="body"><p>Ask at the counter how regulars are rewarded.</p></div></div>
+          <div class="sheet info-sheet"><h3>Shipping within Massachusetts</h3><div class="body"><p><a href="info.html?page=shipping">See shipping eligibility and rates.</a></p></div></div>
+          <div class="sheet info-sheet"><h3>Loyalty program</h3><div class="body"><p><a href="info.html?page=loyalty-program">See how to earn points and enter raffles.</a></p></div></div>
         </div>
       </div>
     </div>
@@ -196,12 +204,13 @@
     <div class="wrap">
       <div class="visit-grid">
         <div class="info">
-          <h2 id="visit-h">Visit the cabinet.</h2>
+          <h2 id="visit-h">Visit Norfolk</h2>
           <p class="live" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></p>
           <address class="addr">206 Dedham St.<br>Norfolk, MA 02056</address>
           <div class="contact-list">
             <a href="tel:+15083840142"><span data-icon="phone"></span>(508) 384-0142</a>
             <a href="mailto:info@norfolkwineandspirits.com"><span data-icon="mail"></span>info@norfolkwineandspirits.com</a>
+            <a href="info.html?page=contact-us">Contact form preview</a>
           </div>
           <table class="hours" id="hours">
             <caption>Hours</caption>
@@ -218,9 +227,9 @@
           <p class="hours-note">Closed Thanksgiving &amp; Christmas Day.</p>
         </div>
         <div class="map" id="map">
-          <div class="brass-frame map-frame">
-            <div class="map-fallback"><p class="mf-addr">206 Dedham St.<br>Norfolk, MA 02056</p><a href="https://www.google.com/maps/search/?api=1&amp;query=206+Dedham+St,+Norfolk,+MA+02056" rel="noopener">Open in Google Maps</a></div>
-            <iframe title="Map: Norfolk Wine &amp; Spirits, 206 Dedham St, Norfolk, MA" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=206+Dedham+St,+Norfolk,+MA+02056&amp;output=embed"></iframe>
+          <div class="directions-card">
+            <span data-icon="map-pin"></span>
+            <address>206 Dedham St.<br>Norfolk, MA 02056</address>
           </div>
           <a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=206+Dedham+St,+Norfolk,+MA+02056" rel="noopener">Get directions <span data-icon="arrow-right"></span></a>
         </div>
@@ -231,6 +240,8 @@
 
 <div id="site-bottom"></div>
 
+<script src="assets/data/catalog-snapshot.js"></script>
+<script src="assets/data/services.js"></script>
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/site.js"></script>
 <script>
@@ -238,9 +249,9 @@
   var N = window.NWS;
   var picks = ['new-riff-17918', 'gm-speymalt-19', 'macallan-diamonds'];
   document.getElementById('picks-cards').innerHTML = picks.map(function (id) {
-    var it = N.find(id); return it ? N.card(it, { compact: true }) : '';
+    var it = N.find(id); return it ? N.card(it, { compact: true, heading: 'h3' }) : '';
   }).join('');
-  function ledger(el, ids) { document.getElementById(el).innerHTML = ids.map(function (id) { return N.ledgerRow(N.find(id)); }).join(''); }
+  function ledger(el, ids) { document.getElementById(el).innerHTML = ids.map(function (id) { var item = N.find(id); return item ? N.ledgerRow(item) : ''; }).join(''); }
   ledger('ledger-wine', ['staglin-salus', 'borgogno-no-name', 'clauzots-graves-blanc', 'kados-grillo']);
   ledger('ledger-beer', ['medusa-archaism', 'stoneface-frostwork', 'zero-gravity-evergreen', 'lawsons-mad-river-maple']);
   N.renderEvents(document.getElementById('events-up'), document.getElementById('events-past'));
