@@ -1,0 +1,5 @@
+Built **The Shop Front** and served it on port 8791. [Home](http://localhost:8791/artifacts/concepts-v3/a-shopfront/home.html) · [Whisky collection](http://localhost:8791/artifacts/concepts-v3/a-shopfront/collection.html) · [Speymalt product](http://localhost:8791/artifacts/concepts-v3/a-shopfront/product.html)
+
+Captured and inspected all seven requested views. I fixed mobile shelf-tag clipping and brought the Speymalt Add to cart button into the first viewport. Search, menus, filters, and purchase-preview controls passed browser checks. [Screenshots and report](<C:/Users/gurne/projects/norfolk-wine-spirits/artifacts/concepts-v3/a-shopfront/>)
+
+The captures used Chromium through Playwright’s JavaScript API because Python Playwright was unavailable and package downloads were blocked. Google Fonts was also blocked during capture, so the screenshots show fallback fonts. Workspace policy blocked cleanup of hidden working files.

@@ -1,0 +1,43 @@
+# Direction C: "Fig. 1". The annotated drawing
+
+World: a technical DRAWING SHEET in the manner of a patent or cooper's drawing: India-ink line on white bond inside one ruled border, numbered figures, reference numerals tied to parts by curved leader lines, and hatching for material. Fused to Norfolk: the store's real expertise is in reading a whisky by its specifications (cask, age, strength, barrel number, who selected it). So the site ANNOTATES real bottles and casks. Reference numerals on leader lines point from real packshots and from one hand-drawn cask to real facts. One carmine ink marks what you are examining or selecting. It is bright, intelligent and quietly witty, not cold. Hatching, leader lines and the drawn cask give it texture and craft.
+
+## Palette
+- Bond white (ground): #FCFCFA. India ink (lines, text): #171717. Secondary ink (captions, AA): #555550.
+- Carmine annotation ink: #B4233C. Used for the active/selected/hovered leader and numeral, primary buttons, sale prices and the current filter. It is the only colour besides ink, and it is used purposefully.
+- Wash: a pale blueprint-free wash #EEF0EE behind figure frames, sparingly. Hatching = 1px ink lines at 45deg via an SVG `<pattern>`, ~5px spacing, used inside drawn shapes and as a band on section dividers.
+
+## Type
+- Titles and figure captions: "Spectral" 500/600. Page titles ≤ 4rem. Figure captions like "FIG. 1 — Westland Single Cask No. 6231" in spaced caps Spectral 15px (letter-spacing 0.12em).
+- Annotation lettering, UI, data: "Barlow Semi Condensed" 500/600 (it echoes technical lettering), with tabular numerals. Reference numerals in Barlow Semi Condensed 600, 15px, set at leader ends inside a small circle (1px ink) or plain.
+- Body: "Barlow" 400, 17px/1.6.
+
+## Sheet grammar (signature)
+- **The border:** the main content of each page sits inside one ruled sheet border: a 2px ink outer line and a 1px inner line 6px inside, with small tick marks along the top edge (a drawing-sheet zone ruler: ticks every 80px with zone letters A, B, C… in 10px Barlow). On mobile the border becomes a single 1px line at the screen edges.
+- **Title block:** bottom-right of each page sheet (desktop) holds a ruled table in the drawing's title-block style: NORFOLK WINE & SPIRITS / 206 DEDHAM ST., NORFOLK, MA 02056 / SHEET: HOME (or WHISKY, or the product) / OPEN MON–SUN 10:00AM–10:00PM / (508) 384-0142. This is real store info and doubles as the store-info block.
+- **Leader lines:** SVG paths with a gentle curve, 1px ink, a small dot or arrow at the part end, and a numeral at the other. The signature interaction: hovering or focusing a numeral (or its fact row) turns that leader carmine, thickens it to 2px and highlights its fact row. Implement with real SVG drawn relative to a container (absolute-positioned SVG overlay with hard-coded coordinates per layout; recompute nothing fancy, and at mobile hide the leaders and show a numbered fact list instead).
+- **The drawn cask (home only):** an SVG line drawing of one whisky cask in 3/4 view, ~420px tall. Draw the staves as curved vertical paths (8–10 visible), four hoops as elliptical bands with hatching inside them, the head ellipse, and the bung hole with its stopper slightly lifted (exploded upward along a dashed axis line). It must read instantly as a barrel at a glance. Shade one side with the hatch pattern clipped to the body. Draw it with care: smooth curves, consistent 1.25px strokes. This is the illustration that sells the direction.
+
+## Components
+- **Header:** the wordmark "Norfolk Wine & Spirits" in Spectral 600 26px, followed by a small Barlow caps line "WINE · SPIRITS · BEER — NORFOLK, MASS." in secondary ink. On the right: the search field (1px ink box with square corners and a Search button in ink), then account, cart (count) and checkout. Nav below, in Barlow Semi Condensed 600 caps 15px. The Whisky dropdown is a bond-white panel with the double ruled border and countries in 4 columns, each with a small reference numeral (the numeral list is part of the world).
+- **Product figure (product unit):** a packshot inside a 1px ink figure frame on the wash. Under the frame, the caption "FIG. 14" in spaced caps (numbered sequentially on the page), the full name in Spectral 18px, known facts as a short Barlow row (e.g. 55.5% · 17 YRS · NWG #65, from the name; skip unknowns), the price in Barlow 600 tabular 22px (sale = struck old price plus the new one in carmine), and "Add to cart". Store picks carry a small carmine numeral note "Selected by Norfolk". No card shadows and no rounded corners.
+- **Buttons:** primary = carmine fill, white Barlow Semi Condensed 600 caps, square, 48px. Secondary = 1px ink border. Focus = 2px carmine outline with a 3px offset plus a dashed 1px ink outline beyond it.
+- **Section divider:** a 10px band of hatch pattern across the sheet, with the section title in Spectral caps sitting on a white gap in the band.
+- **Icons:** 1.25px stroke SVG, drawn like drafting symbols.
+
+## Home composition (1440)
+1. Header and nav, then the sheet border begins.
+2. FIRST VIEWPORT THESIS = the drawing. On the left, the drawn cask as FIG. 1, with leaders 1–4 running to the RIGHT into a fact column for the real store pick 1698280: "1 Cask No. 6231 · 2 Madeira cask finish · 3 60.6% ABV · 4 Selected by Norfolk Wine & Spirits, NWG #100". Next to it is FIG. 2, the actual Westland packshot in a figure frame, with its name, $109.99 and "Add to cart". Above the drawing, the page title in Spectral ~56px: "Single Barrels", plus the real banner line "Scotch, Bourbon, Rye, World Whisky, Rum, Armagnac, and other Norfolk Wine & Spirits exclusives!" and a secondary button "Shop all store picks". Everything, including Add to cart, sits within the first 900px.
+3. "Shop by Category" as a PARTS LIST: a ruled table across the sheet, 8 rows or 2 columns of 4: a numeral (10, 11, 12…), the department name in Spectral 22px, and an arrow link. It reads like a parts list, it is NOT cards.
+4. Featured Whisky figures (4), with hatch dividers between sections.
+5. A "Tastings" figure: the tasting-glasses photo in a frame captioned "FIG. 7 — Tasting glasses at the store", with "Join Us: Weekly beer, wine, and spirits tastings!", "There are no upcoming events." and "View all events". Beside it, the barrel photo captioned "FIG. 8 — Norfolk single-barrel selection" plus the Craft Beer line.
+6. Featured Wine figures, then Featured Beer & Cider figures.
+7. The title block (store info) at bottom right of the sheet, and the footer below the sheet in ink-on-white columns.
+## Collection (1440)
+Sheet border with the zone ruler. Title "Whisky" in Spectral ~56px, with the breadcrumb and "Showing 1–16 of 1572 results". The filter rail on the left is set as a SPECIFICATION table: ruled rows, captions in caps, and square checkboxes, with the counts as numerals. A checked filter turns its row's numeral carmine. Sort sits top right. The grid is 4 × 4 product figures numbered FIG. 1–16. Pagination as "SHEET 1 OF 99" with prev/next and the page numerals.
+## Product (1440)
+This is THE showcase of the leader system. In the centre-left, a big packshot of gm-speymalt-19 in a figure frame (FIG. 1). Six leaders run from points on the bottle (the label area, the neck, the base…) to the fact rows on the right: 1 Producer Gordon & MacPhail · 2 Distillery Macallan ("Speymalt from Macallan") · 3 Region Speyside, Scotland · 4 Age 19 years · 5 Cask Sherry oak · 6 Strength 56.8% ABV · plus Size 700 mL and "Norfolk Wine & Spirits exclusive". Above or right of that sit the H1 full name in Spectral ~36px, the price $399.99, "In stock", the qty stepper, Add to cart and Add to wishlist. The tasting-notes empty state is set as a ruled "NOTES" box with the honest copy. Then the pickup/shipping note, related figures (4), and the title block for this sheet.
+## Mobile (390)
+The header is the wordmark plus menu and cart icons, with search full width below. The cask drawing stays (scaled to ~240px tall) with its numerals, and the facts list below it as numbered rows (no leaders). The product figures go 2-up. On the product page the leaders become a numbered list, and small numerals stay on the photo at the same points. MENU OPEN: a full-screen bond panel with the single ruled border. Search on top. Nav items as a parts list: numeral + item in Spectral 26px, with ruled rows. Whisky expands to countries in 2 columns. Utility links, plus a small title block with hours and phone.
+## Honest risk
+The black-and-white drawing world can feel cool or academic for a neighbourhood store, and the leader lines take real craft. A clumsy cask drawing would sink it.

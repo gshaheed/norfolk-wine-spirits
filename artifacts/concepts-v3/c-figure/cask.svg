@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 430">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0v5" stroke="#171717" stroke-width="1"/>
+    </pattern>
+    <pattern id="metal" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <path d="M0 0v4" stroke="#171717" stroke-width=".85"/>
+    </pattern>
+    <path id="body" d="M110 100C98 130 81 184 77 228c-4 44 3 83 27 136 11 23 64 39 127 39 65 0 122-17 134-42 22-49 32-94 28-137-3-44-17-90-34-124Z"/>
+    <clipPath id="shell"><use href="#body"/></clipPath>
+    <clipPath id="head"><ellipse cx="235" cy="99" rx="113" ry="33"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity=".55" stroke-width=".8">
+      <path d="M44 55h42m-21-7v14m319-7h37m-18-7v14M44 402h42m-21-7v14m319-7h37m-18-7v14"/>
+      <path d="M58 98h41M58 365h38M65 98v267m-5-262 10-10m-10 277 10-10M65 98v-9m0 276v9"/>
+      <path d="M235 8v66m0 330v15m-9-7h18" stroke-dasharray="4 4"/>
+    </g>
+    <use href="#body" fill="#FCFCFA"/>
+    <g clip-path="url(#shell)">
+      <path d="M309 119c27 52 43 103 41 146-3 57-20 104-44 130l88-16 34-153-49-137Z" fill="url(#hatch)" stroke="none" opacity=".63"/>
+      <path d="M130 110C115 149 99 197 97 242c-2 50 11 94 34 145m24-268c-14 39-27 98-28 141-1 50 7 85 24 130m30-264c-12 38-18 95-18 136 0 53 6 93 15 134m34-268c-6 41-9 92-9 136 0 54 3 105 7 138m33-270c1 42 1 92 1 138 0 54-1 93-3 133m34-273c7 42 11 91 11 136 0 53-6 103-14 135m34-276c12 40 23 95 22 140 0 54-10 98-22 130m28-280c19 39 34 99 33 140 0 54-14 100-28 128m15-284c17 34 33 89 35 133 2 49-11 94-29 133"/>
+      <g opacity=".44" stroke-width=".8">
+        <path d="M142 162c-4 13-7 28-10 41m-29 66c0 13 4 33 7 44m40-17c1 8 2 12 3 18m18-118c-2 13-1 28-2 39m21 39c0 8 0 28 1 41m20 44 3 20m12-234-2 25m12 56v34m16 25-1 28m26-107c1 11 3 28 3 41m18 53c-1 8-2 17-4 25m23-149 6 23m17 54c0 12-1 19-3 27m-215-33c0 4 0 8 1 14m116 56v25m-29-121v14"/>
+        <path d="M245 211c12-13 29-14 41-4-12 12-29 15-41 4Zm9-1c9-6 16-6 23-3-8 5-16 7-23 3Z"/>
+      </g>
+    </g>
+    <g fill="#FCFCFA">
+      <path id="hoop-a" d="M103 118c21 22 73 35 132 35 62 0 111-13 131-35l5 15c-20 23-71 37-136 37-63 0-116-14-137-38Z"/>
+      <path id="hoop-b" d="M84 174c21 23 84 41 151 41 69 0 132-17 151-42l4 17c-22 25-84 43-155 43-69 0-132-17-155-42Z"/>
+      <path id="hoop-c" d="M77 270c22 26 87 45 158 45 72 0 135-19 158-46l-3 19c-23 27-84 45-155 45-68 0-131-18-154-45Z"/>
+      <path id="hoop-d" d="M94 340c23 25 80 42 141 42 62 0 121-17 142-42l-7 17c-22 25-76 41-135 41-60 0-111-16-134-41Z"/>
+    </g>
+    <g fill="url(#metal)" opacity=".8"><use href="#hoop-a"/><use href="#hoop-b"/><use href="#hoop-c"/><use href="#hoop-d"/></g>
+    <g fill="#FCFCFA">
+      <circle cx="319" cy="152" r="2.5"/><circle cx="330" cy="149" r="2.5"/>
+      <circle cx="348" cy="207" r="2.5"/><circle cx="358" cy="203" r="2.5"/>
+      <circle cx="348" cy="305" r="2.5"/><circle cx="358" cy="301" r="2.5"/>
+      <circle cx="332" cy="374" r="2.5"/><circle cx="342" cy="370" r="2.5"/>
+    </g>
+    <ellipse cx="235" cy="100" rx="124" ry="42" fill="#FCFCFA"/>
+    <path d="M111 100v5c0 23 56 42 124 42s124-19 124-42v-5M111 100c0 23 56 42 124 42s124-19 124-42"/>
+    <ellipse cx="235" cy="99" rx="113" ry="33" fill="#FCFCFA"/>
+    <g clip-path="url(#head)">
+      <path d="M118 78c66-9 170-10 225 0M117 88c58-4 174-5 237 2m-233 10c68-3 165-4 232 2m-223 9c68 1 149-1 210 2m-185 9c55 1 106 0 164 1" stroke-width=".85"/>
+      <path d="M144 92c18-2 38-2 54-1m-33 15c21 2 42 0 60-1m30 13c13 1 27-1 42-1m-16-37c16-1 26 0 33 2m-105-8c11 0 20-1 26 0m34 29c19-1 39-1 56 1" opacity=".58" stroke-width=".7"/>
+      <path d="M123 92c15-21 84-35 149-27-74 1-125 17-135 31Z" fill="url(#hatch)" opacity=".68" stroke="none"/>
+    </g>
+    <ellipse cx="235" cy="99" rx="13" ry="5.5" fill="#FCFCFA"/>
+    <ellipse cx="235" cy="100" rx="9" ry="3.2" fill="#171717"/>
+    <path d="M235 50v46" stroke-dasharray="4 4"/>
+    <path d="M224 32l2 13c1 4 17 4 18 0l2-13" fill="#FCFCFA"/>
+    <path d="M225 34l1 11c1 4 17 4 18 0l2-11" fill="url(#hatch)" stroke="none"/>
+    <ellipse cx="235" cy="32" rx="11" ry="4" fill="#FCFCFA"/>
+  </g>
+</svg>
