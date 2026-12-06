@@ -83,6 +83,15 @@
         ],
         "createdAt": "2026-12-06T00:42:02.245Z",
         "reason": "Opus review: hits are full-bleed .hero/.together bands whose content sits inside a gutter-padded .wrap; verified in 1440/390 captures"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "artifacts/concepts-v5/home.html"
+        ],
+        "createdAt": "2026-12-06T01:02:30.998Z",
+        "reason": "Opus review: opacity-0 imgs are the inactive store-pick bottles (crossfade) and the hover-only department bottle; each is shown on selection/hover"
       }
     ]
   }
