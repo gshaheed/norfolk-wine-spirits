@@ -92,6 +92,15 @@
         ],
         "createdAt": "2026-12-06T01:02:30.998Z",
         "reason": "Opus review: opacity-0 imgs are the inactive store-pick bottles (crossfade) and the hover-only department bottle; each is shown on selection/hover"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "artifacts/concepts-v5/product.html"
+        ],
+        "createdAt": "2026-12-06T01:28:44.377Z",
+        "reason": "Opus review: only hit is the quantity pill, whose 48px buttons touch its border by design while the -, 1, + glyphs sit ~16px inside; verified in 1440/390 captures"
       }
     ]
   }
