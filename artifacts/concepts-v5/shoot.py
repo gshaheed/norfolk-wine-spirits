@@ -7,6 +7,8 @@ views = [('home-1440', 'home.html?lit', 1440, 900, True, 1), ('home-1440-fold', 
          ('home-1440-pick3', 'home.html?pick=3', 1440, 900, False, 1), ('home-1024-fold', 'home.html', 1024, 768, False, 1),
          ('home-390', 'home.html?lit', 390, 844, True, 2), ('home-390-fold', 'home.html', 390, 844, False, 2),
          ('flight-1440', 'home.html#flight', 1440, 900, False, 1), ('rooms-1440', 'home.html#rooms', 1440, 900, False, 1),
+         ('coll-1440', 'collection.html', 1440, 900, True, 1), ('coll-1440-fold', 'collection.html', 1440, 900, False, 1), ('coll-390', 'collection.html', 390, 844, True, 2), ('coll-390-filters', 'collection.html?filters=open', 390, 844, False, 2),
+         ('pdp-1440', 'product.html', 1440, 900, True, 1), ('pdp-1440-fold', 'product.html', 1440, 900, False, 1), ('pdp-390', 'product.html', 390, 844, True, 2),
          ('nav-390', 'home.html?menu=open', 390, 844, False, 2)]
 only = sys.argv[1:]
 try:
@@ -19,10 +21,10 @@ try:
       pg.goto(B + url, wait_until='networkidle')
       pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")
       if full:
-        pg.evaluate('''async()=>{await document.fonts.ready;for(let y=0;y<document.body.scrollHeight;y+=400){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}scrollTo(0,0);await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})))}''')
+        pg.evaluate('''async()=>{await document.fonts.ready;for(let y=0;y<document.body.scrollHeight;y+=400){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,90))}scrollTo({top:0,behavior:'instant'});await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})))}''')
       else:
         pg.evaluate('document.fonts.ready')
-        if '#' in url: pg.evaluate('''(id)=>{const e=document.querySelector('[data-'+id+']');e.scrollIntoView({block:'center'})}''', url.split('#')[1])
+        if '#' in url: pg.evaluate('''(id)=>{const e=document.querySelector('[data-'+id+']');e.scrollIntoView({block:'center',behavior:'instant'})}''', url.split('#')[1])
         if 'rooms' in name: pg.wait_for_timeout(1500); pg.mouse.move(300, 300); pg.mouse.move(420, 330)
       pg.wait_for_timeout(2600)
       ow = pg.evaluate('document.documentElement.scrollWidth')
