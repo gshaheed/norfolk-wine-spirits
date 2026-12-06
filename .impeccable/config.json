@@ -74,6 +74,15 @@
         ],
         "createdAt": "2026-12-05T19:47:10.670Z",
         "reason": "Opus review: hits are full-bleed .section bands whose content sits in a padded .wrap; same verified false positive as index.html/tastings.html"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "artifacts/concepts-v4/home.html"
+        ],
+        "createdAt": "2026-12-06T00:42:02.245Z",
+        "reason": "Opus review: hits are full-bleed .hero/.together bands whose content sits inside a gutter-padded .wrap; verified in 1440/390 captures"
       }
     ]
   }
