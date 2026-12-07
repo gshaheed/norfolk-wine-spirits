@@ -379,7 +379,7 @@ dialog[open] { animation: fade .3s; }
 .totop .ic { width: 20px; height: 20px; }
 
 /* ---------- 11. Home ---------- */
-.light { position: absolute; z-index: -1; pointer-events: none; filter: blur(8px); }
+.light { position: absolute; z-index: -1; pointer-events: none; filter: blur(8px); max-width: none; }
 .stage { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .9fr) minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: center; gap: 0 clamp(16px, 2.6vw, 44px); min-height: min(820px, calc(100svh - 72px)); padding: 24px var(--edge) 0; }
 .stage .light { inset: -10% 0 -6% 12%; width: 88%; height: 116%; }
 .stage__copy { grid-column: 1; grid-row: 1; align-self: center; }
@@ -401,7 +401,7 @@ dialog[open] { animation: fade .3s; }
 .stage__buy { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
 .stage__buy .price { font: 400 30px/1 var(--serif); font-variant-numeric: lining-nums; }
 .stage__buy s { color: var(--muted); font-size: 16px; margin-right: 8px; }
-.stage__picker { min-height: 124px; grid-column: 1; grid-row: 2; display: flex; align-items: flex-end; gap: 10px; padding: 18px 0 22px; }
+.stage__picker { min-height: 106px; grid-column: 1; grid-row: 2; display: flex; align-items: flex-end; gap: 10px; padding: 18px 0 22px; }
 .stage__picker button { position: relative; width: 58px; height: 84px; display: grid; place-items: end center; padding: 0 0 8px; border: 0; background: none; border-radius: var(--r); }
 .stage__picker button img { height: 66px; width: auto; transition: transform .4s var(--ease); }
 .stage__picker button::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--line-2); }
@@ -437,7 +437,7 @@ dialog[open] { animation: fade .3s; }
 .say { position: relative; isolation: isolate; overflow: hidden; }
 .say::before { content: ""; position: absolute; z-index: -1; right: -10%; top: -40%; width: 70%; height: 180%; background: radial-gradient(closest-side, rgb(200 138 46 / .22), transparent); }
 .say p.say__text { font: 400 clamp(32px, 3.9vw, 58px)/1.14 var(--serif); letter-spacing: -.02em; max-width: 26ch; }
-.say .w { color: rgb(241 228 207 / .22); transition: color .5s; }
+.say .w { color: rgb(241 228 207 / .46); transition: color .5s; }
 .say .w.is-lit { color: var(--on-night); }
 .say .w.is-gold.is-lit { color: var(--honey-2); font-style: italic; }
 .say__sign { margin-top: 30px; font-size: 14px; color: var(--on-night-2); }
@@ -993,6 +993,7 @@ dialog[open] { animation: fade .3s; }
   .about-bottle__lead { position: static; }
   .pdp { grid-template-columns: minmax(0, 1fr); }
   .pdp-shelf { position: relative; top: 0; height: auto; min-height: 0; padding: 26px 0 36px; overflow: hidden; margin-inline: calc(var(--gut) * -1); }
+  .pdp-shelf .light { -webkit-mask-image: linear-gradient(#000 62%, transparent 97%); mask-image: linear-gradient(#000 62%, transparent 97%); }
   .pdp-bottle { height: min(60svh, 540px); }
   .shop-body { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
   .ways { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
