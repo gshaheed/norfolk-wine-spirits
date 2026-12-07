@@ -176,19 +176,19 @@
     if (b && b.kind === 'photo') return { kind: 'photo', src: b.src };
     return it.img ? { kind: 'photo', src: it.img } : { kind: 'none' };
   }
-  /* eager: true or "high" skips lazy loading; "high" also sets fetchpriority. Cutouts get a 480px-high derivative for 1x screens. */
+  /* eager: true or "high" skips lazy loading; "high" also sets fetchpriority. Cutouts use a 480px-high derivative, sharp at card size even on 2x screens. */
   function bottleImg(it, cls, eager) {
     var b = bottle(it);
     if (b.kind === 'none') return subject(it);
     var w = b.w || 600, h = b.h || 600, src = b.src, set = '';
     if (b.kind === 'cutout' && /^assets\/img\/bottles\/[^/]+\.webp$/.test(src) && h > 480) {
-      set = ' srcset="' + esc(src.replace('/bottles/', '/bottles/card/')) + ' 1x, ' + esc(src) + ' 2x"';
       src = src.replace('/bottles/', '/bottles/card/'); w = Math.round(w * 480 / h); h = 480;
     }
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(src) + '"' + set + ' alt="" width="' + w + '" height="' + h + '" decoding="async"' + (eager ? '' : ' loading="lazy"') + (eager === 'high' ? ' fetchpriority="high"' : '') + '>';
   }
-  /* Cards rendered since the last reset: the first 8 load eagerly, the first 4 at high priority. */
-  var cardSeq = 0;
+  /* Cards rendered since the last reset: the first 4 load eagerly, the first 2 at high priority. */
+  // Only a page that calls resetCards() (the shop grid) gets eager cards; elsewhere cards stay lazy so they never compete with that page's main image.
+  var cardSeq = 1e6;
   function resetCards() { cardSeq = 0; }
   function knownFacts(it) { return (KN.facts && KN.facts[it.id]) || {}; }
   function regionOf(it) { var f = knownFacts(it); return f.region || it.region || ''; }
@@ -215,7 +215,7 @@
     var facts = [age && age + ' years', it.style && it.style.length && it.style.join(', '), abvOf(it) && abvOf(it) + ' ABV', sizeOf(it)].filter(Boolean);
     var flags = it.pick ? '<span class="flag">Norfolk Pick</span>' : '';
     return '<article class="icard' + (out ? ' is-out' : '') + '" data-id="' + esc(it.id) + '"' + (b.tint ? ' style="--tint:' + b.tint + '"' : '') + '>' +
-      '<a class="icard-pack' + (b.kind === 'photo' ? ' is-photo' : '') + '" href="' + href + '" tabindex="-1" aria-hidden="true">' + bottleImg(it, '', seq < 4 ? 'high' : seq < (opts.eager || 8)) +
+      '<a class="icard-pack' + (b.kind === 'photo' ? ' is-photo' : '') + '" href="' + href + '" tabindex="-1" aria-hidden="true">' + bottleImg(it, '', seq < 2 ? 'high' : seq < (opts.eager || 4)) +
       (out ? '<span class="icard-out">Out of stock</span>' : '') + '</a>' +
       (flags && !opts.compact ? '<p class="icard-flags">' + flags + '</p>' : '') +
       (place ? '<p class="icard-maker">' + (colour ? '<span class="tag" style="--c:' + colour + '">' + esc(place) + '</span>' : esc(place)) + '</p>' : '') +
