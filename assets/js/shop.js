@@ -168,7 +168,7 @@
         }).join('') + '</div>' +
         '<ul class="wall__index">' + C.map(function (c, i) {
           var b = i < 9 ? i : 9;
-          return '<li' + (i >= 8 ? ' class="more"' : '') + '><a href="shop.html?drawer=' + c.slug + '" data-i="' + b + '"><i style="--c:' + (bands[b].c) + '"></i>' + esc(N.tidy(c.name)) + '<b>' + N.n(c.count) + '</b></a></li>';
+          return '<li' + (i >= 8 ? ' class="is-extra"' : '') + '><a href="shop.html?drawer=' + c.slug + '" data-i="' + b + '"><i style="--c:' + (bands[b].c) + '"></i>' + esc(N.tidy(c.name)) + '<b>' + N.n(c.count) + '</b></a></li>';
         }).join('') + '</ul><button type="button" class="text-button wall__all" aria-expanded="false">All ' + C.length + ' countries</button>';
       var hot = function (i) {
         wall.classList.toggle('is-hovering', i != null);
