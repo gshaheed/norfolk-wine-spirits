@@ -101,6 +101,42 @@
         ],
         "createdAt": "2026-12-06T01:28:44.377Z",
         "reason": "Opus review: only hit is the quantity pill, whose 48px buttons touch its border by design while the -, 1, + glyphs sit ~16px inside; verified in 1440/390 captures"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "artifacts/concepts-v5/guide.html"
+        ],
+        "createdAt": "2026-12-07T04:54:11.832Z",
+        "reason": "Opus review: remaining hit is the aria-hidden decorative 'Norfolk' footer watermark, kept deliberately faint as on the other v5 pages"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "switzer",
+        "files": [
+          "artifacts/concepts-v5/guide.html"
+        ],
+        "createdAt": "2026-12-07T04:54:12.323Z",
+        "reason": "Switzer is the owner-approved v5 sans; DESIGN.md is stale (rejected v2) and is due a v5 rewrite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "gambetta",
+        "files": [
+          "artifacts/concepts-v5/guide.html"
+        ],
+        "createdAt": "2026-12-07T04:54:12.812Z",
+        "reason": "Gambetta is the owner-approved v5 serif; DESIGN.md is stale (rejected v2) and is due a v5 rewrite"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "artifacts/concepts-v5/guide.html"
+        ],
+        "createdAt": "2026-12-07T04:54:13.386Z",
+        "reason": "Warm paper palette is the owner-approved v5 direction (2026-12-05: 'this life is moreso what im after')"
       }
     ]
   }
