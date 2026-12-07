@@ -17,6 +17,14 @@ bottles_js = (ROOT / 'assets/data/bottles.js').read_text(encoding='utf-8')
 BOT = json.loads(bottles_js[bottles_js.index('{'):bottles_js.rindex('}') + 1])
 DISPLAY = {'gm-speymalt-19': 'Gordon & MacPhail Speymalt from Macallan, 19 Year', 'new-riff-17918': 'New Riff Single Barrel Bourbon, No. 17918',
            '1595255': 'The Single Malts of Scotland Ledaig, 17 Year, Cask 50', '1595256': 'Single Cask Nation Caol Ila, 11 Year, Cask 314029'}
+# Short captions for the bottle thumbnails: the same bottle, fewer words, so two lines are enough.
+SHORT = {'gm-speymalt-19': 'Speymalt 19 Year', 'new-riff-17918': 'New Riff No. 17918', '1595255': 'Ledaig 17 Year', '1595256': 'Caol Ila 11 Year'}
+SHORT_BY_NAME = {'Benromach Peat Smoke Distilled 2007': 'Benromach Peat Smoke 2007', 'Heaven Hill Bottled-In-Bond Kentucky Straight Bourbon Whiskey 7 Years Old': 'Heaven Hill 7 Years',
+                 'Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years': 'Lagavulin Offerman', 'The Balvenie Caribbean Cask Aged 14 Years': 'Balvenie Caribbean Cask',
+                 'The Glenturret 10 Years Old Peat Smoked (2023 Release)': 'Glenturret 10 Years', 'The Glenturret 12 Years Old (2023 Release)': 'Glenturret 12 Years',
+                 'The Macallan Diamonds Are Forever 55th Anniversary Release': 'Macallan Diamonds', 'Torabhaig Taigh (46% ABV)': 'Torabhaig Taigh',
+                 'Barrell Gray Label 16 Years Old Seagrass Rye Whiskey Finished in Martinique Rum, Madeira & Apricot Brandy Barrels (65.41% ABV)/(133.34 proof)': 'Barrell Gray Label 16 Years',
+                 'Rare Character – The Exceptional Series – Kentucky Straight Malt Whiskey – Aged 13 Years 7 Months (NWG# 94, 62.55% ABV)': 'Rare Character 13 Years'}
 e = lambda s: html.escape(str(s), quote=True)
 n = lambda v: f'{v:,}'
 
@@ -27,7 +35,7 @@ def shelf(ids, limit=5):
         b = BOT.get(i)
         if i not in prods or not b or b.get('kind') != 'cutout':
             continue
-        name = DISPLAY.get(i, prods[i]['name'])
+        name = SHORT.get(i) or SHORT_BY_NAME.get(prods[i]['name']) or DISPLAY.get(i, prods[i]['name'])
         out.append(f'<a href="product.html?id={e(i)}" style="--tint:{b["tint"]}"><img src="{e(b["src"])}" alt="" width="{b["w"]}" height="{b["h"]}" loading="lazy"><span>{e(name)}</span></a>')
         if len(out) == limit:
             break

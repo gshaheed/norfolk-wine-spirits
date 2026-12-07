@@ -6,11 +6,11 @@
   /* ---------- 1. Stage ---------- */
   // Facts below are read from each bottle's full listing name; dram colours are the liquid, picked by eye from the photo.
   var PICKS = [
-    { id: 'gm-speymalt-19', facts: 'Sherry oak cask · 19 years · 56.8% ABV · 700 mL · Norfolk Wine & Spirits exclusive', dram: [156, 59, 28] },
-    { id: 'new-riff-17918', facts: 'Single barrel bourbon · Barrel No. 17918 · Selected by the Norfolk Whisky Group', dram: [168, 86, 34] },
-    { id: '1595255', facts: 'Cask 50 · 17 years · 55.5% ABV · Selected by Norfolk Wine & Spirits (NWG #65)', dram: [214, 172, 78] },
-    { id: '1595256', facts: 'Refill bourbon hogshead · Cask 314029 · 11 years · 56.9% ABV · Selected by the Norfolk Whisky Group', dram: [206, 180, 98] },
-    { id: '1562567', facts: 'Bas Armagnac · Domaine Artigaux 1993 · Cask strength #23 · 27 years · Selected by the Norfolk Whisky Group', dram: [142, 54, 26] }
+    { id: 'gm-speymalt-19', facts: 'Sherry oak cask · 19 years · 56.8% ABV · 700 mL · Norfolk Wine & Spirits exclusive', dram: [118, 38, 20] },
+    { id: 'new-riff-17918', facts: 'Single barrel bourbon · Barrel No. 17918 · Selected by the Norfolk Whisky Group', dram: [204, 116, 26] },
+    { id: '1595255', facts: 'Cask 50 · 17 years · 55.5% ABV · Selected by Norfolk Wine & Spirits (NWG #65)', dram: [226, 180, 70] },
+    { id: '1595256', facts: 'Refill bourbon hogshead · Cask 314029 · 11 years · 56.9% ABV · Selected by the Norfolk Whisky Group', dram: [206, 192, 108] },
+    { id: '1562567', facts: 'Bas Armagnac · Domaine Artigaux 1993 · Cask strength #23 · 27 years · Selected by the Norfolk Whisky Group', dram: [136, 60, 44] }
   ].map(function (p) { p.it = N.find(p.id); p.b = p.it && N.bottle(p.it); return p; })
     .filter(function (p) { return p.it && p.b && p.b.kind === 'cutout'; });
 
@@ -27,7 +27,7 @@
       return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" aria-label="' + esc(p.it.shortName || p.it.name) + '"><img src="' + esc(p.b.src) + '" alt="" width="' + p.b.w + '" height="' + p.b.h + '" loading="lazy"></button>';
     }).join('');
     var cv = document.createElement('canvas'); cv.className = 'light'; cv.setAttribute('aria-hidden', 'true'); stage.insertBefore(cv, stage.firstChild);
-    var light = N.makeLight(cv, PICKS[0].dram, { w: 240, h: 150, cx: .52, cy: .55, rx: .42, ry: .5 });
+    var light = N.makeLight(cv, PICKS[0].dram, { w: 240, h: 150, cx: .5, cy: .5, rx: .46, ry: .46 });
     var imgs = $$('img', bottles), chips = $$('button', picker), cur = 0;
     // Pause/play for the tour (WCAG 2.2.2). Not shown when reduced motion means there is no tour.
     var tourBtn = null;
@@ -64,13 +64,14 @@
       cur = i; imgs[i].classList.add('is-on');
       chips.forEach(function (c, k) { c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); c.style.removeProperty('--p'); });
       light.target = PICKS[i].dram.slice();
-      cardEl.setAttribute('aria-live', fromUser ? 'polite' : 'off');
+      if (N.still) { light.colour = light.target.slice(); light.draw(4000); }
+      if (!fromUser) cardEl.setAttribute('aria-live', 'off');
       cardEl.classList.remove('is-swapping'); void cardEl.offsetWidth; cardEl.classList.add('is-swapping');
       renderCard(PICKS[i]);
     };
     // Gentle tour until the visitor takes over; paused while pointer or focus is inside.
     var DWELL = 6500, tour = !N.still, paused = false, visible = true, t0 = performance.now();
-    chips.forEach(function (c, i) { c.addEventListener('click', function () { setTour(false); show(i, true); }); });
+    chips.forEach(function (c, i) { c.addEventListener('click', function () { setTour(false); cardEl.setAttribute('aria-live', 'polite'); show(i, true); }); });
     if (tourBtn) tourBtn.addEventListener('click', function () { setTour(!tour); });
     stage.addEventListener('pointerenter', function () { paused = true; });
     stage.addEventListener('pointerleave', function () { paused = false; t0 = performance.now() - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL; });
@@ -165,19 +166,8 @@
     }).join('');
   }
 
-  /* ---------- 5. Tasting flight + events ---------- */
-  var flight = $('[data-flight]');
-  if (flight) {
-    var LIQ = ['#e8c06a', '#c88a2e', '#9c4a1c', '#6e2a12'];
-    flight.innerHTML = LIQ.map(function (c, i) {
-      var id = 'gl' + i;
-      return '<svg viewBox="0 0 100 170" style="--i:' + i + '"><defs><clipPath id="' + id + '"><path d="M22 10h56c2 30-2 58-14 74-6 8-8 12-8 22v40h18v8H26v-8h18v-40c0-10-2-14-8-22C24 68 20 40 22 10Z"/></clipPath></defs>' +
-        '<g clip-path="url(#' + id + ')"><rect class="liquid" x="0" y="' + (52 + i * 2) + '" width="100" height="60" fill="' + c + '"/></g>' +
-        '<path d="M22 10h56c2 30-2 58-14 74-6 8-8 12-8 22v40h18v8H26v-8h18v-40c0-10-2-14-8-22C24 68 20 40 22 10Z" fill="none" stroke="#6b4423" stroke-width="1.4" opacity=".55"/></svg>';
-    }).join('');
-    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { flight.classList.add('is-poured'); o.disconnect(); } }, { threshold: .4 }).observe(flight);
-  }
-  if ($('#home-events')) N.renderEvents($('#home-events'), null);
+  /* ---------- 5. Tastings: recent real events when nothing is upcoming ---------- */
+  N.renderHomeEvents($('#home-events'));
 
   /* ---------- 6. Label teaser from the guide's own data ---------- */
   var lab = $('[data-label-teaser]');

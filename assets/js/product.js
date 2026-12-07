@@ -28,7 +28,7 @@
   if (desc) desc.setAttribute('content', [name, reg || item.origin, age && age + ' years', abv && abv + ' ABV', size].filter(Boolean).join(', ') + '. Pickup in Norfolk, MA' + (ship ? ' or shipping within Massachusetts.' : '.'));
 
   /* Light colour: the dram, warmed toward honey so pale or dark labels don't wash it out */
-  var DRAM = { 'gm-speymalt-19': [156, 59, 28], 'new-riff-17918': [168, 86, 34], '1595255': [214, 172, 78], '1595256': [206, 180, 98], '1562567': [142, 54, 26] };
+  var DRAM = { 'gm-speymalt-19': [118, 38, 20], 'new-riff-17918': [204, 116, 26], '1595255': [226, 180, 70], '1595256': [206, 192, 108], '1562567': [136, 60, 44] };
   var dram = DRAM[item.id] || (b.dram ? b.dram.map(function (v, i) { return Math.round(v * .45 + [200, 132, 52][i] * .55); }) : [200, 132, 52]);
 
   /* Key facts (kept in .product-facts) */
@@ -99,7 +99,7 @@
   /* The particulars: a night band with age and strength drawn, and every recorded detail */
   /* Key facts already show region, age, strength, size, cask and maker, so only what they don't say is listed here. */
   var hasDistilleryCard = !!(distillery && KN.distilleries[distillery]), hasBottlerCard = !!(bottler && KN.bottlers[bottler]);
-  var rows = [['Full listing name', item.name], ['Distillery', !hasDistilleryCard && distillery !== item.maker && distillery], ['Bottler', !hasBottlerCard && bottler], ['Ships within MA', ship ? 'Yes' : 'No, pickup only']]
+  var rows = [['Full listing name', item.name], ['Distillery', !hasDistilleryCard && distillery !== item.maker && distillery], ['Bottler', !hasBottlerCard && bottler]]
     .filter(function (r) { return r[1]; });
   var part = $('#particulars');
   if (part) {
@@ -107,7 +107,14 @@
     part.innerHTML = '<h2>The particulars</h2><div class="part-figs">' +
       (ageN ? '<div><p class="fig__label">Age</p><div class="rings" style="--step:' + (60 / Math.max(ageN, 1)).toFixed(2) + '%" aria-hidden="true">' + Array.from({ length: Math.min(ageN, 30) }, function (_, i) { return '<i style="--n:' + i + '"></i>'; }).join('') + '</div><p class="fig__value">' + ageN + ' years in oak</p></div>' : '') +
       (abvN ? '<div><p class="fig__label">Strength</p><div class="abv-bar" aria-hidden="true"><span style="--abv:' + abvN + '"></span></div><div class="abv-scale" aria-hidden="true"><span>0%</span><span>40% · the legal minimum for Scotch</span><span>70%</span></div><p class="fig__value">' + esc(abv) + ' ABV' + ((item.style || []).indexOf('Cask strength') > -1 ? ' · bottled at <button type="button" data-term="Cask strength">cask strength</button>' : '') + '</p></div>' : '') +
-      '</div><dl class="pf">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>';
+      '</div>';
+    /* Two rows or fewer: no table. The rings and the strength bar sit side by side; the full listing name is already under the title. */
+    var compact = rows.length <= 2 && (abvN || ageN);
+    if (compact) {
+      part.classList.add('particulars--figs');
+      var extra = rows.filter(function (r) { return r[0] !== 'Full listing name'; });
+      if (extra.length) part.insertAdjacentHTML('beforeend', '<p class="part-note">' + extra.map(function (r) { return esc(r[0]) + ': ' + esc(r[1]); }).join(' · ') + '</p>');
+    } else part.insertAdjacentHTML('beforeend', '<dl class="pf">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>');
     if (!abvN && !ageN) part.querySelector('.part-figs').remove();
     new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { part.classList.add('is-in'); o.disconnect(); } }, { threshold: .25 }).observe(part);
   }

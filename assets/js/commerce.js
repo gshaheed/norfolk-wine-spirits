@@ -6,7 +6,7 @@
   var fulfillment = window.NORFOLK_SERVICES.fulfillment;
   var previewEmail = 'collector@example.test';
   var authKey = 'norfolk.preview.account';
-  var checkoutFinished = false;
+  var checkoutFinished = false, barWatch = null;
 
   var PAGE_NAMES = { cart: 'Cart', checkout: 'Checkout', account: 'Account' };
   function template(title, intro, body, layout) {
@@ -47,47 +47,75 @@
           esc(item.name) + '">Remove</button></div>' +
           '<p class="line-price num">' + N.money(Math.round(item.price * 100) * line.quantity / 100) + '</p></li>';
       }).join('') + '</ul><aside class="cart-summary side-panel" aria-label="Order summary"><h2>Summary</h2><p class="sum-row"><span>Subtotal</span> <strong class="num">' + N.money(subtotal(lines) / 100) +
-      '</strong></p><p class="fine">In-store or curbside pickup. Or ship within Massachusetts: $35 for the first bottle and $5 for each additional bottle (published rate). You choose pickup or shipping at checkout.</p><a class="btn btn-ink" href="checkout.html">Continue to preview checkout</a></aside>' : empty(),
+      '</strong></p><p class="fine">In-store or curbside pickup. Or ship within Massachusetts: $35 for the first bottle and $5 for each additional bottle (published rate). You choose pickup or shipping at checkout.</p><a class="btn btn-ink" id="cart-go" href="checkout.html">Continue to preview checkout</a>' +
+      '<a class="continue-link" href="shop.html">Continue shopping</a></aside>' +
+      '<div class="cart-bar" id="cart-bar" hidden><p class="cart-bar__sum"><span>Subtotal</span> <strong class="num">' + N.money(subtotal(lines) / 100) + '</strong></p><a class="btn btn-ink" href="checkout.html">Checkout</a></div>' : empty(),
       lines.length ? 'cart-layout' : '');
+    if (barWatch) { barWatch.disconnect(); barWatch = null; }
+    var go = N.$('#cart-go'), bar = N.$('#cart-bar');
+    if (go && bar && window.IntersectionObserver) {
+      barWatch = new IntersectionObserver(function (entries) { bar.hidden = entries[entries.length - 1].isIntersecting; });
+      barWatch.observe(go);
+    } else if (bar) bar.hidden = false;
   }
   function choice(inner, note, cls) {
     return '<div class="choice' + (cls ? ' ' + cls : '') + '"><label class="choice-main">' + inner + '</label>' + (note || '') + '</div>';
+  }
+  function shortName(item) {
+    var n = N.cardName(item).replace(/\s*\([^)]*\)/g, '').trim() || N.cardName(item);
+    return n.length > 48 ? n.slice(0, 45).replace(/[\s,.;:(]+$/, '') + '…' : n;
+  }
+  function totalsBlock(cents) {
+    return '<div class="totals-block" id="check-total" aria-live="polite"><dl>' +
+      '<div><dt>Subtotal</dt><dd class="num" id="t-sub">' + N.money(cents / 100) + '</dd></div>' +
+      '<div><dt>Shipping</dt><dd class="num" id="t-ship">Free</dd></div>' +
+      '<div class="grand"><dt>Total</dt><dd class="num" id="t-total">' + N.money(cents / 100) + '</dd></div></dl>' +
+      '<p class="fine" id="t-note">Free for in-store or curbside pickup.</p></div>';
   }
   function renderCheckout() {
     if (checkoutFinished) return;
     var lines = cartLines(), count = lines.reduce(function (sum, line) { return sum + line.quantity; }, 0);
     var cartVersion = JSON.stringify(N.Cart.get());
-    var shippable = lines.every(function (line) { return window.shipEligible(line.product); });
+    var blocked = lines.filter(function (line) { return !window.shipEligible(line.product); });
+    var shippable = !blocked.length;
     var cents = subtotal(lines);
     var rate = fulfillment.shipping.publishedFirstBottleCents + Math.max(0, count - 1) * fulfillment.shipping.publishedAdditionalBottleCents;
+    var shipNote = shippable ? '' : '<div id="ship-note" class="choice-note"><p>Shipping isn’t available for: ' + blocked.map(function (line) { return esc(shortName(line.product)); }).join(', ') +
+      '. These are pickup only.</p><ul class="ship-blocked">' + blocked.map(function (line) {
+        return '<li><span>' + esc(shortName(line.product)) + '</span><button type="button" class="text-button" data-ship-remove="' + esc(line.id) + '" aria-label="Remove ' + esc(line.product.name) + ' from the cart">Remove</button></li>';
+      }).join('') + '</ul></div>';
     template('Preview checkout', 'Use the test options below. This checkout does not collect personal information, charge a card, or send an order.', lines.length ?
-      '<form id="preview-checkout" class="preview-form steps">' +
+      '<form id="preview-checkout" class="preview-form steps" novalidate>' +
       '<fieldset class="step"><legend><span class="step-no" aria-hidden="true">1</span>Fulfillment</legend><div class="choices">' +
       choice('<input type="radio" name="method" value="pickup" checked> <span>In-store pickup</span>') +
       choice('<input type="radio" name="method" value="curbside"> <span>Curbside pickup</span>') +
-      choice('<input type="radio" name="method" value="ship"' + (shippable ? '' : ' disabled aria-describedby="ship-note"') + '> <span>Massachusetts shipping</span>',
-        shippable ? '' : '<p id="ship-note" class="choice-note">An item in your cart is available for pickup only.</p>') + '</div>' +
+      choice('<input type="radio" name="method" value="ship"' + (shippable ? '' : ' disabled aria-describedby="ship-note"') + '> <span>Massachusetts shipping</span>', shipNote) + '</div>' +
       '<div id="mock-destination" class="field" hidden><label for="destination">Test destination</label><select id="destination" name="destination"><option value="MA">Norfolk, Massachusetts</option><option value="RI">Providence, Rhode Island</option></select></div>' +
       '<p id="check-fulfillment" class="fine">Bring your confirmation email and valid ID. Buyer and collector must be 21 or older.</p></fieldset>' +
       '<fieldset class="step"><legend><span class="step-no" aria-hidden="true">2</span>Age confirmation</legend>' +
-      choice('<input type="checkbox" name="adult" required> <span>I am 21 or older.</span>') + '</fieldset>' +
+      choice('<input type="checkbox" name="adult" aria-describedby="adult-error"> <span>I am 21 or older.</span>') +
+      '<p class="form-error" id="adult-error" role="alert" hidden>Confirm that you are 21 or older to continue.</p></fieldset>' +
       '<fieldset class="step"><legend><span class="step-no" aria-hidden="true">3</span>Payment</legend><div class="field"><label for="payment">Payment simulation</label><select name="payment" id="payment"><option value="approved">Test approval</option><option value="declined">Test decline</option></select></div></fieldset>' +
       '<p class="form-error" id="checkout-error" role="alert"></p><button class="btn btn-ink" type="submit">Run checkout simulation</button></form>' +
       '<aside class="side-panel checkout-summary" aria-label="Order summary"><h2>Your items</h2><ul class="sum-lines">' + lines.map(function (line) {
         return '<li>' + thumb(line.product, 'sum-img') + '<span class="sum-name">' + esc(N.cardName(line.product)) + '<small>Quantity ' + line.quantity + '</small></span><span class="num">' +
           N.money(Math.round(line.product.price * 100) * line.quantity / 100) + '</span></li>';
-      }).join('') + '</ul><p class="order-total num" id="check-total" aria-live="polite">Items ' + N.money(cents / 100) + ' · preview subtotal</p>' +
+      }).join('') + '</ul>' + totalsBlock(cents) +
       '<p><a href="cart.html">Review cart items</a></p></aside>' :
       empty(), lines.length ? 'checkout-layout' : '');
     var form = N.$('#preview-checkout');
     if (!form) return;
+    var adultBox = form.elements.adult, adultError = N.$('#adult-error');
+    function hideAdultError() { adultError.hidden = true; adultBox.removeAttribute('aria-invalid'); }
+    adultBox.addEventListener('change', function () { if (adultBox.checked) hideAdultError(); });
     form.addEventListener('change', function () {
       var shipping = form.elements.method.value === 'ship';
       N.$('#mock-destination').hidden = !shipping;
       N.$('#check-fulfillment').textContent = shipping ? 'Shipping is available within Massachusetts only. Adult signature (21+) is required.' :
         'Bring your confirmation email and valid ID. Buyer and collector must be 21 or older.';
-      N.$('#check-total').textContent = shipping ? 'Items ' + N.money(cents / 100) + ' + estimated shipping ' + N.money(rate / 100) :
-        'Items ' + N.money(cents / 100) + ' · preview subtotal';
+      N.$('#t-ship').textContent = shipping ? N.money(rate / 100) : 'Free';
+      N.$('#t-total').textContent = N.money((cents + (shipping ? rate : 0)) / 100);
+      N.$('#t-note').textContent = shipping ? 'Published rate: $35 for the first bottle and $5 for each additional bottle. Oversized or high-value items may cost extra.' : 'Free for in-store or curbside pickup.';
       N.$('#checkout-error').textContent = '';
     });
     form.addEventListener('submit', function (event) {
@@ -100,7 +128,12 @@
         focusHeading();
         return;
       }
-      if (!form.elements.adult.checked) return;
+      if (!adultBox.checked) {
+        adultError.hidden = false;
+        adultBox.setAttribute('aria-invalid', 'true');
+        adultBox.focus();
+        return;
+      }
       if (form.elements.method.value === 'ship' && (!shippable || form.elements.destination.value !== fulfillment.shipping.eligibleState)) {
         error.textContent = 'Choose a Massachusetts test destination or a pickup option.';
         form.elements.destination.focus();
@@ -171,6 +204,13 @@
     document.addEventListener('norfolk-cart-change', renderCart);
     renderCart();
   } else if (mode === 'checkout') {
+    outlet.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-ship-remove]');
+      if (!button) return;
+      N.Cart.remove(button.dataset.shipRemove);
+      var next = N.$('input[value="ship"]:not(:disabled)') || N.$('button[data-ship-remove]') || N.$('#preview-checkout input');
+      if (next) next.focus(); else focusHeading();
+    });
     document.addEventListener('norfolk-cart-change', function (event) {
       renderCheckout();
       var error = N.$('#checkout-error');
