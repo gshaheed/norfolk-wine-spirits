@@ -103,8 +103,8 @@ try:
                 pg.evaluate('''async () => { const h = document.documentElement.scrollHeight;
                   for (let y = 0; y < h; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
                   document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager');
-                  await Promise.race([Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 3000))]);
-                  await Promise.race([Promise.all([...document.images].map(i => i.decode().catch(() => 0))), new Promise(r => setTimeout(r, 2000))]);
+                  await Promise.race([Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 8000))]);
+                  await Promise.race([Promise.all([...document.images].map(i => i.decode().catch(() => 0))), new Promise(r => setTimeout(r, 6000))]);
                   scrollTo(0, 0); await new Promise(r => setTimeout(r, 400)); }''')
             ow = pg.evaluate('document.documentElement.scrollWidth')
             pg.screenshot(path=str(OUT / f'{name}.png'), full_page=full)
