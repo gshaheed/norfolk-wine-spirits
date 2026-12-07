@@ -3,7 +3,7 @@
 usage: python scripts/build-guide.py
 Definitions, legal rules and public producer facts only (see knowledge.py). Counts are the shop's category totals.
 """
-import html, json, pathlib, sys
+import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -95,7 +95,12 @@ casks += ('<div class="gcask-more"><div><p class="gsub">Cask sizes, roughly</p><
     '<p class="gnote">A “finish” is a second cask for the last months or years. The label usually names it: “Madeira cask finish”, “rum cask finish”.</p></div></div>')
 
 # 6. Terms
-terms = '<dl class="gterms">' + ''.join(f'<div id="term-{i}"><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for i, (t, d) in enumerate(K.TERMS)) + '</dl>'
+def term_slug(t):
+    # Must match termSlug() in assets/js/site.js (popover "More in the whisky guide" links).
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+
+
+terms = '<dl class="gterms">' + ''.join(f'<div id="term-{term_slug(t)}"><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in K.TERMS) + '</dl>'
 
 # 7. Bottlers
 def bottled_by(name):

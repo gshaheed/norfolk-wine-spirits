@@ -47,7 +47,7 @@
           esc(item.name) + '">Remove</button></div>' +
           '<p class="line-price num">' + N.money(Math.round(item.price * 100) * line.quantity / 100) + '</p></li>';
       }).join('') + '</ul><aside class="cart-summary side-panel" aria-label="Order summary"><h2>Summary</h2><p class="sum-row"><span>Subtotal</span> <strong class="num">' + N.money(subtotal(lines) / 100) +
-      '</strong></p><p class="fine">In-store or curbside pickup. Shipping is available within Massachusetts.</p><a class="btn btn-ink" href="checkout.html">Continue to preview checkout</a></aside>' : empty(),
+      '</strong></p><p class="fine">In-store or curbside pickup. Or ship within Massachusetts: $35 for the first bottle and $5 for each additional bottle (published rate). You choose pickup or shipping at checkout.</p><a class="btn btn-ink" href="checkout.html">Continue to preview checkout</a></aside>' : empty(),
       lines.length ? 'cart-layout' : '');
   }
   function choice(inner, note, cls) {

@@ -29,6 +29,24 @@
     var cv = document.createElement('canvas'); cv.className = 'light'; cv.setAttribute('aria-hidden', 'true'); stage.insertBefore(cv, stage.firstChild);
     var light = N.makeLight(cv, PICKS[0].dram, { w: 240, h: 150, cx: .52, cy: .55, rx: .42, ry: .5 });
     var imgs = $$('img', bottles), chips = $$('button', picker), cur = 0;
+    // Pause/play for the tour (WCAG 2.2.2). Not shown when reduced motion means there is no tour.
+    var tourBtn = null;
+    if (!N.still) {
+      picker.insertAdjacentHTML('beforeend', '<button type="button" class="stage__tour">' + N.icon('pause', 'stage__tour-ic') + '<span>Pause the tour</span></button>');
+      tourBtn = $('.stage__tour', picker);
+    }
+    var paintTour = function () {
+      if (!tourBtn) return;
+      $('span:last-child', tourBtn).textContent = tour ? 'Pause the tour' : 'Play the tour';
+      tourBtn.firstChild.outerHTML = N.icon(tour ? 'pause' : 'play', 'stage__tour-ic');
+    };
+    var setTour = function (on) {
+      if (on === tour) return;
+      tour = on;
+      if (on) t0 = performance.now() - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL;
+      else chips.forEach(function (x) { x.style.removeProperty('--p'); });
+      paintTour();
+    };
     var renderCard = function (p) {
       var it = p.it;
       cardEl.innerHTML = '<p class="kicker">Norfolk Pick · ' + (cur + 1) + ' of ' + PICKS.length + '</p>' +
@@ -50,12 +68,13 @@
       cardEl.classList.remove('is-swapping'); void cardEl.offsetWidth; cardEl.classList.add('is-swapping');
       renderCard(PICKS[i]);
     };
-    chips.forEach(function (c, i) { c.addEventListener('click', function () { tour = false; show(i, true); }); });
     // Gentle tour until the visitor takes over; paused while pointer or focus is inside.
     var DWELL = 6500, tour = !N.still, paused = false, visible = true, t0 = performance.now();
+    chips.forEach(function (c, i) { c.addEventListener('click', function () { setTour(false); show(i, true); }); });
+    if (tourBtn) tourBtn.addEventListener('click', function () { setTour(!tour); });
     stage.addEventListener('pointerenter', function () { paused = true; });
     stage.addEventListener('pointerleave', function () { paused = false; t0 = performance.now() - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL; });
-    stage.addEventListener('focusin', function () { tour = false; chips.forEach(function (x) { x.style.removeProperty('--p'); }); });
+    stage.addEventListener('focusin', function (e) { if (!tourBtn || e.target !== tourBtn) setTour(false); });
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(stage);
     light.draw(4000);
     if (!N.still) {
@@ -73,6 +92,15 @@
       };
       N.whenIdle(function () { t0 = performance.now(); requestAnimationFrame(tick); });
     }
+  }
+
+  /* Arrow, Home and End keys for a tablist: returns the index to move to, or -1 for any other key. */
+  function tabTarget(key, i, n) {
+    if (key === 'Home') return 0;
+    if (key === 'End') return n - 1;
+    if (key === 'ArrowRight') return (i + 1) % n;
+    if (key === 'ArrowLeft') return (i - 1 + n) % n;
+    return -1;
   }
 
   /* ---------- 2. Whisky shelf ---------- */
@@ -96,8 +124,8 @@
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { fill(t.getAttribute('data-shelf')); });
       t.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-        e.preventDefault(); fill(tabs[(i + d + tabs.length) % tabs.length].getAttribute('data-shelf'), true);
+        var to = tabTarget(e.key, i, tabs.length); if (to < 0) return;
+        e.preventDefault(); fill(tabs[to].getAttribute('data-shelf'), true);
       });
     });
   }
@@ -180,8 +208,8 @@
     rtabs.forEach(function (t, i) {
       t.addEventListener('click', function () { railFill(t.getAttribute('data-rail')); });
       t.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-        e.preventDefault(); railFill(rtabs[(i + d + rtabs.length) % rtabs.length].getAttribute('data-rail'), true);
+        var to = tabTarget(e.key, i, rtabs.length); if (to < 0) return;
+        e.preventDefault(); railFill(rtabs[to].getAttribute('data-rail'), true);
       });
     });
   }

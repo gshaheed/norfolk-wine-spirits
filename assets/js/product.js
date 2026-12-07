@@ -41,7 +41,7 @@
   var picture = b.kind === 'none' ? N.subject(item) :
     '<button type="button" class="pdp-bottle' + (b.kind === 'photo' ? ' is-photo' : '') + '" id="zoom" aria-pressed="false" aria-label="Zoom into the label"' + (b.kind === 'photo' ? ' disabled' : '') + '>' +
     '<img src="' + esc(b.src) + '" alt="' + esc(item.name) + '" width="' + (b.w || 600) + '" height="' + (b.h || 600) + '" fetchpriority="high" decoding="async"></button>' +
-    (b.kind === 'cutout' ? '<p class="pdp-hint" aria-hidden="true">Click the bottle to read the label</p>' : '');
+    (b.kind === 'cutout' ? '<p class="pdp-hint" aria-hidden="true">Select the bottle to zoom into the label</p>' : '');
 
   page.innerHTML = '<div class="pdp"><div class="pdp-shelf" data-light="' + dram.join(',') + '" data-light-o=\'{"w":200,"h":190,"cx":0.5,"cy":0.56,"rx":0.36,"ry":0.44}\'>' + picture + '</div>' +
     '<div class="pdp-main">' +
@@ -53,7 +53,8 @@
     '<div class="price-row"><span class="price">' + (item.price == null ? 'Price unavailable' : N.money(item.price)) + '</span>' + (item.wasPrice ? '<s><span class="vh">was </span>' + N.money(item.wasPrice) + '</s>' : '') + '</div>' +
     (available ? '<div class="product-actions"><div class="stepper" role="group" aria-label="Quantity"><button type="button" id="q-minus" aria-label="Decrease quantity" disabled>' +
       N.icon('minus') + '</button><output id="qty" aria-live="polite">1</output><button type="button" id="q-plus" aria-label="Increase quantity">' + N.icon('plus') +
-      '</button></div><button type="button" class="btn btn-ink" id="add-pdp">Add to cart</button></div>'
+      '</button></div><button type="button" class="btn btn-ink" id="add-pdp">Add to cart</button></div>' +
+      '<p class="qty-note fine" id="qty-note" aria-live="polite"></p>'
       : '<div class="empty" style="padding:22px 0 0;margin-top:22px"><p role="status"><b>Out of stock in this preview.</b> Call the shop to ask when it’s back: <a href="tel:+15083840142">(508) 384-0142</a>.</p></div>') +
     '<ul class="fulfil">' +
       '<li>' + N.icon('map-pin') + '<span><b>Pickup in Norfolk</b>In-store or curbside, usually ready within 24 business hours. Bring your confirmation email and valid ID (21+).</span></li>' +
@@ -68,12 +69,12 @@
   if (distillery && KN.distilleries[distillery]) {
     var D = KN.distilleries[distillery], yr = (D.text.match(/\b(1[6-9]\d\d|20[0-2]\d)\b/) || [])[1];
     dossier.push('<article class="dcard"><p class="kicker">The distillery</p><h3>' + esc(distillery) + '<span>' + esc(D.where) + '</span></h3><p>' + esc(D.text) + '</p>' +
-      '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(distillery) + '">More from ' + esc(distillery) + '</a>' + (yr ? '<span class="dcard__year" aria-hidden="true">' + yr + '</span>' : '') + '</article>');
+      '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(distillery) + '">More from ' + esc(distillery) + '</a>' + (yr ? '<span class="dcard__year" aria-hidden="true" data-year="' + yr + '"></span>' : '') + '</article>');
   }
   if (bottler && KN.bottlers[bottler]) {
     var B = KN.bottlers[bottler], by = (B.text.match(/\b(1[6-9]\d\d|20[0-2]\d)\b/) || [])[1];
     dossier.push('<article class="dcard"><p class="kicker">The bottler · <button type="button" data-term="Independent bottler">independent</button></p><h3>' + esc(bottler) + '<span>' + esc(B.where) + '</span></h3><p>' + esc(B.text) + '</p>' +
-      '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(bottler) + '">More from ' + esc(bottler) + '</a>' + (by ? '<span class="dcard__year" aria-hidden="true">' + by + '</span>' : '') + '</article>');
+      '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(bottler) + '">More from ' + esc(bottler) + '</a>' + (by ? '<span class="dcard__year" aria-hidden="true" data-year="' + by + '"></span>' : '') + '</article>');
   }
   var R = reg && (KN.regions || []).filter(function (r) { return r.name.toLowerCase().indexOf(reg.toLowerCase().replace(/s$/, '')) === 0; })[0];
   if (R) dossier.push('<article class="dcard"><p class="kicker">The region</p><h3>' + esc(R.name) + '<span>Scotland</span></h3><p>' + esc(R.where) + '</p><p class="dcard__usual"><b>What the region usually brings</b>' + esc(R.usual) + '</p></article>');
@@ -96,7 +97,9 @@
   }
 
   /* The particulars: a night band with age and strength drawn, and every recorded detail */
-  var rows = [['Full listing name', item.name], ['Made by', item.maker], ['Distillery', distillery !== item.maker && distillery], ['Bottler', bottler], ['Country', item.origin], ['Region', reg], ['Age', age && age + ' years'], ['Strength', abv && abv + ' ABV'], ['Size', size], ['Cask and style', item.style && item.style.length ? item.style.join(', ') : null], ['Ships within MA', ship ? 'Yes' : 'No, pickup only']]
+  /* Key facts already show region, age, strength, size, cask and maker, so only what they don't say is listed here. */
+  var hasDistilleryCard = !!(distillery && KN.distilleries[distillery]), hasBottlerCard = !!(bottler && KN.bottlers[bottler]);
+  var rows = [['Full listing name', item.name], ['Distillery', !hasDistilleryCard && distillery !== item.maker && distillery], ['Bottler', !hasBottlerCard && bottler], ['Ships within MA', ship ? 'Yes' : 'No, pickup only']]
     .filter(function (r) { return r[1]; });
   var part = $('#particulars');
   if (part) {
@@ -148,21 +151,40 @@
   }
 
   if (available) {
-    var qty = 1, output = $('#qty'), minus = $('#q-minus'), plus = $('#q-plus'), add = $('#add-pdp');
+    var qty = 1, output = $('#qty'), minus = $('#q-minus'), plus = $('#q-plus'), add = $('#add-pdp'), note = $('#qty-note');
     var setQuantity = function (value) {
       qty = Math.max(1, Math.min(24, value));
       output.textContent = qty;
       minus.disabled = qty <= 1;
       plus.disabled = qty >= 24;
+      note.textContent = qty >= 24 ? '24 is the most this cart takes for one bottle.' : '';
+    };
+    var addToCart = function (btn) {
+      if (N.Cart.add(item.id, qty)) {
+        N.flashAdded(btn);
+        N.toast('Added to your cart · ' + name, true);
+      }
     };
     minus.addEventListener('click', function () { setQuantity(qty - 1); });
     plus.addEventListener('click', function () { setQuantity(qty + 1); });
-    add.addEventListener('click', function () {
-      if (N.Cart.add(item.id, qty)) {
-        N.flashAdded(add);
-        N.toast('Added to your cart · ' + item.name, true);
-      }
-    });
+    add.addEventListener('click', function () { addToCart(add); });
+
+    /* Phones: a buy bar fixed to the bottom while the main Add button is out of view. */
+    var bar = document.createElement('div');
+    bar.className = 'pdp-buy'; bar.hidden = true;
+    bar.innerHTML = '<span class="pdp-buy__name">' + esc(name) + '</span><span class="pdp-buy__price num">' + N.money(item.price) + '</span>' +
+      '<button type="button" class="btn btn-ink" aria-label="Add ' + esc(name) + ' to cart">Add</button>';
+    document.body.appendChild(bar);
+    document.body.classList.add('has-buy');
+    var small = matchMedia('(max-width: 760px)'), addOut = false;
+    var paintBar = function () {
+      var show = small.matches && addOut;
+      bar.hidden = !show;
+      document.documentElement.classList.toggle('has-buybar', show);
+    };
+    new IntersectionObserver(function (entries) { addOut = !entries[entries.length - 1].isIntersecting; paintBar(); }).observe(add);
+    small.addEventListener('change', paintBar);
+    $('button', bar).addEventListener('click', function () { addToCart(this); });
   }
   var related = window.CATALOG.filter(function (c) { return c.id !== item.id && c.category === item.category && c.stock !== 'out'; })
     .map(function (c) { return { c: c, s: (c.drawer === item.drawer) * 3 + (N.regionOf(c) && N.regionOf(c) === reg) * 2 + (c.pick && item.pick) * 1 + (N.bottle(c).kind === 'cutout') * 1 }; })

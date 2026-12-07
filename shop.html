@@ -28,14 +28,12 @@
     <nav class="tabs tabs-rail dh-tabs" id="dh-tabs" aria-label="Product categories"></nav>
     <details class="category-index" id="category-index"><summary>Browse all subcategories</summary><ul id="category-results"></ul></details>
   </div>
-  <div class="wrap"><div class="ways" id="ways" hidden></div></div>
-
   <div class="wrap shop-body">
     <aside class="rail" id="rail" aria-label="Filters">
       <div class="rail-head"><h2 id="filter-title">Filters</h2><button type="button" class="text-button" id="clear-filters">Clear filters</button><button type="button" class="icon-btn rail-close" id="close-filters" aria-label="Close filters"><span data-icon="x"></span></button></div>
       <form id="filters" onsubmit="return false"></form>
       <div class="rail-actions">
-        <button type="button" class="btn btn-brass btn-sm apply" id="apply-filters">Show products</button>
+        <button type="button" class="btn btn-sm apply" id="apply-filters">Show products</button>
       </div>
     </aside>
     <dialog id="filter-dialog" aria-labelledby="filter-title"></dialog>
@@ -57,11 +55,16 @@
         </div>
       </div>
       <div class="active-chips" id="active-chips"></div>
+      <p class="shop-notice" id="shop-notice" role="status" hidden></p>
       <div class="grid" id="grid"></div>
       <nav class="pagination" id="page-controls" aria-label="Result pages" hidden></nav>
       <p class="footnote">Preview selection from the merchant’s catalog. Prices and availability may have changed. <a id="source-category" href="https://norfolkwineandspirits.com/shop/" hidden>View this category on the live site.</a></p>
     </section>
   </div>
+  <section class="wrap ways-section" id="ways" aria-labelledby="ways-h" hidden>
+    <h2 id="ways-h">Ways into whisky</h2>
+    <div class="ways" id="ways-grid"></div>
+  </section>
 </main>
 
 <div id="site-bottom"></div>

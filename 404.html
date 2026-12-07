@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4ecdf">
 <meta name="description" content="Find the shop, tastings or contact details.">
-<title>Page unavailable ? Norfolk Wine &amp; Spirits</title>
+<title>Page unavailable — Norfolk Wine &amp; Spirits</title>
 <link rel="icon" href="assets/img/editorial/brand-mark.png">
 <link rel="preload" href="assets/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,5 +25,15 @@
 <script src="assets/data/bottles.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/information.js"></script>
+<script>
+/* Three in-stock Norfolk Picks under the links, so a dead end still leads to a bottle. */
+(function () {
+  var N = window.NWS, body = N && N.$('#surface .svc-body'); if (!body) return;
+  var picks = (window.CATALOG || []).filter(function (i) { return i.pick && i.stock !== 'out' && i.price != null; }).slice(0, 3);
+  if (!picks.length) return;
+  body.insertAdjacentHTML('beforeend', '<section class="svc-sec" aria-labelledby="nf-picks-h"><h2 id="nf-picks-h">Or start with a Norfolk Pick</h2><div class="grid grid--3" style="margin-top:28px">' +
+    picks.map(function (i) { return N.card(i); }).join('') + '</div></section>');
+})();
+</script>
 </body>
 </html>

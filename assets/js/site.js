@@ -24,6 +24,8 @@
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
     minus: '<path d="M5 12h14"/>',
+    pause: '<path d="M8 5v14"/><path d="M16 5v14"/>',
+    play: '<path d="M7 4.5v15l12-7.5Z"/>',
     'chevron-right': '<path d="m9 18 6-6-6-6"/>',
     'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     'arrow-up': '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
@@ -134,7 +136,7 @@
     }).join('') + '</div>' +
       '<div class="totals"><div class="sub"><span>Subtotal</span><span>' + money(sub) + '</span></div>' +
       '<p class="note">In-store or curbside pickup — ready within 24 business hours. Bring your confirmation email and valid ID. Shipping available within Massachusetts.</p>' +
-      '<a class="btn btn-ink" href="cart.html">Review cart' + icon('arrow-right') + '</a></div>';
+      '<div class="totals-actions"><a class="btn btn-ink" href="checkout.html">Checkout' + icon('arrow-right') + '</a><a class="btn btn-ghost" href="cart.html">Review cart</a></div></div>';
   }
 
   /* ---------- Toast ---------- */
@@ -158,9 +160,10 @@
   var KN = window.NORFOLK_KNOWLEDGE || {}, BOTTLES = window.NORFOLK_BOTTLES || {};
   function isNum(a) { return a != null && a !== '' && !isNaN(parseFloat(a)); }
   function subject(it) {
-    var head = it.region || it.origin || 'Photo unavailable';
-    var sub = it.style && it.style.length ? it.style.join(' · ') : (it.age ? it.age + ' year' : '');
-    return '<span class="subject"><b>' + esc(head) + '</b>' + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</span>';
+    /* Typeset stand-in when the shop has no usable photo: maker, then the short name. No drawn bottle. */
+    var maker = it.maker || it.region || it.origin || '';
+    if (maker && cardName(it).toLowerCase().indexOf(maker.toLowerCase()) === 0) maker = it.region || it.origin || '';
+    return '<span class="subject">' + (maker ? '<i>' + esc(maker) + '</i>' : '') + '<b>' + esc(cardName(it)) + '</b></span>';
   }
   /* Picture for a product: the transparent cutout when there is one, the store photo otherwise. */
   function bottle(it) {
@@ -315,7 +318,7 @@
     }).join('');
   }
   var STATUS = '<span class="status" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></span>';
-  var WORDMARK = '<a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b><span>Wine &amp; Spirits</span></a>';
+  var WORDMARK = '<a class="wordmark" href="index.html"><b>Norfolk</b> <span>Wine &amp; Spirits</span></a>';
 
   function buildTop() {
     var host = $('#site-top'); if (!host) return;
@@ -346,7 +349,7 @@
       '<nav aria-label="Shop"><h3>Shop</h3><a href="shop.html?drawer=whisky">Whisky</a><a href="shop.html?drawer=wine">Wine</a><a href="shop.html?drawer=beer">Beer</a><a href="shop.html?drawer=spirits">Spirits</a><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a><a href="shop.html">All products</a></nav>' +
       '<nav aria-label="The shop"><h3>The shop</h3><a href="info.html?page=about-us">About Norfolk</a><a href="tastings.html">Tastings</a><a href="tastings.html#private">Private tastings</a><a href="info.html?page=loyalty-program">Loyalty program</a><a href="guide.html">Whisky guide</a><a href="info.html?page=blog">Journal</a><a href="info.html?page=careers">Careers</a></nav>' +
       '<nav aria-label="Help"><h3>Help</h3><a href="info.html?page=in-store-and-curbside-pickup">Pickup</a><a href="info.html?page=shipping">Shipping within MA</a><a href="info.html?page=local-delivery">Local delivery status</a><a href="info.html?page=returns-and-refunds">Returns &amp; refunds</a><a href="visit.html#contact">Contact</a></nav></div>' +
-      '<p class="foot-mark" aria-hidden="true">Norfolk</p>' +
+      '<p class="foot-mark" aria-hidden="true" data-word="Norfolk"></p>' +
       '<div class="foot-bottom"><div><p>You must be 21+ to purchase. Valid ID required at pickup. Please enjoy responsibly.</p><p>© 2016–2026 Norfolk Wine &amp; Spirits · <a href="info.html?page=privacy-policy">Privacy</a> · <a href="info.html?page=terms-and-conditions">Terms</a></p></div>' +
       '<div class="socials"><a href="https://www.facebook.com/norfolkwineandspirits/" rel="noopener" aria-label="Norfolk Wine &amp; Spirits on Facebook">' + icon('facebook') + '</a><a href="https://www.instagram.com/norfolkwineandspirits/" rel="noopener" aria-label="Norfolk Wine &amp; Spirits on Instagram">' + icon('instagram') + '</a></div></div>' +
       '</div></footer>' +
@@ -445,7 +448,7 @@
         if (Cart.add(id, 1)) {
           var it = find(id);
           flashAdded(add);
-          toast('Added to your cart · ' + (it ? it.name : ''), true);
+          toast('Added to your cart · ' + (it ? cardName(it) : ''), true);
         }
       }
     });
@@ -473,6 +476,84 @@
     toks.forEach(function (t) { if (t.length > 1) out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
     return out;
   }
+  /* One matcher for the dropdown and the results page. Every token must match; name/maker/distillery
+     matches outrank style/cask text; a near-miss spelling is accepted last (Damerau-Levenshtein 1, or 2 for long tokens). */
+  var searchCache = {};
+  function editDistance(a, b, max) {
+    var la = a.length, lb = b.length, d = [], i, j;
+    if (Math.abs(la - lb) > max) return max + 1;
+    for (i = 0; i <= la; i++) { d[i] = [i]; }
+    for (j = 0; j <= lb; j++) d[0][j] = j;
+    for (i = 1; i <= la; i++) for (j = 1; j <= lb; j++) {
+      var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[la][lb];
+  }
+  function typoLimit(t) { return t.length >= 8 ? 2 : t.length >= 4 ? 1 : 0; }
+  function nearWord(t, words) {
+    var max = typoLimit(t); if (!max) return false;
+    return words.some(function (w) { return w.length >= 3 && editDistance(t, w, max) <= max; });
+  }
+  function searchFields(i) {
+    if (searchCache[i.id]) return searchCache[i.id];
+    var p = (KN.producers && KN.producers[i.id]) || {};
+    var cats = (i.categories || []).map(function (slug) {
+      var c = SNAP.categories.filter(function (x) { return x.slug === slug; })[0];
+      return (c ? c.name : '') + ' ' + slug.replace(/-/g, ' ');
+    }).join(' ');
+    var f = {
+      strong: fold([i.name, i.shortName, i.maker, p.distillery, p.bottler].join(' ')),
+      place: fold([regionOf(i), i.region, i.origin].join(' ')),
+      cat: fold(cats + ' ' + (i.category || '')),
+      style: fold((i.style || []).join(' '))
+    };
+    f.all = f.strong + ' ' + f.place + ' ' + f.cat + ' ' + f.style;
+    f.words = Array.from(new Set(f.all.split(/[^a-z0-9]+/).filter(Boolean)));
+    return (searchCache[i.id] = f);
+  }
+  function tokenScore(t, f) {
+    var re = function (s) { return s.indexOf(t) === 0 || s.indexOf(' ' + t) > -1; };
+    if (f.strong.indexOf(t) > -1) return (re(f.strong) ? 8 : 6) + (f.cat.indexOf(t) > -1 ? 3 : 0); /* a bourbon that says bourbon beats a Scotch that mentions a bourbon cask */
+    if (f.place.indexOf(t) > -1) return 5;
+    if (f.cat.indexOf(t) > -1) return 3;
+    if (f.style.indexOf(t) > -1) return 2;
+    if (f.all.indexOf(t) > -1) return 1.5;
+    return nearWord(t, f.words) ? 0.5 : 0;
+  }
+  function searchCatalog(query) {
+    var toks = fold(query).split(/\s+/).filter(Boolean), cat = window.CATALOG || [];
+    if (!toks.length) return cat.slice();
+    return cat.map(function (i, idx) {
+      var f = searchFields(i), s = 0;
+      for (var k = 0; k < toks.length; k++) { var v = tokenScore(toks[k], f); if (!v) return null; s += v; }
+      var fn = fold(i.shortName || i.name);
+      if (fn.indexOf(toks[0]) === 0) s += 1;
+      return { i: i, s: s - (i.stock === 'out' ? 0.25 : 0), x: idx };
+    }).filter(Boolean).sort(function (a, b) { return (b.s - a.s) || (a.x - b.x); }).map(function (r) { return r.i; });
+  }
+  /* The closest product word or category name to a query that found nothing, or null. */
+  function didYouMean(query) {
+    var toks = fold(query).split(/\s+/).filter(Boolean), best = null;
+    if (!toks.length) return null;
+    var cands = SNAP.categories.map(function (c) { return { label: tidy(c.name), href: 'shop.html?drawer=' + encodeURIComponent(c.slug), words: fold(c.name).split(/[^a-z0-9]+/) }; });
+    (window.CATALOG || []).forEach(function (i) {
+      cands.push({ label: i.shortName || i.name, href: 'product.html?id=' + encodeURIComponent(i.id), words: searchFields(i).words });
+    });
+    var q = toks.join(' ');
+    cands.forEach(function (c) {
+      var d = 0;
+      for (var k = 0; k < toks.length; k++) {
+        var t = toks[k], max = Math.max(typoLimit(t), 1), m = max + 1;
+        if (t.length < 4) { if (c.words.indexOf(t) < 0) return; continue; }
+        c.words.forEach(function (w) { if (w.length >= 3) m = Math.min(m, editDistance(t, w, max)); });
+        if (m > max) return; d += m;
+      }
+      if (!best || d < best.d) best = { d: d, label: c.label, href: c.href };
+    });
+    return best && best.d > 0 ? { label: best.label, href: best.href, q: q } : null;
+  }
   function suggest(raw) {
     var box = $('#suggest'), sum = $('#suggest-sum'); if (!box) return;
     var toks = fold(raw).split(/\s+/).filter(Boolean), cats, prods, pages = [];
@@ -482,12 +563,7 @@
     } else {
       cats = SNAP.categories.filter(function (c) { var f = fold(c.name); return toks.every(function (t) { return f.indexOf(t) > -1; }); })
         .sort(function (a, b) { return b.count - a.count; }).slice(0, 5).map(function (c) { return { name: c.name, slug: c.slug, count: c.count }; });
-      prods = (window.CATALOG || []).map(function (i) {
-        var hay = fold([i.name, i.maker, i.region, i.origin, (i.style || []).join(' '), (KN.producers && KN.producers[i.id] && [KN.producers[i.id].distillery, KN.producers[i.id].bottler].join(' '))].join(' '));
-        if (!toks.every(function (t) { return hay.indexOf(t) > -1; })) return null;
-        var name = fold(i.shortName || i.name), score = toks.reduce(function (a, t) { return a + (name.indexOf(t) === 0 ? 3 : name.indexOf(' ' + t) > -1 ? 2 : 1); }, 0);
-        return { i: i, s: score + (i.stock === 'out' ? -2 : 0) };
-      }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 6).map(function (x) { return x.i; });
+      prods = searchCatalog(raw).slice(0, 6);
       pages = PAGES.filter(function (p) { var f = fold(p[0] + ' ' + p[2]); return toks.every(function (t) { return f.indexOf(t) > -1; }); }).slice(0, 3);
     }
     var left = (cats.length ? '<h3>' + (toks.length ? 'Categories' : 'Whisky by country') + '</h3>' + cats.map(function (c) {
@@ -587,18 +663,25 @@
       var t = (KN.terms || []).filter(function (x) { return x.term.toLowerCase() === key || x.term.toLowerCase().indexOf(key) === 0; })[0];
       if (!t) return;
       var tip = doc.createElement('div'); tip.className = 'tip'; tip.id = 'tip-' + Date.now(); tip.setAttribute('role', 'note');
-      tip.innerHTML = '<b>' + esc(t.term) + '</b>' + esc(t.text) + '<br><a href="guide.html#terms">More in the whisky guide</a>';
+      tip.innerHTML = '<b>' + esc(t.term) + '</b>' + esc(t.text) + '<br><a href="guide.html#term-' + termSlug(t.term) + '">More in the whisky guide</a>';
       doc.body.appendChild(tip);
-      var r = btn.getBoundingClientRect(), w = tip.offsetWidth;
-      tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + scrollX + 'px';
-      tip.style.top = r.bottom + scrollY + 10 + 'px';
+      /* Sit below the trigger when it fits, above when it doesn't, so the lines around it stay readable. */
+      var r = btn.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      var below = innerHeight - r.bottom, above = r.top, up = below < h + 20 && above > below;
+      tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left)) + scrollX + 'px';
+      tip.style.top = (up ? r.top - h - 8 : r.bottom + 8) + scrollY + 'px';
       btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-controls', tip.id);
       open = { btn: btn, tip: tip };
       if (e.detail === 0) $('a', tip).focus();
     });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) close(true); });
-    addEventListener('resize', function () { close(); });
+    var lastW = innerWidth;
+    addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; close(); } });
+    /* Close once focus has left both the trigger and the popover. */
+    doc.addEventListener('focusin', function (e) { if (open && !open.tip.contains(e.target) && !open.btn.contains(e.target)) close(); });
   }
+  /* Same slug as scripts/build-guide.py uses for the term anchors in guide.html. */
+  function termSlug(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
 
   function flashAdded(btn) {
     if (btn._t) return;
@@ -675,5 +758,5 @@
   ageGate();
   doc.addEventListener('DOMContentLoaded', function () { root.classList.remove('pending'); });
   window.NWS = { $: $, $$: $$, esc: esc, money: money, find: find, icon: icon, hydrateIcons: hydrateIcons, card: card, subject: subject, isNum: isNum, Cart: Cart, toast: toast, renderEvents: renderEvents, flashAdded: flashAdded, paintStatus: paintStatus, params: params, EMAIL_RE: EMAIL_RE,
-    cardName: cardName, bottle: bottle, bottleImg: bottleImg, regionOf: regionOf, ageOf: ageOf, abvOf: abvOf, sizeOf: sizeOf, makeLight: makeLight, whenIdle: whenIdle, hydrateLights: hydrateLights, still: still, kids: kids, tidy: tidy, n: n, CATS: CATS, KN: KN };
+    search: searchCatalog, didYouMean: didYouMean, cardName: cardName, bottle: bottle, bottleImg: bottleImg, regionOf: regionOf, ageOf: ageOf, abvOf: abvOf, sizeOf: sizeOf, makeLight: makeLight, whenIdle: whenIdle, hydrateLights: hydrateLights, still: still, kids: kids, tidy: tidy, n: n, CATS: CATS, KN: KN };
 })();
