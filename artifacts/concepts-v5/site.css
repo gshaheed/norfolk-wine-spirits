@@ -332,3 +332,4 @@ html.is-gated { overflow: hidden; }
 .drawer .qty.qty--sm { width: auto; height: 40px; border-color: var(--line); }
 .drawer .qty.qty--sm button { width: 40px; font-size: 18px; }
 ol { list-style: none; padding: 0; margin: 0; }
+.tip a { display: inline-block; margin-top: 8px; color: var(--honey-2); font-weight: 500; }

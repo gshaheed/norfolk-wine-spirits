@@ -37,6 +37,7 @@
               <div class="drop__side">
                 <a class="drop__big" href="#">Store picks &amp; single barrels</a>
                 <a class="drop__big" href="collection.html">All whisky</a>
+                <a class="drop__big" href="guide.html">The whisky guide</a>
               </div>
             </div>
           </div>
@@ -74,7 +75,7 @@
   </form>
   <ul class="menu__list">
     <li><button type="button" aria-expanded="false" data-disclose>Whisky<i aria-hidden="true"></i></button>
-      <div class="menu__sub" hidden><p><a href="collection.html">All whisky</a><a href="#">Store picks</a></p><ul><li><a href="#">Scotch</a></li><li><a href="#">American</a></li><li><a href="#">Japanese</a></li><li><a href="#">Irish</a></li><li><a href="#">Canadian</a></li><li><a href="#">Indian</a></li><li><a href="#">Taiwanese</a></li><li><a href="#">Australian</a></li><li><a href="#">English</a></li><li><a href="#">Welsh</a></li><li><a href="#">French</a></li><li><a href="#">German</a></li><li><a href="#">Dutch</a></li><li><a href="#">Belgian</a></li><li><a href="#">Austrian</a></li><li><a href="#">Swedish</a></li><li><a href="#">Spanish</a></li><li><a href="#">Israeli</a></li><li><a href="#">Lebanese</a></li><li><a href="#">South African</a></li></ul></div></li>
+      <div class="menu__sub" hidden><p><a href="collection.html">All whisky</a><a href="#">Store picks</a><a href="guide.html">The whisky guide</a></p><ul><li><a href="#">Scotch</a></li><li><a href="#">American</a></li><li><a href="#">Japanese</a></li><li><a href="#">Irish</a></li><li><a href="#">Canadian</a></li><li><a href="#">Indian</a></li><li><a href="#">Taiwanese</a></li><li><a href="#">Australian</a></li><li><a href="#">English</a></li><li><a href="#">Welsh</a></li><li><a href="#">French</a></li><li><a href="#">German</a></li><li><a href="#">Dutch</a></li><li><a href="#">Belgian</a></li><li><a href="#">Austrian</a></li><li><a href="#">Swedish</a></li><li><a href="#">Spanish</a></li><li><a href="#">Israeli</a></li><li><a href="#">Lebanese</a></li><li><a href="#">South African</a></li></ul></div></li>
     <li><button type="button" aria-expanded="false" data-disclose>Wine<i aria-hidden="true"></i></button>
       <div class="menu__sub" hidden><p><a href="#">All wine</a></p><ul><li><a href="#">Red</a></li><li><a href="#">White</a></li><li><a href="#">Sparkling</a></li><li><a href="#">Rosé &amp; Blush</a></li><li><a href="#">Dessert &amp; Fortified</a></li><li><a href="#">Fruit</a></li></ul></div></li>
     <li><button type="button" aria-expanded="false" data-disclose>Beer<i aria-hidden="true"></i></button>
@@ -145,6 +146,42 @@
     </div>
   </section>
 
+  <section class="about" aria-labelledby="about-h">
+    <div class="about__lead">
+      <h2 id="about-h">About this bottle</h2>
+      <p>A 19-year-old single malt, distilled at <em>Macallan</em> in Speyside, matured in a sherry oak cask and bottled at 56.8% ABV by the independent bottler <em>Gordon &amp; MacPhail</em>. It was bottled for Norfolk Wine &amp; Spirits and is sold only here.</p>
+    </div>
+    <div class="dossier">
+      <article class="dcard dcard--still">
+        <p class="dcard__big" aria-hidden="true">1824</p>
+        <p class="dcard__k">The distillery</p>
+        <h3>Macallan <span>Speyside</span></h3>
+        <p>Founded in 1824 at Easter Elchies, above the River Spey near Craigellachie, and among the first distilleries to be licensed in Scotland. Macallan is known for its long use of sherry-seasoned oak casks.</p>
+      </article>
+      <article class="dcard dcard--house">
+        <p class="dcard__big" aria-hidden="true">1895</p>
+        <p class="dcard__k">The bottler</p>
+        <h3>Gordon &amp; MacPhail <span>Elgin, Scotland</span></h3>
+        <p>Founded in 1895 as a grocer and wine and spirit merchant in Elgin, and still family-owned. One of the oldest independent bottlers. It fills new spirit into its own casks at other distilleries, and has owned Benromach distillery since 1993. Its bottlings of Macallan whisky carry the name <i>Speymalt from Macallan Distillery</i>.</p>
+        <a class="arrow-link" href="guide.html#bottlers">Independent bottlers, explained</a>
+      </article>
+      <article class="dcard dcard--cask">
+        <span class="dcard__swatch" aria-hidden="true"></span>
+        <p class="dcard__k">The cask</p>
+        <h3>Sherry cask</h3>
+        <p>Usually European oak that held or was seasoned with sherry, most often oloroso or Pedro Ximénez (PX).</p>
+        <p class="dcard__usual"><b>What sherry casks usually bring</b>Dried fruit, raisin, nuts and spice, and a deeper colour.</p>
+        <a class="arrow-link" href="guide.html#casks">More about casks</a>
+      </article>
+      <article class="dcard dcard--region">
+        <p class="dcard__k">The region</p>
+        <h3>Speyside</h3>
+        <p>The valley of the River Spey in north-east Scotland, home to more malt distilleries than any other region. Often fruity and elegant, and many are matured in sherry casks.</p>
+        <a class="arrow-link" href="guide.html#scotland">Scotland’s regions</a>
+      </article>
+    </div>
+  </section>
+
   <section class="specs" aria-labelledby="specs-h">
     <h2 id="specs-h">The particulars</h2>
     <div class="specs__fig" aria-hidden="true">
@@ -156,11 +193,11 @@
       <div class="abv" style="--abv:56.8">
         <p class="fig__label">Strength</p>
         <div class="abv__bar"><span></span></div>
-        <p class="fig__value">56.8% ABV, cask strength</p>
+        <p class="fig__value">56.8% ABV</p>
       </div>
     </div>
     <dl class="specs__list">
-      <div><dt>Producer</dt><dd>Gordon &amp; MacPhail</dd></div><div><dt>Distillery</dt><dd>Macallan (bottled as “Speymalt from Macallan”)</dd></div><div><dt>Region</dt><dd>Speyside, Scotland</dd></div><div><dt>Age</dt><dd>19 years</dd></div><div><dt>Cask</dt><dd>Sherry oak</dd></div><div><dt>Strength</dt><dd>56.8% ABV, cask strength</dd></div><div><dt>Size</dt><dd>700 mL</dd></div><div><dt>Availability</dt><dd>Norfolk Wine &amp; Spirits exclusive</dd></div>
+      <div><dt>Producer</dt><dd>Gordon &amp; MacPhail</dd></div><div><dt>Distillery</dt><dd>Macallan (bottled as “Speymalt from Macallan”)</dd></div><div><dt>Region</dt><dd>Speyside, Scotland</dd></div><div><dt>Age</dt><dd>19 years</dd></div><div><dt>Cask</dt><dd>Sherry oak</dd></div><div><dt>Strength</dt><dd>56.8% ABV</dd></div><div><dt>Size</dt><dd>700 mL</dd></div><div><dt>Availability</dt><dd>Norfolk Wine &amp; Spirits exclusive</dd></div>
     </dl>
   </section>
 
@@ -179,8 +216,8 @@
   </section>
 
   <section class="notes" aria-labelledby="notes-h">
-    <h2 id="notes-h">Description</h2>
-    <p>The store hasn’t published tasting notes for this bottling yet. Ask us in store, or call <a href="tel:+15083840142">(508) 384-0142</a>.</p>
+    <h2 id="notes-h">Tasting notes</h2>
+    <p>The shop hasn’t published tasting notes for this cask yet. For a first-hand description, ask us in store or call <a href="tel:+15083840142">(508) 384-0142</a>.</p>
   </section>
 
   <section class="related" aria-labelledby="rel-h">

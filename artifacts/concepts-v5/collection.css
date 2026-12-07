@@ -180,3 +180,4 @@
   .lens { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; }
   .lens button, .lens p { flex: none; }
 }
+.ways__guide { margin-top: 22px; }

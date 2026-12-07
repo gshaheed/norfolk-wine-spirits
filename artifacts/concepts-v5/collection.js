@@ -12,7 +12,7 @@
     $$('[data-k]', wall).forEach((a) => a.classList.toggle('is-hot', a.dataset.k === k));
     if (!k) { readout.textContent = ''; return; }
     const seg = $(`.wall__bar [data-k="${k}"]`, wall);
-    readout.textContent = seg.getAttribute('aria-label').replace(/, (.*) bottles/, ': $1 bottles');
+    readout.textContent = seg.getAttribute('aria-label').replace(/, (.*) bottles/, ': $1 bottles') + (seg.dataset.note ? `. ${seg.dataset.note}` : '');
   };
   $$('[data-k]', wall).forEach((a) => {
     a.addEventListener('pointerenter', () => hot(a.dataset.k));

@@ -159,12 +159,12 @@
     'store-pick': ['Store Pick', 'A single barrel chosen by the Norfolk Whisky Group and bottled for this shop.'],
     peated: ['Peated', 'Made from malted barley dried over peat smoke, which gives smoky, earthy flavours.'],
   };
-  const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('role', 'tooltip'); tip.id = 'term-tip'; tip.hidden = true; document.body.append(tip);
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('role', 'note'); tip.id = 'term-tip'; tip.hidden = true; document.body.append(tip);
   let tipFor = null;
   const hideTip = () => { tip.hidden = true; tipFor?.setAttribute('aria-expanded', 'false'); tipFor = null; };
   const showTip = (b) => {
     const [h, d] = TERMS[b.dataset.term] || []; if (!h) return;
-    tip.innerHTML = `<b>${h}</b>${d}`; tip.hidden = false; tipFor = b; b.setAttribute('aria-expanded', 'true');
+    tip.innerHTML = `<b>${h}</b>${d}<a href="guide.html#terms">More in the whisky guide</a>`; tip.hidden = false; tipFor = b; b.setAttribute('aria-expanded', 'true');
     const r = b.getBoundingClientRect(), w = Math.min(300, innerWidth - 24);
     tip.style.width = `${w}px`;
     tip.style.left = `${Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2))}px`;
@@ -174,7 +174,7 @@
   $$('[data-term]').forEach((b) => { b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-describedby', 'term-tip'); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-term]');
-    if (b) { e.preventDefault(); e.stopPropagation(); return tipFor === b ? hideTip() : showTip(b); }
+    if (b) { e.preventDefault(); e.stopPropagation(); if (tipFor === b) return hideTip(); showTip(b); if (e.detail === 0) $('a', tip).focus({ preventScroll: true }); return; }
     if (!e.target.closest('.tip')) hideTip();
   }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && tipFor) { const b = tipFor; hideTip(); b.focus(); } });

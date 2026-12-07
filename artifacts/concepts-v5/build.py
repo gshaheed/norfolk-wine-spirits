@@ -2,6 +2,7 @@
 usage: python build.py"""
 import json, html, pathlib, re
 import numpy as np
+import content as C
 from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -137,7 +138,7 @@ for i, c in enumerate(countries):
     name = re.sub(r' Whiske?y$', '', c['name'])
     pct = c['count'] / total * 100
     label = f'<span>{e(name)}</span><b>{c["count"]:,}</b>' if pct > 15 else ''
-    segs.append(f'<a href="#" style="--w:{pct:.3f}%; --c:{col}" data-k="{c["slug"]}" aria-label="{e(name)}, {c["count"]:,} bottles">{label}</a>')
+    segs.append(f'<a href="#" style="--w:{pct:.3f}%; --c:{col}" data-k="{c["slug"]}" data-note="{e(C.COUNTRIES.get(c['slug'], ''))}" aria-label="{e(name)}, {c["count"]:,} bottles">{label}</a>')
     index.append(f'<li{" class=\"more\"" if i >= 8 else ""}><a href="#" data-k="{c["slug"]}" style="--c:{col}"><i aria-hidden="true"></i>{e(name)}<b>{c["count"]:,}</b></a></li>')
 
 grid_ids = ['macallan-diamonds', 'gm-speymalt-19', 'new-riff-17918', '1791257', '1711950', '1595255', '1595256', '1877357',
@@ -194,6 +195,7 @@ collection = f'''<main id="main" class="coll">
       <h3><button type="button" data-term="independent">Independent bottlers</button></h3>
       <p>Casks bought from distilleries and bottled under the bottler’s own name. Norfolk Wine &amp; Spirits carries bottles from:</p>
       <ul class="ways__houses">{''.join(f'<li><a href="#">{e(n)}</a></li>' for n in INDIE)}</ul>
+      <a class="arrow-link ways__guide" href="guide.html">New to whisky? Read the whisky guide</a>
     </div>
   </section>
 
@@ -266,7 +268,7 @@ b, rest = split_name(name)
 bottle = img_for('gm-speymalt-19')
 bw, bh = Image.open(bottle).size
 specs = [('Producer', 'Gordon & MacPhail'), ('Distillery', 'Macallan (bottled as “Speymalt from Macallan”)'), ('Region', 'Speyside, Scotland'),
-         ('Age', '19 years'), ('Cask', 'Sherry oak'), ('Strength', '56.8% ABV, cask strength'), ('Size', '700 mL'), ('Availability', 'Norfolk Wine & Spirits exclusive')]
+         ('Age', '19 years'), ('Cask', 'Sherry oak'), ('Strength', '56.8% ABV'), ('Size', '700 mL'), ('Availability', 'Norfolk Wine & Spirits exclusive')]
 related = ['1595255', '1698280', 'new-riff-17918', '1595256']
 years = ''.join(f'<i style="--n:{i}"></i>' for i in range(19))
 product = f'''<main id="main" class="pdp">
@@ -325,6 +327,42 @@ product = f'''<main id="main" class="pdp">
     </div>
   </section>
 
+  <section class="about" aria-labelledby="about-h">
+    <div class="about__lead">
+      <h2 id="about-h">About this bottle</h2>
+      <p>A 19-year-old single malt, distilled at <em>Macallan</em> in Speyside, matured in a sherry oak cask and bottled at 56.8% ABV by the independent bottler <em>Gordon &amp; MacPhail</em>. It was bottled for Norfolk Wine &amp; Spirits and is sold only here.</p>
+    </div>
+    <div class="dossier">
+      <article class="dcard dcard--still">
+        <p class="dcard__big" aria-hidden="true">1824</p>
+        <p class="dcard__k">The distillery</p>
+        <h3>Macallan <span>{e(C.DISTILLERIES['Macallan'][0])}</span></h3>
+        <p>{e(C.DISTILLERIES['Macallan'][1])}</p>
+      </article>
+      <article class="dcard dcard--house">
+        <p class="dcard__big" aria-hidden="true">1895</p>
+        <p class="dcard__k">The bottler</p>
+        <h3>Gordon &amp; MacPhail <span>{e(C.BOTTLERS[0][1])}</span></h3>
+        <p>{e(C.BOTTLERS[0][2])} Its bottlings of Macallan whisky carry the name <i>Speymalt from Macallan Distillery</i>.</p>
+        <a class="arrow-link" href="guide.html#bottlers">Independent bottlers, explained</a>
+      </article>
+      <article class="dcard dcard--cask">
+        <span class="dcard__swatch" aria-hidden="true"></span>
+        <p class="dcard__k">The cask</p>
+        <h3>{e(C.CASKS[1][1])}</h3>
+        <p>{e(C.CASKS[1][2])}</p>
+        <p class="dcard__usual"><b>What sherry casks usually bring</b>{e(C.CASKS[1][3])}</p>
+        <a class="arrow-link" href="guide.html#casks">More about casks</a>
+      </article>
+      <article class="dcard dcard--region">
+        <p class="dcard__k">The region</p>
+        <h3>Speyside</h3>
+        <p>{e(C.SCOTCH_REGIONS[0][1])} {e(C.SCOTCH_REGIONS[0][2])}</p>
+        <a class="arrow-link" href="guide.html#scotland">Scotland’s regions</a>
+      </article>
+    </div>
+  </section>
+
   <section class="specs" aria-labelledby="specs-h">
     <h2 id="specs-h">The particulars</h2>
     <div class="specs__fig" aria-hidden="true">
@@ -336,7 +374,7 @@ product = f'''<main id="main" class="pdp">
       <div class="abv" style="--abv:56.8">
         <p class="fig__label">Strength</p>
         <div class="abv__bar"><span></span></div>
-        <p class="fig__value">56.8% ABV, cask strength</p>
+        <p class="fig__value">56.8% ABV</p>
       </div>
     </div>
     <dl class="specs__list">
@@ -359,8 +397,8 @@ product = f'''<main id="main" class="pdp">
   </section>
 
   <section class="notes" aria-labelledby="notes-h">
-    <h2 id="notes-h">Description</h2>
-    <p>The store hasn’t published tasting notes for this bottling yet. Ask us in store, or call <a href="tel:+15083840142">(508) 384-0142</a>.</p>
+    <h2 id="notes-h">Tasting notes</h2>
+    <p>The shop hasn’t published tasting notes for this cask yet. For a first-hand description, ask us in store or call <a href="tel:+15083840142">(508) 384-0142</a>.</p>
   </section>
 
   <section class="related" aria-labelledby="rel-h">
@@ -374,3 +412,130 @@ product = f'''<main id="main" class="pdp">
 (HERE / 'product.html').write_text(page(f'{name} — Norfolk Wine & Spirits', 'Gordon & MacPhail Speymalt from Macallan, 19 years, sherry oak cask, 56.8% ABV. A Norfolk Wine & Spirits exclusive.',
                                        'product.css', product, 'product.js'), encoding='utf-8')
 print('built collection.html, product.html')
+
+
+# ---------------- The whisky guide ----------------
+BY_SLUG = {c['slug']: c for c in CATS}
+
+
+def src_of(pid):
+    path = img_for(pid)
+    return path.relative_to(HERE).as_posix() if path.is_relative_to(HERE) else '../concepts-v4/img/' + path.name
+
+
+def thumb(pid):
+    nm = re.sub(r'\s+', ' ', P[pid]['name']).strip()
+    href = 'product.html' if pid == 'gm-speymalt-19' else '#'
+    return f'<li><a href="{href}"><img src="{src_of(pid)}" alt="" loading="lazy"><span>{e(nm)}</span></a></li>'
+
+
+lab = C.LABEL; lp = P[lab['id']]
+label_name = ''.join(f'<span class="lab__part" data-part="{k}"><sup aria-hidden="true">{k + 1}</sup>{e(t)}</span>' + ('<span class="lab__sep" aria-hidden="true"> – </span>' if k < len(lab['parts']) - 1 else '')
+                     for k, (t, _, _) in enumerate(lab['parts']))
+label_rows = ''.join(f'<li data-part="{k}"><span class="lab__n" aria-hidden="true">{k + 1}</span><div><p class="lab__what">{e(w)}</p><p class="lab__t">{e(t)}</p><p>{e(d)}</p></div></li>'
+                     for k, (t, w, d) in enumerate(lab['parts']))
+style_cards = ''.join(f'''<li class="gstyle"><p class="gstyle__n">{BY_SLUG[s]['count']:,}<span> on our shelf</span></p><h3>{e(n)}</h3><p>{e(d)}</p><a class="arrow-link" href="#">Shop {e(n)}</a></li>'''
+                      for s, n, d in C.STYLES)
+regions = ''.join(f'''<li class="gregion">
+          <h3>{e(n)}</h3>
+          <div class="gregion__text"><p>{e(where)}</p><p class="gregion__usual"><b>Usually</b> {e(usual)}</p></div>
+          {f'<div class="gregion__shelf"><p>On our shelf</p><ul>{"".join(thumb(x) for x in ex)}</ul></div>' if ex else '<div class="gregion__shelf"><p>On our shelf</p><a class="arrow-link" href="#">Ask us what’s in</a></div>'}
+        </li>''' for n, where, usual, ex in C.SCOTCH_REGIONS)
+wmax = max(BY_SLUG[s]['count'] for s in C.COUNTRIES)
+world = ''.join(f'''<li><a href="#"><span class="gworld__name">{e(re.sub(r' Whiske?y$', '', BY_SLUG[s]['name']))}</span><span class="gworld__bar" style="--w:{max(1.2, BY_SLUG[s]['count'] / wmax * 100):.2f}%"><i></i></span><b>{BY_SLUG[s]['count']:,}</b></a><p>{e(t)}</p></li>'''
+                for s, t in C.COUNTRIES.items())
+smax = max(v for _, v in C.SIZES)
+sizes = ''.join(f'<figure class="gsize"><span style="--s:{(v / smax) ** (1 / 3):.3f}" aria-hidden="true"></span><figcaption><b>{e(n)}</b> about {v} litres</figcaption></figure>' for n, v in C.SIZES)
+casks = ''.join(f'''<li class="gcask gcask--{k}"><span class="gcask__dot" aria-hidden="true"></span><h3>{e(n)}</h3><p>{e(what)}</p><p class="gcask__usual"><b>Usually brings</b> {e(usual)}</p></li>''' for k, n, what, usual in C.CASKS)
+terms = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in C.TERMS)
+houses = ''.join(f'<li><h3>{e(n)}</h3><p class="ghouse__where">{e(w)}</p><p>{e(d)}</p><a class="arrow-link" href="#">Shop {e(n)}</a></li>' for n, w, d in C.BOTTLERS)
+TOC = [('label', 'Reading a label'), ('styles', 'Styles'), ('scotland', 'Scotland’s regions'), ('world', 'Around the world'), ('casks', 'Casks'), ('terms', 'On the label'), ('bottlers', 'Independent bottlers')]
+toc = ''.join(f'<li><a href="#{k}"><span>{i + 1:02d}</span>{e(t)}</a></li>' for i, (k, t) in enumerate(TOC))
+
+guide = f'''<main id="main" class="guide">
+  <header class="ghead">
+    <canvas class="ghead__light" aria-hidden="true" data-light></canvas>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><a href="collection.html">Whisky</a><span aria-hidden="true">/</span><span aria-current="page">The whisky guide</span></nav>
+    <h1>The whisky guide</h1>
+    <p class="ghead__lede">What the words on a whisky label mean, where the styles come from, and what a cask does. Written for the {total:,} whiskies on our shelves, whether you’re choosing your first single malt or your fiftieth single barrel.</p>
+  </header>
+
+  <div class="gbody">
+    <nav class="gtoc" aria-label="In this guide"><p>In this guide</p><ol>{toc}</ol></nav>
+    <div class="gmain">
+
+      <section class="gsec glabel" id="label" aria-labelledby="label-h">
+        <p class="gsec__n" aria-hidden="true">01</p>
+        <h2 id="label-h">Reading a label</h2>
+        <p class="gsec__lede">A single cask name tells you almost everything. Here is one of our store picks, taken apart.</p>
+        <div class="lab" data-label>
+          <figure class="lab__bottle"><img src="{src_of(lab['id'])}" alt="Bottle of Single Cask Nation Caol Ila 11 years old, cask 314029" loading="lazy"></figure>
+          <div class="lab__body">
+            <p class="lab__name">{label_name}</p>
+            <ol class="lab__rows">{label_rows}</ol>
+            <p class="lab__buy"><b>${lp['price']:,.2f}</b><a class="arrow-link" href="#">See this bottle</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="gsec" id="styles" aria-labelledby="styles-h">
+        <p class="gsec__n" aria-hidden="true">02</p>
+        <h2 id="styles-h">Styles</h2>
+        <p class="gsec__lede">The style says how a whisky was made and where. Counts are the bottles in each category in our shop.</p>
+        <ul class="gstyles">{style_cards}</ul>
+      </section>
+
+      <section class="gsec" id="scotland" aria-labelledby="scot-h">
+        <p class="gsec__n" aria-hidden="true">03</p>
+        <h2 id="scot-h">Scotland’s regions</h2>
+        <p class="gsec__lede">{BY_SLUG['scotch-whisky']['count']:,} of our whiskies are Scotch. Region is a starting point, not a rule: a distillery’s choices about peat, stills and casks matter more.</p>
+        <ol class="gregions">{regions}</ol>
+      </section>
+
+      <section class="gsec" id="world" aria-labelledby="world-h">
+        <p class="gsec__n" aria-hidden="true">04</p>
+        <h2 id="world-h">Around the world</h2>
+        <p class="gsec__lede">Whisky from {len(countries)} countries, by the number of bottles we carry.</p>
+        <ul class="gworld">{world}</ul>
+        <a class="arrow-link" href="collection.html">See all {len(countries)} countries on the whisky wall</a>
+      </section>
+
+      <section class="gsec" id="casks" aria-labelledby="casks-h">
+        <p class="gsec__n" aria-hidden="true">05</p>
+        <h2 id="casks-h">Casks</h2>
+        <p class="gsec__lede">Most of a whisky’s colour and much of its flavour comes from the wood. What the cask held before, how big it is, and how often it has been used all count.</p>
+        <ul class="gcasks">{casks}</ul>
+        <div class="gcask-more">
+          <div class="gsizes"><p class="gsub">Size</p><div class="gsizes__row">{sizes}</div><p class="gnote">A smaller cask has more wood for each litre of whisky, so it works faster.</p></div>
+          <div class="gfinish"><p class="gsub">Maturation and finish</p>
+            <div class="gfinish__bar" aria-hidden="true"><span class="gfinish__m">First cask</span><span class="gfinish__f">Finish</span></div>
+            <p class="gnote">Maturation is the whole time in wood. A finish moves the whisky into a second cask for its last months or years. Our Lagavulin Offerman Edition, for example, is an 11-year-old Islay malt finished in Caribbean rum casks.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="gsec" id="terms" aria-labelledby="terms-h">
+        <p class="gsec__n" aria-hidden="true">06</p>
+        <h2 id="terms-h">On the label</h2>
+        <dl class="gterms">{terms}</dl>
+      </section>
+
+      <section class="gsec" id="bottlers" aria-labelledby="bott-h">
+        <p class="gsec__n" aria-hidden="true">07</p>
+        <h2 id="bott-h">Independent bottlers</h2>
+        <p class="gsec__lede">Distilleries sell casks to independent bottlers, who mature and bottle them under their own names. It’s how you find a 19-year-old Macallan from one sherry cask, or a single cask of Caol Ila at full strength. These are the houses on our shelves.</p>
+        <ul class="ghouses">{houses}</ul>
+      </section>
+
+      <aside class="gask">
+        <h2>Still not sure? <em>Ask us.</em></h2>
+        <p>Tell us what you like and what you want to spend, and we’ll find you a bottle.</p>
+        <p class="gask__ways"><a class="btn" href="tel:+15083840142">Call (508) 384-0142</a><a class="btn btn--line" href="mailto:info@norfolkwineandspirits.com">Email the shop</a></p>
+      </aside>
+    </div>
+  </div>
+</main>
+'''
+(HERE / 'guide.html').write_text(page('The whisky guide — Norfolk Wine & Spirits', 'How to read a whisky label, Scotland’s regions, whisky styles, casks and independent bottlers, from Norfolk Wine & Spirits.',
+                                      'guide.css', guide, 'guide.js'), encoding='utf-8')
+print('built guide.html')
