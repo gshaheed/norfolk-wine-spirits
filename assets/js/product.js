@@ -83,54 +83,407 @@
     '<p class="ask">Preview catalogue snapshot. <a href="' + esc(item.url) + '">See current price and availability at Norfolk</a></p>' +
     '</div></div>';
 
-  /* About this bottle: public producer facts and definitions, only when we have them */
-  var dossier = [];
+  /* ---------- The dossier: everything known about this bottle, each fact with its source ---------- */
+  var NOTES = window.NORFOLK_NOTES || { checked: '', products: {} };
+  var P = (NOTES.products || {})[item.id] || { facts: [], notes: [], critics: [], consensus: null, merchant: [], conflicts: [] };
+  var MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function longDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    return m ? MONTHS_FULL[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : (iso || '');
+  }
+  var PUBLISHERS = {
+    'www.borgogno.com': 'Borgogno', 'www.zerogravitybeer.com': 'Zero Gravity', 'house.suntory.com': 'House of Suntory', 'www.skurnik.com': 'Skurnik Wines', 'skurnik.com': 'Skurnik Wines',
+    'www.chateaulesclauzots.com': 'Château Les Clauzots', 'www.mswalker.com': 'M.S. Walker', 'www.diageo.com': 'Diageo', 'elixirdistillers.com': 'Elixir Distillers', 'clydemays.com': 'Clyde May’s',
+    'hooghoudt.nl': 'Hooghoudt', 'duca.it': 'Duca di Salaparuta', 'mainebeercompany.com': 'Maine Beer Company', 'bushmills.com': 'Bushmills', 'www.decoywines.com': 'Decoy', 'www.jlohr.com': 'J. Lohr',
+    'www.joshcellars.com': 'Josh Cellars', 'newriffdistilling.com': 'New Riff Distilling', 'www.barrellbourbon.com': 'Barrell Craft Spirits', 'www.casamigos.com': 'Casamigos', 'www.oysterbaywines.com': 'Oyster Bay',
+    'jacksabby.com': 'Jack’s Abby', 'devilsriverwhiskey.com': 'Devils River Whiskey', 'www.mightysquirrel.com': 'Mighty Squirrel', 'altamarbrands.com': 'Altamar Brands', 'www.malts.com': 'Malts.com',
+    'www.limoux-aoc.com': 'Limoux AOC', 'whiskyadvocate.com': 'Whisky Advocate', 'www.stowecider.com': 'Stowe Cider', 'usa.mionetto.com': 'Mionetto USA', 'heavenhill.com': 'Heaven Hill',
+    'www.pernod-ricard.com': 'Pernod Ricard', 'www.stonefacebrewing.com': 'Stoneface Brewing', 'shop.us.thebalvenie.com': 'The Balvenie', 'www.kj.com': 'Kendall-Jackson', 'www.bacardi.com': 'Bacardi',
+    'www.gordonandmacphail.com': 'Gordon & MacPhail', 'www.smirnoff.com': 'Smirnoff', 'torabhaig.com': 'Torabhaig', 'dunnetbaydistillers.co.uk': 'Dunnet Bay Distillers',
+    'norfolkwineandspirits.com': 'Norfolk listing', 'www.lawsonsfinest.com': 'Lawson’s Finest Liquids', 'www.rarecharacterwhiskey.com': 'Rare Character', 'wormtownbrewery.com': 'Wormtown Brewery'
+  };
+  function hostOf(url) { try { return new URL(url).hostname; } catch (e) { return ''; } }
+  function publisher(url) {
+    var h = hostOf(url);
+    if (PUBLISHERS[h]) return PUBLISHERS[h];
+    var core = h.replace(/^(www|shop|usa)\./, '').split('.')[0] || 'Source';
+    return core.charAt(0).toUpperCase() + core.slice(1);
+  }
+  function scopeTag(sc) { return !sc || /^this/i.test(sc) ? '' : /^other/i.test(sc) ? String(sc).toLowerCase() : 'range'; }
+  function scopeWords(s) {
+    s = String(s || '').toLowerCase();
+    if (/^this (bottling|cask|barrel|vintage)/.test(s)) return 'this bottling';
+    if (/^this (product|expression)/.test(s)) return 'this product';
+    if (/range/.test(s)) return 'the range, not this exact bottle';
+    return s || 'the brand';
+  }
+
+  /* Source registry: numbered in order of first use, so the markers read 1, 2, 3 down the page. */
+  var sources = [], srcNo = {};
+  function srcAdd(url, covers) {
+    if (!url) return 0;
+    if (!srcNo[url]) { sources.push({ url: url, covers: [] }); srcNo[url] = sources.length; }
+    var s = sources[srcNo[url] - 1];
+    if (covers && s.covers.indexOf(covers) < 0) s.covers.push(covers);
+    return srcNo[url];
+  }
+  function sup(url) {
+    var n = srcNo[url];
+    return n ? '<sup class="src"><a href="#src-' + n + '" aria-label="Source ' + n + ': ' + esc(publisher(url)) + '">' + n + '</a></sup>' : '';
+  }
+  /* What each source covers, gathered before anything is drawn so the list can be written in one pass. */
+  var covers = {};
+  function cover(url, text) { if (url) { (covers[url] = covers[url] || []); if (covers[url].indexOf(text) < 0) covers[url].push(text); } }
+  P.facts.forEach(function (f) { cover(f.source, 'facts about ' + scopeWords(f.scope)); });
+  P.notes.forEach(function (n) { if (n.by !== 'The shop’s listing') cover(n.source, 'the producer’s tasting notes'); });
+  P.critics.forEach(function (c) { cover(c.source, 'a published review of ' + scopeWords(c.scope || 'this expression')); });
+  P.conflicts.forEach(function (c) { cover(c.source, 'a figure that differs from the listing'); });
+  (P.merchant || []).forEach(function (m) { cover(m.url, m.kind === 'listing' ? 'the shop’s product page' : 'the shop’s own post'); });
+  P.notes.forEach(function (n) { if (n.by === 'The shop’s listing') cover(n.source, 'the shop’s product page'); });
+
+  function termText(name) { var t = (KN.terms || []).filter(function (x) { return x.term === name; })[0]; return t ? t.text : ''; }
+  function firstSentence(t) { var m = /^.*?[.!?](?=\s|$)/.exec(t || ''); return m ? m[0] : (t || ''); }
+  function num(v) { return Math.round(v * 10) / 10; }
+  function oneDec(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+
+  function factsOf(key) { return P.facts.filter(function (f) { return f.field === key; }); }
+  /* Size: the catalogue field, else the "(750 mL)" or "(4 Pack, 16 Oz, Cans)" in the listing name. */
+  function sizeParse() {
+    var src = size || ((/\(([^()]*\b(?:mL|L|oz)\b[^()]*)\)/i.exec(item.name) || [])[1]) || (factsOf('size')[0] || {}).value || '';
+    var m = /(\d+(?:\.\d+)?)\s*(ml|cl|l|oz)\b/i.exec(src);
+    if (!m) return null;
+    var u = m[2].toLowerCase(), each = +m[1] * (u === 'l' ? 1000 : u === 'cl' ? 10 : u === 'oz' ? 29.5735 : 1);
+    var pk = /(\d+)\s*pack/i.exec(src);
+    return { ml: each, pack: pk ? +pk[1] : 1, text: size || src.replace(/^\s*(single|\d+\s*pack),?\s*/i, '').replace(/,\s*(bottle|cans?|canned)\s*$/i, '').trim(), listed: !size };
+  }
+  var sz = sizeParse();
+  var sizeText = size || (sz && (sz.pack > 1 ? sz.pack + ' × ' : '') + sz.text.replace(/oz/i, 'oz')) || '';
+  /* When the catalogue field is empty, a figure stated plainly on the shop's own listing stands in for it. */
+  var thisScope = function (f) { return /^this/i.test(f.scope || ''); };
+  var abvFact = !abv && factsOf('strength').filter(function (f) { return thisScope(f) && /^\s*\d+(?:\.\d+)?\s*%/.test(f.value); })[0];
+  if (abvFact) abv = parseFloat(abvFact.value) + '%';
+  var ageFact = !age && factsOf('age').filter(function (f) { return thisScope(f) && /^\s*\d+\s*years?/i.test(f.value); })[0];
+  if (ageFact) age = String(parseInt(ageFact.value, 10));
+  var abvN = parseFloat(abv), ageN = parseInt(age, 10);
+  var spirit = item.category === 'whisky' || item.category === 'spirits';
+  var proofN = spirit && abvN ? abvN * 2 : 0;
+
+  /* Rows: label, then one or more values, each with the source it came from. "range" rows are about the range or another
+     bottling, never this bottle; they live only under their own subhead in the specification. */
+  var rows = [], rowBy = {}, rrows = [], rrowBy = {};
+  function row(label, rg) {
+    var by = rg ? rrowBy : rowBy, list = rg ? rrows : rows;
+    if (!by[label]) { by[label] = { label: label, vals: [] }; list.push(by[label]); }
+    return by[label];
+  }
+  function nz(t) { return String(t).toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim(); }
+  function put(label, text, how, url, extra) {
+    var rg = !!extra, nt = nz(text), r = (rg ? rrowBy : rowBy)[label];
+    if (r && r.vals.some(function (v) { var o = nz(v.text); return o === nt || (nt.length > 3 && o.indexOf(nt) > -1) || (o.length > 3 && nt.indexOf(o) > -1); })) return r;
+    /* A value from the shop's own listing that another row already states is not repeated. */
+    if (url && /norfolkwineandspirits/.test(url) && nt.length > 2 && rows.some(function (q) { return q.vals.some(function (v) { return nz(v.text).indexOf(nt) > -1; }); })) return r || { vals: [{}] };
+    r = row(label, rg); r.vals.push({ text: text, how: how, url: url || null, scope: extra || '' }); return r;
+  }
+  function fnum(v) { var m = /(\d+(?:\.\d+)?)/.exec(v || ''); return m ? +m[1] : null; }
+  /* A fact's value as shown: no "(title: …)" asides; cask wording in plain lower case. */
+  var LOWER = /^(fill|refill|hogshead|butt|barrel|cask|sherry|oak|puncheon|first)$/i;
+  function fv(f) {
+    var v = String(f.value).replace(/\s*\((?:title|catalogue)[^)]*\)/ig, '').trim();
+    if (f.field === 'cask' || f.field === 'finish') v = v.split(/(\s+)/).map(function (w, i) { return i && LOWER.test(w) ? w.toLowerCase() : w; }).join('');
+    return v;
+  }
+
+  var regionText = reg && item.origin && reg !== item.origin ? reg + ', ' + item.origin : (reg || item.origin);
+  if (regionText) put('Region', regionText, 'Norfolk listing');
+  function lineage(key, label, own) {
+    var rf = factsOf(key), first;
+    if (own) first = put(label, own, 'Norfolk listing');
+    rf.forEach(function (f) {
+      var tag = scopeTag(f.scope);
+      if (own && !tag && f.value.toLowerCase().indexOf(own.toLowerCase()) > -1) {
+        /* Says the same as the listing: keep the listing's clean value and add the publisher as a second source. */
+        if (!/norfolkwineandspirits/.test(f.source)) first.vals[0].extraUrls = (first.vals[0].extraUrls || []).concat(f.source);
+        return;
+      }
+      put(label, fv(f), 'pub', f.source, tag);
+    });
+  }
+  if (distillery && bottler) { lineage('distillery', 'Distillery', distillery); lineage('bottler', 'Bottler', bottler); }
+  else { lineage('producer', 'Producer', item.maker); lineage('distillery', 'Distillery', null); lineage('bottler', 'Bottler', null); }
+  lineage('owner', 'Owner', null); lineage('location', 'Location', null); lineage('founded', 'Founded', null);
+
+  if (age) {
+    var ar = put('Age', age + ' years', ageFact ? 'pub' : 'Label', ageFact && ageFact.source);
+    factsOf('age').forEach(function (f) { if (fnum(f.value) === ageN && !scopeTag(f.scope)) { if (!/norfolkwineandspirits/.test(f.source)) ar.vals[0].extraUrls = (ar.vals[0].extraUrls || []).concat(f.source); } else put('Age', fv(f), 'pub', f.source, scopeTag(f.scope)); });
+  } else factsOf('age').forEach(function (f) { put('Age', fv(f), 'pub', f.source, scopeTag(f.scope)); });
+  if (abv) {
+    var sr = put('Strength', abv + ' ABV' + (proofN ? ' · ' + num(proofN) + ' proof' : ''), abvFact ? 'pub' : 'Label', abvFact && abvFact.source);
+    factsOf('strength').forEach(function (f) { if (abvN && fnum(f.value) === abvN && !scopeTag(f.scope)) { if (!/norfolkwineandspirits/.test(f.source)) sr.vals[0].extraUrls = (sr.vals[0].extraUrls || []).concat(f.source); } else put('Strength', fv(f), 'pub', f.source, scopeTag(f.scope)); });
+  } else factsOf('strength').forEach(function (f) { put('Strength', fv(f), 'pub', f.source, scopeTag(f.scope)); });
+
+  var cm = /\b(?:cask|barrel)\s*(?:no\.?|number|#)?\s*#?\s*(\d[\w-]*)/i.exec(item.name);
+  var caskNo = cm && !/^(?:strength)/i.test(cm[0].replace(/^\w+\s*/, '')) ? cm[1] : '';
+  var styleText = item.style && item.style.length ? item.style.join(', ') : '';
+  if (styleText) put('Cask and style', styleText, 'Norfolk listing');
+  if (caskNo) put('Cask number', caskNo, 'Label');
+  var sel = /selected by\s+([^()]*?)(?:\s*(?:,|\)|\(|$))/i.exec(item.name);
+  if (sel) put('Selected by', sel[1].replace(/\s+NWG\s*#.*$/i, '').trim(), 'Label');
+  var nwg = /NWG\s*#\s*(\d+)/i.exec(item.name);
+  if (nwg) put('Norfolk Whisky Group number', nwg[1], 'Label');
+  if (sizeText) put('Size', sizeText, sz && sz.listed ? 'Label' : 'Norfolk listing');
+  var vint = /\b(19|20)\d{2}\b/.test(item.name) && item.category === 'wine' ? (/\b((?:19|20)\d{2})\b/.exec(item.name) || [])[1] : '';
+  if (vint) put('Vintage', vint, 'Label');
+  var CANON_ORDER = ['style', 'mash bill', 'grain', 'grapes', 'appellation', 'vineyard', 'still', 'base', 'malts', 'hops', 'cask', 'finish', 'oak', 'ageing', 'winemaking', 'distilled', 'bottled', 'outturn', 'colour', 'chill filtration', 'additives', 'vintage', 'size', 'awards'];
+  var done = { distillery: 1, bottler: 1, producer: 1, owner: 1, location: 1, founded: 1, age: 1, strength: 1 };
+  P.facts.filter(function (f) { return !done[f.field]; }).sort(function (a, c2) {
+    var i = CANON_ORDER.indexOf(a.field), j = CANON_ORDER.indexOf(c2.field); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j);
+  }).forEach(function (f) {
+    if (/selected by/i.test(f.value) && /\(title\)/i.test(f.value)) return;
+    if (f.field === 'size' || (f.field === 'vintage' && vint && String(f.value).indexOf(vint) === 0)) return;
+    put(f.label, fv(f), 'pub', f.source, scopeTag(f.scope));
+  });
+
+  /* Register every source in reading order before drawing markers. */
+  rows.concat(rrows).forEach(function (r) { r.vals.forEach(function (v) { if (v.url) srcAdd(v.url); (v.extraUrls || []).forEach(function (u) { srcAdd(u); }); }); });
+  function valueHtml(v) {
+    return '<span>' + esc(v.text) + '</span>' + (v.url ? sup(v.url) : '') + (v.extraUrls || []).map(sup).join('');
+  }
+
+  var sections = [];
+  function section(id, title, intro, body, cls, fold) {
+    var h = '<div class="ds__head"><h2 id="' + id + '-h">' + (fold ? '<span class="fold-d">' + esc(title) + '</span><span class="fold-m">' + esc(fold) + '</span>' : esc(title)) + '</h2>' + (intro ? '<p class="ds__intro">' + intro + '</p>' : '') + '</div>';
+    var inner = (fold ? '<summary>' + h + '</summary>' : h) + '<div class="ds__body">' + body + '</div>';
+    sections.push({ id: id, title: title, html: fold ? '<details class="ds ds--fold' + (cls ? ' ' + cls : '') + '" id="' + id + '" aria-labelledby="' + id + '-h">' + inner + '</details>' : '<section class="ds' + (cls ? ' ' + cls : '') + '" id="' + id + '" aria-labelledby="' + id + '-h">' + inner + '</section>' });
+  }
+
+  /* a. At a glance: only facts about this bottle that the buy box does not already show, short enough to scan. */
+  var BUYBOX = /^(Region|Age|Strength|Cask and style|Size|Distillery|Bottler|Producer|Owner|Location|Founded|Selected by|Norfolk Whisky Group number)$/;
+  var boxTexts = facts.map(function (f) { return nz(f[1]); });
+  var glanceRows = proofN ? [{ label: 'Proof', vals: [{ text: String(num(proofN)), how: 'Derived' }] }] : [];
+  rows.forEach(function (r) {
+    if (BUYBOX.test(r.label)) return;
+    var vs = r.vals.filter(function (v) { return v.text.length <= 60 && !/;|\. /.test(v.text) && boxTexts.indexOf(nz(v.text)) < 0; });
+    if (vs.length) glanceRows.push({ label: r.label, vals: vs });
+  });
+  if (glanceRows.length >= 2) {
+    section('s-glance', 'At a glance', '', '<dl class="glance">' + glanceRows.map(function (r) {
+      return '<div><dt>' + esc(r.label) + '</dt><dd>' + r.vals.map(function (v) { return '<p>' + valueHtml(v) + '</p>'; }).join('') + '</dd></div>';
+    }).join('') + '</dl>');
+  }
+
+  /* a2. From the shop's listing: the shop's product-page text, quoted. Some of it is the brand's or distributor's copy. */
+  var listed = (P.merchant || []).filter(function (m) { return m.kind === 'listing'; });
+  var listNotes = P.notes.filter(function (n) { return n.by === 'The shop’s listing'; });
+  if (listed.length || listNotes.length) {
+    var lurl = (listed[0] || listNotes[0] || {}).url || (listNotes[0] || {}).source;
+    var lbody = listed.map(function (m) { return '<blockquote><p>' + esc(m.text) + '</p></blockquote>'; }).join('') +
+      listNotes.map(function (n) { return '<blockquote class="quote__notes">' + ['nose', 'palate', 'finish'].filter(function (k) { return n[k]; }).map(function (k) { return '<p><b>' + k.charAt(0).toUpperCase() + k.slice(1) + '</b> ' + esc(n[k]) + '</p>'; }).join('') + '</blockquote>'; }).join('');
+    srcAdd(lurl, 'the shop’s product page');
+    section('s-listing', 'From the shop’s listing', '', '<figure class="quote quote--listing">' + lbody + '<figcaption>Text on the shop’s product page' + (listed[0] && listed[0].date ? ', published <span class="typed">' + esc(longDate(listed[0].date)) + '</span>' : '') + ' · <a href="' + esc(lurl) + '">Read the listing</a>' + sup(lurl) + '. Some listings carry the brand’s or distributor’s own copy.</figcaption></figure>');
+  }
+
+  /* b. The label, decoded */
+  var parts = (function () {
+    var bits = item.name.split(/\s+[–—]\s+|\s+-\s+|:\s+|\s*\(([^()]*)\)\s*/), out = [];
+    bits.forEach(function (b, i) {
+      if (!b || !b.trim()) return;
+      if (i % 2 === 1) b.split(/,\s*/).forEach(function (x) { if (x.trim()) out.push(x.trim()); });
+      else out.push(b.trim());
+    });
+    return out;
+  })();
+  var capsCask = /cask strength/i.test(item.name + ' ' + (item.style || []).join(' ') + ' ' + P.facts.map(function (f) { return f.value; }).join(' '));
+  function caskExplain(p) {
+    if (/finish/i.test(p)) return termText('Maturation and finish');
+    var key = /sherry|oloroso|pedro xim|px\b/i.test(p) ? 'sherry' : /madeira|port\b|wine|sauternes/i.test(p) ? 'wine' : /\brum\b/i.test(p) ? 'rum' : /bourbon/i.test(p) ? 'bourbon' : null;
+    var C2 = key && (KN.casks || []).filter(function (c) { return c.key === key; })[0];
+    var out = C2 ? firstSentence(C2.what) : '';
+    if (/\bFF\b|first.?fill|refill/i.test(p)) out = (out ? out + ' ' : '') + termText('First fill / refill');
+    return out || 'The cask the spirit matured in, as the label names it.';
+  }
+  function decode(p, idx) {
+    var m;
+    if ((m = /^(?:aged\s+)?(\d+)\s*years?(?:\s+(\d+)\s*months?)?(?:\s+old)?$/i.exec(p))) return item.category === 'whisky' ? termText('Age statement') : 'The age stated on the label.';
+    if (/^cask strength\b/i.test(p)) return termText('Cask strength');
+    if (/^single (cask|barrel)$/i.test(p)) return termText('Single cask / single barrel');
+    if (/^(?:cask|barrel)\s*(?:no\.?|number|#)?\s*#?\s*\w*\d[\w-]*$/i.test(p)) return 'The number of the cask these bottles came from. ' + termText('Single cask / single barrel');
+    if ((m = /(\d+(?:\.\d+)?)\s*%\s*(?:abv|alc)/i.exec(p))) return 'Alcohol by volume' + (spirit ? '; ' + num(+m[1] * 2) + ' proof in US terms' : '') + '.' + (capsCask ? ' ' + termText('Cask strength') : '');
+    if ((m = /^(\d+(?:\.\d+)?)\s*(ml|cl|l)$/i.exec(p))) { var mlv = +m[1] * (m[2].toLowerCase() === 'l' ? 1000 : m[2].toLowerCase() === 'cl' ? 10 : 1); return 'Bottle size: ' + oneDec(mlv / 29.5735) + ' US fl oz.'; }
+    if ((m = /^selected by\s+(.+)$/i.exec(p))) return 'Chosen by ' + m[1].replace(/\s+NWG.*$/i, '') + ' for this shop' + (item.pick ? '. A store pick: chosen for this shop.' : '.');
+    if (/^NWG\s*#\s*\d+$/i.test(p)) return 'NWG is the Norfolk Whisky Group; the number is this selection’s number.';
+    if (/exclusive/i.test(p)) return item.exclusive ? 'Exclusive to this shop.' : 'Marked exclusive in the listing name.';
+    if ((m = /^(.*?)\s+from\s+(.+?)\s+distillery$/i.exec(p)) && item.independent) return 'Made at ' + m[2] + ' Distillery and bottled by ' + m[1] + ', an independent bottler.';
+    if (/non.?chill.?filtered|\bNCF\b/i.test(p)) return termText('Non chill-filtered (NCF)');
+    if (/natural colou?r/i.test(p)) return termText('Natural colour');
+    if (idx > 0 && (/\b(cask|barrel|butt|hogshead|puncheon|finish(?:ed)?)\b/i.test(p) && !/\d{4}/.test(p) || /\b(?:sherry|madeira|bourbon|rum|port)\s+(?:oak\s+)?(?:cask|barrel|hogshead|butt)/i.test(p))) return caskExplain(p);
+    if (distillery && p.toLowerCase().indexOf(distillery.toLowerCase()) > -1 && KN.distilleries[distillery]) return 'The distillery' + (KN.distilleries[distillery].where ? ', in ' + KN.distilleries[distillery].where : '') + '.';
+    if (bottler && p.toLowerCase().indexOf(bottler.toLowerCase()) > -1 && KN.bottlers[bottler]) return 'The bottler' + (KN.bottlers[bottler].where ? ', in ' + KN.bottlers[bottler].where : '') + '.';
+    return '';
+  }
+  var decoded = parts.map(function (p, i) { return { text: p, note: decode(p, i) }; });
+  if (decoded.some(function (d) { return d.note; })) {
+    section('s-label', 'The label, decoded', 'The full listing name, split into its parts. Parts we can’t explain from the label or our reference notes are shown as listed.',
+      '<ol class="decode">' + decoded.map(function (d) { return '<li><span class="decode__t">' + esc(d.text) + '</span>' + (d.note ? '<span class="decode__n">' + esc(d.note) + '</span>' : '') + '</li>'; }).join('') + '</ol>');
+  }
+
+  /* c. Why Norfolk chose it: only where the shop's own data states a reason */
+  var whyQuotes = (P.merchant || []).filter(function (m) { return m.kind === 'why'; });
+  if (whyQuotes.length) {
+    var chooser = sel ? '<ul class="why"><li><b>Selected by ' + esc(sel[1].replace(/\s+NWG.*$/i, '')) + '</b><span>' + (nwg ? 'Selection number ' + esc(nwg[1]) + '. ' : '') + (caskNo ? 'Cask ' + esc(caskNo) + '.' : '') + '</span></li></ul>' : '';
+    section('s-why', 'Why Norfolk chose it', 'In the shop’s own words.', chooser + whyQuotes.map(function (m) {
+      srcAdd(m.url, 'the shop’s own post');
+      return '<figure class="quote"><blockquote><p>' + esc(m.text) + '</p></blockquote><figcaption>' + (m.title ? esc(m.title) + ' · ' : '') + (m.date ? '<span class="typed">' + esc(longDate(m.date)) + '</span> · ' : '') + '<a href="' + esc(m.url) + '">Read it at Norfolk</a></figcaption></figure>';
+    }).join(''));
+  }
+
+  /* d. How it tastes: the consensus profile */
+  var CS = P.consensus;
+  if (CS) {
+    var cols = [['Nose', CS.nose], ['Palate', CS.palate], ['Finish', CS.finish]].filter(function (c2) { return c2[1] && c2[1].length; });
+    var extra = (CS.extra || []).concat(['body', 'acidity', 'tannin', 'sweetness'].filter(function (k) { return CS[k]; }).map(function (k) { return [k.charAt(0).toUpperCase() + k.slice(1), CS[k]]; }));
+    var nSrc = (CS.sources || []).length || parseInt(CS.basis, 10) || 0;
+    var scopeTxt = String(CS.scope || 'this expression').toLowerCase().replace('distillery style / expression', 'the distillery’s style and expression');
+    var single = /single (cask|barrel)|cask no|barrel no|\bcask\b \d/i.test(item.name + ' ' + (item.style || []).join(' '));
+    var scopeLine = 'notes on ' + scopeTxt + (/not this/.test(scopeTxt) || !single ? '' : ', not this exact cask');
+    var inten = Math.max(0, Math.min(3, CS.intensity || 0));
+    var famHtml = (CS.family || []).length ? '<p class="taste__fam"><span class="taste__lab">Style</span>' + (CS.family || []).map(esc).join(' · ') + '</p>' : '';
+    var tickHtml = inten ? '<p class="taste__int"><span class="ticks" aria-hidden="true">' + [1, 2, 3].map(function (n) { return '<i' + (n <= inten ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span>Intensity ' + inten + ' of 3</span></p>' : '';
+    var detail = CS.details && CS.details.length ? CS.details : (CS.sources || []).map(function (u) { return { url: u }; });
+    var srcList = detail.map(function (d) {
+      var meta = [d.kind === 'search-excerpt' ? 'search excerpt' : '', d.scope || '', d.rating ? 'rating ' + d.rating : ''].filter(Boolean).join(' · ');
+      var w = d.words || {};
+      var lines = [['Nose', w.nose], ['Palate', w.palate], ['Finish', w.finish], ['Also', w.other]].filter(function (x) { return x[1] && x[1].length; })
+        .map(function (x) { return '<span><b>' + x[0] + '</b> ' + esc(x[1].join(', ')) + '</span>'; }).join('');
+      return '<li><a href="' + esc(d.url) + '">' + esc(publisher(d.url)) + '</a>' + (meta ? '<span class="taste__meta">' + esc(meta) + '</span>' : '') + (lines ? '<span class="taste__words">' + lines + '</span>' : '') + '</li>';
+    }).join('');
+    section('s-taste', 'How it tastes', 'Words that at least two published sources share. Not our own notes.',
+      '<div class="taste__top">' + famHtml + tickHtml + '</div>' +
+      (cols.length ? '<div class="taste__cols" style="--n:' + cols.length + '">' + cols.map(function (c2) {
+        return '<div><h3>' + c2[0] + '</h3><ul>' + c2[1].map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>' : '') +
+      (extra.length ? '<dl class="taste__extra">' + extra.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      '<p class="taste__cap">Consensus of ' + (nSrc || 'several') + ' published notes · ' + esc(scopeLine) + '</p>' +
+      (srcList ? '<details class="taste__src"><summary>The ' + detail.length + ' sources</summary><ul>' + srcList + '</ul></details>' : ''));
+  }
+
+  /* e. In the producer’s words */
+  var words = P.notes.filter(function (n) { return n.by !== 'The shop’s listing'; }).map(function (n) {
+    var body = n.text ? '<p>' + esc(n.text.replace(/^"|"$/g, '')) + '</p>' : ['nose', 'palate', 'finish'].filter(function (k) { return n[k]; }).map(function (k) { return '<p><b>' + k.charAt(0).toUpperCase() + k.slice(1) + '</b> ' + esc(n[k]) + '</p>'; }).join('');
+    if (!body) return '';
+    srcAdd(n.source);
+    return '<figure class="quote"><blockquote>' + body + '</blockquote><figcaption>' + esc(n.by || publisher(n.source)) + ' · <a href="' + esc(n.source) + '">' + esc(publisher(n.source)) + '</a>' + sup(n.source) + '</figcaption></figure>';
+  }).join('');
+  if (words) section('s-words', 'In the producer’s words', 'Published by the producer or bottler, quoted short and credited.', words);
+
+  /* f. Where it comes from */
+  var cards = [];
+  function cardFacts(keys) {
+    var fs = P.facts.filter(function (f) { return keys.indexOf(f.field) > -1; });
+    fs.forEach(function (f) { srcAdd(f.source); });
+    return fs.length ? '<dl class="origin__facts">' + fs.map(function (f) { return '<div><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + sup(f.source) + '</dd></div>'; }).join('') + '</dl>' : '';
+  }
   if (distillery && KN.distilleries[distillery]) {
     var D = KN.distilleries[distillery];
-    dossier.push('<article class="dcard"><p class="kicker">The distillery</p><h3>' + esc(distillery) + '<span>' + esc(D.where) + '</span></h3><p>' + esc(D.text) + '</p>' +
+    cards.push('<article class="dcard"><p class="kicker">The distillery</p><h3>' + esc(distillery) + '<span>' + esc(D.where) + '</span></h3><p>' + esc(D.text) + '</p>' + cardFacts(['founded', 'owner', 'location']) +
       '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(distillery) + '">More from ' + esc(distillery) + '</a></article>');
   }
   if (bottler && KN.bottlers[bottler]) {
     var B = KN.bottlers[bottler];
-    dossier.push('<article class="dcard"><p class="kicker">The bottler · <button type="button" data-term="Independent bottler">independent</button></p><h3>' + esc(bottler) + '<span>' + esc(B.where) + '</span></h3><p>' + esc(B.text) + '</p>' +
+    cards.push('<article class="dcard"><p class="kicker">The bottler · <button type="button" data-term="Independent bottler">independent</button></p><h3>' + esc(bottler) + '<span>' + esc(B.where) + '</span></h3><p>' + esc(B.text) + '</p>' +
       '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(bottler) + '">More from ' + esc(bottler) + '</a></article>');
   }
+  if (!(distillery && KN.distilleries[distillery]) && P.facts.some(function (f) { return /^(founded|owner|location)$/.test(f.field); })) {
+    cards.push('<article class="dcard"><p class="kicker">The producer</p><h3>' + esc(item.maker || name) + '</h3>' + cardFacts(['founded', 'owner', 'location']) + '</article>');
+  }
   var R = reg && (KN.regions || []).filter(function (r) { return r.name.toLowerCase().indexOf(reg.toLowerCase().replace(/s$/, '')) === 0; })[0];
-  if (R) dossier.push('<article class="dcard"><p class="kicker">The region</p><h3>' + esc(R.name) + '<span>Scotland</span></h3><p>' + esc(R.where) + '</p><p class="dcard__usual"><b>What the region usually brings</b>' + esc(R.usual) + '</p></article>');
+  if (R) cards.push('<article class="dcard"><p class="kicker">The region</p><h3>' + esc(R.name) + '<span>Scotland</span></h3><p>' + esc(R.where) + '</p><p class="dcard__usual"><b>What the region usually brings</b>' + esc(R.usual) + '</p></article>');
   var hay = (item.name + ' ' + (item.style || []).join(' ') + ' ' + ((KN.facts[item.id] || {}).cask || '')).toLowerCase();
   var caskKey = /sherry|oloroso|pedro xim|px\b/.test(hay) ? 'sherry' : /madeira|port\b|wine|sauternes/.test(hay) ? 'wine' : /\brum\b/.test(hay) ? 'rum' : /bourbon (cask|barrel|hogshead)|bourbon cask/.test(hay) ? 'bourbon' : null;
   var C = caskKey && (KN.casks || []).filter(function (c) { return c.key === caskKey; })[0];
-  if (C) dossier.push('<article class="dcard gcask--' + caskKey + '"><p class="kicker">The cask</p><span class="dcard__swatch" aria-hidden="true"></span><h3>' + esc(C.name) + '</h3><p>' + esc(C.what) + '</p><p class="dcard__usual"><b>What this kind of cask usually brings</b>' + esc(C.usual) + '</p><a class="arrow-link" href="guide.html#casks">Casks, explained</a></article>');
-
+  if (C) cards.push('<article class="dcard gcask--' + caskKey + '"><p class="kicker">The cask</p><span class="dcard__swatch" aria-hidden="true"></span><h3>' + esc(C.name) + '</h3><p>' + esc(C.what) + '</p><p class="dcard__usual"><b>What this kind of cask usually brings</b>' + esc(C.usual) + '</p><a class="arrow-link" href="guide.html#casks">Casks, explained</a></article>');
   var lead = [];
   if (distillery && KN.distilleries[distillery]) lead.push('Distilled at <em>' + esc(distillery) + '</em>' + (KN.distilleries[distillery].where ? ', ' + esc(KN.distilleries[distillery].where) : '') + '.');
   if (bottler) lead.push('Bottled by <em>' + esc(bottler) + '</em>, an independent bottler.');
-  if (item.pick) lead.push('Chosen for this shop, which makes it a Norfolk Pick.');
-  if (item.exclusive) lead.push('A Norfolk Wine &amp; Spirits exclusive.');
-  var about = $('#about');
-  if (dossier.length && about) {
-    about.hidden = false;
-    about.innerHTML = '<div class="about-bottle__lead"><p class="kicker">About this bottle</p><h2 id="about-h">Where it comes from</h2>' + (lead.length ? '<p>' + lead.join(' ') + '</p>' : '') +
-      '<p class="fine" style="margin-top:18px;font:400 13.5px/1.5 var(--sans)">Public facts about the producers and general definitions. Not a description of how this bottle tastes.</p></div>' +
-      '<div class="dossier">' + dossier.join('') + '</div>';
+  if (cards.length) section('s-origin', 'Where it comes from', lead.join(' '), '<div class="dossier">' + cards.join('') + '</div>', 'ds--wide');
+
+  /* g. The numbers */
+  var figs = [];
+  if (proofN) figs.push(['Proof', String(num(proofN)), 'US proof is twice the ABV.']);
+  if (sz && sz.ml) {
+    var perUnit = sz.pack > 1 ? ' per can or bottle' : '';
+    figs.push(['US fl oz', oneDec(sz.ml / 29.5735), 'Millilitres divided by 29.5735' + perUnit + '.']);
+    if (abvN) figs.push(['Standard US drinks', oneDec(sz.ml * (abvN / 100) * .789 / 14), 'A US standard drink holds 14 g of alcohol.' + (sz.pack > 1 ? ' Per can or bottle.' : '')]);
+    if (spirit && item.price != null && sz.pack === 1) figs.push(['Per 1.5 oz pour', N.money(item.price / (sz.ml / 44.36)), 'The price divided by the pours in the bottle.']);
+    if (item.price != null && sz.pack === 1 && Math.abs(sz.ml - 750) > 1 && item.category !== 'beer') figs.push(['Per 750 mL', N.money(item.price / (sz.ml / 750)), 'The price scaled to a standard bottle.']);
+  }
+  var scotch = (item.categories || []).indexOf('scotch-whisky') > -1 || item.drawer === 'scotch';
+  var ABV_MAX = 70, abvPct = Math.min(100, abvN / ABV_MAX * 100);
+  var visual = (abvN ? '<div class="fig"><p class="fig__label">Strength</p><div class="abv-bar" aria-hidden="true"><span style="--abv:' + abvPct.toFixed(1) + '"></span>' + (scotch ? '<i class="abv-min" style="--at:' + (40 / ABV_MAX * 100).toFixed(1) + '%"></i>' : '') + '</div>' +
+      '<div class="abv-scale" aria-hidden="true"><span>0%</span>' + (scotch ? '<span class="abv-scale__min" style="--at:' + (40 / ABV_MAX * 100).toFixed(1) + '%">40% · legal minimum for Scotch</span>' : '') + '<span>' + ABV_MAX + '%</span></div>' +
+      '<p class="fig__value">' + esc(abv) + ' ABV' + ((item.style || []).indexOf('Cask strength') > -1 ? ' · bottled at <button type="button" data-term="Cask strength">cask strength</button>' : '') + '</p></div>' : '') +
+    (ageN ? '<div class="fig"><p class="fig__label">Age</p><div class="rings" style="--step:' + (60 / Math.max(ageN, 1)).toFixed(2) + '%" aria-hidden="true">' + Array.from({ length: Math.min(ageN, 30) }, function (_, i) { return '<i style="--n:' + i + '"></i>'; }).join('') + '</div><p class="fig__value">' + ageN + ' years in oak</p></div>' : '');
+  if (visual || figs.length) {
+    section('s-numbers', 'The numbers', 'Worked out from the strength, size and price in the listing.',
+      (visual ? '<div class="part-figs">' + visual + '</div>' : '') +
+      (figs.length ? '<dl class="figs">' + figs.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd class="num">' + esc(f[1]) + '</dd><dd class="figs__n">' + esc(f[2]) + '</dd></div>'; }).join('') + '</dl>' : ''), 'ds--numbers');
   }
 
-  /* The particulars: one compact strip on paper with strength on its scale and age as rings. Everything else is already in the key facts. */
-  var part = $('#particulars');
-  if (part) {
-    var abvN = parseFloat(abv), ageN = parseInt(age, 10);
-    var scotch = (item.categories || []).indexOf('scotch-whisky') > -1 || item.drawer === 'scotch';
-    var ABV_MAX = 70, abvPct = Math.min(100, abvN / ABV_MAX * 100);
-    if (!abvN && !ageN) part.remove();
-    else {
-      part.innerHTML = '<h2>The particulars</h2><div class="part-figs">' +
-        (abvN ? '<div class="fig"><p class="fig__label">Strength</p><div class="abv-bar" aria-hidden="true"><span style="--abv:' + abvPct.toFixed(1) + '"></span>' + (scotch ? '<i class="abv-min" style="--at:' + (40 / ABV_MAX * 100).toFixed(1) + '%"></i>' : '') + '</div>' +
-          '<div class="abv-scale" aria-hidden="true"><span>0%</span>' + (scotch ? '<span class="abv-scale__min" style="--at:' + (40 / ABV_MAX * 100).toFixed(1) + '%">40% · legal minimum for Scotch</span>' : '') + '<span>' + ABV_MAX + '%</span></div>' +
-          '<p class="fig__value">' + esc(abv) + ' ABV' + ((item.style || []).indexOf('Cask strength') > -1 ? ' · bottled at <button type="button" data-term="Cask strength">cask strength</button>' : '') + '</p></div>' : '') +
-        (ageN ? '<div class="fig"><p class="fig__label">Age</p><div class="rings" style="--step:' + (60 / Math.max(ageN, 1)).toFixed(2) + '%" aria-hidden="true">' + Array.from({ length: Math.min(ageN, 30) }, function (_, i) { return '<i style="--n:' + i + '"></i>'; }).join('') + '</div><p class="fig__value">' + ageN + ' years in oak</p></div>' : '') +
-        '</div>';
-      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { part.classList.add('is-in'); o.disconnect(); } }, { threshold: .25 }).observe(part);
-    }
+  /* h, i, k. Specification (this bottle, then the range), disagreements, and sources. Both fold away on phones. */
+  function howHtml(v) {
+    var parts2 = [];
+    if (v.how && v.how !== 'pub') parts2.push(esc(v.how));
+    [v.url].concat(v.extraUrls || []).filter(Boolean).forEach(function (u) { parts2.push('<a href="' + esc(u) + '">' + esc(publisher(u)) + '</a>'); });
+    return parts2.join(' · ') + (v.scope && v.scope !== 'range' ? ' <span class="glance__scope">' + esc(v.scope) + '</span>' : '');
+  }
+  function specRows(list) {
+    return list.map(function (r) {
+      return r.vals.map(function (v, i) { return '<tr><th scope="row">' + (i ? '<span class="vh">' + esc(r.label) + '</span>' : esc(r.label)) + '</th><td>' + esc(v.text) + '</td><td>' + howHtml(v) + '</td></tr>'; }).join('');
+    }).join('');
+  }
+  if (rows.length || rrows.length) {
+    var nFields = rows.length + rrows.length + 1;
+    section('s-spec', 'Specification', '', '<table class="spec"><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead><tbody>' +
+      '<tr><th scope="row">Listing name</th><td>' + esc(item.name) + '</td><td>Norfolk listing</td></tr>' + specRows(rows) +
+      (rrows.length ? '<tr class="spec__sub"><th scope="colgroup" colspan="3">About the range, not this bottle</th></tr>' + specRows(rrows) : '') + '</tbody></table>' +
+      (P.conflicts.length ? '<div class="spec__conf"><h3>Where a source and the listing disagree</h3>' + P.conflicts.map(function (c3) { srcAdd(c3.source); return '<p>' + esc(c3.text) + (c3.source ? ' <a href="' + esc(c3.source) + '">' + esc(publisher(c3.source)) + '</a>' : '') + '</p>'; }).join('') + '<p class="spec__keep">The table shows the shop’s listing value.</p></div>' : ''), '', 'Full specification · ' + nFields + ' fields');
+  }
+  if (sources.length) {
+    section('s-sources', 'Sources', 'Checked ' + esc(longDate(NOTES.checked)) + '. Links go to the publisher’s own page.',
+      '<ol class="sources">' + sources.map(function (s2, i) {
+        return '<li id="src-' + (i + 1) + '"><span class="sources__n" aria-hidden="true">' + (i + 1) + '</span><b>' + esc(publisher(s2.url)) + '</b><span class="sources__what">' + esc((covers[s2.url] || s2.covers).join('; ').replace(/^./, function (ch) { return ch.toUpperCase(); })) + '</span><a href="' + esc(s2.url) + '">' + esc(hostOf(s2.url)) + '</a><span class="typed">checked ' + esc(longDate(NOTES.checked)) + '</span></li>';
+      }).join('') + '</ol>', '', 'Sources · ' + sources.length);
+  }
+
+  /* Index and body */
+  var dos = $('#dos');
+  if (dos && sections.length) {
+    dos.hidden = false;
+    var indexItems = sections.map(function (s3) { return [s3.id, s3.title]; });
+    dos.innerHTML = '<nav class="dos-index" aria-label="On this page"><p class="kicker">On this page</p><ol>' + indexItems.map(function (it) { return '<li><a href="#' + it[0] + '">' + esc(it[1]) + '</a></li>'; }).join('') + '</ol></nav><div class="dos-body">' + sections.map(function (s3) { return s3.html; }).join('') + '</div>';
+    /* Specification and Sources fold away on phones and stay open on wider screens. */
+    var folds = $$('details.ds--fold', dos), phone = matchMedia('(max-width: 759px)');
+    var settle = function () { if (!phone.matches) folds.forEach(function (d) { d.open = true; }); };
+    settle(); phone.addEventListener('change', settle);
+    folds.forEach(function (d) { $('summary', d).addEventListener('click', function (e) { if (!phone.matches) e.preventDefault(); }); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))), d = t && t.closest('details.ds--fold');
+      if (d && !d.open) d.open = true;
+    });
+    var links = $$('.dos-index a', dos);
+    var paint = function () {
+      var line = (window.innerWidth <= 760 ? 130 : 110), cur = null;
+      sections.forEach(function (s3) { var el = document.getElementById(s3.id); if (el && el.getBoundingClientRect().top <= line + 40) cur = s3.id; });
+      var hh2 = $('#history');
+      if (hh2 && !hh2.hidden && links.length && document.getElementById('hist-link') && hh2.getBoundingClientRect().top <= line + 40) cur = 'history';
+      links.forEach(function (a) { if (a.getAttribute('href') === '#' + cur) { if (a.getAttribute('aria-current') !== 'location') { a.setAttribute('aria-current', 'location'); var ol = a.closest('ol'); if (ol && ol.scrollWidth > ol.clientWidth) { var ra = a.getBoundingClientRect(), ro = ol.getBoundingClientRect(); if (ra.left < ro.left + 16) ol.scrollBy({ left: ra.left - ro.left - 16, behavior: 'smooth' }); else if (ra.right > ro.right - 16) ol.scrollBy({ left: ra.right - ro.right + 16, behavior: 'smooth' }); } } } else a.removeAttribute('aria-current'); });
+    };
+    var tick = 0;
+    addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; paint(); }); }, { passive: true });
+    addEventListener('resize', paint);
+    paint();
+    var numbers = $('#s-numbers');
+    if (numbers) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { numbers.classList.add('is-in'); o.disconnect(); } }, { threshold: .25 }).observe(numbers);
   }
 
   /* This bottle at the shop: events and releases it is tagged with in the shop's own catalogue, newest first, at most three. */
@@ -146,31 +499,37 @@
     var mi = MONTHS.findIndex(function (n) { return n.indexOf(m[1].toLowerCase().slice(0, 3)) === 0; });
     return { y: +m[3], m: mi + 1, d: m[2] ? +m[2] : 0, text: MONTHS[mi].replace(/^./, function (c) { return c.toUpperCase(); }) + (m[2] ? ' ' + (+m[2]) + ',' : '') + ' ' + m[3], strip: m[0] };
   }
-  var hist = (item.tags || []).filter(function (t) { return t.length > 14 && EVENTISH.test(t); })
+  var tagHist = (item.tags || []).filter(function (t) { return t.length > 14 && EVENTISH.test(t); })
     .filter(function (t, i, all) { return !all.some(function (o) { return o !== t && o.indexOf(t) > -1; }); })
     .map(function (t) {
       var dt = tagDate(t), title = t.replace(/ - Eligible Items$/i, ': eligible bottle');
       if (dt) title = title.replace(/\s*\([^)]*\d{4}[^)]*\)\s*$/, '').replace(new RegExp('^' + dt.strip.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), '');
       return { title: title.replace(/[\s,]+$/, ''), dt: dt };
-    })
+    });
+  /* The shop's own events and posts that name this bottling, from the research file: dated and linked. */
+  var evHist = (P.merchant || []).filter(function (m) { return (m.kind === 'event' || m.kind === 'post') && m.date; }).map(function (m) {
+    var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(m.date);
+    return { title: m.title, url: m.url, note: m.note || '', sale: m.mention === 'sale guide', dt: d ? { y: +d[1], m: +d[2], d: +d[3], text: longDate(m.date) } : null };
+  });
+  var hist = evHist.concat(tagHist.filter(function (t) { return !t.dt || !evHist.some(function (e) { return e.dt && e.dt.y === t.dt.y && e.dt.m === t.dt.m && (!t.dt.d || e.dt.d === t.dt.d); }); }))
     .sort(function (a, b) { return (b.dt ? b.dt.y * 10000 + b.dt.m * 100 + b.dt.d : -1) - (a.dt ? a.dt.y * 10000 + a.dt.m * 100 + a.dt.d : -1); })
-    .slice(0, 3);
+    .slice(0, 6);
   var hh = $('#history');
   if (hh && hist.length) {
     hh.hidden = false;
     hh.setAttribute('aria-labelledby', 'history-h');
-    hh.innerHTML = '<div class="history__head"><h2 id="history-h">This bottle at the shop</h2><p>Events and releases this bottle is linked to in Norfolk’s own catalogue, newest first.</p></div><ol>' +
-      hist.map(function (h) { return '<li><b>' + esc(h.title) + '</b>' + (h.dt ? '<span class="typed">' + esc(h.dt.text) + '</span>' : '') + '</li>'; }).join('') + '</ol>';
+    hh.innerHTML = '<div class="history__head"><h2 id="history-h">This bottle at the shop</h2><p>Events, posts and releases that name this bottle, from Norfolk’s own site, newest first.</p></div><ol>' +
+      hist.map(function (h) { return '<li><b>' + (h.url ? '<a href="' + esc(h.url) + '">' + esc(h.title) + '</a>' : esc(h.title)) + '</b>' + (h.dt ? '<span class="typed">' + esc(h.dt.text) + '</span>' : '') + (h.note ? '<span class="history__note">' + esc(h.note) + '</span>' : h.sale ? '<span class="history__note">Listed in a sale guide.</span>' : '') + '</li>'; }).join('') + '</ol>';
   }
 
-  /* Tasting notes: we don't invent them */
-  var notes = $('#notes');
-  if (notes) notes.innerHTML = '<h2>Tasting notes</h2><p>We haven’t published notes for this bottle, and we won’t borrow someone else’s. Ask the people who chose it: <a href="tel:+15083840142">call the shop</a> or ask at the counter.</p>';
-
   /* Structured data for search */
+  var ldProps = P.facts.filter(function (f) { return f.source && !/norfolkwineandspirits/.test(f.source); }).map(function (f) {
+    return { '@type': 'PropertyValue', name: f.label, value: f.value, url: f.source };
+  });
   var ld = document.createElement('script'); ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: item.name, image: b.src ? new URL(b.src, location.href).href : undefined,
     brand: item.maker ? { '@type': 'Brand', name: item.maker } : undefined, sku: String(item.wooId || item.id),
+    additionalProperty: ldProps.length ? ldProps : undefined,
     offers: item.price == null ? undefined : { '@type': 'Offer', priceCurrency: 'USD', price: item.price.toFixed(2), availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: item.url } });
   document.head.appendChild(ld);
 

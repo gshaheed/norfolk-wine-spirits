@@ -1,0 +1,4008 @@
+{
+ "checked": "2026-12-07",
+ "pass": 2,
+ "products": {
+  "12391": {
+   "id": "12391",
+   "name": "Jameson Irish Whiskey (750 mL)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "The Whiskey Wash (2023)",
+     "source": "https://thewhiskeywash.com/irish-whiskey/whiskey-review-jameson-irish-whiskey/",
+     "kind": "page",
+     "rating": "9 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "smoky",
+      "spicy wood",
+      "vanilla"
+     ],
+     "palate": [
+      "smooth",
+      "vanilla",
+      "fruit",
+      "sweet"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Bespoke Unit",
+     "source": "https://bespokeunit.com/articles/whisky/jameson-irish/",
+     "kind": "page",
+     "rating": "4 stars (max not stated)",
+     "scope": "this expression",
+     "nose": [
+      "pear",
+      "cereal",
+      "honeysuckle",
+      "mirabelle",
+      "peppery"
+     ],
+     "palate": [
+      "sweet",
+      "creamy",
+      "almond",
+      "grapefruit",
+      "vanilla",
+      "banana",
+      "caramel"
+     ],
+     "finish": [
+      "short",
+      "peardrop",
+      "marmalade",
+      "fudge"
+     ]
+    },
+    {
+     "by": "The Daily Pour",
+     "source": "https://thedailypour.com/?p=7024",
+     "kind": "page",
+     "rating": "75 (house score, scale not clear)",
+     "scope": "this expression",
+     "nose": [
+      "sweet",
+      "lactic",
+      "honey",
+      "bread",
+      "lemon zest",
+      "tea"
+     ],
+     "palate": [
+      "sweet",
+      "honey",
+      "bread",
+      "caramel",
+      "green tea"
+     ],
+     "finish": [
+      "short",
+      "sweet",
+      "lightly bitter",
+      "sourdough",
+      "pepper"
+     ]
+    },
+    {
+     "by": "Whisky Connosr community (18 reviews, 52 to 90 of 100)",
+     "source": "https://www.connosr.com/jameson-whiskey-reviews-879",
+     "kind": "page",
+     "rating": "range 52-90 of 100",
+     "scope": "this expression",
+     "nose": [
+      "vanilla",
+      "fruit",
+      "sweet",
+      "pears",
+      "green apple",
+      "cereal",
+      "honey",
+      "spice"
+     ],
+     "palate": [
+      "vanilla",
+      "sweet",
+      "fruit",
+      "honey",
+      "cereal",
+      "oak",
+      "pepper"
+     ],
+     "finish": [
+      "short",
+      "spice",
+      "bitter",
+      "honey"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "40% ABV (80 proof)",
+     "source": "https://thewhiskeywash.com/irish-whiskey/whiskey-review-jameson-irish-whiskey/",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla",
+     "Fruity & floral"
+    ],
+    "intensity": 1,
+    "nose": [
+     "vanilla",
+     "apple/pear",
+     "honey",
+     "cereal/grain"
+    ],
+    "palate": [
+     "sweet",
+     "vanilla",
+     "honey",
+     "caramel",
+     "fruit"
+    ],
+    "finish": [
+     "short",
+     "spice",
+     "bitter"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Jameson-40",
+     "https://thewhiskeywash.com/irish-whiskey/whiskey-review-jameson-irish-whiskey/",
+     "https://bespokeunit.com/articles/whisky/jameson-irish/",
+     "https://thedailypour.com/?p=7024",
+     "https://www.connosr.com/jameson-whiskey-reviews-879"
+    ],
+    "note": "Applies to both 750 mL and 1.75 L (same whiskey). Connosr counted as one community source. The Bespoke Unit page lists 'Cask Strength' beside 40% ABV (page inconsistency; 40% is the standard strength)."
+   },
+   "status": "partial (press facts)"
+  },
+  "12392": {
+   "id": "12392",
+   "name": "Jameson Irish Whiskey (1.75 L)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "The Whiskey Wash (2023)",
+     "source": "https://thewhiskeywash.com/irish-whiskey/whiskey-review-jameson-irish-whiskey/",
+     "kind": "page",
+     "rating": "9 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "smoky",
+      "spicy wood",
+      "vanilla"
+     ],
+     "palate": [
+      "smooth",
+      "vanilla",
+      "fruit",
+      "sweet"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Bespoke Unit",
+     "source": "https://bespokeunit.com/articles/whisky/jameson-irish/",
+     "kind": "page",
+     "rating": "4 stars (max not stated)",
+     "scope": "this expression",
+     "nose": [
+      "pear",
+      "cereal",
+      "honeysuckle",
+      "mirabelle",
+      "peppery"
+     ],
+     "palate": [
+      "sweet",
+      "creamy",
+      "almond",
+      "grapefruit",
+      "vanilla",
+      "banana",
+      "caramel"
+     ],
+     "finish": [
+      "short",
+      "peardrop",
+      "marmalade",
+      "fudge"
+     ]
+    },
+    {
+     "by": "The Daily Pour",
+     "source": "https://thedailypour.com/?p=7024",
+     "kind": "page",
+     "rating": "75 (house score, scale not clear)",
+     "scope": "this expression",
+     "nose": [
+      "sweet",
+      "lactic",
+      "honey",
+      "bread",
+      "lemon zest",
+      "tea"
+     ],
+     "palate": [
+      "sweet",
+      "honey",
+      "bread",
+      "caramel",
+      "green tea"
+     ],
+     "finish": [
+      "short",
+      "sweet",
+      "lightly bitter",
+      "sourdough",
+      "pepper"
+     ]
+    },
+    {
+     "by": "Whisky Connosr community (18 reviews, 52 to 90 of 100)",
+     "source": "https://www.connosr.com/jameson-whiskey-reviews-879",
+     "kind": "page",
+     "rating": "range 52-90 of 100",
+     "scope": "this expression",
+     "nose": [
+      "vanilla",
+      "fruit",
+      "sweet",
+      "pears",
+      "green apple",
+      "cereal",
+      "honey",
+      "spice"
+     ],
+     "palate": [
+      "vanilla",
+      "sweet",
+      "fruit",
+      "honey",
+      "cereal",
+      "oak",
+      "pepper"
+     ],
+     "finish": [
+      "short",
+      "spice",
+      "bitter",
+      "honey"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "40% ABV (80 proof)",
+     "source": "https://thewhiskeywash.com/irish-whiskey/whiskey-review-jameson-irish-whiskey/",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla",
+     "Fruity & floral"
+    ],
+    "intensity": 1,
+    "nose": [
+     "vanilla",
+     "apple/pear",
+     "honey",
+     "cereal/grain"
+    ],
+    "palate": [
+     "sweet",
+     "vanilla",
+     "honey",
+     "caramel",
+     "fruit"
+    ],
+    "finish": [
+     "short",
+     "spice",
+     "bitter"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Jameson-40",
+     "https://thewhiskeywash.com/irish-whiskey/whiskey-review-jameson-irish-whiskey/",
+     "https://bespokeunit.com/articles/whisky/jameson-irish/",
+     "https://thedailypour.com/?p=7024",
+     "https://www.connosr.com/jameson-whiskey-reviews-879"
+    ],
+    "note": "Applies to both 750 mL and 1.75 L (same whiskey). Connosr counted as one community source. The Bespoke Unit page lists 'Cask Strength' beside 40% ABV (page inconsistency; 40% is the standard strength)."
+   },
+   "status": "partial (press facts)"
+  },
+  "13591": {
+   "id": "13591",
+   "name": "Hibiki Japanese Harmony",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "VinePair",
+     "source": "https://vinepair.com/review/hibiki-suntory-whisky-japanese-harmony",
+     "kind": "page",
+     "rating": "94 points (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "tropical fruit",
+      "floral"
+     ],
+     "palate": [
+      "honeyed",
+      "malty sweetness"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Bourbon & Banter (Paul Needham)",
+     "source": "https://bourbonbanter.com/hibiki-japanese-harmony-whisky-review",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "sweet",
+      "soft oak",
+      "honey",
+      "cereal"
+     ],
+     "palate": [
+      "lightly oily",
+      "light peat",
+      "malt",
+      "grapefruit",
+      "yellow raisins"
+     ],
+     "finish": [
+      "honey",
+      "gentle",
+      "long-lasting"
+     ]
+    },
+    {
+     "by": "WhiskyNotes",
+     "source": "https://www.whiskynotes.be/?p=57862",
+     "kind": "page",
+     "rating": "80 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "lemon",
+      "green apple",
+      "nectarine",
+      "vanilla",
+      "oak shavings",
+      "grassy"
+     ],
+     "palate": [
+      "vanilla",
+      "white pepper",
+      "oak shavings",
+      "biscuity",
+      "dried ginger",
+      "coconut cream"
+     ],
+     "finish": [
+      "not too long",
+      "oaky"
+     ]
+    },
+    {
+     "by": "The Whiskey Wash (via search excerpt)",
+     "source": "https://thewhiskeywash.com/world/whisky-review-hibiki-japanese-harmony/",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "rose",
+      "orange blossom",
+      "honey",
+      "citrus",
+      "vanilla",
+      "sandalwood"
+     ],
+     "palate": [
+      "honey",
+      "malt"
+     ],
+     "finish": []
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "6 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral",
+     "Sweet & vanilla"
+    ],
+    "intensity": 1,
+    "nose": [
+     "floral (rose/orange blossom)",
+     "vanilla",
+     "citrus (lemon/orange)",
+     "oak/wood"
+    ],
+    "palate": [
+     "honey",
+     "vanilla",
+     "oak"
+    ],
+    "finish": [
+     "long",
+     "oak (Mizunara)"
+    ],
+    "sources": [
+     "https://house.suntory.com/hibiki-whisky/hibiki-japanese-harmony",
+     "https://whiskyadvocate.com/Hibiki-Japanese-Harmony-43-Fall-2024",
+     "https://vinepair.com/review/hibiki-suntory-whisky-japanese-harmony",
+     "https://bourbonbanter.com/hibiki-japanese-harmony-whisky-review",
+     "https://www.whiskynotes.be/?p=57862",
+     "https://thewhiskeywash.com/world/whisky-review-hibiki-japanese-harmony/"
+    ],
+    "note": "Finish is the least settled part: WhiskyNotes calls it not too long, the others long. Floral nose: producer, VinePair, Whiskey Wash excerpt. Citrus nose: WhiskyNotes lemon, Whiskey Wash excerpt, producer."
+   },
+   "status": "found"
+  },
+  "13611": {
+   "id": "13611",
+   "name": "Ichiro's Malt & Grain Whisky",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "The Whiskey Wash",
+     "source": "https://thewhiskeywash.com/world/whisky-review-ichiros-malt-grain/",
+     "kind": "page",
+     "rating": "9 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "vanilla",
+      "orange",
+      "apple",
+      "toffee",
+      "pear",
+      "plums"
+     ],
+     "palate": [
+      "delicate vanilla",
+      "tropical fruit",
+      "flowers",
+      "nutty",
+      "pepper",
+      "honey"
+     ],
+     "finish": [
+      "honey coating",
+      "faint ginger"
+     ]
+    },
+    {
+     "by": "Paste Magazine",
+     "source": "https://www.pastemagazine.com/drink/ichiros-malt-and-grain/ichiros-malt-and-grain-whiskey-review",
+     "kind": "page",
+     "rating": "8.3 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "corny grainy sweetness",
+      "vanilla",
+      "rye bread",
+      "dill",
+      "green apple"
+     ],
+     "palate": [
+      "light",
+      "thin",
+      "apple",
+      "pear",
+      "grains of paradise spice"
+     ],
+     "finish": [
+      "dry"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral",
+     "Sweet & vanilla"
+    ],
+    "intensity": 2,
+    "nose": [
+     "vanilla",
+     "apple",
+     "stone fruit (apricot/peach)",
+     "cereal/grain"
+    ],
+    "palate": [
+     "vanilla",
+     "apple/pear",
+     "spice (pepper)"
+    ],
+    "finish": [
+     "spice",
+     "honey"
+    ],
+    "sources": [
+     "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+     "https://whiskyadvocate.com/Ichiro-s-Malt-Grain-Whisky-46-5",
+     "https://thewhiskeywash.com/world/whisky-review-ichiros-malt-grain/",
+     "https://www.pastemagazine.com/drink/ichiros-malt-and-grain/ichiros-malt-and-grain-whiskey-review"
+    ],
+    "note": "Stone fruit nose: importer apricot, Whisky Advocate peaches (Whiskey Wash lists pear/plums, counted loosely). Cereal: Whisky Advocate biscuity cereal, Paste corny grainy sweetness."
+   },
+   "status": "found"
+  },
+  "14390": {
+   "id": "14390",
+   "name": "The Balvenie Caribbean Cask Aged 14 Years",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "VinePair",
+     "source": "https://vinepair.com/review/the-balvenie-caribbean-cask-14",
+     "kind": "page",
+     "rating": "92 points (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "soft fruity",
+      "molasses"
+     ],
+     "palate": [
+      "malt-rich"
+     ],
+     "finish": [
+      "rum-soaked raisins"
+     ]
+    },
+    {
+     "by": "The Whiskey Wash",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-the-balvenie-caribbean-cask-aged-14-years/",
+     "kind": "page",
+     "rating": "9 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "black pepper",
+      "banana",
+      "salted caramel",
+      "hot buttered rum"
+     ],
+     "palate": [
+      "barley",
+      "brown sugar",
+      "English toffee",
+      "sweet"
+     ],
+     "finish": [
+      "long",
+      "warm"
+     ]
+    },
+    {
+     "by": "Sip Mightily",
+     "source": "https://sipmightily.substack.com/p/review-balvenie-14-caribbean-cask",
+     "kind": "page",
+     "rating": "90 (out of 100)",
+     "scope": "this expression",
+     "nose": [
+      "cooked pineapple"
+     ],
+     "palate": [
+      "vanilla wafers",
+      "cinnamon",
+      "slight oak"
+     ],
+     "finish": [
+      "slight bite",
+      "dates",
+      "rum",
+      "lingering"
+     ]
+    },
+    {
+     "by": "The Snook Nook",
+     "source": "https://nook.snook.ca/posts/balvenie-14-caribbean/",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "fresh fruity",
+      "orange",
+      "citrus",
+      "cherry"
+     ],
+     "palate": [
+      "sweet",
+      "fruit",
+      "honey"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Distiller user reviews (via search excerpt)",
+     "source": "https://distiller.com/spirits/the-balvenie-caribbean-cask-14-year/tastes",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "honey",
+      "caramel",
+      "vanilla",
+      "dark fruit"
+     ],
+     "finish": [
+      "oak tannin",
+      "slightly astringent",
+      "lingering rum"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "6 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla",
+     "Rich & dried fruit"
+    ],
+    "intensity": 2,
+    "nose": [
+     "fruit",
+     "toffee/caramel"
+    ],
+    "palate": [
+     "vanilla",
+     "toffee/caramel",
+     "honey"
+    ],
+    "finish": [
+     "rum",
+     "lingering"
+    ],
+    "sources": [
+     "https://shop.us.thebalvenie.com/products/the-balvenie-caribbean-cask-14?volume=750+mL&delivery=null",
+     "https://whiskyadvocate.com/The-Balvenie-Caribbean-Rum-Cask-14-year-old-43",
+     "https://vinepair.com/review/the-balvenie-caribbean-cask-14",
+     "https://thewhiskeywash.com/scotch-whiskey/whisky-review-the-balvenie-caribbean-cask-aged-14-years/",
+     "https://sipmightily.substack.com/p/review-balvenie-14-caribbean-cask",
+     "https://nook.snook.ca/posts/balvenie-14-caribbean/"
+    ],
+    "note": "Whisky Advocate (2010 issue) is unsplit: honey, vanilla fudge, toffee, tropical fruit. Distiller user excerpt supports honey, caramel, vanilla on the palate."
+   },
+   "status": "found"
+  },
+  "15643": {
+   "id": "15643",
+   "name": "Highland Park Valknut",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "The Whiskey Wash",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-highland-park-valknut/",
+     "kind": "page",
+     "rating": "7/10",
+     "scope": "this expression",
+     "nose": [
+      "musky cereals",
+      "gouda rind",
+      "red fruit",
+      "clove",
+      "apricot"
+     ],
+     "palate": [
+      "almonds",
+      "honey",
+      "green grains",
+      "lemon zest",
+      "oxidative sherry"
+     ],
+     "finish": [
+      "quick",
+      "clean"
+     ]
+    },
+    {
+     "by": "Whiskey Reviewer (via search excerpt)",
+     "source": "https://whiskeyreviewer.com/?p=15994",
+     "kind": "search-excerpt",
+     "rating": "B+",
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "honey",
+      "sandalwood",
+      "touch of smoke"
+     ],
+     "finish": [
+      "cinnamon",
+      "heather"
+     ]
+    },
+    {
+     "by": "Distiller user reviews (via search excerpt; the excerpt did not say which page held the quote)",
+     "source": "https://distiller.com/tastes/1282927",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "sherry-tinged smoke",
+      "raisins",
+      "honey",
+      "leather"
+     ],
+     "palate": [],
+     "finish": [
+      "medium to long",
+      "fruity",
+      "smoky",
+      "walnut-skin bitterness"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "46.8% ABV",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-highland-park-valknut/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "age",
+     "value": "No age statement",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-highland-park-valknut/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "casks",
+     "value": "Predominantly sherry-seasoned American oak",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-highland-park-valknut/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "series",
+     "value": "Highland Park Viking Legends series",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-highland-park-valknut/",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat",
+     "Sweet & vanilla"
+    ],
+    "intensity": 2,
+    "nose": [
+     "smoke"
+    ],
+    "palate": [
+     "honey",
+     "smoke"
+    ],
+    "finish": [
+     "smoke/peat",
+     "spice"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Highland-Park-Valknut-46-8",
+     "https://thewhiskeywash.com/scotch-whiskey/whisky-review-highland-park-valknut/",
+     "https://whiskeyreviewer.com/?p=15994",
+     "https://distiller.com/tastes/1282927"
+    ],
+    "note": "Two of the four sources are search excerpts. Spice finish: Whisky Advocate nutmeg/aniseed, Whiskey Reviewer cinnamon. Smoke nose: Whisky Advocate smoldering embers, Distiller sherry-tinged smoke."
+   },
+   "status": "partial (press facts)"
+  },
+  "1453334": {
+   "id": "1453334",
+   "name": "Yamazaki 12 Years Old",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "VinePair",
+     "source": "https://vinepair.com/review/the-yamazaki-single-malt-aged-12-years",
+     "kind": "page",
+     "rating": "95 points (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "Mizunara incense",
+      "orchard fruit",
+      "tropical fruit",
+      "citrus"
+     ],
+     "palate": [
+      "velvety",
+      "balanced"
+     ],
+     "finish": [
+      "intense",
+      "lengthy"
+     ]
+    },
+    {
+     "by": "Whisky Magazine (Dave Martine)",
+     "source": "https://www.whiskymag.com/tastings/the-yamazaki-aged-12-years/",
+     "kind": "page",
+     "rating": "7.3 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "sweetcorn",
+      "vanilla",
+      "spice",
+      "dried citrus peel",
+      "freesia",
+      "cigar box"
+     ],
+     "palate": [
+      "long",
+      "peach",
+      "sultana"
+     ],
+     "finish": [
+      "ginger biscuits"
+     ]
+    },
+    {
+     "by": "Tasting Table",
+     "source": "https://www.tastingtable.com/1570918/yamazaki-12-japanese-whisky-review",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "sandalwood",
+      "coconut",
+      "grapefruit",
+      "orange",
+      "pineapple",
+      "vanilla"
+     ],
+     "palate": [
+      "clean",
+      "honeyed malt",
+      "cinnamon",
+      "nutmeg",
+      "tropical fruit"
+     ],
+     "finish": [
+      "dry"
+     ]
+    },
+    {
+     "by": "Drinkhacker",
+     "source": "https://www.drinkhacker.com/2008/06/16/review-suntory-the-yamazaki-12-year-single-malt-whisky/",
+     "kind": "page",
+     "rating": "9.0/10 (A-)",
+     "scope": "this expression",
+     "nose": [
+      "apples",
+      "berries",
+      "banana"
+     ],
+     "palate": [
+      "honey",
+      "candied orange"
+     ],
+     "finish": [
+      "pleasant heat",
+      "mellowed by wood"
+     ]
+    },
+    {
+     "by": "The Whiskey Wash (Mark Bostock, 2024)",
+     "source": "https://thewhiskeywash.com/whiskey-articles/how-good-is-yamazaki-12-year-old-according-to-the-whiskey-wash-experts/",
+     "kind": "page",
+     "rating": "6/10",
+     "scope": "this expression",
+     "nose": [
+      "orange",
+      "apple",
+      "pineapple",
+      "jasmine tea",
+      "earthy"
+     ],
+     "palate": [
+      "smooth",
+      "slightly oily",
+      "apricot",
+      "banana",
+      "coconut",
+      "cinnamon"
+     ],
+     "finish": [
+      "short to medium",
+      "fruit",
+      "citrus",
+      "dried out quickly"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "7 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral",
+     "Sweet & vanilla"
+    ],
+    "intensity": 2,
+    "nose": [
+     "pineapple",
+     "orange/citrus",
+     "apple",
+     "vanilla",
+     "Mizunara incense/sandalwood"
+    ],
+    "palate": [
+     "honey",
+     "cinnamon/spice",
+     "tropical fruit (pineapple)",
+     "coconut"
+    ],
+    "finish": [
+     "spice",
+     "ginger",
+     "dry"
+    ],
+    "sources": [
+     "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old",
+     "https://whiskyadvocate.com/Yamazaki-12-year-old-43",
+     "https://vinepair.com/review/the-yamazaki-single-malt-aged-12-years",
+     "https://www.whiskymag.com/tastings/the-yamazaki-aged-12-years/",
+     "https://www.tastingtable.com/1570918/yamazaki-12-japanese-whisky-review",
+     "https://www.drinkhacker.com/2008/06/16/review-suntory-the-yamazaki-12-year-single-malt-whisky/",
+     "https://thewhiskeywash.com/whiskey-articles/how-good-is-yamazaki-12-year-old-according-to-the-whiskey-wash-experts/"
+    ],
+    "note": "Finish length is contested: producer, Whisky Advocate and VinePair say long; Whiskey Wash says short to medium. Length not listed as a consensus word."
+   },
+   "status": "found"
+  },
+  "1514746": {
+   "id": "1514746",
+   "name": "Method and Madness Single Grain Irish Whiskey (Bourbon Barrel Matured/Virgin Spanish Oak Finished)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "The Whiskey Wash",
+     "source": "https://thewhiskeywash.com/irish-whiskey/whiskey-review-method-and-madness-single-grain-irish-whiskey/",
+     "kind": "page",
+     "rating": "6 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "red wine cask",
+      "limoncello",
+      "lemon flan",
+      "white oak"
+     ],
+     "palate": [],
+     "finish": []
+    },
+    {
+     "by": "Whisky Magazine",
+     "source": "https://whiskymag.com/tastings/method-and-madness/",
+     "kind": "page",
+     "rating": "7.2 overall (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "nectarine pit",
+      "yuzu",
+      "liquorice",
+      "hazelnut paste",
+      "pine"
+     ],
+     "palate": [
+      "vanilla",
+      "grapefruit pith",
+      "yuzu",
+      "charred pineapple",
+      "sawdust",
+      "liquorice root"
+     ],
+     "finish": [
+      "tingly",
+      "cooling",
+      "eucalyptus"
+     ]
+    },
+    {
+     "by": "Whiskey Reviewer",
+     "source": "https://whiskeyreviewer.com/?p=12028",
+     "kind": "page",
+     "rating": "B (letter grade)",
+     "scope": "this expression",
+     "nose": [
+      "floral",
+      "sweet",
+      "fresh wood",
+      "creamy vanilla",
+      "grassy",
+      "spice"
+     ],
+     "palate": [
+      "vanilla",
+      "toasted oak",
+      "pear",
+      "grapefruit",
+      "cinnamon",
+      "cereal",
+      "clove"
+     ],
+     "finish": [
+      "dry",
+      "spicy",
+      "sweet cereal",
+      "gentle oak",
+      "lengthy"
+     ]
+    },
+    {
+     "by": "The Daily Pour (flavour tags)",
+     "source": "https://thedailypour.com/?p=85029",
+     "kind": "page",
+     "rating": "86 (Raided score)",
+     "scope": "this expression",
+     "nose": [
+      "lemon",
+      "oak",
+      "pencil shavings",
+      "walnut"
+     ],
+     "palate": [],
+     "finish": []
+    },
+    {
+     "by": "Whisky Advocate (combined note)",
+     "source": "https://whiskyadvocate.com/Method-Madness-Virgin-Spanish-Oak-Finished-46",
+     "kind": "page",
+     "rating": "91 points, Winter 2020",
+     "scope": "this expression",
+     "nose": [
+      "honey on toast",
+      "golden syrup",
+      "wood spice",
+      "peanut",
+      "oak shavings"
+     ],
+     "palate": [
+      "glazed fruit",
+      "vanilla",
+      "citrus peel oils",
+      "oat cookies",
+      "pecans in caramel"
+     ],
+     "finish": [],
+     "note": "Not split into nose/palate/finish; finish words not given."
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "46% ABV, bottled without chill-filtration",
+     "source": "https://whiskeyreviewer.com/?p=12028",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "casks",
+     "value": "Matured in ex-bourbon barrels, then finished 12 months in toasted virgin Spanish oak (Galicia); no age statement",
+     "source": "https://whiskeyreviewer.com/?p=12028",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength (Whisky Advocate)",
+     "value": "46% (Winter 2020 issue)",
+     "source": "https://whiskyadvocate.com/Method-Madness-Virgin-Spanish-Oak-Finished-46",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral",
+     "Oak & spice"
+    ],
+    "intensity": 2,
+    "nose": [
+     "citrus (lemon/yuzu)",
+     "oak/wood shavings"
+    ],
+    "palate": [
+     "vanilla",
+     "grapefruit",
+     "oak"
+    ],
+    "finish": [],
+    "sources": [
+     "https://whiskyadvocate.com/Method-Madness-Virgin-Spanish-Oak-Finished-46",
+     "https://thewhiskeywash.com/irish-whiskey/whiskey-review-method-and-madness-single-grain-irish-whiskey/",
+     "https://whiskymag.com/tastings/method-and-madness/",
+     "https://whiskeyreviewer.com/?p=12028",
+     "https://thedailypour.com/?p=85029"
+    ],
+    "note": "Finish is not agreed (cooling eucalyptus vs dry spicy cereal)."
+   },
+   "status": "partial (press facts)"
+  },
+  "1533083": {
+   "id": "1533083",
+   "name": "Benromach Peat Smoke Distilled 2007",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "Scotch Noob",
+     "source": "https://scotchnoob.com/2017/01/30/benromach-peat-smoke/",
+     "kind": "page",
+     "rating": "\"Not a fan\" (image rating)",
+     "scope": "this expression (standard NAS Peat Smoke 46%; 2007 vintage not reviewed)",
+     "nose": [
+      "woodsmoke",
+      "smoldering campfire",
+      "vanilla",
+      "light oak",
+      "dry"
+     ],
+     "palate": [
+      "black pepper",
+      "smoldering campfire"
+     ],
+     "finish": [
+      "fading",
+      "slightly bitter",
+      "vanilla",
+      "smoke"
+     ]
+    },
+    {
+     "by": "Distiller user reviews (via search excerpt)",
+     "source": "https://distiller.com/tastes/375098",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression (Peat Smoke 2006)",
+     "nose": [
+      "peat smoke",
+      "creosote",
+      "fruit",
+      "vanilla cream"
+     ],
+     "palate": [
+      "light"
+     ],
+     "finish": [
+      "bitter"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "age/casks (standard bottling)",
+     "value": "No age statement; reviewer says 9 to 10 years in first-fill ex-bourbon, 46% ABV",
+     "source": "https://scotchnoob.com/2017/01/30/benromach-peat-smoke/",
+     "kind": "press",
+     "scope": "range"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat"
+    ],
+    "intensity": 2,
+    "nose": [
+     "smoke",
+     "vanilla"
+    ],
+    "palate": [],
+    "finish": [
+     "bitter"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Benromach-Peat-Smoke-46",
+     "https://scotchnoob.com/2017/01/30/benromach-peat-smoke/",
+     "https://distiller.com/tastes/375098"
+    ],
+    "note": "Weak. Reviews are of other Peat Smoke batches; Whisky Advocate does not split nose/palate/finish (creosote, charred oak, earthy peat smoke, honey, caramel apple). benromach.com returned 403 in pass 1 (blocked, not rate-limited) and was not retried."
+   },
+   "status": "partial (press facts)"
+  },
+  "1575043": {
+   "id": "1575043",
+   "name": "Barrell Gray Label 16 Years Old Seagrass Rye Whiskey (65.41% ABV)/(133.34 proof)",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "Breaking Bourbon",
+     "source": "https://breakingbourbon.com/review/barrell-craft-spirits-gray-label-seagrass-2022-release",
+     "kind": "page",
+     "rating": "4 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "peach",
+      "apricot",
+      "oak",
+      "mild earthiness"
+     ],
+     "palate": [
+      "grapefruit",
+      "peach",
+      "apricot",
+      "red fruit",
+      "almond"
+     ],
+     "finish": [
+      "musty oak",
+      "apricot",
+      "plum",
+      "light tobacco",
+      "earthy",
+      "medium"
+     ]
+    },
+    {
+     "by": "The Daily Pour (house review)",
+     "source": "https://thedailypour.com/?p=22347",
+     "kind": "page",
+     "rating": "95 aggregate; house 10/10",
+     "scope": "this expression",
+     "nose": [
+      "bright apple",
+      "pear",
+      "pecan",
+      "syrupy",
+      "candied apple",
+      "cinnamon"
+     ],
+     "palate": [
+      "fruity",
+      "oaky",
+      "spice",
+      "baked apple",
+      "maple",
+      "pear",
+      "almond",
+      "rye spice",
+      "clove"
+     ],
+     "finish": [
+      "long",
+      "powerful",
+      "a touch hot"
+     ]
+    },
+    {
+     "by": "The Bourbon Culture",
+     "source": "https://thebourbonculture.com/whiskey-reviews/barrell-craft-spirits-gray-label-16-year-old-seagrass-rye-whiskey/",
+     "kind": "page",
+     "rating": "8.1/10",
+     "scope": "this expression",
+     "nose": [
+      "waxy vanilla candles",
+      "stone fruit",
+      "toffee",
+      "mulled wine"
+     ],
+     "palate": [
+      "apricot"
+     ],
+     "finish": [
+      "sweet",
+      "sugary",
+      "fresh herbs"
+     ]
+    },
+    {
+     "by": "Homebar",
+     "source": "https://homebar.io/whiskey/barrell-craft-spirits-seagrass-16-year-gray-label-bottle-review/",
+     "kind": "page",
+     "rating": "8.5/10",
+     "scope": "this expression",
+     "nose": [
+      "green apple",
+      "apricot",
+      "rye",
+      "earthy"
+     ],
+     "palate": [
+      "green apple",
+      "apricot",
+      "sweet",
+      "spicy"
+     ],
+     "finish": [
+      "pepper spice",
+      "raw green apple",
+      "vegetal",
+      "baking spice"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral",
+     "Oak & spice"
+    ],
+    "intensity": 3,
+    "nose": [
+     "apricot/stone fruit",
+     "apple"
+    ],
+    "palate": [
+     "apricot",
+     "apple",
+     "spice (pepper/rye)"
+    ],
+    "finish": [],
+    "sources": [
+     "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass",
+     "https://breakingbourbon.com/review/barrell-craft-spirits-gray-label-seagrass-2022-release",
+     "https://thedailypour.com/?p=22347",
+     "https://thebourbonculture.com/whiskey-reviews/barrell-craft-spirits-gray-label-16-year-old-seagrass-rye-whiskey/",
+     "https://homebar.io/whiskey/barrell-craft-spirits-seagrass-16-year-gray-label-bottle-review/"
+    ],
+    "note": "Finish has no agreed words. The producer launch post (stone fruit) counts as one source."
+   },
+   "status": "found"
+  },
+  "1575215": {
+   "id": "1575215",
+   "name": "Bushmills Red Bush Irish Whiskey (12 x 50 mL)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "Whiskeyful",
+     "source": "https://whiskeyful.com/reviews/bushmills-red-bush",
+     "kind": "page",
+     "rating": "7.5/10",
+     "scope": "this expression",
+     "nose": [
+      "vanilla",
+      "caramel",
+      "coconut",
+      "banana bread"
+     ],
+     "palate": [
+      "vanilla",
+      "honeycomb",
+      "ripe yellow fruit",
+      "bourbon-cask wood"
+     ],
+     "finish": [
+      "short",
+      "clean",
+      "sweet",
+      "toasted oak"
+     ]
+    },
+    {
+     "by": "More Drams Less Drama",
+     "source": "https://moredramslessdrama.com/2019/09/24/bushmills-red-bush-review/",
+     "kind": "page",
+     "rating": "68/100",
+     "scope": "this expression",
+     "nose": [
+      "peach",
+      "pear",
+      "vanilla",
+      "barley sugar",
+      "cinnamon"
+     ],
+     "palate": [
+      "very sweet",
+      "very thin",
+      "butterscotch",
+      "oak bitterness",
+      "vanilla",
+      "honey toast"
+     ],
+     "finish": [
+      "very short",
+      "oak spices"
+     ]
+    },
+    {
+     "by": "The Daily Pour",
+     "source": "https://thedailypour.com/?p=7070",
+     "kind": "page",
+     "rating": "75 (house score)",
+     "scope": "this expression",
+     "nose": [
+      "light",
+      "fruity",
+      "musty",
+      "malty",
+      "peach rings",
+      "young grain"
+     ],
+     "palate": [
+      "sweet",
+      "vanilla",
+      "cream",
+      "peach",
+      "light pepper",
+      "thin"
+     ],
+     "finish": [
+      "short",
+      "sweet cream",
+      "light fruit",
+      "honey",
+      "almond"
+     ]
+    },
+    {
+     "by": "Film & Whiskey (podcast hosts)",
+     "source": "https://www.podpage.com/film-whiskey/blog/whiskey-review-bushmills-red-bush-irish-whiskey",
+     "kind": "page",
+     "rating": "41/50",
+     "scope": "this expression",
+     "nose": [
+      "melon",
+      "honeydew",
+      "pineapple",
+      "orange juice",
+      "honey",
+      "brown sugar"
+     ],
+     "palate": [
+      "white wine character",
+      "citrus peel",
+      "grapefruit",
+      "honey",
+      "mint"
+     ],
+     "finish": [
+      "light",
+      "short",
+      "oaky at the end"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "40% ABV",
+     "source": "https://whiskeyful.com/reviews/bushmills-red-bush",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla",
+     "Fruity & floral"
+    ],
+    "intensity": 1,
+    "nose": [
+     "vanilla",
+     "peach/pear fruit",
+     "cinnamon"
+    ],
+    "palate": [
+     "vanilla",
+     "honey",
+     "sweet",
+     "thin"
+    ],
+    "finish": [
+     "short",
+     "sweet",
+     "toasted oak"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Bushmills-Red-Bush-40",
+     "https://whiskeyful.com/reviews/bushmills-red-bush",
+     "https://moredramslessdrama.com/2019/09/24/bushmills-red-bush-review/",
+     "https://thedailypour.com/?p=7070",
+     "https://www.podpage.com/film-whiskey/blog/whiskey-review-bushmills-red-bush-irish-whiskey"
+    ],
+    "note": "The 12 x 50 mL pack is the same whiskey as the 700 mL. bushmills.com lists short flavour tags for Original, 10 and 16 year only; none for Red Bush."
+   },
+   "status": "partial (press facts)"
+  },
+  "1595255": {
+   "id": "1595255",
+   "name": "The Single Malts of Scotland - Ledaig Aged 17 Years (Cask 50) Selected By Norfolk (NWG#65, 55.5%)",
+   "priorStatus": "range-only",
+   "critics": [
+    {
+     "by": "The Casks (Exclusive Malts 1997 Ledaig 17, ex-bourbon, 54.9%)",
+     "source": "https://thecasks.com/2015/03/20/the-exclusive-malts-1997-ledaig-17-year-old-review/",
+     "kind": "page",
+     "rating": "87 (scale not stated)",
+     "scope": "distillery style (Ledaig 17, other cask)",
+     "nose": [
+      "mature sweetness",
+      "savoury peat",
+      "apple cider",
+      "salted caramel",
+      "barbecue char",
+      "beach bonfire smoke"
+     ],
+     "palate": [
+      "oily",
+      "briny smoke",
+      "bruised apple",
+      "burnt caramel",
+      "oak tannin",
+      "pepper",
+      "ginger",
+      "allspice"
+     ],
+     "finish": [
+      "tannic oak",
+      "vanilla bean",
+      "allspice",
+      "barbecue smoke"
+     ]
+    },
+    {
+     "by": "The Whiskey Wash (Bartel's Highland Laird 17, first-fill oloroso, 50.7%)",
+     "source": "https://thewhiskeywash.com/whiskey-articles/a-stunning-example-of-aged-ledaig-from-bartels/",
+     "kind": "page",
+     "rating": null,
+     "scope": "distillery style (Ledaig 17, other cask)",
+     "nose": [
+      "peated salty treacle",
+      "menthol",
+      "red berries",
+      "dark chocolate",
+      "minerality"
+     ],
+     "palate": [
+      "oily",
+      "olive oil",
+      "sea salt",
+      "black pepper",
+      "savoury",
+      "charred vegetables"
+     ],
+     "finish": [
+      "chewy",
+      "dark chocolate",
+      "salinity",
+      "lingering smoke",
+      "tart red fruit"
+     ]
+    },
+    {
+     "by": "Whisky Advocate (Ledaig 18, 46.3%)",
+     "source": "https://whiskyadvocate.com/Ledaig-18-year-old-46-3",
+     "kind": "page",
+     "rating": "85",
+     "scope": "distillery style (Ledaig 18)",
+     "nose": [
+      "old leather",
+      "salt",
+      "pencil shavings",
+      "asphalt",
+      "dried fruit"
+     ],
+     "palate": [
+      "big fruit",
+      "spicy peat",
+      "sherry",
+      "brine"
+     ],
+     "finish": [
+      "licorice",
+      "tannic oak",
+      "persistent smoke"
+     ]
+    },
+    {
+     "by": "Whisky Advocate (Ledaig 19, 51%)",
+     "source": "https://whiskyadvocate.com/Ledaig-19-year-old-51",
+     "kind": "page",
+     "rating": "89",
+     "scope": "distillery style (Ledaig 19)",
+     "nose": [
+      "earthy malt",
+      "new leather",
+      "printer's ink"
+     ],
+     "palate": [
+      "orchard fruit",
+      "sweet peat",
+      "black pepper",
+      "dessert wine"
+     ],
+     "finish": [
+      "ashy peat",
+      "burnt oak",
+      "pepperiness"
+     ]
+    },
+    {
+     "by": "Whisky Magazine (Ledaig 10, 43%)",
+     "source": "https://whiskymag.com/tastings/ledaig-aged-10-years/",
+     "kind": "page",
+     "rating": "7.6 (scale not stated)",
+     "scope": "distillery style (Ledaig 10)",
+     "nose": [
+      "sweet egginess",
+      "juniper",
+      "cigar smoke"
+     ],
+     "palate": [
+      "sweet",
+      "smokiness",
+      "tinned peaches"
+     ],
+     "finish": [
+      "dry smoke",
+      "ash"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "distillery style",
+    "family": [
+     "Smoke & peat",
+     "Coastal & maritime"
+    ],
+    "intensity": 3,
+    "nose": [
+     "smoke",
+     "sweet"
+    ],
+    "palate": [
+     "smoke",
+     "pepper",
+     "brine/salt"
+    ],
+    "finish": [
+     "smoke",
+     "ash"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Ledaig-10-year-old-46-3",
+     "https://whiskyadvocate.com/Ledaig-18-year-old-46-3",
+     "https://whiskyadvocate.com/Ledaig-19-year-old-51",
+     "https://thecasks.com/2015/03/20/the-exclusive-malts-1997-ledaig-17-year-old-review/",
+     "https://thewhiskeywash.com/whiskey-articles/a-stunning-example-of-aged-ledaig-from-bartels/",
+     "https://whiskymag.com/tastings/ledaig-aged-10-years/"
+    ],
+    "note": "The three Whisky Advocate pages count as one source (one publication); the four independent sources are Whisky Advocate, The Casks, The Whiskey Wash, Whisky Magazine. No review of the Single Malts of Scotland Cask 50 was found."
+   },
+   "status": "range-only"
+  },
+  "1595256": {
+   "id": "1595256",
+   "name": "Single Cask Nation - Caol Ila - 11 Years Old - Refill Bourbon Hogshead - Cask 314029",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "My Annoying Opinions (SMWS 53.345, 11yo refill bourbon hogshead, 58.1%)",
+     "source": "https://myannoyingopinions.com/2021/10/04/caol-ila-11-2008-53-345/",
+     "kind": "page",
+     "rating": "88 points",
+     "scope": "distillery style (Caol Ila 11, refill bourbon hogshead, other cask)",
+     "nose": [
+      "carbolic peat",
+      "lemon",
+      "ashy smoke",
+      "kelp",
+      "oysters",
+      "brine",
+      "salty"
+     ],
+     "palate": [
+      "pepper",
+      "sweeter peat",
+      "lemon"
+     ],
+     "finish": [
+      "long",
+      "expanding smoke",
+      "cereals",
+      "inky sweetness"
+     ]
+    },
+    {
+     "by": "My Annoying Opinions (Old Particular for K&L, 11yo refill hogshead, 57.2%)",
+     "source": "https://myannoyingopinions.com/2021/05/21/caol-ila-11-2009-old-particular-for-kl",
+     "kind": "page",
+     "rating": "87 points",
+     "scope": "distillery style (Caol Ila 11, refill hogshead, other cask)",
+     "nose": [
+      "carbolic peat",
+      "ashy smoke",
+      "lemon",
+      "vanilla",
+      "brine",
+      "seashells",
+      "kelp"
+     ],
+     "palate": [
+      "lemon",
+      "ashy smoke",
+      "clean",
+      "sharp"
+     ],
+     "finish": [
+      "long",
+      "lemon",
+      "ashy smoke",
+      "white pepper"
+     ]
+    },
+    {
+     "by": "The Dramble (Watt Whisky 2009, 11yo ex-bourbon hogshead, 57.4%)",
+     "source": "https://www.thedramble.com/tastings/caol-ila/caol-ila-2009/",
+     "kind": "page",
+     "rating": "86/100",
+     "scope": "distillery style (Caol Ila 11, ex-bourbon hogshead, other cask)",
+     "nose": [
+      "smoked lemons",
+      "brine",
+      "coal dust",
+      "shale",
+      "beach shingle"
+     ],
+     "palate": [
+      "fatty",
+      "salinity",
+      "white pepper",
+      "stem ginger",
+      "lemon oils"
+     ],
+     "finish": [
+      "long",
+      "lemon",
+      "hospital smoke"
+     ]
+    },
+    {
+     "by": "Whisky Magazine (Adelphi Caol Ila 11, 40%)",
+     "source": "https://www.whiskymag.com/tastings/adelphi-11-years-old-636982009992640043/",
+     "kind": "page",
+     "rating": "6.8 overall, 7.5 taster (scale not stated)",
+     "scope": "distillery style (Caol Ila 11, other bottler)",
+     "nose": [
+      "astringent",
+      "low peat",
+      "fresh",
+      "green",
+      "feinty"
+     ],
+     "palate": [
+      "big",
+      "malty",
+      "gristy sweetness",
+      "brawny"
+     ],
+     "finish": [
+      "long",
+      "oily",
+      "bitter almond"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "distillery style",
+    "family": [
+     "Smoke & peat",
+     "Coastal & maritime"
+    ],
+    "intensity": 3,
+    "nose": [
+     "lemon",
+     "smoke (ashy)",
+     "brine"
+    ],
+    "palate": [
+     "lemon",
+     "pepper"
+    ],
+    "finish": [
+     "long",
+     "smoke"
+    ],
+    "sources": [
+     "https://myannoyingopinions.com/2021/10/04/caol-ila-11-2008-53-345/",
+     "https://www.thedramble.com/tastings/caol-ila/caol-ila-2009/",
+     "https://www.whiskymag.com/tastings/adelphi-11-years-old-636982009992640043/"
+    ],
+    "note": "No review of cask 314029 was found. The two My Annoying Opinions posts are one author and count as one source. Whisky Magazine's Adelphi 40% bottling only supports a long finish and is a weak match."
+   },
+   "status": "not-found"
+  },
+  "1690221": {
+   "id": "1690221",
+   "name": "Heaven Hill Bottled-In-Bond Kentucky Straight Bourbon Whiskey 7 Years Old",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "VinePair",
+     "source": "https://vinepair.com/review/heaven-hill-7-year-old-bottled-in-bond",
+     "kind": "page",
+     "rating": "91 points (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "nutty",
+      "earth",
+      "vanilla"
+     ],
+     "palate": [
+      "dried fruit",
+      "toasted nuts",
+      "caramel"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Paste Magazine (Jim Vorel)",
+     "source": "https://www.pastemagazine.com/drink/whiskey/heaven-hill-7-year-old-bottled-in-bond-review",
+     "kind": "page",
+     "rating": "7.6 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "dry",
+      "peanut shells",
+      "crackery malt",
+      "caramel",
+      "red fruit",
+      "tobacco",
+      "dry oak"
+     ],
+     "palate": [
+      "red fruit",
+      "plums",
+      "roasted corn",
+      "vanilla bean",
+      "peanuts",
+      "black pepper",
+      "toffee"
+     ],
+     "finish": [
+      "lightly tannic",
+      "dry"
+     ]
+    },
+    {
+     "by": "The Whiskey Wash",
+     "source": "https://thewhiskeywash.com/bourbon/whiskey-review-heaven-hill-7-year-old-bottled-in-bond-kentucky-straight-bourbon/",
+     "kind": "page",
+     "rating": "7 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "caramel",
+      "earthy",
+      "nutty"
+     ],
+     "palate": [
+      "velvety",
+      "malty",
+      "Payday bar",
+      "peanut skins",
+      "brown sugar",
+      "peppercorn"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Breaking Bourbon",
+     "source": "https://breakingbourbon.com/review/heaven-hill-7-year-bottled-in-bond",
+     "kind": "page",
+     "rating": "2.5 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "vanilla",
+      "caramel",
+      "aged oak",
+      "leather",
+      "tobacco",
+      "honey"
+     ],
+     "palate": [
+      "oak",
+      "spice",
+      "tobacco",
+      "leather",
+      "graham cracker",
+      "butterscotch"
+     ],
+     "finish": [
+      "medium to long",
+      "cinnamon",
+      "caramel",
+      "oak",
+      "cherries",
+      "vanilla"
+     ]
+    },
+    {
+     "by": "Whisky Magazine",
+     "source": "https://www.whiskymag.com/tastings/heaven-hill-bottled-in-bond-7-years-old/",
+     "kind": "page",
+     "rating": "9.4 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "peppermint",
+      "cut grass",
+      "oats",
+      "raisins",
+      "white chocolate",
+      "cherries in kirsch"
+     ],
+     "palate": [
+      "cherry pie",
+      "blackberry jam",
+      "blackcurrant sweets",
+      "coffee syrup"
+     ],
+     "finish": [
+      "lingering violets",
+      "jam",
+      "oak tannins"
+     ]
+    },
+    {
+     "by": "The Bourbon Culture",
+     "source": "https://thebourbonculture.com/?p=16734",
+     "kind": "page",
+     "rating": "6.5/10",
+     "scope": "this expression",
+     "nose": [
+      "caramel",
+      "vanilla",
+      "toasted nuts",
+      "seasoned oak"
+     ],
+     "palate": [
+      "baking spice",
+      "cherry",
+      "chocolate",
+      "rye",
+      "grainy"
+     ],
+     "finish": [
+      "dried tobacco leaf",
+      "chocolate",
+      "vanilla",
+      "cinnamon"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "7 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla",
+     "Oak & spice"
+    ],
+    "intensity": 2,
+    "nose": [
+     "caramel",
+     "vanilla",
+     "nutty",
+     "oak",
+     "earthy"
+    ],
+    "palate": [
+     "peanut/nut",
+     "caramel/toffee/butterscotch",
+     "pepper",
+     "red fruit/cherry"
+    ],
+    "finish": [
+     "oak/tannin",
+     "cinnamon",
+     "vanilla"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Heaven-Hill-7-year-old-Bottled-in-Bond-50",
+     "https://vinepair.com/review/heaven-hill-7-year-old-bottled-in-bond",
+     "https://www.pastemagazine.com/drink/whiskey/heaven-hill-7-year-old-bottled-in-bond-review",
+     "https://thewhiskeywash.com/bourbon/whiskey-review-heaven-hill-7-year-old-bottled-in-bond-kentucky-straight-bourbon/",
+     "https://breakingbourbon.com/review/heaven-hill-7-year-bottled-in-bond",
+     "https://www.whiskymag.com/tastings/heaven-hill-bottled-in-bond-7-years-old/",
+     "https://thebourbonculture.com/?p=16734"
+    ],
+    "note": "Strongest agreement of the set. Whisky Advocate (honey-roasted peanuts, caramel, cinnamon) is unsplit and supports peanut, caramel and spice."
+   },
+   "status": "found"
+  },
+  "1698280": {
+   "id": "1698280",
+   "name": "Westland Single Cask - Cask No. 6231 - Madeira Cask Finish (NWG #100, 60.6% ABV)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "WhiskyCast (Westland SCN 2yo, first-fill oloroso, 60%)",
+     "source": "https://whiskycast.com/?p=23737",
+     "kind": "page",
+     "rating": "91 points",
+     "scope": "distillery style (Westland single cask, not Madeira)",
+     "nose": [
+      "honey",
+      "peat smoke",
+      "barbecue sauce",
+      "brown sugar"
+     ],
+     "palate": [
+      "peat",
+      "pepper",
+      "creosote",
+      "cedar",
+      "vanilla",
+      "brown sugar"
+     ],
+     "finish": [
+      "long",
+      "smokiness",
+      "pepper",
+      "brown sugar"
+     ]
+    },
+    {
+     "by": "The Daily Pour (Westland SCN 2yo, 57.8%)",
+     "source": "https://thedailypour.com/?p=447",
+     "kind": "page",
+     "rating": "80 house, 86 aggregate",
+     "scope": "distillery style (Westland single cask, not Madeira)",
+     "nose": [
+      "caramel",
+      "vanilla",
+      "nutty funk",
+      "ethanol"
+     ],
+     "palate": [
+      "sweet caramel",
+      "nutty funk",
+      "wet cardboard",
+      "vanilla"
+     ],
+     "finish": [
+      "short",
+      "young",
+      "sweet"
+     ]
+    },
+    {
+     "by": "Whisky Connosr (Westland cask 3824, 55 months new oak + 3 months rum cask, 54.7%)",
+     "source": "https://www.connosr.com/westland-distillery-single-cask-release-cask-3824-whisky-review-12564",
+     "kind": "page",
+     "rating": "88 (scale not stated)",
+     "scope": "distillery style (Westland single cask, rum finish)",
+     "nose": [
+      "orange chocolate",
+      "coffee",
+      "coconut",
+      "raisin",
+      "caramel"
+     ],
+     "palate": [
+      "cherry",
+      "fudge",
+      "tobacco leaf",
+      "cinnamon",
+      "Earl Grey tea"
+     ],
+     "finish": [
+      "long",
+      "soft"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": null,
+   "consensusReason": "Three Westland single casks were found, but all differ from a Madeira-finished cask (2yo oloroso peated, 2yo SCN, rum finish); only vague overlap (caramel/brown sugar, vanilla) and no Madeira cask review. A Westland Madeira cask exists (cask 6235, Berry Bros, 53%) but only retailer copy was found.",
+   "status": "not-found"
+  },
+  "1702297": {
+   "id": "1702297",
+   "name": "Rare Character - The Exceptional Series - Kentucky Straight Malt Whiskey - Aged 13 Years 7 Months (NWG# 94, 62.55% ABV)",
+   "priorStatus": "range-only",
+   "critics": [
+    {
+     "by": "Film & Whiskey (11yo, cask strength)",
+     "source": "https://podpage.com/film-whiskey/blog/whiskey-review-rare-character-the-exceptional-series-11-year-kentucky-straight-malt",
+     "kind": "page",
+     "rating": "36/50 and 29/50 (two hosts)",
+     "scope": "distillery style (Exceptional Series, 11yo, other barrel)",
+     "nose": [
+      "bright fruity bourbon",
+      "lemongrass",
+      "shortbread"
+     ],
+     "palate": [
+      "lemon zest",
+      "banana",
+      "olive oil",
+      "mellow corn"
+     ],
+     "finish": [
+      "grassy",
+      "bready",
+      "smoky bitter",
+      "spearmint"
+     ]
+    },
+    {
+     "by": "Single Malt Savvy (14yo, barrel E-M14-54, 67.44%)",
+     "source": "https://singlemaltsavvy.com/reviews/rare-character-exceptional-series-malt-whiskey-14-year/",
+     "kind": "page",
+     "rating": "90/100",
+     "scope": "distillery style (Exceptional Series, 14yo, other barrel)",
+     "nose": [
+      "black cherry",
+      "clove",
+      "orange blossom",
+      "chocolate fudge",
+      "vanilla",
+      "walnut",
+      "apple"
+     ],
+     "palate": [
+      "dry oak",
+      "cherry cola",
+      "buttercream",
+      "key lime",
+      "dried fig",
+      "lemon peel",
+      "apricot",
+      "maple"
+     ],
+     "finish": [
+      "dried herbs",
+      "baking chocolate",
+      "dates",
+      "candied ginger",
+      "black pepper",
+      "fresh mint (with water)"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "mash bill (range)",
+     "value": "65% malt, 35% corn (Exceptional Series straight malts)",
+     "source": "https://singlemaltsavvy.com/reviews/rare-character-exceptional-series-malt-whiskey-14-year/",
+     "kind": "press",
+     "scope": "range"
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "distillery style",
+    "family": [
+     "Fruity & floral",
+     "Oak & spice"
+    ],
+    "intensity": 3,
+    "nose": [],
+    "palate": [
+     "citrus (lemon)"
+    ],
+    "finish": [
+     "mint"
+    ],
+    "sources": [
+     "https://podpage.com/film-whiskey/blog/whiskey-review-rare-character-the-exceptional-series-11-year-kentucky-straight-malt",
+     "https://singlemaltsavvy.com/reviews/rare-character-exceptional-series-malt-whiskey-14-year/"
+    ],
+    "note": "Weak: two different ages (11 and 14 years) and barrels; every barrel differs, so treat as a loose guide. rarecharacterwhiskey.com loaded but had no barrel breakdown text."
+   },
+   "status": "partial (press facts)"
+  },
+  "1711950": {
+   "id": "1711950",
+   "name": "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "VinePair",
+     "source": "https://vinepair.com/review/lagavulin-offerman-edition-caribbean-rum-cask-finish-aged-11-years",
+     "kind": "page",
+     "rating": "92 points (scale not stated)",
+     "scope": "this expression (2024 edition, 46%)",
+     "nose": [
+      "red berries",
+      "vanilla sweetness"
+     ],
+     "palate": [
+      "smoke-forward",
+      "balanced"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Paste Magazine",
+     "source": "https://www.pastemagazine.com/drink/whiskey/lagavulin-offerman-edition-review-4-caribbean-rum-cask",
+     "kind": "page",
+     "rating": "8.0 (scale not stated)",
+     "scope": "this expression (2024 edition)",
+     "nose": [
+      "rich sweet smoke",
+      "roasted pineapple",
+      "lemon",
+      "baked apple",
+      "cardamom",
+      "vanilla buttercream",
+      "seaweed brine",
+      "firewood"
+     ],
+     "palate": [
+      "poached pear",
+      "briny",
+      "spicy",
+      "cinnamon",
+      "black pepper",
+      "seaweed",
+      "bitter smoke"
+     ],
+     "finish": [
+      "lingering",
+      "prickly",
+      "bitter smoke"
+     ]
+    },
+    {
+     "by": "WhiskyNotes (Ruben)",
+     "source": "https://www.whiskynotes.be/?p=59443",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression (2024 edition)",
+     "nose": [
+      "maritime",
+      "subdued bonfire smoke",
+      "iodine",
+      "lemon",
+      "smoked oyster",
+      "orange peel",
+      "vanilla",
+      "cinnamon",
+      "coconut"
+     ],
+     "palate": [
+      "molasses",
+      "charred pineapple",
+      "lemon candy",
+      "vanilla",
+      "black pepper",
+      "coastal medicinal smoke",
+      "salty brine",
+      "brown sugar",
+      "toasted oak"
+     ],
+     "finish": [
+      "rather short",
+      "thin smoke",
+      "pepper",
+      "salt"
+     ]
+    },
+    {
+     "by": "The Daily Pour (aggregate flavour tags)",
+     "source": "https://thedailypour.com/?p=136204",
+     "kind": "page",
+     "rating": "89 (Raided score, scale max not stated)",
+     "scope": "this expression (2024 edition)",
+     "nose": [],
+     "palate": [
+      "baked apple",
+      "brown sugar",
+      "caramel",
+      "cinnamon",
+      "sea salt",
+      "seaweed",
+      "smoke",
+      "toasted oak"
+     ],
+     "finish": []
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "6 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat",
+     "Coastal & maritime"
+    ],
+    "intensity": 3,
+    "nose": [
+     "vanilla",
+     "maritime/brine",
+     "lemon",
+     "smoke"
+    ],
+    "palate": [
+     "brine/salt",
+     "pepper",
+     "smoke",
+     "cinnamon"
+    ],
+    "finish": [
+     "smoke"
+    ],
+    "sources": [
+     "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml",
+     "https://whiskyadvocate.com/Lagavulin-11-year-old-Offerman-Edition-Caribbean-Rum-Cask-Finished-46",
+     "https://vinepair.com/review/lagavulin-offerman-edition-caribbean-rum-cask-finish-aged-11-years",
+     "https://www.pastemagazine.com/drink/whiskey/lagavulin-offerman-edition-review-4-caribbean-rum-cask",
+     "https://www.whiskynotes.be/?p=59443",
+     "https://thedailypour.com/?p=136204"
+    ],
+    "note": "Replaces the weak pass 1 consensus. Reviewers split on the rum influence (WhiskyNotes finish rather short; Paste lingering). Daily Pour is flavour tags only."
+   },
+   "status": "found"
+  },
+  "1723008": {
+   "id": "1723008",
+   "name": "Torabhaig Cnoc Na Moine (46% ABV)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "The Whisky Odyssey (blog)",
+     "source": "https://whiskyodyssey.blogspot.com/2024/03/torabhaig-cnoc-na-moine-46.html",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "ashy peat",
+      "orange peel",
+      "dried fruit",
+      "vanilla",
+      "nutty oak"
+     ],
+     "palate": [
+      "soft mouthfeel",
+      "sweet peat",
+      "pepper",
+      "vanilla",
+      "coastal sea breeze",
+      "caramel",
+      "oak spice",
+      "leather"
+     ],
+     "finish": [
+      "ashy smoke",
+      "warming spices",
+      "sherry",
+      "dried fruit",
+      "salted nuts"
+     ]
+    },
+    {
+     "by": "Dramface",
+     "source": "https://www.dramface.com/all-reviews/2024/torabhaig-cnoc-na-moine-legacy-series",
+     "kind": "page",
+     "rating": "6/10",
+     "scope": "this expression",
+     "nose": [
+      "barbecue wood-chip smoke",
+      "earthy",
+      "warm"
+     ],
+     "palate": [
+      "dry smoke",
+      "barbecue",
+      "tobacco",
+      "chilli",
+      "pepper",
+      "cranberry",
+      "grapefruit",
+      "sour apple"
+     ],
+     "finish": [
+      "dry",
+      "long",
+      "menthol",
+      "seashell brine"
+     ]
+    },
+    {
+     "by": "Falstaff (via search excerpt)",
+     "source": "https://www.falstaff.com/en/spirits/torabhaig-torabhaig-cnoc-na-moine-single-malt-scotch-whisky-1",
+     "kind": "search-excerpt",
+     "rating": "93 points",
+     "scope": "this expression",
+     "nose": [
+      "dried fruit",
+      "malt",
+      "herbs",
+      "oak",
+      "smoky bacon"
+     ],
+     "palate": [
+      "dry",
+      "smoky",
+      "velvety",
+      "fruity notes",
+      "spices"
+     ],
+     "finish": [
+      "smoke",
+      "oak",
+      "soft fruit"
+     ]
+    },
+    {
+     "by": "Torabhaig (distillery, via search excerpt)",
+     "source": "https://torabhaig.com/products/torabhaig-single-malt-cnoc-na-moine",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "gentle peat smoke",
+      "citrus zest",
+      "vibrant fruit",
+      "vanilla",
+      "fresh oak"
+     ],
+     "palate": [
+      "smoky barbecue",
+      "black pepper",
+      "balsamic",
+      "cedar",
+      "leather",
+      "sherry richness"
+     ],
+     "finish": [
+      "sherry",
+      "peat",
+      "spice"
+     ]
+    },
+    {
+     "by": "Distiller (Jake Emen, quoted on Dramface page)",
+     "source": "https://www.dramface.com/all-reviews/2024/torabhaig-cnoc-na-moine-legacy-series",
+     "kind": "page",
+     "rating": "88 (Distiller/Raided score)",
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "salt",
+      "pepper",
+      "iodine",
+      "honeycomb"
+     ],
+     "finish": [
+      "rubber",
+      "asphalt",
+      "incense smoke",
+      "dried apricot",
+      "cacao",
+      "oak"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "46%, no chill-filtration or colouring",
+     "source": "https://whiskyodyssey.blogspot.com/2024/03/torabhaig-cnoc-na-moine-46.html",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "casks",
+     "value": "Ex-bourbon, American oak, oloroso and Pedro Ximenez; first Legacy release with sherry-cask spirit",
+     "source": "https://whiskyodyssey.blogspot.com/2024/03/torabhaig-cnoc-na-moine-46.html",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat",
+     "Rich & dried fruit"
+    ],
+    "intensity": 3,
+    "nose": [
+     "smoke/peat",
+     "dried fruit",
+     "orange/citrus",
+     "oak",
+     "vanilla"
+    ],
+    "palate": [
+     "smoke",
+     "pepper",
+     "vanilla",
+     "salt/coastal",
+     "leather"
+    ],
+    "finish": [
+     "smoke/ash",
+     "spice",
+     "sherry"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Torabhaig-The-Legacy-Series-Chapter-No-3-Cnoc-Na-Moine-46",
+     "https://whiskyodyssey.blogspot.com/2024/03/torabhaig-cnoc-na-moine-46.html",
+     "https://www.dramface.com/all-reviews/2024/torabhaig-cnoc-na-moine-legacy-series",
+     "https://www.falstaff.com/en/spirits/torabhaig-torabhaig-cnoc-na-moine-single-malt-scotch-whisky-1",
+     "https://torabhaig.com/products/torabhaig-single-malt-cnoc-na-moine"
+    ],
+    "note": "Falstaff and the distillery notes are search excerpts; Distiller (via Dramface page) not counted separately. Scores run from 6/10 (Dramface) to 93 (Falstaff)."
+   },
+   "status": "partial (press facts)"
+  },
+  "1763666": {
+   "id": "1763666",
+   "name": "Devils River Agave Bourbon",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "The Whiskey Wash",
+     "source": "https://thewhiskeywash.com/bourbon/whiskey-review-devils-river-agave-bourbon/",
+     "kind": "page",
+     "rating": "7 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "honey",
+      "smoke",
+      "earthiness"
+     ],
+     "palate": [
+      "honey",
+      "oak",
+      "dried grass",
+      "pepper",
+      "graham cracker"
+     ],
+     "finish": [
+      "muted then sugar-like",
+      "moderately long"
+     ]
+    },
+    {
+     "by": "Cigars & Whiskey Weekly (W.G. Lason)",
+     "source": "https://cigarsandwhiskeyweekly.blogspot.com/2023/05/devils-river-agave-bourbon.html",
+     "kind": "page",
+     "rating": "90/100",
+     "scope": "this expression",
+     "nose": [
+      "honey",
+      "blue agave",
+      "almonds"
+     ],
+     "palate": [
+      "rich",
+      "thick",
+      "viscous"
+     ],
+     "finish": [
+      "sweet",
+      "warm"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "40% ABV (80 proof)",
+     "source": "https://cigarsandwhiskeyweekly.blogspot.com/2023/05/devils-river-agave-bourbon.html",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "base",
+     "value": "Distillery base bourbon blended with organic unfiltered Blue Agave nectar from Jalisco; age and mash bill not stated",
+     "source": "https://thewhiskeywash.com/bourbon/whiskey-review-devils-river-agave-bourbon/",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla"
+    ],
+    "intensity": 1,
+    "nose": [
+     "honey"
+    ],
+    "palate": [
+     "pepper"
+    ],
+    "finish": [
+     "sweet",
+     "warm"
+    ],
+    "sources": [
+     "https://devilsriverwhiskey.com/the-whiskey/agave/",
+     "https://thewhiskeywash.com/bourbon/whiskey-review-devils-river-agave-bourbon/",
+     "https://cigarsandwhiskeyweekly.blogspot.com/2023/05/devils-river-agave-bourbon.html"
+    ],
+    "note": "Palate: honey leads in Whiskey Wash; the producer lists ripe fruit and sweet pepper, so only pepper is shared. Producer notes count as one source."
+   },
+   "status": "found"
+  },
+  "1791257": {
+   "id": "1791257",
+   "name": "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "The Glenturret (producer, 2023 release, ISC award post)",
+     "source": "https://theglenturret.com/blogs/news/gold-awards-at-the-international-spirits-challenge",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression (2023 release)",
+     "nose": [
+      "dark smoke from a newly lit fire",
+      "sweet citrus",
+      "vanilla"
+     ],
+     "palate": [
+      "salted caramel",
+      "smoky wood spices"
+     ],
+     "finish": []
+    },
+    {
+     "by": "VinePair",
+     "source": "https://vinepair.com/review/the-glenturret-aged-10-years-peat-smoked",
+     "kind": "page",
+     "rating": "93 points (scale not stated)",
+     "scope": "this expression (2023 review, 48.4%)",
+     "nose": [
+      "bonfire smoke",
+      "butterscotch",
+      "vanilla",
+      "dried apricot"
+     ],
+     "palate": [
+      "savoury",
+      "umami",
+      "barbecue",
+      "grilled vegetables"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Whisky Magazine (Christopher Phoebe)",
+     "source": "https://whiskymag.com/tastings/the-glenturret-10-years-old-peat-smoked-2021-limited-edition/",
+     "kind": "page",
+     "rating": "8.0 overall (scale not stated)",
+     "scope": "this expression (2021 release, 50%)",
+     "nose": [
+      "savoury",
+      "black bean",
+      "coffee",
+      "miso",
+      "beef jerky",
+      "red apple",
+      "manuka honey",
+      "candied ginger",
+      "nutmeg"
+     ],
+     "palate": [
+      "smoked red apple",
+      "pear",
+      "rice wine",
+      "quince",
+      "cashew",
+      "beef jerky"
+     ],
+     "finish": [
+      "medium-long",
+      "ashy",
+      "red apple"
+     ]
+    },
+    {
+     "by": "Whiskeyful (Duncan Cairns)",
+     "source": "https://www.whiskeyful.com/reviews/glenturret-10-year-old-peat-smoked",
+     "kind": "page",
+     "rating": "8.2/10",
+     "scope": "this expression (2025 release)",
+     "nose": [
+      "smoked mackerel",
+      "bacon fat",
+      "smouldering coals",
+      "bonfire",
+      "salty embers",
+      "orange zest",
+      "cinnamon",
+      "anise"
+     ],
+     "palate": [
+      "savoury",
+      "intense",
+      "ash",
+      "charcoal",
+      "smoked meats",
+      "charred oak",
+      "resin",
+      "bonfire smoke"
+     ],
+     "finish": [
+      "salty smokiness",
+      "citrus warmth"
+     ]
+    },
+    {
+     "by": "WhiskyCast (quoted on The Daily Pour)",
+     "source": "https://thedailypour.com/?p=124245",
+     "kind": "page",
+     "rating": "92 (Daily Pour/Raided score)",
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "smoky",
+      "briny",
+      "spicy",
+      "black pepper",
+      "cinnamon",
+      "grilled citrus"
+     ],
+     "finish": [
+      "long",
+      "spicy",
+      "lingering smokiness",
+      "dried fruit"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "48.4% ABV (2023 release)",
+     "source": "https://theglenturret.com/blogs/news/gold-awards-at-the-international-spirits-challenge",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "age",
+     "value": "10 years",
+     "source": "https://whiskyadvocate.com/Glenturret-10-year-old-Peat-Smoked-2023-Release",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "casks",
+     "value": "First-fill and second-fill European and American oak casks",
+     "source": "https://theglenturret.com/blogs/news/gold-awards-at-the-international-spirits-challenge",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "awards",
+     "value": "Gold, International Spirits Challenge 2024 (producer); Whisky Advocate 94, Fall 2025 issue",
+     "source": "https://theglenturret.com/blogs/news/gold-awards-at-the-international-spirits-challenge",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "note",
+     "value": "Glenturret product pages (theglenturret.com/products/...) returned HTTP 429; filtration/colour of the 2023 release not stated on pages that loaded. A search excerpt lists the later 2025 release at 46.6% (not fetched).",
+     "source": "https://theglenturret.com/products/10-years-old-peat-smoked-2025",
+     "kind": "search-excerpt",
+     "scope": "range"
+    }
+   ],
+   "consensus": {
+    "basis": "6 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat",
+     "Sweet & vanilla"
+    ],
+    "intensity": 3,
+    "nose": [
+     "smoke (bonfire/campfire)",
+     "honey",
+     "citrus (orange)",
+     "vanilla"
+    ],
+    "palate": [
+     "smoke",
+     "savoury (smoked meat)",
+     "spice (pepper)",
+     "nuts"
+    ],
+    "finish": [
+     "smoke"
+    ],
+    "sources": [
+     "https://theglenturret.com/blogs/news/gold-awards-at-the-international-spirits-challenge",
+     "https://whiskyadvocate.com/Glenturret-10-year-old-Peat-Smoked-2023-Release",
+     "https://vinepair.com/review/the-glenturret-aged-10-years-peat-smoked",
+     "https://whiskymag.com/tastings/the-glenturret-10-years-old-peat-smoked-2021-limited-edition/",
+     "https://www.whiskeyful.com/reviews/glenturret-10-year-old-peat-smoked",
+     "https://thedailypour.com/?p=124245"
+    ],
+    "note": "Release years differ (2021, 2023, 2025) and ABV runs from 50% to 46.6%; the 2023 sources (producer, Whisky Advocate, VinePair) agree on smoke and vanilla. Honey nose: Whisky Advocate hot honey, Whisky Magazine manuka honey."
+   },
+   "status": "partial (press facts)"
+  },
+  "1792517": {
+   "id": "1792517",
+   "name": "The Glenturret 12 Years Old (2023 Release)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "The Whiskey Wash",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/scotch-whisky-review-glenturret-12-year-old-2024-release/",
+     "kind": "page",
+     "rating": "7 (scale not stated)",
+     "scope": "this expression (2024 release, 46.4%)",
+     "nose": [
+      "sherried fruit",
+      "dried fruit",
+      "vanilla",
+      "chocolate",
+      "ginger",
+      "cinnamon"
+     ],
+     "palate": [
+      "vanilla",
+      "sherry",
+      "nutty chocolate",
+      "red berries",
+      "red currant"
+     ],
+     "finish": [
+      "medium",
+      "warming",
+      "oak spice",
+      "cinnamon",
+      "ginger",
+      "sherry"
+     ]
+    },
+    {
+     "by": "The Whisky Odyssey (blog)",
+     "source": "https://whiskyodyssey.blogspot.com/2022/08/glenturret-12-2022-46.html",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression (2022 release)",
+     "nose": [
+      "stewed orchard fruit",
+      "vanilla",
+      "caramel"
+     ],
+     "palate": [
+      "baked apple",
+      "sultanas",
+      "almond",
+      "demerara",
+      "cinnamon",
+      "vanilla custard",
+      "orange peel"
+     ],
+     "finish": [
+      "long",
+      "cinnamon",
+      "brown sugar",
+      "cedar",
+      "mocha",
+      "oak spice"
+     ]
+    },
+    {
+     "by": "Whiskeyful",
+     "source": "https://whiskeyful.com/reviews/glenturret-12-year-old",
+     "kind": "page",
+     "rating": "8.2/10",
+     "scope": "this expression",
+     "nose": [
+      "rich dried fruit",
+      "ginger",
+      "cinnamon",
+      "vanilla",
+      "dark chocolate",
+      "berry compote"
+     ],
+     "palate": [
+      "cinnamon",
+      "oak",
+      "dark berries",
+      "dark chocolate",
+      "vanilla"
+     ],
+     "finish": [
+      "medium-long",
+      "wood spice",
+      "chocolate",
+      "berry"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "46.4% (2024 release; the catalogue item is the 2023 release, whose ABV is not confirmed)",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/scotch-whisky-review-glenturret-12-year-old-2024-release/",
+     "kind": "press",
+     "scope": "range"
+    },
+    {
+     "field": "casks",
+     "value": "American and European oak with oloroso and Pedro Ximenez seasoned casks; non-chill filtered, natural colour (2024 release)",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/scotch-whisky-review-glenturret-12-year-old-2024-release/",
+     "kind": "press",
+     "scope": "range"
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this expression",
+    "family": [
+     "Rich & dried fruit",
+     "Oak & spice"
+    ],
+    "intensity": 2,
+    "nose": [
+     "vanilla",
+     "dried/stewed fruit",
+     "chocolate"
+    ],
+    "palate": [
+     "vanilla",
+     "cinnamon",
+     "baked apple",
+     "berries"
+    ],
+    "finish": [
+     "cinnamon",
+     "oak spice"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Glenturret-12-year-old-2024-Release-46-4",
+     "https://thewhiskeywash.com/scotch-whiskey/scotch-whisky-review-glenturret-12-year-old-2024-release/",
+     "https://whiskyodyssey.blogspot.com/2022/08/glenturret-12-2022-46.html",
+     "https://whiskeyful.com/reviews/glenturret-12-year-old"
+    ],
+    "note": "Reviews cover the 2022 and 2024 releases, not the 2023. Chocolate nose: Whiskey Wash, Whiskeyful. Berries palate: Whiskey Wash, Whiskeyful. Baked apple: Whisky Advocate, Odyssey."
+   },
+   "status": "partial (press facts)"
+  },
+  "1818129": {
+   "id": "1818129",
+   "name": "Hatozaki Triple Cask Reserve (46% ABV)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "Whisky Magazine (Alwynne Bradley)",
+     "source": "https://whiskymag.com/tastings/hatozaki-triple-cask-reserve/",
+     "kind": "page",
+     "rating": "8.0 (scale not stated)",
+     "scope": "this expression",
+     "nose": [
+      "lemon curd",
+      "creme patissiere",
+      "vanilla bean custard",
+      "strawberry"
+     ],
+     "palate": [
+      "grapefruit pith",
+      "clementine",
+      "creamy sweetness",
+      "hot for ABV"
+     ],
+     "finish": [
+      "green chilli spice",
+      "medium"
+     ]
+    },
+    {
+     "by": "Whisky for Everyone",
+     "source": "https://whiskyforeveryone.com/review-hatozaki-triple-cask-reserve/",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "hay",
+      "icing sugar",
+      "vanilla paste",
+      "stewed plum",
+      "yeasty bread",
+      "alpine herbs"
+     ],
+     "palate": [
+      "green freshness",
+      "woody",
+      "lemon",
+      "green apple",
+      "mint",
+      "vanilla",
+      "red fruit jam",
+      "plum",
+      "white chocolate"
+     ],
+     "finish": [
+      "decent length",
+      "dry",
+      "spicy",
+      "hot",
+      "peppery",
+      "drying oak",
+      "gingerbread"
+     ]
+    },
+    {
+     "by": "The Daily Pour (quoting Drinkhacker)",
+     "source": "https://thedailypour.com/spirit/hatozaki-triple-cask-reserve/",
+     "kind": "page",
+     "rating": "92 (Raided score, scale max not stated)",
+     "scope": "this expression",
+     "nose": [
+      "maderized wine",
+      "toasted nuts"
+     ],
+     "palate": [
+      "almond",
+      "hazelnut",
+      "creamy vanilla",
+      "sesame",
+      "pistachio"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Hatozaki brand press (via The Luxury Editor)",
+     "source": "https://theluxuryeditor.com/hatozaki-whisky-launches-triple-cask-reserve-a-fusion-of-tradition-and-japanese-craftsmanship/",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "oak spice",
+      "black tea",
+      "orange zest",
+      "dried apricot",
+      "vanilla",
+      "toasted barley"
+     ],
+     "palate": [
+      "oak",
+      "dried citrus peel",
+      "umeshu sweetness"
+     ],
+     "finish": [
+      "elegant restraint"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "46% ABV, non-chill filtered, natural colour",
+     "source": "https://whiskyforeveryone.com/review-hatozaki-triple-cask-reserve/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength (press)",
+     "value": "46% ABV",
+     "source": "https://theluxuryeditor.com/hatozaki-whisky-launches-triple-cask-reserve-a-fusion-of-tradition-and-japanese-craftsmanship/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "casks",
+     "value": "Aged in ex-bourbon and ex-sherry casks, then finished six months in ex-umeshu (plum liqueur) casks",
+     "source": "https://whiskyforeveryone.com/review-hatozaki-triple-cask-reserve/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "conflict",
+     "value": "A web-search excerpt of the producer page (hatozakiwhisky.com/products/hatozaki-triple-cask) shows 42% ABV and 700 ml; the page itself returned HTTP 429 and was not read. Press, reviewers and the catalogue say 46%. Possibly a different market or older listing; confirm against the bottle label.",
+     "source": "https://hatozakiwhisky.com/products/hatozaki-triple-cask",
+     "kind": "search-excerpt",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral",
+     "Oak & spice"
+    ],
+    "intensity": 2,
+    "nose": [
+     "vanilla",
+     "plum",
+     "citrus (orange/lemon)"
+    ],
+    "palate": [
+     "citrus (grapefruit/lemon/clementine)",
+     "vanilla",
+     "creamy",
+     "oak"
+    ],
+    "finish": [
+     "pepper/chilli spice"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/Hatozaki-Triple-Cask-Reserve-46",
+     "https://whiskymag.com/tastings/hatozaki-triple-cask-reserve/",
+     "https://whiskyforeveryone.com/review-hatozaki-triple-cask-reserve/",
+     "https://thedailypour.com/spirit/hatozaki-triple-cask-reserve/",
+     "https://theluxuryeditor.com/hatozaki-whisky-launches-triple-cask-reserve-a-fusion-of-tradition-and-japanese-craftsmanship/"
+    ],
+    "note": "Plum nose: Whisky Advocate ripe plum, Whisky for Everyone stewed plum. One of the five sources is brand press."
+   },
+   "status": "partial (press facts)"
+  },
+  "1853890": {
+   "id": "1853890",
+   "name": "Clyde May's Alabama Style Whiskey 85 Proof (1.75 L)",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "Scotch & Scones (with panel)",
+     "source": "https://scotchandscones.com/wprm_print/8927",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression (42.5% = 85 proof)",
+     "nose": [
+      "sugar",
+      "vanilla",
+      "rye",
+      "honey",
+      "orange",
+      "grain",
+      "caramel"
+     ],
+     "palate": [
+      "soft",
+      "cinnamon apples",
+      "rye",
+      "tart green apple",
+      "black pepper",
+      "cardamom",
+      "cloves",
+      "cinnamon rolls"
+     ],
+     "finish": [
+      "rye lasts",
+      "long",
+      "cloves",
+      "nutmeg",
+      "baking spices",
+      "clean"
+     ]
+    },
+    {
+     "by": "Distiller user review (via search excerpt)",
+     "source": "https://distiller.com/tastes/1249354",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "baked apple",
+      "vanilla"
+     ],
+     "finish": []
+    },
+    {
+     "by": "The Whiskey Reviewer (via a Daily Pour search excerpt)",
+     "source": "https://thedailypour.com/?p=95456",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "fruity sweet"
+     ],
+     "finish": []
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla",
+     "Fruity & floral"
+    ],
+    "intensity": 1,
+    "nose": [
+     "caramel"
+    ],
+    "palate": [
+     "apple",
+     "black pepper"
+    ],
+    "finish": [],
+    "sources": [
+     "https://clydemays.com/alabama-style-whiskey/",
+     "https://whiskyadvocate.com/Clyde-May-s-Alabama-Style-American-Whiskey-42-5",
+     "https://scotchandscones.com/wprm_print/8927",
+     "https://distiller.com/tastes/1249354",
+     "https://thedailypour.com/?p=95456"
+    ],
+    "note": "Thin: only Scotch & Scones and the producer split nose/palate/finish; Whisky Advocate (caramel, apple, citrus, leather) is unsplit. The 1.75 L is the same 85 proof whiskey."
+   },
+   "status": "found"
+  },
+  "1863064": {
+   "id": "1863064",
+   "name": "Torabhaig Legacy Series Ch.4 : Sound of Sleat, Batch Strength 60.2% abv",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "Torabhaig (press release via Dramface)",
+     "source": "https://www.dramface.com/news/2025/torabhaig-reveals-the-fourth-chapter-sound-of-sleat",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression (46% retail Sound of Sleat; catalogue item is 60.2% batch strength)",
+     "nose": [
+      "orange",
+      "apricot",
+      "popcorn",
+      "maritime seaweed",
+      "pipe tobacco",
+      "smoke",
+      "honey",
+      "vanilla",
+      "boiled sweets"
+     ],
+     "palate": [
+      "zesty oak spice",
+      "bonfire smoke",
+      "waxy",
+      "honey",
+      "vanilla",
+      "sea salt",
+      "seaweed",
+      "white pepper"
+     ],
+     "finish": [
+      "lingering",
+      "elegant",
+      "honey",
+      "ocean"
+     ]
+    },
+    {
+     "by": "Whisky for Everyone",
+     "source": "https://whiskyforeveryone.com/review-torabhaig-sound-of-sleat/",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression (46% retail)",
+     "nose": [
+      "bright citrus",
+      "orange",
+      "maritime",
+      "gentle smoke"
+     ],
+     "palate": [
+      "honey",
+      "vanilla",
+      "white pepper",
+      "subtle spice"
+     ],
+     "finish": [
+      "medium",
+      "elegant",
+      "smoky"
+     ]
+    },
+    {
+     "by": "Whisky Monkeys (via search excerpt)",
+     "source": "https://whiskymonkeys.com/en/reviews/this-limited-torabhaig-scotch-whisky-captures-the-wild-side-of-autumn-review",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression (46% retail)",
+     "nose": [],
+     "palate": [],
+     "finish": [
+      "medium",
+      "elegant",
+      "smoky",
+      "lingering warmth"
+     ]
+    },
+    {
+     "by": "Whisky Magazine (via search excerpt)",
+     "source": "https://whiskymag.com/articles/torabhaig-bottles-the-sound-of-sleat-in-new-legacy-series-release/",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression (46% retail)",
+     "nose": [],
+     "palate": [
+      "citrus",
+      "spice",
+      "maritime saltiness",
+      "rich smoke"
+     ],
+     "finish": []
+    }
+   ],
+   "facts": [
+    {
+     "field": "peat",
+     "value": "78+ PPM (residual phenols 14.5 PPM); 46% retail version",
+     "source": "https://www.dramface.com/news/2025/torabhaig-reveals-the-fourth-chapter-sound-of-sleat",
+     "kind": "press",
+     "scope": "range (46% Sound of Sleat; catalogue item is the 60.2% batch-strength bottling)"
+    },
+    {
+     "field": "outturn (retail version)",
+     "value": "45,000 bottles globally, 7,000 UK; batch-strength outturn not found",
+     "source": "https://www.dramface.com/news/2025/torabhaig-reveals-the-fourth-chapter-sound-of-sleat",
+     "kind": "press",
+     "scope": "range"
+    },
+    {
+     "field": "casks (retail version)",
+     "value": "Fully American oak, new oak plus ex-bourbon (reviewer estimate about 75% first-fill bourbon, 20% virgin oak, 5% refill bourbon); announced April 2025",
+     "source": "https://whiskyforeveryone.com/review-torabhaig-sound-of-sleat/",
+     "kind": "press",
+     "scope": "range"
+    },
+    {
+     "field": "producer page",
+     "value": "torabhaig.com product page returned HTTP 429 on both attempts this pass; batch-strength facts (60.2%, outturn, bottling date) not obtained",
+     "source": "https://torabhaig.com/products/torabhaig-legacy-series-ch-4-sound-of-sleat",
+     "kind": "blocked",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat",
+     "Coastal & maritime"
+    ],
+    "intensity": 3,
+    "nose": [
+     "maritime/seaweed",
+     "orange/citrus",
+     "smoke"
+    ],
+    "palate": [
+     "honey",
+     "vanilla",
+     "white pepper",
+     "smoke"
+    ],
+    "finish": [
+     "smoky",
+     "elegant"
+    ],
+    "sources": [
+     "https://www.dramface.com/news/2025/torabhaig-reveals-the-fourth-chapter-sound-of-sleat",
+     "https://whiskyforeveryone.com/review-torabhaig-sound-of-sleat/",
+     "https://whiskymonkeys.com/en/reviews/this-limited-torabhaig-scotch-whisky-captures-the-wild-side-of-autumn-review",
+     "https://whiskymag.com/articles/torabhaig-bottles-the-sound-of-sleat-in-new-legacy-series-release/"
+    ],
+    "note": "All four describe the 46% retail Chapter 4, not the 60.2% batch-strength bottling; same chapter, higher strength, so the profile will be bigger. Producer press release counted as one source; Whisky Monkeys and Whisky Magazine are search excerpts."
+   },
+   "status": "partial (press facts)"
+  },
+  "1863476": {
+   "id": "1863476",
+   "name": "Torabhaig - Signature Reserve - Single Cask - FF Madeira Cask - NWG Exclusive (62.3% abv)",
+   "priorStatus": "found",
+   "critics": [
+    {
+     "by": "Torabhaig (distillery, via search excerpt, sister Madeira casks)",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-binnys-beverage-depot",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "distillery style (Madeira signature reserve, different cask)",
+     "nose": [
+      "toasted almonds",
+      "burnt orange",
+      "soft coastal peat"
+     ],
+     "palate": [
+      "stone fruit",
+      "candied ginger",
+      "citrus",
+      "gentle smoke"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Distiller user review (cask 132, via search excerpt)",
+     "source": "https://distiller.com/tastes/1587960",
+     "kind": "search-excerpt",
+     "rating": "4.0 of 5",
+     "scope": "distillery style (Madeira signature reserve, different cask)",
+     "nose": [
+      "light peat",
+      "bourbon",
+      "orange pith",
+      "sweet grass"
+     ],
+     "palate": [
+      "cinnamon",
+      "light medicinal peat",
+      "bergamot",
+      "oak",
+      "spice"
+     ],
+     "finish": [
+      "menthol"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat",
+     "Rich & dried fruit"
+    ],
+    "intensity": 3,
+    "nose": [
+     "orange",
+     "light peat/coastal smoke"
+    ],
+    "palate": [
+     "peat"
+    ],
+    "finish": [],
+    "sources": [
+     "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "https://torabhaig.com/pages/signature-reserve-series-binnys-beverage-depot",
+     "https://distiller.com/tastes/1587960"
+    ],
+    "note": "Weak. Producer notes (this cask and sister Madeira casks, counted as one source) plus one Distiller user review of another Madeira Signature Reserve cask (cask 132, search excerpt). No independent critic review found."
+   },
+   "status": "found"
+  },
+  "1877357": {
+   "id": "1877357",
+   "name": "Torabhaig Taigh (46% ABV)",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "Whisky for Everyone",
+     "source": "https://whiskyforeveryone.com/review-torabhaig-taigh/",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "peppery",
+      "peaty",
+      "sweetness",
+      "bonfire embers",
+      "ash",
+      "dried seaweed",
+      "flint minerality"
+     ],
+     "palate": [
+      "smoky",
+      "zesty",
+      "vanilla custard",
+      "baked apple",
+      "butterscotch",
+      "lime marmalade"
+     ],
+     "finish": [
+      "long",
+      "lingering smoke"
+     ]
+    },
+    {
+     "by": "InsideHook",
+     "source": "https://www.insidehook.com/whiskey/torabhaig-taigh-whisky-review",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "apple",
+      "cinnamon",
+      "vanilla custard",
+      "toasted almond",
+      "spice"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Falstaff (via search excerpt)",
+     "source": "https://www.falstaff.com/en/spirits/torabhaig-3",
+     "kind": "search-excerpt",
+     "rating": "93 points (100 scale implied by Falstaff)",
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "light fruit (peach)",
+      "smoke"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Whisky Monkeys (via search excerpt)",
+     "source": "https://whiskymonkeys.com/en/news/why-torabhaig-taigh-isnt-just-a-new-release-its-the-distillery-defining-itself",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [],
+     "palate": [],
+     "finish": [
+      "toasted oak",
+      "slight tannin"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "strength",
+     "value": "46% ABV",
+     "source": "https://whiskyforeveryone.com/review-torabhaig-taigh/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "casks",
+     "value": "First-fill bourbon, refill bourbon and Madeira casks; no age statement",
+     "source": "https://www.insidehook.com/whiskey/torabhaig-taigh-whisky-review",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat",
+     "Sweet & vanilla"
+    ],
+    "intensity": 2,
+    "nose": [
+     "smoke (campfire/bonfire embers)"
+    ],
+    "palate": [
+     "vanilla",
+     "apple",
+     "citrus (orange/lime)",
+     "smoke",
+     "nuts (almond/hazelnut)"
+    ],
+    "finish": [
+     "smoke"
+    ],
+    "sources": [
+     "https://whiskyadvocate.com/torabhaig-taigh-review",
+     "https://whiskyforeveryone.com/review-torabhaig-taigh/",
+     "https://www.insidehook.com/whiskey/torabhaig-taigh-whisky-review",
+     "https://www.falstaff.com/en/spirits/torabhaig-3",
+     "https://whiskymonkeys.com/en/news/why-torabhaig-taigh-isnt-just-a-new-release-its-the-distillery-defining-itself"
+    ],
+    "note": "Falstaff and Whisky Monkeys are search excerpts. InsideHook calls it a softer peated style."
+   },
+   "status": "partial (press facts)"
+  },
+  "macallan-diamonds": {
+   "id": "macallan-diamonds",
+   "name": "The Macallan Diamonds Are Forever 55th Anniversary Release",
+   "priorStatus": "not-found",
+   "critics": [
+    {
+     "by": "The Macallan (official notes, quoted by The Whiskey Wash)",
+     "source": "https://thewhiskeywash.com/whiskey-news/the-macallan-diamonds-are-forever-55th-anniversary-launched/",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "sweet polished oak",
+      "vanilla bean",
+      "rich dried fruit"
+     ],
+     "palate": [
+      "creamy vanilla",
+      "caramel",
+      "cocoa-dusted champagne truffles"
+     ],
+     "finish": [
+      "subtle spices",
+      "long",
+      "refined",
+      "lingering warmth"
+     ]
+    },
+    {
+     "by": "InsideHook (Kirk Miller)",
+     "source": "https://www.insidehook.com/whiskey/macallan-diamonds-forever",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "vibrant"
+     ],
+     "palate": [
+      "butterscotch",
+      "berries",
+      "vanilla"
+     ],
+     "finish": [
+      "slightly drier than expected"
+     ]
+    },
+    {
+     "by": "Forbes (via search excerpt)",
+     "source": "https://www.forbes.com/sites/david-tao/2026/02/23/the-macallans-latest-whisky-is-a-bespoke-blend-honoring-james-bond/",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [
+      "fig",
+      "dessert wine",
+      "plum pudding",
+      "treacle",
+      "toasted marshmallow"
+     ],
+     "palate": [
+      "rose syrup",
+      "preserved pear",
+      "apple",
+      "building spice",
+      "creamy"
+     ],
+     "finish": [
+      "clove",
+      "rum raisin",
+      "baking spice",
+      "feistier than Macallan 18"
+     ]
+    },
+    {
+     "by": "Robb Report (via search excerpt)",
+     "source": "https://robbreport.com/food-drink/spirits/the-macallan-diamonds-are-forever-single-malt-scotch-whisky-1237552975/",
+     "kind": "search-excerpt",
+     "rating": null,
+     "scope": "this expression",
+     "nose": [],
+     "palate": [
+      "sherry-seasoned oak",
+      "fresh berries",
+      "soft tannins"
+     ],
+     "finish": []
+    }
+   ],
+   "facts": [
+    {
+     "field": "age",
+     "value": "18 years",
+     "source": "https://thewhiskeywash.com/whiskey-news/the-macallan-diamonds-are-forever-55th-anniversary-launched/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength",
+     "value": "45.5% ABV",
+     "source": "https://thewhiskeywash.com/whiskey-news/the-macallan-diamonds-are-forever-55th-anniversary-launched/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "distilled",
+     "value": "2007",
+     "source": "https://thewhiskeywash.com/whiskey-news/the-macallan-diamonds-are-forever-55th-anniversary-launched/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "casks",
+     "value": "Bespoke hybrid casks of sherry-seasoned European and American oak, plus American oak casks that previously held red wine",
+     "source": "https://thewhiskeywash.com/whiskey-news/the-macallan-diamonds-are-forever-55th-anniversary-launched/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "release",
+     "value": "Ballot via themacallan.com closing 10 February 2026; Estate Boutique and Heathrow 3 to 17 February 2026; global retail from 5 March 2026; launch price $750 (GBP 590)",
+     "source": "https://thewhiskeywash.com/whiskey-news/the-macallan-diamonds-are-forever-55th-anniversary-launched/",
+     "kind": "press",
+     "scope": "this bottling"
+    },
+    {
+     "field": "outturn",
+     "value": "Not stated (InsideHook: 'limited quantities')",
+     "source": "https://www.insidehook.com/whiskey/macallan-diamonds-forever",
+     "kind": "press",
+     "scope": "this bottling"
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this expression",
+    "family": [
+     "Rich & dried fruit",
+     "Sweet & vanilla"
+    ],
+    "intensity": 2,
+    "nose": [
+     "vanilla",
+     "dried fruit"
+    ],
+    "palate": [
+     "berries",
+     "caramel/butterscotch"
+    ],
+    "finish": [
+     "spice"
+    ],
+    "sources": [
+     "https://thewhiskeywash.com/whiskey-news/the-macallan-diamonds-are-forever-55th-anniversary-launched/",
+     "https://www.insidehook.com/whiskey/macallan-diamonds-forever",
+     "https://www.forbes.com/sites/david-tao/2026/02/23/the-macallans-latest-whisky-is-a-bespoke-blend-honoring-james-bond/",
+     "https://robbreport.com/food-drink/spirits/the-macallan-diamonds-are-forever-single-malt-scotch-whisky-1237552975/"
+    ],
+    "note": "Early reviews (released Feb 2026); two are search excerpts and one is the brand's own notes. Dried fruit nose: official, Forbes fig and plum pudding. Vanilla nose: official; InsideHook vanilla is unsplit."
+   },
+   "status": "partial (press facts)"
+  },
+  "gm-speymalt-19": {
+   "id": "gm-speymalt-19",
+   "name": "Gordon & MacPhail Speymalt From Macallan Distillery 19 Years (Norfolk exclusive, 56.8%)",
+   "priorStatus": "range-only",
+   "critics": [
+    {
+     "by": "WhiskyNotes (cask 22606309, first-fill sherry hogshead, 56.5%, 177 bottles)",
+     "source": "https://www.whiskynotes.be/?p=61240",
+     "kind": "page",
+     "rating": null,
+     "scope": "this expression (sister cask, Speymalt Macallan 2005/2024)",
+     "nose": [
+      "toffee",
+      "pipe tobacco",
+      "raisins",
+      "orange marmalade",
+      "cigar box",
+      "fruitcake",
+      "mint"
+     ],
+     "palate": [
+      "orange peel",
+      "raisins",
+      "black pepper",
+      "roasted chestnut",
+      "hazelnuts",
+      "winey sherry"
+     ],
+     "finish": [
+      "long",
+      "peppered chocolate",
+      "marmalade",
+      "pipe tobacco"
+     ]
+    },
+    {
+     "by": "Whiskyfun (cask 22606305, first-fill sherry hogshead, 56.5%, 343 bottles)",
+     "source": "https://www.whiskyfun.com/2024/Grand-New-Macallans.html",
+     "kind": "page",
+     "rating": "89 points",
+     "scope": "this expression (sister cask, Speymalt Macallan 2005/2024)",
+     "nose": [
+      "tobacco",
+      "soot",
+      "paraffin",
+      "wax",
+      "liquorice",
+      "camphor",
+      "coconut"
+     ],
+     "palate": [
+      "pine sap",
+      "lime",
+      "alfalfa",
+      "eucalyptus",
+      "lemon",
+      "mint",
+      "fir honey",
+      "tobacco"
+     ],
+     "finish": [
+      "long",
+      "liquorice",
+      "fir wood",
+      "Amontillado",
+      "mint"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "sister cask",
+     "value": "Macallan 19yo 2005/2024 Speymalt, first-fill sherry hogshead cask 22606305, 56.5%, 343 bottles (Gordon & MacPhail for LMDW Foundations)",
+     "source": "https://www.whiskyfun.com/2024/Grand-New-Macallans.html",
+     "kind": "press",
+     "scope": "range"
+    },
+    {
+     "field": "sister cask",
+     "value": "Macallan 19yo 2005/2024 Speymalt, first-fill sherry hogshead cask 22606309, 56.5%, 177 bottles",
+     "source": "https://www.whiskynotes.be/?p=61240",
+     "kind": "press",
+     "scope": "range"
+    },
+    {
+     "field": "conflict",
+     "value": "Catalogue 56.8% matches neither sister cask (56.5%) nor cask 6864 (57.3%); the exact cask remains unidentified.",
+     "source": "https://www.whiskynotes.be/?p=61240",
+     "kind": "press",
+     "scope": "range"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this expression",
+    "family": [
+     "Rich & dried fruit",
+     "Oak & spice"
+    ],
+    "intensity": 3,
+    "nose": [
+     "tobacco"
+    ],
+    "palate": [],
+    "finish": [
+     "pepper"
+    ],
+    "sources": [
+     "https://www.gordonandmacphail.com/our-whiskies/speymalt-from-macallan-distillery-2005-6864",
+     "https://www.whiskynotes.be/?p=61240",
+     "https://www.whiskyfun.com/2024/Grand-New-Macallans.html"
+    ],
+    "note": "Sister casks of the same 2005/2024 Speymalt release, not this cask. Whiskyfun's cask reads green and herbal (pine, eucalyptus) where the other two read sherried, so agreement is thin. Tobacco nose: WhiskyNotes pipe tobacco, Whiskyfun tobacco. Pepper finish: G&M cask 6864 white pepper, WhiskyNotes peppered chocolate."
+   },
+   "status": "partial (press facts)"
+  },
+  "new-riff-17918": {
+   "id": "new-riff-17918",
+   "name": "New Riff Single Barrel Bourbon (Barrel No. 17918, Selected by Norfolk Whisky Group)",
+   "priorStatus": "range-only",
+   "critics": [
+    {
+     "by": "VinePair",
+     "source": "https://vinepair.com/review/new-riff-single-barrel-bourbon",
+     "kind": "page",
+     "rating": "94 points (scale not stated)",
+     "scope": "this expression (other barrel, 54.95%)",
+     "nose": [
+      "caramel",
+      "oak",
+      "black pepper"
+     ],
+     "palate": [
+      "clove",
+      "tobacco",
+      "menthol"
+     ],
+     "finish": []
+    },
+    {
+     "by": "Drinkhacker (barrel 14-293, 55.35%)",
+     "source": "https://drinkhacker.com/?p=44661",
+     "kind": "page",
+     "rating": "9.0/10 (A-)",
+     "scope": "this expression (other barrel)",
+     "nose": [
+      "oak",
+      "sandalwood",
+      "buttercream",
+      "dried citrus",
+      "earthy funk"
+     ],
+     "palate": [
+      "rye spice",
+      "ginger",
+      "clove",
+      "cinnamon candies",
+      "citrus jam",
+      "orange peel",
+      "raw honey"
+     ],
+     "finish": [
+      "considerable",
+      "lingering"
+     ]
+    }
+   ],
+   "facts": [],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this expression",
+    "family": [
+     "Oak & spice",
+     "Sweet & vanilla"
+    ],
+    "intensity": 3,
+    "nose": [
+     "oak",
+     "caramel/butterscotch"
+    ],
+    "palate": [
+     "clove",
+     "cinnamon",
+     "mint/menthol",
+     "citrus/orange",
+     "dark fruit"
+    ],
+    "finish": [
+     "long"
+    ],
+    "sources": [
+     "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "https://whiskyadvocate.com/New-Riff-Kentucky-Straight-Single-Barrel-Bourbon-No-15-3150-56-45",
+     "https://vinepair.com/review/new-riff-single-barrel-bourbon",
+     "https://drinkhacker.com/?p=44661"
+    ],
+    "note": "Other barrels of the same single-barrel bourbon; barrel 17918 itself (4 years, 56.3% per catalogue) was not reviewed anywhere readable."
+   },
+   "status": "range-only"
+  }
+ },
+ "summary": {
+  "consensusCount": 28,
+  "averageSourcesPerConsensus": 4.54,
+  "productCount": 29
+ },
+ "blocked": [
+  {
+   "host": "torabhaig.com",
+   "result": "HTTP 429 on retry (Retry-After 60), product page for Sound of Sleat (slug ch-4); Signature Reserve and Cnoc na Moine producer notes came only from search excerpts"
+  },
+  {
+   "host": "theglenturret.com",
+   "result": "/products/* pages HTTP 429; /blogs/news pages loaded and gave the 2023 peat-smoked ABV, casks and notes"
+  },
+  {
+   "host": "singlecasknation.com",
+   "result": "home page loaded (no Caol Ila 314029 listed); product page HTTP 429 twice. A search excerpt shows sister cask 314032 (58.3%, 2010, 280 bottles) but it was not read"
+  },
+  {
+   "host": "westlanddistillery.com",
+   "result": "collection page HTTP 429; guessed cask 6231 info URL 404; search found no cask 6231 page"
+  },
+  {
+   "host": "hatozakiwhisky.com",
+   "result": "HTTP 429 twice; a search excerpt states 42% / 700 ml, conflicting with 46% elsewhere"
+  },
+  {
+   "host": "themacallan.com / edrington.com, jamesonwhiskey.com, forbes.com, insidehook (amp)",
+   "result": "HTTP 403 or fetch error"
+  },
+  {
+   "host": "old.reddit.com",
+   "result": "WebFetch refuses the host, so no Reddit threads were read; reddit.com is also not accessible to WebSearch"
+  },
+  {
+   "host": "whiskybase.com, distiller.com listing pages",
+   "result": "not fetched (403 earlier / 403 on distiller.com/spirits/*/tastes); Distiller and Whiskybase appear only as search excerpts"
+  }
+ ],
+ "method": "Descriptor consensus: a word is listed only when at least two independent sources use it in the same section (nose/palate/finish), with close synonyms merged. Whisky Advocate pages that do not split nose/palate/finish support a word only as a tie-breaker, never alone. Facts only come from fetched pages (kind producer or press); retailer copy and norfolkwineandspirits.com were not used."
+}

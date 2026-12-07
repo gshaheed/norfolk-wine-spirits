@@ -1,0 +1,3551 @@
+{
+ "checked": "2026-12-07",
+ "pass": 2,
+ "notes": "Only new or improved data. kind: producer | critic | community | importer | search-excerpt. scope: this vintage | other vintages | this product | range. search-excerpt = descriptor words visible in a WebSearch result excerpt from an allowed source; no hard facts rest on them.",
+ "products": {
+  "11795": {
+   "name": "Bacardi Superior (1.75 L)",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "40% ALC. BY VOL. (US page); 37.5% in UK/Europe per Difford's",
+     "source": "https://www.bacardi.com/us/en/our-rums/superior/",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "agrees with catalogue 40%"
+    },
+    {
+     "field": "ageing",
+     "value": "aged in American white oak barrels and shaped through a charcoal blend; no age statement; page names no production location",
+     "source": "https://www.bacardi.com/us/en/our-rums/superior/",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Bacardi",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.bacardi.com/us/en/our-rums/superior/",
+     "descriptors": {
+      "nose": [
+       "almonds",
+       "fruit"
+      ],
+      "palate": [
+       "smooth",
+       "creamy",
+       "lime",
+       "vanilla"
+      ],
+      "finish": [
+       "dry",
+       "clean",
+       "fresh"
+      ]
+     }
+    },
+    {
+     "by": "The Rum Howler (74/100)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://therumhowlerblog.com/rum-reviews/white-rums/bacardi-superior-white-rum/",
+     "descriptors": {
+      "nose": [
+       "light caramel",
+       "almond",
+       "citrus zest"
+      ],
+      "palate": [
+       "grassy",
+       "menthol",
+       "almond",
+       "vanilla",
+       "banana",
+       "citrus zest"
+      ],
+      "finish": [
+       "metallic"
+      ]
+     },
+     "rating": 74,
+     "scale": "100"
+    },
+    {
+     "by": "The Lone Caner (70/100)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://thelonecaner.com/r1119/",
+     "descriptors": {
+      "nose": [
+       "light",
+       "thin",
+       "alcohol",
+       "sugar water",
+       "vanilla"
+      ],
+      "palate": [
+       "lightly sweet",
+       "flowers",
+       "coconut",
+       "citrus zest",
+       "vanilla"
+      ],
+      "finish": [
+       "thin"
+      ]
+     },
+     "rating": 70,
+     "scale": "100"
+    },
+    {
+     "by": "Difford's Guide (4/5)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.diffordsguide.com/beer-wine-spirits/525/bacardi-carta-blanca-light-rum",
+     "descriptors": {
+      "nose": [
+       "delicate citrus",
+       "bamboo wood",
+       "grilled almond"
+      ],
+      "palate": [
+       "clean and dry",
+       "very slight sweetness",
+       "muscovado"
+      ],
+      "finish": [
+       "black pepper"
+      ]
+     },
+     "rating": 4,
+     "scale": "5"
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this product",
+    "family": "Clean & neutral",
+    "intensity": 1,
+    "descriptors": {
+     "nose": [
+      "almond",
+      "citrus",
+      "vanilla"
+     ],
+     "palate": [
+      "citrus",
+      "vanilla",
+      "almond",
+      "light sweetness"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.bacardi.com/us/en/our-rums/superior/",
+     "https://therumhowlerblog.com/rum-reviews/white-rums/bacardi-superior-white-rum/",
+     "https://thelonecaner.com/r1119/",
+     "https://www.diffordsguide.com/beer-wine-spirits/525/bacardi-carta-blanca-light-rum"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Independent critics rate it low (70-74/100) and describe it as light and thin; the consensus reflects light, almond-citrus-vanilla character, not quality.",
+   "searched": [
+    "bacardi.com",
+    "therumhowlerblog.com",
+    "thelonecaner.com",
+    "diffordsguide.com"
+   ]
+  },
+  "11897": {
+   "name": "Casamigos Blanco Tequila (50 mL)",
+   "category": "spirits",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Casamigos",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "descriptors": {
+      "palate": [
+       "citrus",
+       "vanilla",
+       "sweet agave"
+      ]
+     }
+    },
+    {
+     "by": "Tastings.com (2025, Bronze)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.tastings.com/Spirits-Review/Casamigos-Blanco-Tequila-Mexico-06-17-2025.aspx",
+     "descriptors": {
+      "nose": [
+       "herbal",
+       "grassy",
+       "citrus"
+      ],
+      "palate": [
+       "milk chocolate",
+       "corn masa",
+       "vanilla cream",
+       "cocoa",
+       "off-dry",
+       "soft citrus"
+      ],
+      "finish": [
+       "medium length",
+       "vanilla syrup",
+       "lime"
+      ]
+     }
+    },
+    {
+     "by": "VinePair (T. McKirdy)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/casamigos-blanco/",
+     "descriptors": {
+      "palate": [
+       "rich in vanilla",
+       "soft",
+       "hint of spice on finish"
+      ]
+     },
+     "rating": 86,
+     "scale": "100"
+    },
+    {
+     "by": "BoozeMakers",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.boozemakers.com/articles/casamigos-blanco-tequila-review",
+     "descriptors": {
+      "nose": [
+       "creamy vanilla",
+       "frosting",
+       "caramel",
+       "lime",
+       "mint"
+      ],
+      "palate": [
+       "cake frosting",
+       "brown butter",
+       "citrus",
+       "soft agave",
+       "hint of pepper"
+      ],
+      "finish": [
+       "short",
+       "sweet citrus",
+       "pepper"
+      ]
+     },
+     "rating": 80,
+     "scale": "100"
+    },
+    {
+     "by": "Drinkhacker (2013, B-)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.drinkhacker.com/2013/03/07/review-casamigos-tequila/",
+     "descriptors": {
+      "nose": [
+       "pancake syrup",
+       "shortbread",
+       "sugarcane"
+      ],
+      "palate": [
+       "incredibly sweet",
+       "light lemon"
+      ]
+     },
+     "rating": "B-",
+     "scale": "letter grade"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this product",
+    "family": "Sweet & rich",
+    "intensity": 1,
+    "descriptors": {
+     "nose": [
+      "vanilla",
+      "citrus"
+     ],
+     "palate": [
+      "vanilla",
+      "sweet",
+      "citrus (lemon / lime)",
+      "soft agave"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "https://www.tastings.com/Spirits-Review/Casamigos-Blanco-Tequila-Mexico-06-17-2025.aspx",
+     "https://vinepair.com/review/casamigos-blanco/",
+     "https://www.boozemakers.com/articles/casamigos-blanco-tequila-review",
+     "https://www.drinkhacker.com/2013/03/07/review-casamigos-tequila/"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Critics split on quality (80-86 vs B-) but agree on the sweet vanilla and citrus profile; agave character is called minimal by three of five. Tequila Matchmaker blocked (403).",
+   "searched": [
+    "tastings.com",
+    "vinepair.com",
+    "boozemakers.com",
+    "drinkhacker.com",
+    "agavematchmaker.com (403)"
+   ]
+  },
+  "11898": {
+   "name": "Casamigos Blanco Tequila (750 mL)",
+   "category": "spirits",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Casamigos",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "descriptors": {
+      "palate": [
+       "citrus",
+       "vanilla",
+       "sweet agave"
+      ]
+     }
+    },
+    {
+     "by": "Tastings.com (2025, Bronze)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.tastings.com/Spirits-Review/Casamigos-Blanco-Tequila-Mexico-06-17-2025.aspx",
+     "descriptors": {
+      "nose": [
+       "herbal",
+       "grassy",
+       "citrus"
+      ],
+      "palate": [
+       "milk chocolate",
+       "corn masa",
+       "vanilla cream",
+       "cocoa",
+       "off-dry",
+       "soft citrus"
+      ],
+      "finish": [
+       "medium length",
+       "vanilla syrup",
+       "lime"
+      ]
+     }
+    },
+    {
+     "by": "VinePair (T. McKirdy)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/casamigos-blanco/",
+     "descriptors": {
+      "palate": [
+       "rich in vanilla",
+       "soft",
+       "hint of spice on finish"
+      ]
+     },
+     "rating": 86,
+     "scale": "100"
+    },
+    {
+     "by": "BoozeMakers",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.boozemakers.com/articles/casamigos-blanco-tequila-review",
+     "descriptors": {
+      "nose": [
+       "creamy vanilla",
+       "frosting",
+       "caramel",
+       "lime",
+       "mint"
+      ],
+      "palate": [
+       "cake frosting",
+       "brown butter",
+       "citrus",
+       "soft agave",
+       "hint of pepper"
+      ],
+      "finish": [
+       "short",
+       "sweet citrus",
+       "pepper"
+      ]
+     },
+     "rating": 80,
+     "scale": "100"
+    },
+    {
+     "by": "Drinkhacker (2013, B-)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.drinkhacker.com/2013/03/07/review-casamigos-tequila/",
+     "descriptors": {
+      "nose": [
+       "pancake syrup",
+       "shortbread",
+       "sugarcane"
+      ],
+      "palate": [
+       "incredibly sweet",
+       "light lemon"
+      ]
+     },
+     "rating": "B-",
+     "scale": "letter grade"
+    }
+   ],
+   "consensus": {
+    "basis": "5 sources",
+    "scope": "this product",
+    "family": "Sweet & rich",
+    "intensity": 1,
+    "descriptors": {
+     "nose": [
+      "vanilla",
+      "citrus"
+     ],
+     "palate": [
+      "vanilla",
+      "sweet",
+      "citrus (lemon / lime)",
+      "soft agave"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "https://www.tastings.com/Spirits-Review/Casamigos-Blanco-Tequila-Mexico-06-17-2025.aspx",
+     "https://vinepair.com/review/casamigos-blanco/",
+     "https://www.boozemakers.com/articles/casamigos-blanco-tequila-review",
+     "https://www.drinkhacker.com/2013/03/07/review-casamigos-tequila/"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Critics split on quality (80-86 vs B-) but agree on the sweet vanilla and citrus profile; agave character is called minimal by three of five. Tequila Matchmaker blocked (403).",
+   "searched": [
+    "tastings.com",
+    "vinepair.com",
+    "boozemakers.com",
+    "drinkhacker.com",
+    "agavematchmaker.com (403)"
+   ]
+  },
+  "11950": {
+   "name": "Tito's Handmade Vodka (750 mL)",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "40% alc./vol. (80 proof)",
+     "source": "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "agrees with catalogue; titosvodka.com returned 403"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Difford's Guide",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+     "descriptors": {
+      "nose": [
+       "white pepper",
+       "grilled sweet corn"
+      ],
+      "palate": [
+       "slightly sweet",
+       "creamy",
+       "cracked black pepper",
+       "grain",
+       "minerality"
+      ],
+      "finish": [
+       "slightly hot black pepper",
+       "brazil nut"
+      ]
+     },
+     "rating": 4.5,
+     "scale": "5"
+    },
+    {
+     "by": "VinePair",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/titos-handmade-vodka/",
+     "descriptors": {
+      "nose": [
+       "grainy"
+      ],
+      "palate": [
+       "sweet",
+       "salty",
+       "buttery",
+       "canned corn"
+      ]
+     },
+     "rating": 82,
+     "scale": "100"
+    },
+    {
+     "by": "Falstaff (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://www.falstaff.com/nordics/spirits/titos-handmade-vodka-titos-handmade-vodka",
+     "descriptors": {
+      "finish": [
+       "fruity",
+       "peppery-spicy"
+      ]
+     },
+     "rating": 93,
+     "scale": "100 (2024)"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this product",
+    "family": "Clean & neutral",
+    "intensity": 1,
+    "descriptors": {
+     "nose": [
+      "corn",
+      "grain"
+     ],
+     "palate": [
+      "slightly sweet",
+      "creamy / buttery",
+      "corn",
+      "black pepper"
+     ],
+     "finish": [
+      "peppery"
+     ]
+    },
+    "structure": {},
+    "sources": [
+     "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+     "https://vinepair.com/review/titos-handmade-vodka/",
+     "https://www.falstaff.com/nordics/spirits/titos-handmade-vodka-titos-handmade-vodka"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Same liquid as the other Tito's size. Pepper is confirmed by Difford's plus a Falstaff search excerpt only.",
+   "searched": [
+    "diffordsguide.com",
+    "vinepair.com",
+    "titosvodka.com (403)"
+   ]
+  },
+  "11951": {
+   "name": "Tito's Handmade Vodka (1.75 L)",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "40% alc./vol. (80 proof)",
+     "source": "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "agrees with catalogue; titosvodka.com returned 403"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Difford's Guide",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+     "descriptors": {
+      "nose": [
+       "white pepper",
+       "grilled sweet corn"
+      ],
+      "palate": [
+       "slightly sweet",
+       "creamy",
+       "cracked black pepper",
+       "grain",
+       "minerality"
+      ],
+      "finish": [
+       "slightly hot black pepper",
+       "brazil nut"
+      ]
+     },
+     "rating": 4.5,
+     "scale": "5"
+    },
+    {
+     "by": "VinePair",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/titos-handmade-vodka/",
+     "descriptors": {
+      "nose": [
+       "grainy"
+      ],
+      "palate": [
+       "sweet",
+       "salty",
+       "buttery",
+       "canned corn"
+      ]
+     },
+     "rating": 82,
+     "scale": "100"
+    },
+    {
+     "by": "Falstaff (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://www.falstaff.com/nordics/spirits/titos-handmade-vodka-titos-handmade-vodka",
+     "descriptors": {
+      "finish": [
+       "fruity",
+       "peppery-spicy"
+      ]
+     },
+     "rating": 93,
+     "scale": "100 (2024)"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this product",
+    "family": "Clean & neutral",
+    "intensity": 1,
+    "descriptors": {
+     "nose": [
+      "corn",
+      "grain"
+     ],
+     "palate": [
+      "slightly sweet",
+      "creamy / buttery",
+      "corn",
+      "black pepper"
+     ],
+     "finish": [
+      "peppery"
+     ]
+    },
+    "structure": {},
+    "sources": [
+     "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+     "https://vinepair.com/review/titos-handmade-vodka/",
+     "https://www.falstaff.com/nordics/spirits/titos-handmade-vodka-titos-handmade-vodka"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Same liquid as the other Tito's size. Pepper is confirmed by Difford's plus a Falstaff search excerpt only.",
+   "searched": [
+    "diffordsguide.com",
+    "vinepair.com",
+    "titosvodka.com (403)"
+   ]
+  },
+  "11995": {
+   "name": "Smirnoff Root Beer 100 Proof Vodka (50 mL)",
+   "category": "spirits",
+   "new_facts": [],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "conflict-found",
+   "conflicts": [
+    {
+     "field": "abv",
+     "note": "Catalogue says 35%, but \"100 proof\" in the name equals 50% ABV in the US. A search excerpt (retailer) also gave proof 100. Not confirmed on smirnoff.com (page guesses 404).",
+     "source": "https://www.badgerliquor.com/products/liquor/vodka/smirnoff-rootbeer-vodka-100-proof/"
+    }
+   ],
+   "consensus_reason": "No independent reviews or producer page reachable.",
+   "searched": [
+    "smirnoff.com (404 on guessed URLs)",
+    "web search (retailer listings only)"
+   ]
+  },
+  "12005": {
+   "name": "Smirnoff Raspberry Vodka (50 mL)",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv (conflict)",
+     "value": "35% ABV (The Daily Pour listing); Smirnoff US page says 30% (750 mL); Walmart listings also 30%",
+     "source": "https://thedailypour.com/spirit/smirnoff-raspberry-vodka",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "catalogue 35% matches The Daily Pour; producer says 30%. Unresolved for the 50 mL mini; 35% may be an older formulation."
+    }
+   ],
+   "sources": [
+    {
+     "by": "Smirnoff",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.smirnoff.com/en-us/products/vodkas-and-flavors/raspberry",
+     "descriptors": {
+      "palate": [
+       "tart",
+       "fruity"
+      ]
+     }
+    },
+    {
+     "by": "The Daily Pour (85) quoting Distiller reviewer J. Rankin",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://thedailypour.com/spirit/smirnoff-raspberry-vodka",
+     "descriptors": {
+      "palate": [
+       "sweet tart candies",
+       "raspberry sorbet",
+       "somewhat artificial"
+      ],
+      "notes": [
+       "raspberry",
+       "bubblegum",
+       "sugar"
+      ]
+     },
+     "rating": 85,
+     "scale": "100"
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this product",
+    "family": "Fruity & bright",
+    "intensity": 2,
+    "descriptors": {
+     "nose": [],
+     "palate": [
+      "raspberry",
+      "sweet-tart"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.smirnoff.com/en-us/products/vodkas-and-flavors/raspberry",
+     "https://thedailypour.com/spirit/smirnoff-raspberry-vodka"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "conflicts": [
+    {
+     "field": "abv",
+     "note": "Producer (US page): 30%. The Daily Pour: 35%. Catalogue: 35%. Not resolvable without the mini bottle label.",
+     "source": "https://www.smirnoff.com/en-us/products/vodkas-and-flavors/raspberry"
+    }
+   ],
+   "searched": [
+    "smirnoff.com",
+    "thedailypour.com",
+    "distiller.com (403)"
+   ]
+  },
+  "13297": {
+   "name": "Decoy Cabernet Sauvignon",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Decoy (producer, 2023)",
+     "kind": "producer",
+     "scope": "this vintage",
+     "url": "https://www.decoywines.com/products/decoy-california-cabernet-sauvignon",
+     "descriptors": {
+      "aroma": [
+       "dark cherry",
+       "raspberry",
+       "baking spice",
+       "cola",
+       "toasty oak"
+      ]
+     }
+    },
+    {
+     "by": "Reverse Wine Snob (2022)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://www.reversewinesnob.com/decoy-california-cabernet-sauvignon/",
+     "descriptors": {
+      "aroma": [
+       "black cherry",
+       "plum",
+       "spice",
+       "cola",
+       "black pepper"
+      ],
+      "palate": [
+       "smooth",
+       "juicy",
+       "easy drinking",
+       "good acidity"
+      ],
+      "finish": [
+       "dry",
+       "quite long",
+       "a bit grippy",
+       "cola"
+      ]
+     },
+     "rating": 7.3,
+     "scale": "10 (taste 89-90 pts)"
+    },
+    {
+     "by": "Wine Spectator (teaser, 2023)",
+     "kind": "critic",
+     "scope": "this vintage",
+     "url": "https://www.winespectator.com/wine/wine-detail/id/1330640/name/decoy-cabernet-sauvignon-california-2023/guest",
+     "descriptors": {
+      "palate": [
+       "juicy",
+       "red and black cherry"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this vintage",
+    "family": "Juicy & medium red",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "cherry",
+      "cola",
+      "baking spice"
+     ],
+     "palate": [
+      "juicy",
+      "cherry"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.decoywines.com/products/decoy-california-cabernet-sauvignon",
+     "https://www.reversewinesnob.com/decoy-california-cabernet-sauvignon/",
+     "https://www.winespectator.com/wine/wine-detail/id/1330640/name/decoy-cabernet-sauvignon-california-2023/guest"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "conflicts": [
+    {
+     "field": "appellation/tier",
+     "note": "Resolved toward California: Wine Spectator lists the standard \"Decoy Cabernet Sauvignon California 2023\" (id 1330640) and a separate \"Decoy Cabernet Sauvignon Napa Valley Limited 2023\" (id 1333830). At $19.99 the catalogue item matches the California tier; catalogue region \"Napa\" is probably wrong.",
+     "source": "https://www.winespectator.com/wine/wine-detail/id/1330640/name/decoy-cabernet-sauvignon-california-2023/guest"
+    }
+   ],
+   "remark": "Scope is mixed: producer and Wine Spectator are 2023; Reverse Wine Snob is 2022.",
+   "searched": [
+    "decoywines.com (first pass)",
+    "reversewinesnob.com",
+    "winespectator.com (teaser)"
+   ]
+  },
+  "13626": {
+   "name": "J. Lohr Seven Oaks Cabernet Sauvignon",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "J. Lohr winemaker (2023)",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.jlohr.com/wines/2023-seven-oaks-cabernet-sauvignon",
+     "descriptors": {
+      "palate": [
+       "big juicy red-fruit"
+      ]
+     }
+    },
+    {
+     "by": "VinePair (2016)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://vpstats.vinepair.com/review/review-j-lohr-seven-oaks-cabernet-sauvignon",
+     "descriptors": {
+      "palate": [
+       "rich",
+       "big oak",
+       "very ripe fruit",
+       "balanced acidity"
+      ]
+     },
+     "rating": 82,
+     "scale": "100"
+    },
+    {
+     "by": "CellarTracker, R. Jennings (search excerpt, 2017)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": "https://www.cellartracker.com/m/wines/652423",
+     "descriptors": {
+      "aroma": [
+       "black plum",
+       "black currant",
+       "vanilla"
+      ],
+      "palate": [
+       "velvety",
+       "black currant",
+       "black plum",
+       "balancing acidity"
+      ]
+     },
+     "rating": 88,
+     "scale": "100"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "other vintages",
+    "family": "Full & structured red",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [],
+     "palate": [
+      "ripe dark fruit"
+     ],
+     "finish": []
+    },
+    "structure": {
+     "acidity": "balanced (VinePair, Jennings)"
+    },
+    "sources": [
+     "https://www.jlohr.com/wines/2023-seven-oaks-cabernet-sauvignon",
+     "https://vpstats.vinepair.com/review/review-j-lohr-seven-oaks-cabernet-sauvignon",
+     "https://www.cellartracker.com/m/wines/652423"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Low confidence: \"ripe dark fruit\" merges producer \"red-fruit\" with critics \"black fruit\". CellarTracker page returned 403 so Jennings words are from a search excerpt.",
+   "searched": [
+    "jlohr.com",
+    "vinepair.com",
+    "cellartracker.com (403)",
+    "reversewinesnob.com (404)"
+   ]
+  },
+  "13679": {
+   "name": "Josh Cellars Cabernet Sauvignon",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Josh Cellars",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.joshcellars.com/product/josh-cellars-cabernet-sauvignon/",
+     "descriptors": {
+      "palate": [
+       "blackberry",
+       "toasted hazelnut",
+       "cinnamon",
+       "vanilla",
+       "toasted oak"
+      ]
+     }
+    },
+    {
+     "by": "Reverse Wine Snob (2019)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://www.reversewinesnob.com/josh-cellars-cabernet-sauvignon/",
+     "descriptors": {
+      "aroma": [
+       "black cherry",
+       "red licorice",
+       "vanilla",
+       "bramble",
+       "menthol",
+       "baking spice"
+      ],
+      "palate": [
+       "smooth",
+       "juicy",
+       "fruit forward"
+      ],
+      "finish": [
+       "dry",
+       "long"
+      ],
+      "structure": [
+       "full-bodied",
+       "soft tannins"
+      ]
+     },
+     "rating": 7.8,
+     "scale": "10 (taste 89-90 pts)"
+    },
+    {
+     "by": "Wine Spectator (teaser, 2023)",
+     "kind": "critic",
+     "scope": "this vintage",
+     "url": "https://www.winespectator.com/wine/wine-detail/id/1327805/name/josh-cellars-cabernet-sauvignon-california-2023/guest",
+     "descriptors": {
+      "palate": [
+       "licorice",
+       "morello cherry"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "other vintages",
+    "family": "Juicy & medium red",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "cherry",
+      "licorice",
+      "vanilla",
+      "baking spice"
+     ],
+     "palate": [
+      "cherry",
+      "licorice"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.joshcellars.com/product/josh-cellars-cabernet-sauvignon/",
+     "https://www.reversewinesnob.com/josh-cellars-cabernet-sauvignon/",
+     "https://www.winespectator.com/wine/wine-detail/id/1327805/name/josh-cellars-cabernet-sauvignon-california-2023/guest"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Body/tannin stated by one source only (RWS: full-bodied, soft tannins) so structure left empty. Producer page lists no appellation, ABV or vintage.",
+   "searched": [
+    "joshcellars.com",
+    "reversewinesnob.com",
+    "winespectator.com (teaser)",
+    "tastingtable.com (404)"
+   ]
+  },
+  "13681": {
+   "name": "Josh Cellars Chardonnay",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Josh Cellars",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.joshcellars.com/product/josh-cellars-chardonnay/",
+     "descriptors": {
+      "palate": [
+       "bright citrus",
+       "honey",
+       "juicy peach",
+       "hint of oak"
+      ]
+     }
+    },
+    {
+     "by": "Wine Spectator (teaser, 2024)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://www.winespectator.com/wine/wine-detail/id/1327801/name/josh-cellars-chardonnay-california-2024/guest",
+     "descriptors": {
+      "palate": [
+       "ripe peach",
+       "citrus",
+       "melon"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "other vintages",
+    "family": "Fruity & aromatic white",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [],
+     "palate": [
+      "peach",
+      "citrus"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.joshcellars.com/product/josh-cellars-chardonnay/",
+     "https://www.winespectator.com/wine/wine-detail/id/1327801/name/josh-cellars-chardonnay-california-2024/guest"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Below the three-source target. A search excerpt from winepros.org (2023) also lists apple, plum, orange, peach, grapefruit and toasted oak but the page was not fetched.",
+   "searched": [
+    "joshcellars.com",
+    "winespectator.com",
+    "jancisrobinson.com (403; reviewed a different Reserve wine)"
+   ]
+  },
+  "13685": {
+   "name": "Josh Prosecco",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Josh Cellars",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.joshcellars.com/product/josh-cellars-prosecco/",
+     "descriptors": {
+      "aroma": [
+       "pear",
+       "green apple",
+       "bright citrus"
+      ],
+      "palate": [
+       "fruit forward",
+       "lightly sweet",
+       "racy acidity"
+      ]
+     }
+    },
+    {
+     "by": "VinePair (NV)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/josh-cellars-prosecco",
+     "descriptors": {
+      "aroma": [
+       "honeycomb",
+       "sliced pear",
+       "flower petals"
+      ],
+      "palate": [
+       "mild depth",
+       "minerality",
+       "persistent bubbles"
+      ]
+     },
+     "rating": 90,
+     "scale": "100"
+    },
+    {
+     "by": "Dan's Papers",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.danspapers.com/2022/11/wine-review-notes-josh-prosecco-d-o-c",
+     "descriptors": {
+      "palate": [
+       "fruit forward",
+       "peach",
+       "lemon meringue",
+       "creamy mouthfeel"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this product",
+    "family": "Sparkling & fresh",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "pear"
+     ],
+     "palate": [
+      "fruit-forward",
+      "citrus (lemon)"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.joshcellars.com/product/josh-cellars-prosecco/",
+     "https://vinepair.com/review/josh-cellars-prosecco",
+     "https://www.danspapers.com/2022/11/wine-review-notes-josh-prosecco-d-o-c"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Producer page gives no ABV, DOC or grape. A producer award line cites 94 points at the 2025 San Diego International Wine and Spirits Challenge.",
+   "searched": [
+    "joshcellars.com",
+    "vinepair.com",
+    "danspapers.com"
+   ]
+  },
+  "13686": {
+   "name": "Josh Cellars Sauvignon Blanc",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Josh Cellars",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.joshcellars.com/product/josh-cellars-sauvignon-blanc/",
+     "descriptors": {
+      "aroma": [
+       "green apple"
+      ],
+      "palate": [
+       "lemon",
+       "kiwi"
+      ],
+      "finish": [
+       "crisp",
+       "clean"
+      ]
+     }
+    },
+    {
+     "by": "Wine Spectator (teaser, 2025 Central Coast)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://www.winespectator.com/wine/wine-detail/id/1330356/name/josh-cellars-sauvignon-blanc-central-coast-2025/guest",
+     "descriptors": {
+      "palate": [
+       "honeysuckle",
+       "lemon curd"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "other vintages",
+    "family": "Fruity & aromatic white",
+    "intensity": 1,
+    "descriptors": {
+     "aroma": [],
+     "palate": [
+      "lemon"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.joshcellars.com/product/josh-cellars-sauvignon-blanc/",
+     "https://www.winespectator.com/wine/wine-detail/id/1330356/name/josh-cellars-sauvignon-blanc-central-coast-2025/guest"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Thin: only \"lemon\" is shared. The 2025 bottling is labelled Central Coast; producer page says only California.",
+   "searched": [
+    "joshcellars.com",
+    "winespectator.com",
+    "delectable.com (user one-liners only)"
+   ]
+  },
+  "13708": {
+   "name": "Kendall-Jackson Vintners Reserve Chardonnay",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Kendall-Jackson (2020)",
+     "kind": "producer",
+     "scope": "other vintages",
+     "url": "https://www.kj.com/kendall-jackson-california-vintners-reserve-chardonnay-2020-750-ml/0102012.html",
+     "descriptors": {
+      "palate": [
+       "tropical",
+       "citrus",
+       "vanilla"
+      ]
+     }
+    },
+    {
+     "by": "VinePair (2019)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://vinepair.com/review/kendall-jackson-vintners-reserve-chardonnay",
+     "descriptors": {
+      "aroma": [
+       "vanilla",
+       "butter"
+      ],
+      "palate": [
+       "rich yet refreshing",
+       "slight grip"
+      ]
+     },
+     "rating": 88,
+     "scale": "100"
+    },
+    {
+     "by": "Decanter (2022 listing, note says 2021)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://www.decanter.com/wine-reviews/usa/california/kendall-jackson-vintners-reserve-chardonnay-california-usa-2022-75780/",
+     "descriptors": {
+      "aroma": [
+       "lemon creme",
+       "nutmeg",
+       "vanilla"
+      ],
+      "palate": [
+       "fresh acidity",
+       "honey",
+       "lemongrass",
+       "bee pollen",
+       "citrus"
+      ]
+     },
+     "rating": 90,
+     "scale": "100"
+    },
+    {
+     "by": "Wine Enthusiast (search excerpts, 2015-2019, 2024)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": null,
+     "descriptors": {
+      "aroma": [
+       "apple tart",
+       "vanilla",
+       "nutmeg"
+      ],
+      "palate": [
+       "peach",
+       "ginger",
+       "pear",
+       "butter",
+       "lemony acidity"
+      ]
+     },
+     "rating": 90,
+     "scale": "100 (2024)"
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "other vintages",
+    "family": "Rich & oaked white",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "vanilla",
+      "spice (nutmeg)"
+     ],
+     "palate": [
+      "citrus",
+      "butter",
+      "vanilla"
+     ],
+     "finish": []
+    },
+    "structure": {
+     "acidity": "fresh / lemony (Decanter, Wine Enthusiast)"
+    },
+    "sources": [
+     "https://www.kj.com/kendall-jackson-california-vintners-reserve-chardonnay-2020-750-ml/0102012.html",
+     "https://vinepair.com/review/kendall-jackson-vintners-reserve-chardonnay",
+     "https://www.decanter.com/wine-reviews/usa/california/kendall-jackson-vintners-reserve-chardonnay-california-usa-2022-75780/"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Wine Enthusiast words are from search excerpts (winemag.com not fetched), so they count only as corroboration. Decanter listing is labelled 2022 but its note refers to 2021.",
+   "searched": [
+    "vinepair.com",
+    "decanter.com",
+    "jancisrobinson.com (403)",
+    "winemag.com (via search excerpts)"
+   ]
+  },
+  "14008": {
+   "name": "Mionetto Prosecco Brut",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Mionetto",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://usa.mionetto.com/us/products/prestige-collection/prosecco-doc-treviso-brut-2/",
+     "descriptors": {
+      "aroma": [
+       "golden apple",
+       "honey",
+       "white peach"
+      ]
+     }
+    },
+    {
+     "by": "VinePair (NV)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/mionetto-prosecco-di-treviso-brut/",
+     "descriptors": {
+      "aroma": [
+       "sweet ripe pear"
+      ],
+      "palate": [
+       "lemon candy",
+       "honeydew melon",
+       "balance of sweet and mineral",
+       "refreshing"
+      ]
+     },
+     "rating": 90,
+     "scale": "100"
+    },
+    {
+     "by": "Decanter (Prestige Treviso Brut NV, C. Guibert)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.decanter.com/wine-reviews/italy/veneto/mionetto-prestige-collection-treviso-brut-prosecco-veneto-12733",
+     "descriptors": {
+      "aroma": [
+       "white peach",
+       "ripe Charentais melon",
+       "elderflower"
+      ],
+      "palate": [
+       "crisp",
+       "refreshing",
+       "some sweetness in harmony"
+      ]
+     },
+     "rating": 89,
+     "scale": "100"
+    },
+    {
+     "by": "Falstaff (search excerpt, 2022)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://www.falstaff.com/en/wines/mionetto-mionetto-prosecco-treviso-doc-brut-1",
+     "descriptors": {
+      "aroma": [
+       "apple",
+       "pear",
+       "white flowers"
+      ],
+      "palate": [
+       "fine persistent mousse"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this product",
+    "family": "Sparkling & fresh",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "white peach",
+      "pear",
+      "apple",
+      "white flowers (elderflower)"
+     ],
+     "palate": [
+      "melon",
+      "crisp",
+      "refreshing"
+     ],
+     "finish": []
+    },
+    "structure": {
+     "acidity": "crisp",
+     "sweetness": "touch of sweetness, in balance (Brut 12 g/l from first pass)"
+    },
+    "sources": [
+     "https://usa.mionetto.com/us/products/prestige-collection/prosecco-doc-treviso-brut-2/",
+     "https://vinepair.com/review/mionetto-prosecco-di-treviso-brut/",
+     "https://www.decanter.com/wine-reviews/italy/veneto/mionetto-prestige-collection-treviso-brut-prosecco-veneto-12733"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "VinePair and Decanter reviewed the Prestige Treviso Brut NV, the same wine as the DOC Treviso Brut. A wine.com page repeats a Wine Enthusiast 90 but it was not read at source.",
+   "searched": [
+    "vinepair.com",
+    "decanter.com",
+    "falstaff.com (excerpt)"
+   ]
+  },
+  "14103": {
+   "name": "Oyster Bay Sauvignon Blanc",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Wine Spectator (teasers, 2024 and 2025)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://www.winespectator.com/wine/wine-detail/id/1324677/name/oyster-bay-sauvignon-blanc-marlborough-2025/guest",
+     "descriptors": {
+      "palate": [
+       "white grapefruit",
+       "pomelo",
+       "lemon zest",
+       "lime sherbet",
+       "lemongrass",
+       "lemon balm",
+       "fresh"
+      ]
+     }
+    },
+    {
+     "by": "Falstaff (search excerpt, 2021, A. Krebiehl)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": "https://www.falstaff.com/en/wines/oyster-bay-2021-oyster-bay-sauvignon-blanc",
+     "descriptors": {
+      "aroma": [
+       "cut grass",
+       "elderflower",
+       "green pea shoots"
+      ],
+      "palate": [
+       "lime freshness"
+      ]
+     },
+     "rating": 90,
+     "scale": "100"
+    },
+    {
+     "by": "James Suckling (search excerpt, 2021)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": null,
+     "descriptors": {
+      "aroma": [
+       "savory spices",
+       "dried herbs"
+      ]
+     }
+    },
+    {
+     "by": "CellarTracker / Natalie MacLean users (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": "https://www.nataliemaclean.com/winepicks/userreviews.aspx?wid=245332",
+     "descriptors": {
+      "palate": [
+       "grapefruit",
+       "gooseberry",
+       "lime",
+       "chives"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "other vintages",
+    "family": "Crisp & mineral white",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "herbal / grassy"
+     ],
+     "palate": [
+      "grapefruit",
+      "lime and lemon citrus",
+      "herbal"
+     ],
+     "finish": []
+    },
+    "structure": {
+     "acidity": "fresh (Wine Spectator, Falstaff)"
+    },
+    "sources": [
+     "https://www.winespectator.com/wine/wine-detail/id/1324677/name/oyster-bay-sauvignon-blanc-marlborough-2025/guest",
+     "https://www.falstaff.com/en/wines/oyster-bay-2021-oyster-bay-sauvignon-blanc",
+     "https://www.nataliemaclean.com/winepicks/userreviews.aspx?wid=245332"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Falstaff page returned 403; its words and the Suckling and MacLean words come from search excerpts only. Suckling excerpt URL was not retained (url null) and is not listed among consensus sources.",
+   "searched": [
+    "winespectator.com",
+    "falstaff.com (403)",
+    "cellartracker.com (403)",
+    "vinepair.com (404)",
+    "decanter.com (paywalled)"
+   ]
+  },
+  "14608": {
+   "name": "Wormtown Be Hoppy",
+   "category": "beer",
+   "new_facts": [
+    {
+     "field": "abv / ibu (conflict)",
+     "value": "6.9% ABV, 69 IBU, American IPA (Beer & Brewing panel listing)",
+     "source": "https://beerandbrewing.com/review/be-hoppy",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "first pass and catalogue: 6.5% (brewery). Unresolved; the brewery figure is the better source."
+    }
+   ],
+   "sources": [
+    {
+     "by": "Wormtown (brewery, via search excerpt)",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://wormtownbrewery.com/beers/be-hoppy/",
+     "descriptors": {
+      "aroma": [
+       "big hop aroma"
+      ],
+      "taste": [
+       "citrus-forward"
+      ],
+      "mouthfeel": [
+       "medium-bodied",
+       "crisp"
+      ]
+     }
+    },
+    {
+     "by": "Craft Beer & Brewing panel",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://beerandbrewing.com/review/be-hoppy",
+     "descriptors": {
+      "aroma": [
+       "lemon zest",
+       "grapefruit",
+       "slight smoke"
+      ],
+      "taste": [
+       "lemongrass",
+       "grapefruit",
+       "juicy note",
+       "earthy"
+      ],
+      "mouthfeel": [
+       "medium-light body",
+       "spritzy malt"
+      ],
+      "bitterness": [
+       "medium",
+       "decidedly bitter"
+      ]
+     },
+     "rating": 90,
+     "scale": "100"
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this product",
+    "family": "Bright & hoppy",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "citrus"
+     ],
+     "taste": [
+      "citrus"
+     ],
+     "mouthfeel": [
+      "medium-light",
+      "crisp / spritzy"
+     ],
+     "bitterness": []
+    },
+    "structure": {},
+    "sources": [
+     "https://wormtownbrewery.com/beers/be-hoppy/",
+     "https://beerandbrewing.com/review/be-hoppy"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "BeerAdvocate returned 403; Untappd not fetched. Draftmag page was ignored (appears auto-generated).",
+   "searched": [
+    "beerandbrewing.com",
+    "wormtownbrewery.com (excerpt)",
+    "beeradvocate.com (403)"
+   ]
+  },
+  "22513": {
+   "name": "Tanqueray London Dry Gin",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "47.3% (US bottling as reviewed by VinePair and BoozeMakers; Master of Malt lists 41.3% and an export strength 40%, market dependent)",
+     "source": "https://vinepair.com/review/tanqueray-london-dry",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "catalogue has no ABV"
+    }
+   ],
+   "sources": [
+    {
+     "by": "VinePair (2023 Top 50)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/tanqueray-london-dry",
+     "descriptors": {
+      "palate": [
+       "juniper",
+       "citrus",
+       "other botanicals in balance"
+      ]
+     },
+     "rating": 93,
+     "scale": "100"
+    },
+    {
+     "by": "The Gin Is In",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://theginisin.com/gin-reviews/tanqueray/",
+     "descriptors": {
+      "nose": [
+       "juniper",
+       "candied angelica",
+       "licorice",
+       "citrus zest"
+      ],
+      "palate": [
+       "baking spice",
+       "angelica",
+       "cinnamon",
+       "coriander"
+      ],
+      "finish": [
+       "long",
+       "slightly warm",
+       "spice-forward"
+      ]
+     },
+     "rating": 3,
+     "scale": "5 (scale not stated)"
+    },
+    {
+     "by": "BoozeMakers",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.boozemakers.com/articles/tanqueray-london-dry-gin-review",
+     "descriptors": {
+      "nose": [
+       "juniper",
+       "pine",
+       "coriander",
+       "citrus",
+       "licorice"
+      ],
+      "palate": [
+       "juniper-forward",
+       "peppery coriander",
+       "citrus",
+       "dry"
+      ],
+      "finish": [
+       "dry",
+       "clean",
+       "juniper",
+       "pepper"
+      ]
+     },
+     "rating": 91,
+     "scale": "100"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this product",
+    "family": "Botanical",
+    "intensity": 3,
+    "descriptors": {
+     "nose": [
+      "juniper",
+      "citrus",
+      "licorice"
+     ],
+     "palate": [
+      "juniper",
+      "citrus",
+      "coriander",
+      "spice"
+     ],
+     "finish": [
+      "dry / spice-forward"
+     ]
+    },
+    "structure": {},
+    "sources": [
+     "https://vinepair.com/review/tanqueray-london-dry",
+     "https://theginisin.com/gin-reviews/tanqueray/",
+     "https://www.boozemakers.com/articles/tanqueray-london-dry-gin-review"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "searched": [
+    "vinepair.com",
+    "theginisin.com",
+    "boozemakers.com",
+    "diffordsguide.com (not fetched)"
+   ]
+  },
+  "1457691": {
+   "name": "Ungava Canadian Premium Gin",
+   "category": "spirits",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Ungava / Pernod Ricard (first pass)",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.pernod-ricard.com/en/brands/ungava",
+     "descriptors": {
+      "notes": [
+       "Nordic juniper",
+       "cloudberry",
+       "crowberry",
+       "Labrador tea",
+       "rose hip botanicals"
+      ]
+     }
+    },
+    {
+     "by": "The Gin Is In (3.5)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://theginisin.com/gin-reviews/ungava-gin/",
+     "descriptors": {
+      "nose": [
+       "citrusy lemon",
+       "floral",
+       "juniper",
+       "ethanol edge"
+      ],
+      "palate": [
+       "coriander",
+       "cranberry",
+       "preserved lemon",
+       "green pine juniper"
+      ],
+      "finish": [
+       "medium",
+       "warm astringency",
+       "juniper",
+       "pine"
+      ]
+     },
+     "rating": 3.5,
+     "scale": "5"
+    },
+    {
+     "by": "Bevvy (3 stars)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://bevvy.co/articles/ungava-canadian-gin-review",
+     "descriptors": {
+      "nose": [
+       "lemon",
+       "juniper",
+       "soft",
+       "mildly sweet"
+      ],
+      "palate": [
+       "tart berries",
+       "herbs",
+       "floral",
+       "moderate juniper"
+      ],
+      "finish": [
+       "clean",
+       "dry",
+       "hint of spice"
+      ]
+     },
+     "rating": 3,
+     "scale": "5"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources (2 reviewers plus producer botanicals)",
+    "scope": "this product",
+    "family": "Botanical",
+    "intensity": 2,
+    "descriptors": {
+     "nose": [
+      "lemon",
+      "juniper",
+      "floral"
+     ],
+     "palate": [
+      "juniper",
+      "berry (cranberry / tart berries)",
+      "herbal"
+     ],
+     "finish": [
+      "dry"
+     ]
+    },
+    "structure": {},
+    "sources": [
+     "https://www.pernod-ricard.com/en/brands/ungava",
+     "https://theginisin.com/gin-reviews/ungava-gin/",
+     "https://bevvy.co/articles/ungava-canadian-gin-review"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Producer counts only for the berry and juniper botanicals, not flavour words. Toronto Life and Distiller pages returned 403.",
+   "searched": [
+    "theginisin.com",
+    "bevvy.co",
+    "torontolife.com (403)",
+    "distiller.com (403)"
+   ]
+  },
+  "1459596": {
+   "name": "Mighty Squirrel Cloud Candy",
+   "category": "beer",
+   "new_facts": [
+    {
+     "field": "style / ibu",
+     "value": "New England IPA, 6.5% ABV, 60 IBU",
+     "source": "https://www.beertasting.com/en/beers/mighty-squirrel-cloud-candy",
+     "kind": "community",
+     "scope": "this product"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Mighty Squirrel (via beertasting.com)",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.beertasting.com/en/beers/mighty-squirrel-cloud-candy",
+     "descriptors": {
+      "aroma": [
+       "papaya",
+       "mango",
+       "starfruit"
+      ]
+     }
+    }
+   ],
+   "consensus": null,
+   "status_pass2": "facts-added",
+   "consensus_reason": "Only brewery copy plus one site (draftmag.com) that reads auto-generated, so no reliable second descriptor source.",
+   "searched": [
+    "beertasting.com",
+    "draftmag.com (set aside)",
+    "untappd (aggregate score only)"
+   ]
+  },
+  "1491291": {
+   "name": "Maine Beer Company Lunch",
+   "category": "beer",
+   "new_facts": [
+    {
+     "field": "style",
+     "value": "New England-style IPA; 7% ABV",
+     "source": "https://www.beerandbrewing.com/review/lunch",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "first pass said \"India Pale Ale\"; ABV agrees with catalogue"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Craft Beer & Brewing panel",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.beerandbrewing.com/review/lunch",
+     "descriptors": {
+      "aroma": [
+       "orange",
+       "lemon",
+       "pineapple",
+       "pine"
+      ],
+      "taste": [
+       "dank",
+       "pine",
+       "spicy",
+       "light melon"
+      ],
+      "mouthfeel": [
+       "smooth body",
+       "great carbonation"
+      ],
+      "bitterness": [
+       "moderate, present but not big"
+      ]
+     },
+     "rating": 94,
+     "scale": "100"
+    },
+    {
+     "by": "VinePair (C. Wolinski, 2020)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/maine-beer-co-lunch-ipa/",
+     "descriptors": {
+      "taste": [
+       "herbal",
+       "fruity",
+       "cooked caramel malt"
+      ],
+      "mouthfeel": [
+       "medium",
+       "delicate"
+      ]
+     },
+     "rating": 95,
+     "scale": "100"
+    },
+    {
+     "by": "The Full Pint",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://thefullpint.com/beer-reviews/reviewed-maine-beer-company-lunch/",
+     "descriptors": {
+      "aroma": [
+       "juicy mandarin orange"
+      ],
+      "taste": [
+       "intense bitterness",
+       "grapefruit rind finish"
+      ],
+      "mouthfeel": [
+       "not silky smooth"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this product",
+    "family": "Hazy & juicy",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "citrus (orange)"
+     ],
+     "taste": [
+      "citrus",
+      "herbal / piney hop"
+     ],
+     "mouthfeel": [
+      "medium body"
+     ],
+     "bitterness": [
+      "moderate to firm"
+     ]
+    },
+    "structure": {},
+    "sources": [
+     "https://www.beerandbrewing.com/review/lunch",
+     "https://vinepair.com/review/maine-beer-co-lunch-ipa/",
+     "https://thefullpint.com/beer-reviews/reviewed-maine-beer-company-lunch/"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "The Full Pint is a dissenting review (calls it a disappointment, intense bitterness); \"moderate to firm\" spans both. Tastings.com gave 94 (archived, no note text).",
+   "searched": [
+    "beerandbrewing.com",
+    "vinepair.com",
+    "thefullpint.com",
+    "tastings.com (score only)"
+   ]
+  },
+  "1497601": {
+   "name": "Downeast Original Blend",
+   "category": "beer",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "5.1%",
+     "source": "https://www.beerandbrewing.com/review/original-blend",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    },
+    {
+     "field": "style",
+     "value": "unfiltered hard cider",
+     "source": "https://cidersays.com/2015/11/27/downeast-cider-house-original-blend/",
+     "kind": "critic",
+     "scope": "this product"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Craft Beer & Brewing panel",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.beerandbrewing.com/review/original-blend",
+     "descriptors": {
+      "aroma": [
+       "tropical fruit",
+       "peach",
+       "doughy",
+       "light sweetness"
+      ],
+      "taste": [
+       "light apple",
+       "light sweetness",
+       "mildly acidic",
+       "apple-skin bitterness"
+      ]
+     },
+     "rating": 88,
+     "scale": "100"
+    },
+    {
+     "by": "Cider Says",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://cidersays.com/2015/11/27/downeast-cider-house-original-blend/",
+     "descriptors": {
+      "aroma": [
+       "unfiltered cider",
+       "yeast",
+       "citrus"
+      ],
+      "taste": [
+       "apple-forward",
+       "mild citrus",
+       "honey",
+       "mild tartness"
+      ],
+      "mouthfeel": [
+       "medium bodied",
+       "semi-sweet"
+      ]
+     }
+    },
+    {
+     "by": "Taste of Home (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://www.tasteofhome.com/collection/best-hard-cider/",
+     "descriptors": {
+      "taste": [
+       "balance between dry and sweet",
+       "light carbonation"
+      ]
+     }
+    },
+    {
+     "by": "Delectable community (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://delectable.com/wine/downeast-cider-house/original-blend",
+     "descriptors": {
+      "taste": [
+       "lightly sweet",
+       "fresh apple"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this product",
+    "family": "Fruit & cider",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "apple",
+      "citrus / tropical fruit"
+     ],
+     "taste": [
+      "apple",
+      "light sweetness",
+      "mild tartness"
+     ],
+     "mouthfeel": [
+      "medium body",
+      "light carbonation"
+     ],
+     "bitterness": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.beerandbrewing.com/review/original-blend",
+     "https://cidersays.com/2015/11/27/downeast-cider-house-original-blend/",
+     "https://www.tasteofhome.com/collection/best-hard-cider/",
+     "https://delectable.com/wine/downeast-cider-house/original-blend"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "searched": [
+    "beerandbrewing.com",
+    "cidersays.com",
+    "downeastcider.com (404)"
+   ]
+  },
+  "1517643": {
+   "name": "Stowe Cider High & Dry",
+   "category": "beer",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "6.5% ABV, 8 g carbs, 180 cal per 16 oz; \"0g sugar\" (page text reads \"Og\")",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "agrees with catalogue 6.5%"
+    }
+   ],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "facts-added",
+   "consensus_reason": "Only producer copy found; no independent reviews retrieved.",
+   "searched": [
+    "stowecider.com"
+   ]
+  },
+  "1524262": {
+   "name": "Jack's Abby Post Shift Pilsner",
+   "category": "beer",
+   "new_facts": [
+    {
+     "field": "ibu",
+     "value": "30 IBU; 4.7% ABV (agrees with catalogue)",
+     "source": "https://beerandbrewing.com/review/post-shift",
+     "kind": "critic",
+     "scope": "this product"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Craft Beer & Brewing panel",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://beerandbrewing.com/review/post-shift",
+     "descriptors": {
+      "aroma": [
+       "moderate hops",
+       "light cracker malt"
+      ],
+      "taste": [
+       "melon",
+       "lemongrass",
+       "tea-like",
+       "herbal",
+       "citrus"
+      ],
+      "mouthfeel": [
+       "just enough body"
+      ],
+      "bitterness": [
+       "moderately low"
+      ]
+     },
+     "rating": 98,
+     "scale": "100"
+    },
+    {
+     "by": "BeerAdvocate user (search excerpt, dry-hopped version)",
+     "kind": "search-excerpt",
+     "scope": "range",
+     "url": "https://www.beeradvocate.com/beer/profile/26520/429611/?ba=Rug",
+     "descriptors": {
+      "taste": [
+       "balanced",
+       "hop-forward",
+       "clean",
+       "crisp"
+      ]
+     }
+    }
+   ],
+   "consensus": null,
+   "status_pass2": "facts-added",
+   "consensus_reason": "Two sources, but no descriptor is shared by two independent sources for this exact beer (BeerAdvocate excerpt is about a dry-hopped variant; brewery says only \"crisp, bright\").",
+   "searched": [
+    "beerandbrewing.com",
+    "beeradvocate.com (403)",
+    "thetakeout.com (redirect loop)"
+   ]
+  },
+  "1535597": {
+   "name": "R.L. Seale's Finest Barbados Rum Aged 12 Years",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "46% alc./vol. (92 proof)",
+     "source": "https://www.diffordsguide.com/beer-wine-spirits/7066/rl-seales-12-year-aged",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    },
+    {
+     "field": "minimum age",
+     "value": "matured a minimum of 12 years at Foursquare Distillery",
+     "source": "https://www.diffordsguide.com/beer-wine-spirits/7066/rl-seales-12-year-aged",
+     "kind": "critic",
+     "scope": "this product"
+    }
+   ],
+   "sources": [
+    {
+     "by": "VinePair (94, 2022 Top 50)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://vinepair.com/review/r-l-seales-12-year-aged-barbados-rum/",
+     "descriptors": {
+      "palate": [
+       "vanilla",
+       "molasses",
+       "baking spices",
+       "warm toastiness"
+      ],
+      "finish": [
+       "long"
+      ]
+     },
+     "rating": 94,
+     "scale": "100"
+    },
+    {
+     "by": "RumX community (39 ratings, median 8.6/10)",
+     "kind": "community",
+     "scope": "this product",
+     "url": "https://rumx.com/en/rums/13563/rl-seales-foursquare-finest-barbados-rum-imported-west-indies/",
+     "descriptors": {
+      "nose": [
+       "brown sugar",
+       "cinnamon",
+       "woody",
+       "caramel",
+       "oak",
+       "apple"
+      ],
+      "palate": [
+       "cinnamon",
+       "woody",
+       "brown sugar",
+       "vanilla",
+       "caramel",
+       "bitter orange"
+      ],
+      "finish": [
+       "spice",
+       "warm",
+       "orange peel",
+       "baking spices",
+       "molasses",
+       "medium"
+      ]
+     },
+     "rating": 8.6,
+     "scale": "10"
+    },
+    {
+     "by": "Skurnik (importer, first pass)",
+     "kind": "importer",
+     "scope": "this product",
+     "url": "https://www.skurnik.com/sku/r-l-seales-12yr-aged-rum-foursquare-rum-distillery/",
+     "descriptors": {
+      "nose": [
+       "toasted coconut",
+       "nutmeg",
+       "milk chocolate"
+      ],
+      "palate": [
+       "banana chips",
+       "vanilla",
+       "papaya"
+      ],
+      "finish": [
+       "brown butter",
+       "guava",
+       "hazelnut"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this product",
+    "family": "Sweet & rich",
+    "intensity": 2,
+    "descriptors": {
+     "nose": [
+      "baking spice",
+      "caramel / brown sugar"
+     ],
+     "palate": [
+      "vanilla",
+      "baking spice",
+      "caramel / molasses / brown sugar"
+     ],
+     "finish": [
+      "spice"
+     ]
+    },
+    "structure": {},
+    "sources": [
+     "https://vinepair.com/review/r-l-seales-12-year-aged-barbados-rum/",
+     "https://rumx.com/en/rums/13563/rl-seales-foursquare-finest-barbados-rum-imported-west-indies/",
+     "https://www.skurnik.com/sku/r-l-seales-12yr-aged-rum-foursquare-rum-distillery/"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "searched": [
+    "vinepair.com",
+    "rumx.com",
+    "diffordsguide.com",
+    "bittersandbottles.com (429, retailer anyway)",
+    "distiller.com (403)"
+   ]
+  },
+  "1549893": {
+   "name": "Domaine Collin Cremant de Limoux Brut Cuvee Tradition",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "no-new-data",
+   "consensus_reason": "No independent review of the Cuvee Tradition found. Decanter (91, Christelle Guibert: \"bright and lively with zippy acidity, ripe apple fruit and fine texture\") reviewed the sibling Cuvee Selection, so it is not recorded as this product.",
+   "searched": [
+    "decanter.com (sibling cuvee only)",
+    "delectable.com (one user list)"
+   ]
+  },
+  "1556774": {
+   "name": "Foursquare Exceptional Cask Selection Mark XVII 2009",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv / age",
+     "value": "60% ABV; 12 years; Barbados (RumX community page)",
+     "source": "https://rumx.com/en/rums/10082/foursquare-exceptional-cask-selection-xvii/",
+     "kind": "community",
+     "scope": "this product",
+     "flag": "agrees with catalogue 60%"
+    }
+   ],
+   "sources": [
+    {
+     "by": "RumX community (311 ratings, median 8.6/10; 107 detailed tastings)",
+     "kind": "community",
+     "scope": "this product",
+     "url": "https://rumx.com/en/rums/10082/foursquare-exceptional-cask-selection-xvii/",
+     "descriptors": {
+      "nose": [
+       "vanilla",
+       "coconut",
+       "oak",
+       "caramel",
+       "dried fruit",
+       "solvent at first"
+      ],
+      "palate": [
+       "woody",
+       "coconut",
+       "spicy",
+       "caramel",
+       "dark chocolate"
+      ],
+      "finish": [
+       "spicy",
+       "roasted",
+       "coconut",
+       "woody",
+       "tobacco"
+      ]
+     },
+     "rating": 8.6,
+     "scale": "10"
+    },
+    {
+     "by": "The Daily Pour (aggregate 93; Memphis Rum Club 92, Rum Revelations 88, Fat Rumpirate 100, Rum Barrel 92)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://thedailypour.com/?p=56036",
+     "descriptors": {
+      "notes": [
+       "brown sugar",
+       "molasses",
+       "vanilla",
+       "coconut",
+       "oak",
+       "toasted oak",
+       "allspice",
+       "cinnamon",
+       "orange zest"
+      ]
+     },
+     "rating": 93,
+     "scale": "100"
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this product",
+    "family": "Oak & spice",
+    "intensity": 3,
+    "descriptors": {
+     "nose": [
+      "vanilla",
+      "coconut",
+      "oak"
+     ],
+     "palate": [
+      "coconut",
+      "oak",
+      "spice",
+      "caramel / brown sugar"
+     ],
+     "finish": [
+      "spice"
+     ]
+    },
+    "structure": {},
+    "sources": [
+     "https://rumx.com/en/rums/10082/foursquare-exceptional-cask-selection-xvii/",
+     "https://thedailypour.com/?p=56036"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "The Daily Pour is an aggregate of four rum bloggers, so independent reviewers behind it exceed two, but only tag lists (not their notes) were retrievable.",
+   "searched": [
+    "rumx.com",
+    "thedailypour.com",
+    "rum-x.com redirect"
+   ]
+  },
+  "1558916": {
+   "name": "Rock Rose Gin Navy Strength",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "57% alc./vol. (114 proof)",
+     "source": "https://www.diffordsguide.com/beer-wine-spirits/5431/rock-rose-navy-strength-gin",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Dunnet Bay (producer, search excerpt)",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.dunnetbaydistillers.co.uk/shop/navy-strength-rock-rose-gin/",
+     "descriptors": {
+      "nose": [
+       "warm pine",
+       "lemon sherbet"
+      ],
+      "palate": [
+       "bold berry",
+       "angelica",
+       "orris"
+      ]
+     }
+    },
+    {
+     "by": "Difford's Guide (5/5)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.diffordsguide.com/beer-wine-spirits/5431/rock-rose-navy-strength-gin",
+     "descriptors": {
+      "nose": [
+       "cardamom",
+       "black pepper",
+       "pine needles",
+       "lavender",
+       "lemon zest"
+      ],
+      "palate": [
+       "zippy pine",
+       "citrus",
+       "cardamom",
+       "rooty"
+      ],
+      "finish": [
+       "black pepper",
+       "pine",
+       "cardamom"
+      ]
+     },
+     "rating": 5,
+     "scale": "5"
+    },
+    {
+     "by": "Drinkhacker (A-, 2020)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.drinkhacker.com/2020/03/23/review-rock-rose-gin-original-and-navy-strength/",
+     "descriptors": {
+      "palate": [
+       "sharp",
+       "fruitier character forward",
+       "juniper and herbal at back"
+      ],
+      "finish": [
+       "green",
+       "bitter"
+      ]
+     },
+     "rating": "A-",
+     "scale": "letter grade"
+    },
+    {
+     "by": "Whisky Exchange (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://www.thewhiskyexchange.com/P-31678.aspx",
+     "descriptors": {
+      "palate": [
+       "zesty",
+       "berry"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this product",
+    "family": "Botanical",
+    "intensity": 3,
+    "descriptors": {
+     "nose": [
+      "pine",
+      "lemon"
+     ],
+     "palate": [
+      "pine",
+      "citrus",
+      "berry"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.dunnetbaydistillers.co.uk/shop/navy-strength-rock-rose-gin/",
+     "https://www.diffordsguide.com/beer-wine-spirits/5431/rock-rose-navy-strength-gin",
+     "https://www.drinkhacker.com/2020/03/23/review-rock-rose-gin-original-and-navy-strength/",
+     "https://www.thewhiskyexchange.com/P-31678.aspx"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "conflicts": [
+    {
+     "field": "volume",
+     "note": "Producer sells 700 mL (UK). Catalogue says 750 mL. No source found showing a 750 mL US bottling; unresolved, likely a US-market relabel.",
+     "source": "https://dunnetbaydistillers.co.uk/shop/navy-strength-rock-rose-gin/"
+    }
+   ],
+   "remark": "The Whisky Exchange is a retailer; its words are used only as a fourth corroborating excerpt and are not needed for any listed descriptor besides \"berry\" (also in producer and Drinkhacker).",
+   "searched": [
+    "diffordsguide.com",
+    "drinkhacker.com",
+    "dunnetbaydistillers.co.uk (search excerpt)"
+   ]
+  },
+  "1562567": {
+   "name": "L'Encantada L'Espirit Armagnac Domaine Artigaux 1993",
+   "category": "spirits",
+   "new_facts": [],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "no-new-data",
+   "consensus_reason": "No review of this bottling found; other L'Encantada 1993 bottlings (Mamoulens, Lous Pibous, Larege) are different casks and are not recorded. Only the merchant page (off limits) describes this one.",
+   "searched": [
+    "web search (other casks only)"
+   ]
+  },
+  "1567134": {
+   "name": "Bhakta 2707 Armagnac Bonbonne: Kindred Spirits",
+   "category": "spirits",
+   "new_facts": [],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "no-new-data",
+   "consensus_reason": "No independent source for this Norfolk Whisky Group selection. bhaktaspirits.com product pages returned 429 (retry blocked), home page lists no 2707 details. Bhakta 27-07 Brandy (45%) is a different product.",
+   "searched": [
+    "bhaktaspirits.com (429)",
+    "web search"
+   ]
+  },
+  "1625663": {
+   "name": "D* Montaria Red",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "M.S. Walker (importer)",
+     "kind": "importer",
+     "scope": "this product",
+     "url": "https://www.mswalker.com/nationalwine/montaria/",
+     "descriptors": {
+      "aroma": [
+       "red and black fruit",
+       "hint of chocolate"
+      ]
+     }
+    }
+   ],
+   "consensus": null,
+   "status_pass2": "no-new-data",
+   "consensus_reason": "Only importer notes plus International Wine Challenge entries for other vintages (2011, 2017, 2019, seen as search excerpts). No two independent sources share a descriptor for this wine.",
+   "searched": [
+    "mswalker.com",
+    "internationalwinechallenge.com (excerpts)",
+    "vinha.co.uk (retailer, excluded)"
+   ]
+  },
+  "1626104": {
+   "name": "Copper & Kings Vapor Distilled Ginger Absinthe Superior",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv / price / botanicals",
+     "value": "65% alc./vol.; $60 per 750 mL at 2015 launch; ginger plus classic absinthe botanicals (grande wormwood, fennel, anise, licorice root, hyssop); vapor distilled; Louisville, KY",
+     "source": "https://www.bevindustry.com/articles/88618-copper-kings-vapor-distilled-absinthe",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "launch article covers three absinthes (ginger, lavender, citrus); price and ABV stated once for all three. Catalogue price 29.99 suggests a smaller bottle or newer pricing."
+    }
+   ],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "facts-added",
+   "consensus_reason": "No review of this absinthe found (Copper & Kings Blanche and Zmaj reviews exist, but are different products).",
+   "searched": [
+    "bevindustry.com",
+    "bevnet.com (403)",
+    "distiller.com (blanche only)"
+   ]
+  },
+  "1655859": {
+   "name": "Raising Glasses Yowie (Heavy Metal Edition) 16 Year Rum 375 mL",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "distillery / vintage",
+     "value": "Beenleigh, Australia; distilled 2006; 16 years; molasses, pot and column still; unsweetened; bottled by Raising Glasses",
+     "source": "https://rumx.com/en/rums/16576/raising-glasses-beenleigh-folklore-series-8-yowie/",
+     "kind": "community",
+     "scope": "other editions",
+     "flag": "RumX lists the Folklore Series #8 Yowie (37 cl, 324 bottles). A \"Heavy Metal\" Yowie edition was not found; the only Heavy Metal edition seen was a Foursquare rum."
+    },
+    {
+     "field": "abv",
+     "value": "68.3% (regular label edition)",
+     "source": "https://rumx.com/en/rums/16576/raising-glasses-beenleigh-folklore-series-8-yowie/",
+     "kind": "community",
+     "scope": "other editions",
+     "flag": "catalogue lists no ABV"
+    }
+   ],
+   "sources": [
+    {
+     "by": "RumX community (10 ratings, 8.4/10) - regular edition",
+     "kind": "community",
+     "scope": "other editions",
+     "url": "https://rumx.com/en/rums/16576/raising-glasses-beenleigh-folklore-series-8-yowie/",
+     "descriptors": {
+      "nose": [
+       "papaya",
+       "mango"
+      ],
+      "palate": [
+       "papaya",
+       "mango",
+       "flowery"
+      ]
+     },
+     "rating": 8.4,
+     "scale": "10"
+    }
+   ],
+   "consensus": null,
+   "status_pass2": "facts-added",
+   "consensus_reason": "One community source covering the regular-label edition (10 ratings).",
+   "searched": [
+    "rumx.com",
+    "web search (retailer listings only)"
+   ]
+  },
+  "1688266": {
+   "name": "Casa San Matias Cristal Tequila Anejo",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv / ageing",
+     "value": "40% ABV; barrel-aged 18 months in American oak, then filtered seven times (carbon and cellulose) to remove colour",
+     "source": "https://besttastingspirits.com/review-san-matias-cristal",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "a retailer excerpt calls it cristalino at 40%, consistent. No NOM found."
+    }
+   ],
+   "sources": [
+    {
+     "by": "Best Tasting Spirits (84)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://besttastingspirits.com/review-san-matias-cristal",
+     "descriptors": {
+      "nose": [
+       "vanilla",
+       "baked agave",
+       "cake batter"
+      ],
+      "palate": [
+       "citrus",
+       "cake batter",
+       "vanilla cake",
+       "lemon",
+       "cooked agave"
+      ],
+      "finish": [
+       "dry",
+       "peppery",
+       "bittersweet",
+       "black pepper",
+       "burnt lemon peel"
+      ]
+     },
+     "rating": 84,
+     "scale": "100"
+    }
+   ],
+   "consensus": null,
+   "status_pass2": "facts-added",
+   "consensus_reason": "One independent source (Best Tasting Spirits). Agave Matchmaker (panel 74, community 80) returned 403.",
+   "searched": [
+    "besttastingspirits.com",
+    "agavematchmaker.com (403)",
+    "blog.wineandcheeseplace.com (other expressions)"
+   ]
+  },
+  "1688267": {
+   "name": "Hooghoudt Raw Genever Holland Gin",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "43% (first pass); USA Spirits Ratings: Silver medal, 83 points (2021)",
+     "source": "https://usaspiritsratings.com/en/competition-shelf-talkers/2021/medals/1715/",
+     "kind": "critic",
+     "scope": "this product"
+    }
+   ],
+   "sources": [
+    {
+     "by": "USA Spirits Ratings (2021, Silver, 83)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://usaspiritsratings.com/en/competition-shelf-talkers/2021/medals/1715/",
+     "descriptors": {
+      "nose": [
+       "vanilla",
+       "juniper berries",
+       "anise",
+       "toffee"
+      ],
+      "palate": [
+       "citrusy",
+       "juniper"
+      ],
+      "finish": [
+       "long",
+       "sweet"
+      ]
+     },
+     "rating": 83,
+     "scale": "100"
+    },
+    {
+     "by": "Tastings.com (94, archived; search excerpt of notes)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://www.tastings.com/Spirits-Review/Hooghoudt-Raw-Genever-Holland-Gin-Netherlands-86-Proof-700-ml-04-01-2023.aspx",
+     "descriptors": {
+      "palate": [
+       "marzipan",
+       "ginger",
+       "citrus",
+       "juniper",
+       "hazelnut"
+      ]
+     },
+     "rating": 94,
+     "scale": "100"
+    },
+    {
+     "by": "Supper Magazine (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://www.suppermag.com/?p=92653",
+     "descriptors": {
+      "palate": [
+       "juniper",
+       "herbs",
+       "spices"
+      ]
+     }
+    },
+    {
+     "by": "Gin Magazine (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "url": "https://www.pressreader.com/uk/gin-magazine/20200228/282505775717985",
+     "descriptors": {
+      "nose": [
+       "sourdough",
+       "yeasty"
+      ],
+      "palate": [
+       "coriander",
+       "cracked black pepper"
+      ],
+      "finish": [
+       "dark chocolate biscuit",
+       "coffee"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "this product",
+    "family": "Botanical",
+    "intensity": 2,
+    "descriptors": {
+     "nose": [
+      "juniper"
+     ],
+     "palate": [
+      "juniper",
+      "citrus"
+     ],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://usaspiritsratings.com/en/competition-shelf-talkers/2021/medals/1715/",
+     "https://www.tastings.com/Spirits-Review/Hooghoudt-Raw-Genever-Holland-Gin-Netherlands-86-Proof-700-ml-04-01-2023.aspx",
+     "https://www.suppermag.com/?p=92653"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Only USA Spirits Ratings was fetched; the other three are excerpts (the Tastings page fetched without its note text). Distiller returned 403.",
+   "searched": [
+    "usaspiritsratings.com",
+    "tastings.com",
+    "distiller.com (403)"
+   ]
+  },
+  "1691309": {
+   "name": "BHAKTA 1928 Straight Rye Whiskey Calvados & Armagnac Blend",
+   "category": "spirits",
+   "new_facts": [
+    {
+     "field": "composition",
+     "value": "60% 2018 straight rye (finished in virgin French oak), 30% XO Calvados, 10% Armagnac blend (1928, 1941, 1962, 1973, 1996 vintages); average age about 15 years",
+     "source": "https://www.bourbonbanter.com/bhakta-1928-review-2/",
+     "kind": "critic",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "50% (100 proof)",
+     "source": "https://www.bourbonbanter.com/bhakta-1928-review-2/",
+     "kind": "critic",
+     "scope": "this product"
+    },
+    {
+     "field": "release / price",
+     "value": "2023 national release; MSRP $69",
+     "source": "https://www.bourbonbanter.com/bhakta-1928-review-2/",
+     "kind": "critic",
+     "scope": "this product",
+     "flag": "catalogue price 69.99"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Bourbon Banter",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://www.bourbonbanter.com/bhakta-1928-review-2/",
+     "descriptors": {
+      "nose": [
+       "apple pie filling",
+       "caramelized sugar"
+      ],
+      "palate": [
+       "caramel apple",
+       "pear tart",
+       "rye up front",
+       "silky"
+      ],
+      "finish": [
+       "white pepper",
+       "vanilla taffy",
+       "seasoned oak",
+       "rye spice"
+      ]
+     }
+    },
+    {
+     "by": "Black Campbell (Substack)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://blackcampbell.substack.com/p/review-bhakta-1928",
+     "descriptors": {
+      "nose": [
+       "light fruity brandy"
+      ],
+      "palate": [
+       "caramel",
+       "sweet brandy"
+      ],
+      "finish": [
+       "spicy rye",
+       "lingers"
+      ]
+     }
+    },
+    {
+     "by": "The Daily Pour aggregate (92; Tastings 96, Drinkhacker 92, Daily Pour 88)",
+     "kind": "critic",
+     "scope": "this product",
+     "url": "https://thedailypour.com/?p=67942",
+     "descriptors": {
+      "notes": [
+       "apple",
+       "black pepper",
+       "vanilla",
+       "cinnamon",
+       "spice of rye",
+       "tobacco",
+       "plum"
+      ]
+     },
+     "rating": 92,
+     "scale": "100"
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "this product",
+    "family": "Oak & spice",
+    "intensity": 2,
+    "descriptors": {
+     "nose": [
+      "apple",
+      "caramel"
+     ],
+     "palate": [
+      "apple",
+      "caramel",
+      "rye spice",
+      "vanilla"
+     ],
+     "finish": [
+      "rye spice / pepper"
+     ]
+    },
+    "structure": {},
+    "sources": [
+     "https://www.bourbonbanter.com/bhakta-1928-review-2/",
+     "https://blackcampbell.substack.com/p/review-bhakta-1928",
+     "https://thedailypour.com/?p=67942"
+    ]
+   },
+   "status_pass2": "facts-and-descriptors-added",
+   "remark": "Fresh producer retry (bhaktaspirits.com) hit 429 on the product page; the home page lists no ABV or notes.",
+   "searched": [
+    "bourbonbanter.com",
+    "blackcampbell.substack.com",
+    "thedailypour.com",
+    "tastings.com (96, no note text)",
+    "bhaktaspirits.com (429 on product page)"
+   ]
+  },
+  "1699190": {
+   "name": "Mi Casa Tequila Blanco",
+   "category": "spirits",
+   "new_facts": [],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "no-new-data",
+   "consensus_reason": "Agave Matchmaker pages (panel average 83 from 27 panelists for the 2011 bottling) returned 403, and the brand has several blancos so a match to this SKU is uncertain.",
+   "searched": [
+    "agavematchmaker.com (403)",
+    "tequila.net (unrelated)"
+   ]
+  },
+  "1854243": {
+   "name": "Le Grand Courtage Blanc de Blancs Brut",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Gayot (2011 Wine of the Week, rated 13.5/20)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://www.gayot.com/wine/review/le-grande-courtage-grand-cuvee-blanc-de-blancs-brut.html",
+     "descriptors": {
+      "aroma": [
+       "Meyer lemon",
+       "bread dough",
+       "faint baking spice"
+      ],
+      "palate": [
+       "lemon chiffon pie",
+       "light",
+       "fresh",
+       "citrus",
+       "floral"
+      ],
+      "finish": [
+       "yeasty"
+      ]
+     },
+     "rating": 13.5,
+     "scale": "20"
+    }
+   ],
+   "consensus": null,
+   "status_pass2": "descriptors-only",
+   "consensus_reason": "One independent critic source (Gayot, 2011 release). Remaining notes are retailer or importer copy, which is excluded. Decanter/IWSC hits were for other producers.",
+   "searched": [
+    "gayot.com",
+    "iwsc.net (other producers)",
+    "delectable.com (no text)"
+   ]
+  },
+  "1897991": {
+   "name": "Stowe Cider Tips Up",
+   "category": "beer",
+   "new_facts": [
+    {
+     "field": "abv",
+     "value": "6.5% ABV; 7 g sugar; 14 g carbs; 200 cal per 16 oz (Untappd agrees 6.5%; a search excerpt of an older Stowe page said 5.5%)",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Stowe Cider (producer, search excerpt)",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://www.stowecider.com/ciders",
+     "descriptors": {
+      "taste": [
+       "semi-dry",
+       "balanced",
+       "pleasantly tart",
+       "crisp",
+       "homemade lemonade"
+      ]
+     }
+    },
+    {
+     "by": "Untappd community (3.7/5, 5,098 ratings)",
+     "kind": "community",
+     "scope": "this product",
+     "url": "https://untappd.com/b/stowe-cider-tips-up/1243703",
+     "descriptors": {
+      "taste": [
+       "tart",
+       "not too sweet",
+       "semi sweet and dry"
+      ]
+     },
+     "rating": 3.7,
+     "scale": "5"
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this product",
+    "family": "Fruit & cider",
+    "intensity": 1,
+    "descriptors": {
+     "aroma": [],
+     "taste": [
+      "tart",
+      "semi-dry / balanced sweetness"
+     ],
+     "mouthfeel": [],
+     "bitterness": []
+    },
+    "structure": {},
+    "sources": [
+     "https://www.stowecider.com/ciders",
+     "https://untappd.com/b/stowe-cider-tips-up/1243703"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "searched": [
+    "stowecider.com",
+    "untappd.com"
+   ]
+  },
+  "staglin-salus": {
+   "name": "Staglin Family Vineyards Salus Estate Chardonnay 2017",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Wine Folly Napa guide (winery profile)",
+     "kind": "producer",
+     "scope": "this vintage",
+     "url": "https://napa.guides.winefolly.com/wineries/staglin-family-vineyard/wines/salus-estate-chardonnay/",
+     "descriptors": {
+      "aroma": [
+       "yellow citrus",
+       "golden apple",
+       "Bosc pear",
+       "honeysuckle",
+       "muskmelon",
+       "roasted almond"
+      ],
+      "palate": [
+       "cantaloupe",
+       "ripe grapefruit",
+       "crystallized ginger"
+      ]
+     }
+    }
+   ],
+   "consensus": null,
+   "status_pass2": "descriptors-only",
+   "consensus_reason": "One source only (a guide page that reads like winery notes, no score). staglinfamily.com home page carries no wine details. No critic text reachable.",
+   "searched": [
+    "napa.guides.winefolly.com",
+    "staglinfamily.com (home page only)",
+    "delectable.com (no text)",
+    "jancisrobinson.com (paywalled)"
+   ]
+  },
+  "clauzots-graves-blanc": {
+   "name": "Chateau Les Clauzots Graves Blanc 2019",
+   "category": "wine",
+   "new_facts": [
+    {
+     "field": "blend (2020 vintage)",
+     "value": "74% Sauvignon Blanc, 26% Semillon; 13.0% alcohol; dry; medium-bodied",
+     "source": "https://www.decanter.com/wine-reviews/france/bordeaux/chateau-les-clauzots-blanc-graves-bordeaux-france-2020-67648",
+     "kind": "critic",
+     "scope": "other vintages"
+    }
+   ],
+   "sources": [
+    {
+     "by": "Wine Cellar Insider (search excerpt)",
+     "kind": "search-excerpt",
+     "scope": "this vintage",
+     "url": "https://www.thewinecellarinsider.com/2022/03/2019-graves-wines-red-and-white-with-tasting-notes-ratings-buying-tips/",
+     "descriptors": {
+      "aroma": [
+       "pomelo"
+      ],
+      "palate": [
+       "fresh",
+       "juicy",
+       "crisp"
+      ]
+     },
+     "rating": 86,
+     "scale": "100"
+    }
+   ],
+   "consensus": null,
+   "status_pass2": "range-only",
+   "consensus_reason": "Only one descriptor source (Wine Cellar Insider 86, excerpt only; page returned 403). Decanter pages paywalled; WineAlign 92 (D. Lawrason) shows score only.",
+   "searched": [
+    "decanter.com (paywalled)",
+    "thewinecellarinsider.com (403)",
+    "winealign.com (score only)"
+   ]
+  },
+  "kados-grillo": {
+   "name": "Duca di Salaparuta Grillo Kados 2018",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Duca di Salaparuta",
+     "kind": "producer",
+     "scope": "this product",
+     "url": "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "descriptors": {
+      "palate": [
+       "rich",
+       "velvety",
+       "pleasantly tangy"
+      ]
+     }
+    },
+    {
+     "by": "Falstaff (search excerpts, 2019 and 2024 vintages)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": "https://www.falstaff.com/en/wines/duca-di-salaparuta-2024-kados-sicilia-doc-1",
+     "descriptors": {
+      "aroma": [
+       "citrus",
+       "acacia blossom",
+       "tropical and orchard fruit"
+      ],
+      "palate": [
+       "peach",
+       "citrus",
+       "green apple"
+      ],
+      "finish": [
+       "long"
+      ]
+     },
+     "rating": 90,
+     "scale": "100 (2024)"
+    },
+    {
+     "by": "James Suckling (fetched teaser, 2019)",
+     "kind": "critic",
+     "scope": "other vintages",
+     "url": "https://www.jamessuckling.com/tasting-notes/172696/duca-di-salaparuta-grillo-terre-siciliane-kados-2019",
+     "descriptors": {
+      "aroma": [
+       "chamomile",
+       "dried pineapple",
+       "olive",
+       "beeswax",
+       "preserved lemon"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "3 sources",
+    "scope": "other vintages",
+    "family": "Fruity & aromatic white",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "citrus (lemon)",
+      "floral (acacia, chamomile)"
+     ],
+     "palate": [],
+     "finish": []
+    },
+    "structure": {},
+    "sources": [
+     "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "https://www.falstaff.com/en/wines/duca-di-salaparuta-2024-kados-sicilia-doc-1",
+     "https://www.jamessuckling.com/tasting-notes/172696/duca-di-salaparuta-grillo-terre-siciliane-kados-2019"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "conflicts": [
+    {
+     "field": "vintage",
+     "note": "Falstaff and James Suckling list Kados vintages 2016, 2017, 2019, 2020, 2023, 2024; no 2018 page found. A 2018 vintage is plausible but not independently confirmed. Appellation moved from Terre Siciliane IGT (2016-2017 listings) to Sicilia DOC (2020 onward).",
+     "source": "https://www.falstaff.com/en/wines/duca-di-salaparuta-2020-kados-sicilia-doc"
+    }
+   ],
+   "searched": [
+    "falstaff.com",
+    "jamessuckling.com",
+    "jancisrobinson.com (403/paywall)",
+    "duca.it"
+   ]
+  },
+  "borgogno-no-name": {
+   "name": "Borgogno No Name Langhe Nebbiolo",
+   "category": "wine",
+   "new_facts": [],
+   "sources": [
+    {
+     "by": "Wine Spectator (teaser, 2023)",
+     "kind": "critic",
+     "scope": "this vintage",
+     "url": "https://www.winespectator.com/wine/wine-detail/id/1333365/name/giacomo-borgogno-figli-langhe-no-name-2023/guest",
+     "descriptors": {
+      "palate": [
+       "cherry",
+       "menthol",
+       "earth"
+      ],
+      "structure": [
+       "firm"
+      ]
+     }
+    },
+    {
+     "by": "Decanter DWWA (search excerpt, 2017)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": "https://www.decanter.com/wine-reviews/italy/piedmont/borgogno-no-name-langhe-piedmont-italy-2017-57479/",
+     "descriptors": {
+      "aroma": [
+       "perfumed",
+       "red apple",
+       "blueberry",
+       "spice"
+      ]
+     },
+     "rating": 88,
+     "scale": "100"
+    },
+    {
+     "by": "Falstaff (search excerpt, 2010)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": "https://www.falstaff.com/en/wines/borgogno-giacomo-2010-no-name-nebbiolo-langhe",
+     "descriptors": {
+      "aroma": [
+       "rosehip",
+       "rose petals",
+       "forest floor",
+       "tobacco"
+      ]
+     },
+     "rating": 93,
+     "scale": "100"
+    },
+    {
+     "by": "Delectable community (search excerpt, 2017)",
+     "kind": "search-excerpt",
+     "scope": "other vintages",
+     "url": "https://delectable.com/wine/giacomo-borgogno-and-figli/no-name-langhe-nebbiolo/2017",
+     "descriptors": {
+      "palate": [
+       "floral",
+       "spice",
+       "earthy"
+      ],
+      "structure": [
+       "chewy tannins"
+      ],
+      "finish": [
+       "medium-plus"
+      ]
+     }
+    }
+   ],
+   "consensus": {
+    "basis": "4 sources",
+    "scope": "other vintages",
+    "family": "Full & structured red",
+    "intensity": 2,
+    "descriptors": {
+     "aroma": [
+      "floral (rose)",
+      "earthy (forest floor)"
+     ],
+     "palate": [
+      "earth",
+      "spice"
+     ],
+     "finish": []
+    },
+    "structure": {
+     "tannin": "firm (Wine Spectator \"firmly\", Delectable \"chewy\")"
+    },
+    "sources": [
+     "https://www.winespectator.com/wine/wine-detail/id/1333365/name/giacomo-borgogno-figli-langhe-no-name-2023/guest",
+     "https://www.decanter.com/wine-reviews/italy/piedmont/borgogno-no-name-langhe-piedmont-italy-2017-57479/",
+     "https://www.falstaff.com/en/wines/borgogno-giacomo-2010-no-name-nebbiolo-langhe",
+     "https://delectable.com/wine/giacomo-borgogno-and-figli/no-name-langhe-nebbiolo/2017"
+    ]
+   },
+   "status_pass2": "descriptors-added",
+   "remark": "Three of four sources are search excerpts; Decanter page itself is paywalled. Vintages differ widely (2010-2023).",
+   "searched": [
+    "decanter.com",
+    "winespectator.com",
+    "falstaff.com",
+    "delectable.com",
+    "vinous.com (paywalled, not reached)"
+   ]
+  },
+  "medusa-archaism": {
+   "name": "Medusa Brewing Archaism",
+   "category": "beer",
+   "new_facts": [],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "no-new-data",
+   "consensus_reason": "No source found. medusabrewing.com core page does not list Archaism (seasonal or limited release). No review pages located.",
+   "searched": [
+    "medusabrewing.com"
+   ]
+  },
+  "stoneface-frostwork": {
+   "name": "Stoneface Frostwork",
+   "category": "beer",
+   "new_facts": [],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "no-new-data",
+   "consensus_reason": "No source found. stonefacebrewing.com lists year-round beers only; Frostwork is not on that page (rotating releases are taproom-only).",
+   "searched": [
+    "stonefacebrewing.com"
+   ]
+  },
+  "zero-gravity-evergreen": {
+   "name": "Zero Gravity Evergreen",
+   "category": "beer",
+   "new_facts": [
+    {
+     "field": "style (conflict)",
+     "value": "American Pale Ale, 6.30% ABV, 35 IBU; \"citrus-forward hop aromas of grapefruit and pine, balanced by a light malty sweetness; medium-bodied; clean, crisp finish\"",
+     "source": "https://www.gallaghersbeerguide.com/beer/zero-gravity-zero-gravity-evergreen",
+     "kind": "search-excerpt",
+     "scope": "this product",
+     "flag": "conflicts with first pass: brewery page listed \"Strong Lager (Celebration Strength)\". Gallagher's may describe an earlier release. Wording matches brewery-style copy, so it is not counted as independent."
+    }
+   ],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "conflict-found",
+   "consensus_reason": "Only brewery-derived descriptions; the two sources disagree on style (lager vs pale ale). No independent review found.",
+   "searched": [
+    "gallaghersbeerguide.com",
+    "untappd/beeradvocate (not indexed for Evergreen)"
+   ]
+  },
+  "lawsons-mad-river-maple": {
+   "name": "Lawson's Mad River Maple",
+   "category": "beer",
+   "new_facts": [],
+   "sources": [],
+   "consensus": null,
+   "status_pass2": "no-new-data",
+   "consensus_reason": "No review of this beer found. Beer Connoisseur (score 97, caramel, maple, toffee) covers Lawson's Maple Tripple Ale, a different beer, so it is not recorded.",
+   "searched": [
+    "beerconnoisseur.com (other beer)",
+    "distiller.com (Mad River Distillers rum, unrelated)"
+   ]
+  }
+ }
+}

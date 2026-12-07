@@ -1,0 +1,1545 @@
+{
+ "checked": "2026-12-07",
+ "products": {
+  "11795": {
+   "name": "Bacardi Superior (1.75 L)",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "ageing",
+     "value": "aged in American white oak barrels, charcoal filtered (Carta Blanca page)",
+     "source": "https://www.bacardi.com/our-rums/carta-blanca-rum/",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Bacardi (producer)",
+     "text": "Nose almonds and fruit; palate smooth and creamy; finish dry, clean, fresh.",
+     "source": "https://www.bacardi.com/our-rums/carta-blanca-rum/"
+    }
+   ],
+   "status": "range-only",
+   "searched": [
+    "bacardi.com"
+   ],
+   "remark": "ABV and origin not on page.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "11897": {
+   "name": "Casamigos Blanco Tequila (50 mL)",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "agave",
+     "value": "100% Blue Weber agave; Jalisco, clay soil",
+     "source": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "process",
+     "value": "slow roasting; double distillation; rests in stainless steel tanks; unaged",
+     "source": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "40%",
+     "source": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Casamigos (producer)",
+     "text": "\"Crisp and clean with hints of citrus, vanilla and sweet agave\"",
+     "source": "https://www.casamigos.com/en-us/our-tequilas/blanco"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "casamigos.com"
+   ],
+   "remark": "Same product page covers the 750 mL.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "11898": {
+   "name": "Casamigos Blanco Tequila (750 mL)",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "agave",
+     "value": "100% Blue Weber agave; Jalisco, clay soil",
+     "source": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "process",
+     "value": "slow roasting; double distillation; rests in stainless steel tanks; unaged",
+     "source": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "40%",
+     "source": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Casamigos (producer)",
+     "text": "\"Crisp and clean with hints of citrus, vanilla and sweet agave\"",
+     "source": "https://www.casamigos.com/en-us/our-tequilas/blanco"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "casamigos.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "11950": {
+   "name": "Tito’s Handmade Vodka (750 mL)",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "titosvodka.com fetch returned HTTP 403.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "11951": {
+   "name": "Tito’s Handmade Vodka (1.75 L)",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "titosvodka.com fetch returned HTTP 403.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "11995": {
+   "name": "Smirnoff Root Beer 100 Proof Vodka (50 mL)",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "smirnoff.com root beer page timed out; US product pages exist.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "12005": {
+   "name": "Smirnoff Raspberry Vodka (50 mL)",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "abv",
+     "value": "30% Alc/Vol (US page, 750 mL); catalogue says 35%",
+     "source": "https://www.smirnoff.com/en-us/products/vodkas-and-flavors/raspberry",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "conflict"
+    },
+    {
+     "field": "description",
+     "value": "triple distilled vodka infused with natural flavors",
+     "source": "https://www.smirnoff.com/en-us/products/vodkas-and-flavors/raspberry",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Smirnoff (producer)",
+     "text": "\"tart and fruity taste to any cocktail\"",
+     "source": "https://www.smirnoff.com/en-us/products/vodkas-and-flavors/raspberry"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "smirnoff.com US"
+   ],
+   "remark": "Catalogue 35% may belong to a different market/product.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "13297": {
+   "name": "Decoy Cabernet Sauvignon",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "appellation",
+     "value": "California (this is the standard Decoy Cabernet, 2023)",
+     "source": "https://www.decoywines.com/products/decoy-california-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "range",
+     "flag": "conflict",
+     "catalogue": "Napa"
+    },
+    {
+     "field": "appellation",
+     "value": "Napa Valley (Decoy LIMITED Napa Valley Cabernet, 2023, a different tier)",
+     "source": "https://www.decoywines.com/products/decoy-limited-napa-valley-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "range",
+     "flag": "conflict"
+    },
+    {
+     "field": "sourcing",
+     "value": "grapes from acclaimed California vineyard sources including estate properties",
+     "source": "https://www.decoywines.com/products/decoy-california-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Decoy (producer, standard California 2023)",
+     "text": "\"Dark cherry, raspberry, baking spice, cola, and subtle toasty oak form a focused aromatic profile\"",
+     "source": "https://www.decoywines.com/products/decoy-california-cabernet-sauvignon"
+    }
+   ],
+   "status": "range-only",
+   "searched": [
+    "decoywines.com collection + two product pages"
+   ],
+   "remark": "Catalogue says Napa; Decoy's Napa Cabernet is the Limited tier. Unclear which bottle is stocked.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "13626": {
+   "name": "J. Lohr Seven Oaks Cabernet Sauvignon",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "vintage covered",
+     "value": "2023 (catalogue gives none)",
+     "source": "https://www.jlohr.com/wines/2023-seven-oaks-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "blend",
+     "value": "86% Cabernet Sauvignon, 9% Petite Sirah, 3% Petit Verdot, 1% Merlot, 1% Cabernet Franc",
+     "source": "https://www.jlohr.com/wines/2023-seven-oaks-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "vineyards",
+     "value": "estate vineyards opposite Paso Robles Wine Center plus Sinclair and Jones Ranches; gravelly clay loam to limestone soils",
+     "source": "https://www.jlohr.com/wines/2023-seven-oaks-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "ageing",
+     "value": "12 months in 60-gallon American oak, 18% new",
+     "source": "https://www.jlohr.com/wines/2023-seven-oaks-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Brenden Wood, J. Lohr red winemaker",
+     "text": "\"Big, juicy red-fruit flavors infuse the palate.\"",
+     "source": "https://www.jlohr.com/wines/2023-seven-oaks-cabernet-sauvignon"
+    }
+   ],
+   "status": "range-only",
+   "searched": [
+    "jlohr.com 2023 page"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "13679": {
+   "name": "Josh Cellars Cabernet Sauvignon",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "appellation",
+     "value": "California",
+     "source": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "variety",
+     "value": "Cabernet Sauvignon",
+     "source": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Josh Cellars (producer)",
+     "text": "\"Blackberry, toasted hazelnut, and cinnamon, complemented by hints of vanilla and toasted oak.\"",
+     "source": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "joshcellars.com product page"
+   ],
+   "remark": "Page gives no vintage, ABV or winemaking. Pairing: well-seasoned beef, pork, lamb, chocolate desserts.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "13681": {
+   "name": "Josh Cellars Chardonnay",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "appellation",
+     "value": "California",
+     "source": "https://www.joshcellars.com/products/josh-cellars-chardonnay",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "oak",
+     "value": "a hint of oak, adds light complexity",
+     "source": "https://www.joshcellars.com/products/josh-cellars-chardonnay",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Josh Cellars (producer)",
+     "text": "\"Well-balanced, with bright citrus, honey, and juicy peach notes rounded with a hint of oak...\"",
+     "source": "https://www.joshcellars.com/products/josh-cellars-chardonnay"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "joshcellars.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "13685": {
+   "name": "Josh Prosecco",
+   "category": "wine",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "joshcellars.com sparkling collection (product page empty); producer FAQ in search summary says DOC Prosecco is made in Veneto (page not fetched)"
+   ],
+   "remark": "Product page has no data.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "13686": {
+   "name": "Josh Cellars Sauvignon Blanc",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "appellation",
+     "value": "California",
+     "source": "https://www.joshcellars.com/products/josh-cellars-sauvignon-blanc",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Josh Cellars (producer)",
+     "text": "\"sunshine in a glass\" - flavors of lemon and kiwi, green apple scent",
+     "source": "https://www.joshcellars.com/products/josh-cellars-sauvignon-blanc"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "joshcellars.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "13708": {
+   "name": "Kendall-Jackson Vintner’s Reserve Chardonnay",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "vintage covered",
+     "value": "2020 (page says historical; replaced by 2025 SKU)",
+     "source": "https://www.kj.com/kendall-jackson-california-vintners-reserve-chardonnay-2020-750-ml/0102012.html",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "appellation",
+     "value": "California, cool coastal regions",
+     "source": "https://www.kj.com/kendall-jackson-california-vintners-reserve-chardonnay-2020-750-ml/0102012.html",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "oak",
+     "value": "6 months, French oak (4.5% new) and American oak (6.5%)",
+     "source": "https://www.kj.com/kendall-jackson-california-vintners-reserve-chardonnay-2020-750-ml/0102012.html",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "alcohol",
+     "value": "13.5%",
+     "source": "https://www.kj.com/kendall-jackson-california-vintners-reserve-chardonnay-2020-750-ml/0102012.html",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Kendall-Jackson (producer)",
+     "text": "\"The beautifully integrated tropical flavors of this white wine are followed by citrus and vanilla.\"",
+     "source": "https://www.kj.com/kendall-jackson-california-vintners-reserve-chardonnay-2020-750-ml/0102012.html"
+    }
+   ],
+   "status": "range-only",
+   "searched": [
+    "kj.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "14008": {
+   "name": "Mionetto Prosecco Brut",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "appellation / area",
+     "value": "Prosecco DOC Treviso, Veneto; alluvial soils with clay",
+     "source": "https://usa.mionetto.com/us/products/prestige-collection/prosecco-doc-treviso-brut-2/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "grape",
+     "value": "100% Glera",
+     "source": "https://usa.mionetto.com/us/products/prestige-collection/prosecco-doc-treviso-brut-2/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "method",
+     "value": "Charmat, temperature-controlled stainless steel",
+     "source": "https://usa.mionetto.com/us/products/prestige-collection/prosecco-doc-treviso-brut-2/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "alcohol",
+     "value": "11%",
+     "source": "https://usa.mionetto.com/us/products/prestige-collection/prosecco-doc-treviso-brut-2/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "sugar / acidity",
+     "value": "12 g/l / 6 g/l",
+     "source": "https://usa.mionetto.com/us/products/prestige-collection/prosecco-doc-treviso-brut-2/",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Mionetto (producer)",
+     "text": "\"Aromas of golden apples, honey and white peach\"",
+     "source": "https://usa.mionetto.com/us/products/prestige-collection/prosecco-doc-treviso-brut-2/"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "usa.mionetto.com"
+   ],
+   "remark": "Assumes catalogue \"Mionetto Prosecco Brut\" is the Prestige Collection DOC Treviso Brut.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "14103": {
+   "name": "Oyster Bay Sauvignon Blanc",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "vintage covered",
+     "value": "2024",
+     "source": "https://www.oysterbaywines.com/us/our-wines/technical-information/sauvignon-blanc-2024/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "vineyards",
+     "value": "Wairau and Awatere Valleys; vines 4-26 years; shallow sandy loams over river gravels",
+     "source": "https://www.oysterbaywines.com/us/our-wines/technical-information/sauvignon-blanc-2024/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "harvest",
+     "value": "13 March to 1 April 2024",
+     "source": "https://www.oysterbaywines.com/us/our-wines/technical-information/sauvignon-blanc-2024/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "fermentation",
+     "value": "slow, 12-14 C, stainless steel; short lees contact; bottled young",
+     "source": "https://www.oysterbaywines.com/us/our-wines/technical-information/sauvignon-blanc-2024/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "alcohol / RS / TA / pH",
+     "value": "13.0% / 3 g/L / 7 g/L / 3.2",
+     "source": "https://www.oysterbaywines.com/us/our-wines/technical-information/sauvignon-blanc-2024/",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [],
+   "status": "range-only",
+   "searched": [
+    "oysterbaywines.com technical sheet 2024"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "14608": {
+   "name": "Wormtown Be Hoppy (4 Pack, 16 Oz, Cans)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "India Pale Ale",
+     "source": "https://wormtownbrewery.com/beers/be-hoppy/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "6.5%",
+     "source": "https://wormtownbrewery.com/beers/be-hoppy/",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    },
+    {
+     "field": "hops",
+     "value": "Citra and Cascade; clean pale malt base",
+     "source": "https://wormtownbrewery.com/beers/be-hoppy/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "formats / release",
+     "value": "16oz 4-pack cans, 12oz 6-pack bottles, 19.2oz cans; year-round",
+     "source": "https://wormtownbrewery.com/beers/be-hoppy/",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [],
+   "status": "found",
+   "searched": [
+    "wormtownbrewery.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "22513": {
+   "name": "Tanqueray London Dry Gin",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "botanicals",
+     "value": "\"only the finest four botanicals\" (not named on page)",
+     "source": "https://www.diageo.com/en/our-brands/gin/tanqueray",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "distillation",
+     "value": "now produced in Scotland; brand founded Bloomsbury, London, 1830",
+     "source": "https://www.diageo.com/en/our-brands/gin/tanqueray",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [],
+   "status": "found",
+   "searched": [
+    "diageo.com Tanqueray page"
+   ],
+   "remark": "No ABV on page.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1457691": {
+   "name": "Ungava Canadian Premium Gin",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "owner",
+     "value": "Pernod Ricard since 2018",
+     "source": "https://www.pernod-ricard.com/en/brands/ungava",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "base spirit",
+     "value": "spirit from locally grown corn",
+     "source": "https://www.pernod-ricard.com/en/brands/ungava",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "botanicals",
+     "value": "cloudberry, crowberry, Labrador tea, Nordic juniper, wild rose hips; hand-foraged in northern Quebec",
+     "source": "https://www.pernod-ricard.com/en/brands/ungava",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "process",
+     "value": "distilled in limited quantities; botanicals slowly steeped, giving yellow colour",
+     "source": "https://www.pernod-ricard.com/en/brands/ungava",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [],
+   "status": "found",
+   "searched": [
+    "pernod-ricard.com"
+   ],
+   "remark": "ABV not stated on the page.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1459596": {
+   "name": "Mighty Squirrel Cloud Candy (4 Pack, 16 Oz, Cans)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "NE IPA",
+     "source": "https://www.mightysquirrel.com/beer",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "6.5%",
+     "source": "https://www.mightysquirrel.com/beer",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Mighty Squirrel (brewery)",
+     "text": "\"Tropical aromas and notes of papaya, mango, and star fruit dominate this juicy IPA.\"",
+     "source": "https://www.mightysquirrel.com/beer"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "mightysquirrel.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1491291": {
+   "name": "Maine Beer Company Lunch (Single, 500 mL, Bottle)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "India Pale Ale",
+     "source": "https://mainebeercompany.com/beer/lunch",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "7%",
+     "source": "https://mainebeercompany.com/beer/lunch",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "malts",
+     "value": "American 2-Row, Caramel 40L, Red Wheat, Munich 10L, Carapils",
+     "source": "https://mainebeercompany.com/beer/lunch",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "hops",
+     "value": "Amarillo, Centennial, Simcoe",
+     "source": "https://mainebeercompany.com/beer/lunch",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "format / release",
+     "value": "year-round; bottles and draft in tasting room (catalogue 500 mL bottle; page gives no size)",
+     "source": "https://mainebeercompany.com/beer/lunch",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "location",
+     "value": "525 US Route 1, Freeport, Maine",
+     "source": "https://mainebeercompany.com/beer/lunch",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [],
+   "status": "found",
+   "searched": [
+    "mainebeercompany.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1497601": {
+   "name": "Downeast Original Blend (4 Pack, 12 Oz, Canned)",
+   "category": "beer",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "downeastcider.com/products/original-blend (HTTP 429 on fetch; retry not possible); search snippet indicated 5.1% ABV, unfiltered, ingredients - NOT recorded because the page was not read"
+   ],
+   "remark": "Candidate source: https://downeastcider.com/products/original-blend",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1517643": {
+   "name": "Stowe Cider High & Dry (4 Pack, 16 Oz, Cans)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "super-dry cider; \"No sugar. No preservatives. Just apples.\"",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "6.5%",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    },
+    {
+     "field": "format",
+     "value": "16oz can",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "cidery",
+     "value": "17 Town Farm Lane, Stowe, Vermont",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Stowe Cider (cidery)",
+     "text": "\"as high as Mount Mansfield and as dry as they come.\"",
+     "source": "https://www.stowecider.com/ciders"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "stowecider.com/ciders"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1524262": {
+   "name": "Jack’s Abby Post Shift Pilsner (4 Pack, 16 Oz, Cans)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "Bavarian Style Pilsner",
+     "source": "https://jacksabby.com/beers/post-shift/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "4.70%",
+     "source": "https://jacksabby.com/beers/post-shift/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "malt / hops",
+     "value": "imported Bavarian malt; Seitz Family hops",
+     "source": "https://jacksabby.com/beers/post-shift/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "formats / release",
+     "value": "16oz 4-pack, 12oz 12-pack; year-round",
+     "source": "https://jacksabby.com/beers/post-shift/",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Jack's Abby (brewery)",
+     "text": "\"Post Shift is the perfect reward after any shift: crisp, bright, and brewed to help you clock out in style.\"",
+     "source": "https://jacksabby.com/beers/post-shift/"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "jacksabby.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1535597": {
+   "name": "R.L. Seale’s Finest Barbados Rum Aged 12 Years",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "producer / location",
+     "value": "Foursquare Rum Distillery, Saint Philip, Barbados",
+     "source": "https://www.skurnik.com/sku/r-l-seales-12yr-aged-rum-foursquare-rum-distillery/",
+     "kind": "importer",
+     "scope": "this product"
+    },
+    {
+     "field": "ageing",
+     "value": "12 years in former bourbon barrels, all in Barbados",
+     "source": "https://www.skurnik.com/sku/r-l-seales-12yr-aged-rum-foursquare-rum-distillery/",
+     "kind": "importer",
+     "scope": "this product"
+    },
+    {
+     "field": "still",
+     "value": "blend of pot-still and column-still rums",
+     "source": "https://www.skurnik.com/sku/r-l-seales-12yr-aged-rum-foursquare-rum-distillery/",
+     "kind": "importer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "46%",
+     "source": "https://www.skurnik.com/sku/r-l-seales-12yr-aged-rum-foursquare-rum-distillery/",
+     "kind": "importer",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    },
+    {
+     "field": "additives",
+     "value": "no additives; no added flavors or sugars",
+     "source": "https://altamarbrands.com/brands/rlsealesbarbadosrum/",
+     "kind": "importer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Skurnik (importer)",
+     "text": "\"Inviting aromas of toasted coconut, nutmeg, and milk chocolate\"",
+     "source": "https://www.skurnik.com/sku/r-l-seales-12yr-aged-rum-foursquare-rum-distillery/"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "skurnik.com",
+    "altamarbrands.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1549893": {
+   "name": "Domaine Collin Crémant de Limoux Brut Cuvee Tradition",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "appellation rule: varieties",
+     "value": "Chardonnay and Chenin max 90%; Pinot noir and Mauzac max 40%, Mauzac max 20%",
+     "source": "https://www.limoux-aoc.com/en/aoc-cremant-de-limoux",
+     "kind": "appellation",
+     "scope": "range"
+    },
+    {
+     "field": "appellation rule: method",
+     "value": "traditional method; 9 months on lees, plus 2 months in cellar after dosage",
+     "source": "https://www.limoux-aoc.com/en/aoc-cremant-de-limoux",
+     "kind": "appellation",
+     "scope": "range"
+    },
+    {
+     "field": "appellation rule: styles",
+     "value": "very dry, dry or medium dry",
+     "source": "https://www.limoux-aoc.com/en/aoc-cremant-de-limoux",
+     "kind": "appellation",
+     "scope": "range"
+    }
+   ],
+   "notes": [],
+   "status": "range-only",
+   "searched": [
+    "limoux-aoc.com; producer site not found"
+   ],
+   "remark": "Appellation facts only; no Domaine Collin page found.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1556774": {
+   "name": "Foursquare Exceptional Cask Selection Mark XVII – 2009",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Foursquare, former sugar plantation in Barbados, reopened by the Seale family in 1996",
+     "source": "https://altamarbrands.com/brands/foursquare-rum-distillery/",
+     "kind": "importer",
+     "scope": "range"
+    },
+    {
+     "field": "still types",
+     "value": "double-retort pot and twin column Coffey stills (per Covenant entry)",
+     "source": "https://altamarbrands.com/brands/foursquare-rum-distillery/",
+     "kind": "importer",
+     "scope": "range"
+    },
+    {
+     "field": "additives",
+     "value": "several releases state \"No Color. No Sugar. No Additives. No Filtration.\"",
+     "source": "https://altamarbrands.com/brands/foursquare-rum-distillery/",
+     "kind": "importer",
+     "scope": "range"
+    }
+   ],
+   "notes": [],
+   "status": "range-only",
+   "searched": [
+    "altamarbrands.com Foursquare page (no Mark XVII entry)"
+   ],
+   "remark": "No Mark XVII / 2009 entry on importer page.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1558916": {
+   "name": "Rock Rose Gin Navy Strength",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "abv",
+     "value": "57%",
+     "source": "https://dunnetbaydistillers.co.uk/shop/navy-strength-rock-rose-gin-refill-pouch/",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "agrees with catalogue"
+    },
+    {
+     "field": "volume",
+     "value": "700ml (page is the refill pouch; catalogue 750 mL)",
+     "source": "https://dunnetbaydistillers.co.uk/shop/navy-strength-rock-rose-gin-refill-pouch/",
+     "kind": "producer",
+     "scope": "this product",
+     "flag": "conflict"
+    },
+    {
+     "field": "botanicals",
+     "value": "rhodiola rosea root, rowan berries, angelica root; blaeberries, hawthorn, orris noted in tasting",
+     "source": "https://dunnetbaydistillers.co.uk/shop/navy-strength-rock-rose-gin-refill-pouch/",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Dunnet Bay Distillers (producer)",
+     "text": "Palate: \"Very bold berries from the blaeberries, rowan and hawthorn.\"",
+     "source": "https://dunnetbaydistillers.co.uk/shop/navy-strength-rock-rose-gin-refill-pouch/"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "dunnetbaydistillers.co.uk"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1562567": {
+   "name": "L’Encantada L’Espirit Armagnac – Domaine Artigaux 1993 Bas Armagnac – Cask Strength #23 Wet Cellar – Aged 27 Years (Selected by Norfolk Whisky Group)",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "Only a Norfolk listing found (excluded by brief).",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1567134": {
+   "name": "Bhakta 2707 Armagnac Bonbonne: Kindred Spirits (30% 1996 Vintage Armagnac, 70% Calvados, Selected by Norfolk Whisky Group)",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1625663": {
+   "name": "D* Montaria Red",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "producer group",
+     "value": "Parras Group (Herdade da Candeeira, Alentejo) per page links; region for this wine not stated",
+     "source": "https://www.mswalker.com/nationalwine/montaria/",
+     "kind": "importer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "M.S. Walker (importer)",
+     "text": "\"Ruby color wine, with red and black fruit aromas and a hint of chocolate.\"",
+     "source": "https://www.mswalker.com/nationalwine/montaria/"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "mswalker.com Montaria page"
+   ],
+   "remark": "Importer page covers Montaria Red (non-Reserva); match to catalogue \"D* Montaria Red\" is assumed.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1626104": {
+   "name": "Copper & Kings Vapor Distilled Ginger Absinthe Superior",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "No product page found on copperandkings.com.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1655859": {
+   "name": "Raising Glasses – Yowie (Heavy Metal Edition) – 16 Year Rum – Distilled in Australia (375 mL)",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search: only retailers/databases; no bottler page fetched"
+   ],
+   "remark": "Heavy Metal Edition not seen anywhere.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1688266": {
+   "name": "Casa San Matias Cristal Tequila Anejo",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "Producer page not found; agavematchmaker 403.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1688267": {
+   "name": "Hooghoudt Raw Genever Holland Gin",
+   "category": "spirits",
+   "facts": [
+    {
+     "field": "abv",
+     "value": "43% vol",
+     "source": "https://hooghoudt.nl/en/ingredient-declarations-hooghoudt/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "ingredients",
+     "value": "malt wine (distillates of rye, malt, wheat, corn), juniper berry distillates, coriander seed, star anise, lemon peel, liquorice, cinnamon, orange",
+     "source": "https://hooghoudt.nl/en/ingredient-declarations-hooghoudt/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "additives",
+     "value": "no colouring or sugar declared",
+     "source": "https://hooghoudt.nl/en/ingredient-declarations-hooghoudt/",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [],
+   "status": "found",
+   "searched": [
+    "hooghoudt.nl"
+   ],
+   "remark": "Page names Raw Genever; the Holland Gin naming match is assumed.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1691309": {
+   "name": "BHAKTA 1928 Straight Rye Whiskey Calvados & Armagnac Blend",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "Search surfaced https://bhaktaspirits.com/products/bhakta-1928 (producer) but fetch returned HTTP 429 twice, so nothing recorded. Retry later.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1699190": {
+   "name": "Mi Casa Tequila Blanco",
+   "category": "spirits",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (retailer/database results only, or fetch blocked)"
+   ],
+   "remark": "tequilamatchmaker/agavematchmaker 403 on fetch.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1854243": {
+   "name": "Le Grand Courtage Blanc de Blancs Brut",
+   "category": "wine",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "web search (only retailers returned); no producer page found"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "1897991": {
+   "name": "Stowe Cider Tips Up (Single, 16 Oz, Can)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "semi-dry cider",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "6.5%",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "sugar",
+     "value": "7g",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "format",
+     "value": "16oz can",
+     "source": "https://www.stowecider.com/ciders",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Stowe Cider (cidery)",
+     "text": "\"Born in the mountains of Vermont for cider drinkers everywhere.\"",
+     "source": "https://www.stowecider.com/ciders"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "stowecider.com/ciders"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "staglin-salus": {
+   "name": "Staglin Family Vineyards ‘Salus’ Estate Chardonnay 2017",
+   "category": "wine",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "staglinfamily.com/wines (two read passes; Salus Chardonnay vintages listed there skip 2017)",
+    "site search"
+   ],
+   "remark": "The producer wines page lists Salus Estate Chardonnay vintages 2024-2018 and 2016 back to 2009, not 2017. The 2017 \"Estate Chardonnay\" (a different bottling) was seen but is not recorded as Salus.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "clauzots-graves-blanc": {
+   "name": "Chateau Les Clauzots Graves Blanc  2019",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "grape varieties (white range)",
+     "value": "Sauvignon blanc and Semillon main; Sauvignon gris a minority (no percentages stated)",
+     "source": "https://www.chateaulesclauzots.com",
+     "kind": "producer",
+     "scope": "range",
+     "vintage": "unstated (2019 not mentioned)"
+    },
+    {
+     "field": "soils (white varieties)",
+     "value": "clay and sandy soils",
+     "source": "https://www.chateaulesclauzots.com",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "winemaking",
+     "value": "white grapes undergo skin maceration (macération pelliculaire)",
+     "source": "https://www.chateaulesclauzots.com",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [],
+   "status": "range-only",
+   "searched": [
+    "Hachette guide (not permitted source type)",
+    "chateaulesclauzots.com"
+   ],
+   "remark": "Producer page gives no 2019-specific data.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "kados-grillo": {
+   "name": "Duca di Salaparuta Grillo Kados 2018",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "vintage covered",
+     "value": "2024 (catalogue says 2018)",
+     "source": "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "kind": "producer",
+     "scope": "range",
+     "flag": "conflict"
+    },
+    {
+     "field": "grape",
+     "value": "Grillo, 100% implied (described as the winery's interpretation of Grillo)",
+     "source": "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "vineyard",
+     "value": "Tenuta di Risignolo estate",
+     "source": "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "winemaking",
+     "value": "destemmed and pressed; fermented 16-18 C; at ~3% alcohol about 20% moved to oak barriques, rest in stainless steel",
+     "source": "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "ageing",
+     "value": "both portions on lees several months, blended, at least 1 month in bottle",
+     "source": "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "alcohol",
+     "value": "12.5% vol",
+     "source": "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "total acidity / pH",
+     "value": "5.7 g/l / 3.21",
+     "source": "https://duca.it/en/wines/i-vini-di-tenuta/kados/",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Duca di Salaparuta (producer)",
+     "text": "\"Rich, velvety, well-structured and pleasantly tangy on the palate.\"",
+     "source": "https://duca.it/en/wines/i-vini-di-tenuta/kados/"
+    }
+   ],
+   "status": "range-only",
+   "searched": [
+    "duca.it Kados page"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "borgogno-no-name": {
+   "name": "Borgogno No Name Langhe Nebbiolo",
+   "category": "wine",
+   "facts": [
+    {
+     "field": "appellation",
+     "value": "Langhe Nebbiolo DOC",
+     "source": "https://www.borgogno.com/en/wines/no-name",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "grape",
+     "value": "100% Nebbiolo",
+     "source": "https://www.borgogno.com/en/wines/no-name",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "vineyards",
+     "value": "Barolo; south, southeast, southwest exposures; calcareous clay marl soils",
+     "source": "https://www.borgogno.com/en/wines/no-name",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "winemaking",
+     "value": "hand harvest, destemmed; spontaneous fermentation in large concrete tanks at 22-28 C for ~15 days",
+     "source": "https://www.borgogno.com/en/wines/no-name",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "ageing",
+     "value": "just over two years in large Slavonian oak barrels",
+     "source": "https://www.borgogno.com/en/wines/no-name",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "alcohol",
+     "value": "about 13.50% vol (average)",
+     "source": "https://www.borgogno.com/en/wines/no-name",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Borgogno (producer)",
+     "text": "\"Ruby red color with purple highlights.\"",
+     "source": "https://www.borgogno.com/en/wines/no-name"
+    }
+   ],
+   "status": "range-only",
+   "searched": [
+    "borgogno.com"
+   ],
+   "remark": "Page states no vintage.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "medusa-archaism": {
+   "name": "Medusa Brewing Company Archaism (4 Pack, 16 Oz, Cans)",
+   "category": "beer",
+   "facts": [],
+   "notes": [],
+   "status": "not-found",
+   "searched": [
+    "medusabrewing.com home, /beer, /beer-finder; web search"
+   ],
+   "remark": "Archaism not listed on brewery site (Hudson, MA).",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "stoneface-frostwork": {
+   "name": "Stoneface Brewing Co. Frostwork (4 Pack, 16 Oz, Cans)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "Wheat IPA (brewery releases listing)",
+     "source": "https://www.stonefacebrewing.com/events-calendar/frost-bite",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [],
+   "status": "found",
+   "searched": [
+    "stonefacebrewing.com beers, beer-archive, events page"
+   ],
+   "remark": "Search snippets mention White IPA 6.0% with Mosaic/El Dorado hops but those pages 404 on fetch, so not recorded.",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "zero-gravity-evergreen": {
+   "name": "Zero Gravity Evergreen (4 Pack, 16oz, Cans)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "Strong Lager (\"Celebration Strength\")",
+     "source": "https://www.zerogravitybeer.com/evergreen",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "6.3%",
+     "source": "https://www.zerogravitybeer.com/evergreen",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "format",
+     "value": "16 oz can, 4-pack; draft",
+     "source": "https://www.zerogravitybeer.com/evergreen",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Zero Gravity (brewery)",
+     "text": "\"Bold and delicious, perfect for the long cold nights of the holiday season.\"",
+     "source": "https://www.zerogravitybeer.com/evergreen"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "zerogravitybeer.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  },
+  "lawsons-mad-river-maple": {
+   "name": "Lawson’s Finest Liquids Mad River Maple (4 Pack, 16 Oz, Cans)",
+   "category": "beer",
+   "facts": [
+    {
+     "field": "style",
+     "value": "Maple Ale",
+     "source": "https://www.lawsonsfinest.com/beer/mad-river-maple/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "abv",
+     "value": "8%",
+     "source": "https://www.lawsonsfinest.com/beer/mad-river-maple/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "adjunct",
+     "value": "100% pure Vermont maple syrup",
+     "source": "https://www.lawsonsfinest.com/beer/mad-river-maple/",
+     "kind": "producer",
+     "scope": "this product"
+    },
+    {
+     "field": "release",
+     "value": "2026 Limited Release, October; 16 oz 4-pack",
+     "source": "https://www.lawsonsfinest.com/beer/mad-river-maple/",
+     "kind": "producer",
+     "scope": "this product"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Lawson's Finest Liquids (brewery)",
+     "text": "\"robust, rich maple ale which is loaded with 100% pure Vermont maple syrup.\"",
+     "source": "https://www.lawsonsfinest.com/beer/mad-river-maple/"
+    }
+   ],
+   "status": "found",
+   "searched": [
+    "lawsonsfinest.com"
+   ],
+   "remark": "",
+   "consensus": null,
+   "consensus_reason": "Fewer than two independent descriptor sources were fetched (critic pages paywalled or not reached), so no consensus profile is asserted."
+  }
+ }
+}

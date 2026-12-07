@@ -1,0 +1,1612 @@
+{
+ "checked": "2026-12-07",
+ "products": {
+  "macallan-diamonds": {
+   "name": "The Macallan Diamonds Are Forever 55th Anniversary Release",
+   "facts": [],
+   "notes": [],
+   "critics": [],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://www.themacallan.com/en/single-malt-scotch-whisky/james-bond/diamonds-are-forever-55th-anniversary-release (HTTP 403 on fetch)",
+    "web search only (unverified, not recorded as fact): snippet suggested 18 yrs, distilled 2007, 45.5%, sherry-seasoned and red-wine American oak"
+   ]
+  },
+  "gm-speymalt-19": {
+   "name": "Gordon & MacPhail Speymalt From Macallan Distillery 19 Years (Norfolk exclusive, 56.8%)",
+   "facts": [
+    {
+     "field": "bottler",
+     "value": "Gordon & MacPhail (Elgin, Scotland)",
+     "source": "https://www.gordonandmacphail.com/our-whiskies/ranges/speymalt",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "distillery",
+     "value": "Speymalt name reserved for Macallan Distillery, established 1824, on the River Spey",
+     "source": "https://www.gordonandmacphail.com/our-whiskies/ranges/speymalt",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "casks (range)",
+     "value": "Matured in oak casks Gordon & MacPhail orders specifically for the range; cask types not named on range page",
+     "source": "https://www.gordonandmacphail.com/our-whiskies/ranges/speymalt",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "availability (range)",
+     "value": "Since spring 2018 released only occasionally in selected worldwide markets; each label shows distillation vintage and bottling year",
+     "source": "https://www.gordonandmacphail.com/our-whiskies/ranges/speymalt",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "sister bottling",
+     "value": "Speymalt 2005 Cask 6864: Refill Sherry Butt, vintage 2005, bottled 2024, 19 years, 57.3% ABV, colour 'Dark Gold', 623 bottles (a different cask; range facts, not this cask)",
+     "source": "https://www.gordonandmacphail.com/our-whiskies/speymalt-from-macallan-distillery-2005-6864",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "conflict",
+     "value": "Catalogue lists 56.8% ABV, sherry oak cask, 19 yrs; sister cask 6864 is 57.3%. Different cask, so not a true conflict; exact cask not published.",
+     "source": "https://www.gordonandmacphail.com/our-whiskies/speymalt-from-macallan-distillery-2005-6864",
+     "kind": "bottler",
+     "scope": "range",
+     "flag": "conflict"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Gordon & MacPhail (cask 6864, not this cask)",
+     "nose": "Stewed apple aromas with hazelnut and cinnamon.",
+     "palate": "(page repeats the nose text)",
+     "finish": "Toasted oak and white pepper on the finish.",
+     "source": "https://www.gordonandmacphail.com/our-whiskies/speymalt-from-macallan-distillery-2005-6864"
+    }
+   ],
+   "critics": [],
+   "consensus": null,
+   "status": "range-only",
+   "searched": [
+    "https://www.gordonandmacphail.com/our-whiskies/ranges/speymalt",
+    "https://www.gordonandmacphail.com/our-whiskies/speymalt-from-macallan-distillery-2005-6864"
+   ]
+  },
+  "new-riff-17918": {
+   "name": "New Riff Single Barrel Bourbon (Barrel No. 17918, Selected by Norfolk Whisky Group)",
+   "facts": [
+    {
+     "field": "producer / location",
+     "value": "New Riff Distilling, Newport, Kentucky",
+     "source": "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "mash bill",
+     "value": "65% corn, 30% rye, 5% malted barley, non-GMO (4 Year Single Barrel range, not this barrel)",
+     "source": "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "casks",
+     "value": "53-gallon toasted and charred new oak barrels",
+     "source": "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "age",
+     "value": "Aged at least 4 years (range page; this barrel's age not stated)",
+     "source": "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "strength",
+     "value": "Barrel proof, ABV varies by barrel",
+     "source": "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "filtration",
+     "value": "Always bottled without chill filtration",
+     "source": "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "labels",
+     "value": "Cream labels mark group/organization selection barrels; black labels mark sensory-team picks",
+     "source": "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "New Riff Distilling (4 Year Single Barrel, range)",
+     "nose": "Butterscotch rounding into fresh oak, with hints of vanilla and rye spice.",
+     "palate": "sweeter vanilla accent, then rye spices (clove, cinnamon, mint, dark berry)",
+     "finish": "Long, rye-led finish, with brambly red-black fruits amid white pepper and clove.",
+     "source": "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/"
+    }
+   ],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/New-Riff-Kentucky-Straight-Single-Barrel-Bourbon-No-15-3150-56-45",
+     "rating": "92 (scale not stated on page)",
+     "issue": "Spring 2020",
+     "abv": "56.45%",
+     "scope": "distillery style (different barrel No. 15-3150)",
+     "nose": [
+      "almond",
+      "berry",
+      "peanut",
+      "iced tea",
+      "orange blossom",
+      "tobacco leaf",
+      "baking spice"
+     ],
+     "palate": [
+      "dark fruit",
+      "textured spice",
+      "savory peanut",
+      "dark chocolate",
+      "mint oil",
+      "orange",
+      "almond",
+      "cherry"
+     ],
+     "finish": [
+      "long"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "distillery style / expression (not this barrel)",
+    "family": [
+     "Oak & spice",
+     "Sweet & vanilla"
+    ],
+    "intensity": 3,
+    "nose": [
+     "spice"
+    ],
+    "palate": [
+     "mint",
+     "dark fruit",
+     "spice"
+    ],
+    "finish": [
+     "long"
+    ],
+    "sources": [
+     "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+     "https://whiskyadvocate.com/New-Riff-Kentucky-Straight-Single-Barrel-Bourbon-No-15-3150-56-45"
+    ],
+    "note": "Producer notes are for the 4 Year Single Barrel range; critic notes are for a different barrel."
+   },
+   "status": "range-only",
+   "searched": [
+    "https://newriffdistilling.com/spirits/new-riff-4-year-old-single-barrel-bourbon/",
+    "https://whiskyadvocate.com/New-Riff-Kentucky-Straight-Single-Barrel-Bourbon-No-15-3150-56-45"
+   ]
+  },
+  "1791257": {
+   "name": "The Glenturret 10 Years Old Peat Smoked (2023 Release)",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Glenturret-10-year-old-Peat-Smoked-2023-Release",
+     "rating": "94 (scale not stated on page)",
+     "issue": "Fall 2025",
+     "abv": "48.4%",
+     "scope": "this expression (2023 release)",
+     "nose": [
+      "charred wood",
+      "delicate smoke",
+      "hot honey",
+      "berries",
+      "pineapple",
+      "anise"
+     ],
+     "palate": [
+      "berries",
+      "marzipan",
+      "roasted nuts",
+      "chile pepper",
+      "extinguished campfire"
+     ],
+     "finish": [
+      "vanilla frosting",
+      "chocolate croissant",
+      "sweet tea"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://theglenturret.com/products/10-years-old-peat-smoked-2025 (HTTP 429 on every attempt)",
+    "https://whiskyadvocate.com/Glenturret-10-year-old-Peat-Smoked-2023-Release"
+   ]
+  },
+  "1711950": {
+   "name": "Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Lagavulin (Diageo), Islay; page titled Lagavulin Offerman 2024 Edition",
+     "source": "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "age",
+     "value": "11 years",
+     "source": "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength",
+     "value": "46% ABV, 750 ml",
+     "source": "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "finish",
+     "value": "Finished 'a little over 8 months' in casks that previously held Caribbean rum",
+     "source": "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "edition",
+     "value": "2024 Edition. Catalogue tag says april2023; check which edition is stocked.",
+     "source": "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml",
+     "kind": "producer",
+     "scope": "this bottling",
+     "flag": "conflict"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Lagavulin / Diageo (malts.com)",
+     "nose": null,
+     "palate": "With notes of lemon meringue, honey, vanilla, toffee, golden cinnamon and a maritime brine (single combined description)",
+     "finish": null,
+     "source": "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml"
+    }
+   ],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Lagavulin-11-year-old-Offerman-Edition-Caribbean-Rum-Cask-Finished-46",
+     "rating": "92 (scale not stated on page)",
+     "issue": "Fall 2025",
+     "abv": "46%",
+     "scope": "this expression",
+     "nose": null,
+     "palate": [
+      "fruit",
+      "graham cracker",
+      "red meat",
+      "marshland"
+     ],
+     "finish": [
+      "buttercream",
+      "earth",
+      "oyster shell"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this expression",
+    "family": [
+     "Smoke & peat",
+     "Coastal & maritime"
+    ],
+    "intensity": 3,
+    "nose": [],
+    "palate": [
+     "maritime/briny"
+    ],
+    "finish": [],
+    "sources": [
+     "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml",
+     "https://whiskyadvocate.com/Lagavulin-11-year-old-Offerman-Edition-Caribbean-Rum-Cask-Finished-46"
+    ],
+    "note": "Weak: only the briny/maritime idea overlaps (producer: maritime brine; Whisky Advocate: marshland, oyster shell); producer gives one combined description."
+   },
+   "status": "found",
+   "searched": [
+    "https://www.malts.com/en-us/products/lagavulin-offerman-2024-edition-11-year-old-caribbean-rum-cask-finish-single-malt-scotch-whisky-750ml",
+    "https://whiskyadvocate.com/Lagavulin-11-year-old-Offerman-Edition-Caribbean-Rum-Cask-Finished-46"
+   ]
+  },
+  "1595255": {
+   "name": "The Single Malts of Scotland - Ledaig Aged 17 Years (Cask 50) Selected By Norfolk (NWG#65, 55.5%)",
+   "facts": [
+    {
+     "field": "bottler",
+     "value": "The Single Malts of Scotland (Elixir Distillers, London)",
+     "source": "https://elixirdistillers.com/brands/single-malts-of-scotland-whiskies-gift-set",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "filtration/colour",
+     "value": "Each bottling is 'bottled, without chill-filtration or colouring, at the optimum strength to show off its individual character'",
+     "source": "https://elixirdistillers.com/brands/single-malts-of-scotland-whiskies-gift-set",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "cask numbering",
+     "value": "Every bottling carries a unique cask number; range ABVs on the page run 47.9% to 63.6%",
+     "source": "https://elixirdistillers.com/brands/single-malts-of-scotland-whiskies-gift-set",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "sister listing",
+     "value": "Ledaig, Isle of Mull, Barrel #73, distilled 2/3/2005, 16 years, 53.8% (different cask; Cask 50 not listed)",
+     "source": "https://elixirdistillers.com/brands/single-malts-of-scotland-whiskies-gift-set",
+     "kind": "bottler",
+     "scope": "range"
+    }
+   ],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Ledaig-10-year-old-46-3",
+     "rating": "83 (scale not stated on page)",
+     "issue": "Spring 2011",
+     "abv": "46.3%",
+     "scope": "distillery style (Ledaig 10, not this cask)",
+     "nose": null,
+     "palate": null,
+     "finish": null,
+     "note": "not split: earthy peat smoke, ripe barley, honeyed vanilla, bourbon barrel char, black licorice, espresso bean, olive brine, beef jerky"
+    }
+   ],
+   "consensus": null,
+   "status": "range-only",
+   "searched": [
+    "https://elixirdistillers.com/brands/single-malts-of-scotland-whiskies-gift-set",
+    "https://singlemaltsofscotland.com/the-single-malts-of-scotland.html (redirects to elixirdistillers.com)",
+    "https://whiskyadvocate.com/Ledaig-10-year-old-46-3"
+   ]
+  },
+  "1595256": {
+   "name": "Single Cask Nation - Caol Ila - 11 Years Old - Refill Bourbon Hogshead - Cask 314029",
+   "facts": [],
+   "notes": [],
+   "critics": [],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://singlecasknation.com/products/caol-ila-11-bourbon-hogshead (HTTP 429)",
+    "web search: no page for cask 314029 surfaced"
+   ]
+  },
+  "1877357": {
+   "name": "Torabhaig Taigh (46% ABV)",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/torabhaig-taigh-review",
+     "rating": "94 (scale not stated on page)",
+     "issue": null,
+     "abv": "46%",
+     "scope": "this expression",
+     "nose": [
+      "earthy campfire smoke",
+      "roasted nuts",
+      "dried fruits",
+      "citrus",
+      "nutmeg",
+      "clove"
+     ],
+     "palate": [
+      "hazelnuts",
+      "vanilla",
+      "dried apricot",
+      "caramel apple",
+      "bitter Seville oranges",
+      "smoke"
+     ],
+     "finish": [
+      "hot cocoa",
+      "red berries",
+      "gentler woodsmoke",
+      "vanilla"
+     ],
+     "note": "Review states casks mostly first-fill bourbon plus refill and Madeira; Highland peat; age not stated, slightly under 10 years"
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://torabhaig.com/products/torabhaig-taigh (HTTP 429)",
+    "https://whiskyadvocate.com/torabhaig-taigh-review"
+   ]
+  },
+  "1533083": {
+   "name": "Benromach Peat Smoke Distilled 2007",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Benromach-Peat-Smoke-46",
+     "rating": "82 (scale not stated on page)",
+     "issue": "Summer 2008",
+     "abv": "46%",
+     "scope": "distillery style (standard Peat Smoke, not the 2007 vintage)",
+     "nose": null,
+     "palate": null,
+     "finish": null,
+     "note": "not split: creosote, charred oak, earthy peat smoke, ripe barley, honey, caramel apple"
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://www.benromach.com/whisky/peat-smoke (HTTP 403)",
+    "https://www.benromach.com/en-us/whisky/contrasts-peat-smoke (HTTP 403)",
+    "https://whiskyadvocate.com/Benromach-Peat-Smoke-46"
+   ]
+  },
+  "1792517": {
+   "name": "The Glenturret 12 Years Old (2023 Release)",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Glenturret-12-year-old-2024-Release-46-4",
+     "rating": "92 (scale not stated on page)",
+     "issue": "Fall 2025",
+     "abv": "46.4%",
+     "scope": "this expression (2024 release, not the 2023 release)",
+     "nose": [
+      "tarry",
+      "barrel char",
+      "candied orange",
+      "vanilla",
+      "frosted cupcake",
+      "black tea"
+     ],
+     "palate": [
+      "soft",
+      "spiced",
+      "baked apple",
+      "cinnamon",
+      "banana"
+     ],
+     "finish": [
+      "pepper spice",
+      "baked apple",
+      "blueberry pie",
+      "cigar ash",
+      "long"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://theglenturret.com (HTTP 429)",
+    "https://whiskyadvocate.com/Glenturret-12-year-old-2024-Release-46-4"
+   ]
+  },
+  "1723008": {
+   "name": "Torabhaig Cnoc Na Moine (46% ABV)",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Torabhaig-The-Legacy-Series-Chapter-No-3-Cnoc-Na-Moine-46",
+     "rating": "92 (scale not stated on page)",
+     "issue": "Fall 2024",
+     "abv": "46%",
+     "scope": "this expression (Legacy Series Chapter 3)",
+     "nose": [
+      "seaside",
+      "salinity",
+      "nori"
+     ],
+     "palate": [
+      "salty peat smoke",
+      "mango",
+      "cooked apricots",
+      "vanilla"
+     ],
+     "finish": [
+      "lemon meringue",
+      "whipped cream",
+      "white pepper"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://torabhaig.com (HTTP 429)",
+    "https://whiskyadvocate.com/Torabhaig-The-Legacy-Series-Chapter-No-3-Cnoc-Na-Moine-46"
+   ]
+  },
+  "1863476": {
+   "name": "Torabhaig - Signature Reserve - Single Cask - FF Madeira Cask - NWG Exclusive (62.3% abv)",
+   "facts": [
+    {
+     "field": "distillery",
+     "value": "Torabhaig, Isle of Skye",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "cask",
+     "value": "First Fill Madeira cask (cask number not stated)",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "date code",
+     "value": "'AYS: 01/15/2019' on page (not labelled as a distillation date)",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "bottled",
+     "value": "08/18/2025",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "outturn",
+     "value": "270 bottles",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength",
+     "value": "62.3% ABV (matches catalogue)",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "phenols",
+     "value": "In grain phenols 76.5 ppm (page label)",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "filtration/colour",
+     "value": "Not stated on page (colour described as 'golden warmth')",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group",
+     "kind": "producer",
+     "scope": "this bottling"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Torabhaig (Norfolk Whisky Group selection page)",
+     "nose": "Soft coastal smoke with sun-warmed sweetness, burnt orange peel, toasted almonds, honey-drenched fruitcake",
+     "palate": "ripe apricot, candied ginger, golden sultanas, peat",
+     "finish": "smoke fading slowly, leaving dried fruit, gentle pepper, and a hint of sea salt (condensed)",
+     "source": "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group"
+    }
+   ],
+   "critics": [],
+   "consensus": null,
+   "status": "found",
+   "searched": [
+    "https://torabhaig.com/pages/signature-reserve-series-norfolk-whisky-group"
+   ]
+  },
+  "15643": {
+   "name": "Highland Park Valknut",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Highland-Park-Valknut-46-8",
+     "rating": "88 (scale not stated on page)",
+     "issue": null,
+     "abv": "46.8%",
+     "scope": "this expression",
+     "nose": [
+      "smoldering wood embers",
+      "heather",
+      "apple blossom"
+     ],
+     "palate": [
+      "vanilla",
+      "cloves",
+      "smoky citrus fruit"
+     ],
+     "finish": [
+      "peat",
+      "aniseed",
+      "nutmeg"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://www.highlandparkwhisky.com/valfather (HTTP 403, Valknut page not reached)",
+    "https://whiskyadvocate.com/Highland-Park-Valknut-46-8"
+   ]
+  },
+  "1863064": {
+   "name": "Torabhaig Legacy Series Ch.4 : Sound of Sleat, Batch Strength 60.2% abv",
+   "facts": [],
+   "notes": [],
+   "critics": [],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://torabhaig.com/products/torabhaig-legacy-series-ch-4-sound-of-sleat-batch-strength (HTTP 429 on every attempt)"
+   ]
+  },
+  "14390": {
+   "name": "The Balvenie Caribbean Cask Aged 14 Years",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "The Balvenie (William Grant & Sons); importer William Grant & Sons, New York",
+     "source": "https://shop.us.thebalvenie.com/products/the-balvenie-caribbean-cask-14?volume=750+mL&delivery=null",
+     "kind": "importer",
+     "scope": "range"
+    },
+    {
+     "field": "age",
+     "value": "14 years",
+     "source": "https://shop.us.thebalvenie.com/products/the-balvenie-caribbean-cask-14?volume=750+mL&delivery=null",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "strength",
+     "value": "43% ABV (86 proof); matches catalogue",
+     "source": "https://shop.us.thebalvenie.com/products/the-balvenie-caribbean-cask-14?volume=750+mL&delivery=null",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "casks",
+     "value": "Matured in traditional whisky oak, then finished in American oak casks that previously held a blend of West Indian rums",
+     "source": "https://shop.us.thebalvenie.com/products/the-balvenie-caribbean-cask-14?volume=750+mL&delivery=null",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "The Balvenie (US shop)",
+     "nose": "Rich and sweet, toffee and cream alongside fresh fruit (paraphrase)",
+     "palate": "Rounded, vanilla and sweet oak, fruitier over time (paraphrase)",
+     "finish": "Soft and lingering",
+     "source": "https://shop.us.thebalvenie.com/products/the-balvenie-caribbean-cask-14?volume=750+mL&delivery=null"
+    }
+   ],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/The-Balvenie-Caribbean-Rum-Cask-14-year-old-43",
+     "rating": "89 (scale not stated on page)",
+     "issue": "Winter 2010",
+     "abv": "43%",
+     "scope": "this expression",
+     "nose": null,
+     "palate": null,
+     "finish": null,
+     "note": "not split: honey, vanilla fudge, nougat, rich toffee, dried spice, tropical fruit (papaya, guava, tangerine); finish good grip, viscosity"
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla",
+     "Rich & dried fruit"
+    ],
+    "intensity": 2,
+    "nose": [
+     "toffee",
+     "fruit"
+    ],
+    "palate": [
+     "vanilla",
+     "fruit"
+    ],
+    "finish": [],
+    "sources": [
+     "https://shop.us.thebalvenie.com/products/the-balvenie-caribbean-cask-14?volume=750+mL&delivery=null",
+     "https://whiskyadvocate.com/The-Balvenie-Caribbean-Rum-Cask-14-year-old-43"
+    ],
+    "note": "Whisky Advocate does not split nose/palate; 2010 issue."
+   },
+   "status": "found",
+   "searched": [
+    "https://shop.us.thebalvenie.com/products/the-balvenie-caribbean-cask-14?volume=750+mL&delivery=null",
+    "https://www.thebalvenie.com/en-us/our-whisky-collection/cask-finishes/caribbean-cask-14/ (HTTP 429)",
+    "https://whiskyadvocate.com/The-Balvenie-Caribbean-Rum-Cask-14-year-old-43"
+   ]
+  },
+  "1763666": {
+   "name": "Devils River Agave Bourbon",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Devils River Whiskey, 'near the border of Texas and Mexico' (no address given)",
+     "source": "https://devilsriverwhiskey.com/the-whiskey/agave/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "style",
+     "value": "Devils River Bourbon with organic, unfiltered Blue Agave nectar from Jalisco, Mexico",
+     "source": "https://devilsriverwhiskey.com/the-whiskey/agave/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength",
+     "value": "80 proof, 40% ABV",
+     "source": "https://devilsriverwhiskey.com/the-whiskey/agave/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "colour",
+     "value": "Rich golden amber with honey highlights (tasting note, not an added-colour statement)",
+     "source": "https://devilsriverwhiskey.com/the-whiskey/agave/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "filtration",
+     "value": "Chill filtration not stated ('unfiltered' refers to the agave nectar)",
+     "source": "https://devilsriverwhiskey.com/the-whiskey/agave/",
+     "kind": "producer",
+     "scope": "this bottling"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Devils River Whiskey",
+     "nose": "Spiced gingerbread and honey",
+     "palate": "Ripe fruit, spicy sweet pepper and whipped butter",
+     "finish": "Warm lasting finish with a hint of sweetness",
+     "source": "https://devilsriverwhiskey.com/the-whiskey/agave/"
+    }
+   ],
+   "critics": [],
+   "consensus": null,
+   "status": "found",
+   "searched": [
+    "https://devilsriverwhiskey.com/the-whiskey/agave/",
+    "web search: no Whisky Advocate review of this expression"
+   ]
+  },
+  "1702297": {
+   "name": "Rare Character - The Exceptional Series - Kentucky Straight Malt Whiskey - Aged 13 Years 7 Months (NWG# 94, 62.55% ABV)",
+   "facts": [
+    {
+     "field": "bottler",
+     "value": "Rare Character; founders Pablo Moix and Peter Nevenglosky; barrels sourced from distilleries in Kentucky, Tennessee and Indiana, aged further and bottled in Kentucky (range facts)",
+     "source": "https://www.rarecharacterwhiskey.com/faq",
+     "kind": "bottler",
+     "scope": "range"
+    },
+    {
+     "field": "selections",
+     "value": "Single barrels are offered to businesses, groups, clubs and individuals who meet criteria",
+     "source": "https://www.rarecharacterwhiskey.com/faq",
+     "kind": "bottler",
+     "scope": "range"
+    }
+   ],
+   "notes": [],
+   "critics": [],
+   "consensus": null,
+   "status": "range-only",
+   "searched": [
+    "https://www.rarecharacterwhiskey.com/faq",
+    "https://www.rarecharacterwhiskey.com/barrelbreakdown (Exceptional Series section truncated in fetch)",
+    "https://www.rarecharacterwhiskey.com/exceptional-gen3 (no malt facts)"
+   ]
+  },
+  "1698280": {
+   "name": "Westland Single Cask - Cask No. 6231 - Madeira Cask Finish (NWG #100, 60.6% ABV)",
+   "facts": [],
+   "notes": [],
+   "critics": [],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://westlanddistillery.com/products/single-cask-1336 (HTTP 429)",
+    "web search: no cask 6231 page surfaced"
+   ]
+  },
+  "1575043": {
+   "name": "Barrell Gray Label 16 Years Old Seagrass Rye Whiskey (65.41% ABV)/(133.34 proof)",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Barrell Craft Spirits; crafted and bottled in Kentucky; distilled in Canada, aged in US and Canada; distillery not named",
+     "source": "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "age",
+     "value": "Matured for 16 years; 100% Canadian rye barrels",
+     "source": "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength",
+     "value": "'130.82 proof cask strength bottling' (= 65.41% ABV)",
+     "source": "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "finish",
+     "value": "Finished in apricot brandy, Martinique rhum and Malmsey Madeira barrels",
+     "source": "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "colour",
+     "value": "Rich, golden straw (tasting note)",
+     "source": "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "announcement",
+     "value": "Announced 14 January 2022",
+     "source": "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "product page proofs",
+     "value": "Product page lists 130.82 and 133.34 proof (both 16-year, 2022) and 128.3 proof (19-year, 2024)",
+     "source": "https://www.barrellbourbon.com/graylabelseagrass",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "conflict",
+     "value": "Catalogue title pairs 65.41% ABV with 133.34 proof, but 65.41% ABV = 130.82 proof and 133.34 proof = 66.67% ABV. Barrell lists both as separate 16-year 2022 bottlings. Check the label.",
+     "source": "https://www.barrellbourbon.com/graylabelseagrass",
+     "kind": "producer",
+     "scope": "this bottling",
+     "flag": "conflict"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Barrell Craft Spirits (launch post)",
+     "nose": "The savory side of rye is showcased by an array of exotic spices and seeds.",
+     "palate": "Very oily, nutty and citrus notes (paraphrase)",
+     "finish": "Tropical and stone-fruit flavours, then chalk, flint, cedar smoke (paraphrase)",
+     "source": "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass"
+    }
+   ],
+   "critics": [],
+   "consensus": null,
+   "status": "found",
+   "searched": [
+    "https://www.barrellbourbon.com/post/introducing-bcs-16-year-gray-label-seagrass",
+    "https://www.barrellbourbon.com/graylabelseagrass"
+   ]
+  },
+  "1690221": {
+   "name": "Heaven Hill Bottled-In-Bond Kentucky Straight Bourbon Whiskey 7 Years Old",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Heaven Hill Distillery; HQ and bottling house Bardstown, Kentucky; Bernheim Distillery, Louisville (D.S.P.-KY-1); bottling D.S.P.-KY-31",
+     "source": "https://heavenhill.com/news-and-notes/heaven-hill-distillery-launches-historic-bottled-in-bond-namesake-bourbon/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "age",
+     "value": "Label reads 'This Bourbon is 7 Years Old'",
+     "source": "https://heavenhill.com/news-and-notes/heaven-hill-distillery-launches-historic-bottled-in-bond-namesake-bourbon/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength",
+     "value": "100 proof (50% ABV)",
+     "source": "https://heavenhill.com/news-and-notes/heaven-hill-distillery-launches-historic-bottled-in-bond-namesake-bourbon/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "bonded",
+     "value": "Exceeds the 4-year Bottled-in-Bond minimum",
+     "source": "https://heavenhill.com/news-and-notes/heaven-hill-distillery-launches-historic-bottled-in-bond-namesake-bourbon/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "mash bill",
+     "value": "Page says only 'traditional Bourbon mashbill' (no percentages)",
+     "source": "https://heavenhill.com/news-and-notes/heaven-hill-distillery-launches-historic-bottled-in-bond-namesake-bourbon/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "launch",
+     "value": "Announced 24 June 2019, launching October in limited markets (CA, TX, NY, GA, FL, IL, SC, CO), SRP $39.99",
+     "source": "https://heavenhill.com/news-and-notes/heaven-hill-distillery-launches-historic-bottled-in-bond-namesake-bourbon/",
+     "kind": "producer",
+     "scope": "this bottling"
+    }
+   ],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Heaven-Hill-7-year-old-Bottled-in-Bond-50",
+     "rating": "92 (scale not stated on page)",
+     "issue": "Winter 2019",
+     "abv": "50%",
+     "scope": "this expression",
+     "nose": null,
+     "palate": null,
+     "finish": null,
+     "note": "not split: honey-roasted peanuts, caramel, chocolate, corn muffins, licorice, cinnamon, savory herbs, cloves, white pepper, tobacco"
+    }
+   ],
+   "consensus": null,
+   "status": "found",
+   "searched": [
+    "https://heavenhill.com/news-and-notes/heaven-hill-distillery-launches-historic-bottled-in-bond-namesake-bourbon/",
+    "https://whiskyadvocate.com/Heaven-Hill-7-year-old-Bottled-in-Bond-50"
+   ]
+  },
+  "1853890": {
+   "name": "Clyde May's Alabama Style Whiskey 85 Proof (1.75 L)",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Clyde May's, Conecuh Ridge Distillery, 248 Clyde May Way, Troy, Alabama",
+     "source": "https://clydemays.com/alabama-style-whiskey/",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "age",
+     "value": "Four years in oak barrels, subtle apple note at the finish",
+     "source": "https://clydemays.com/alabama-style-whiskey/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "strength",
+     "value": "85 proof; page shows 750 ml (1.75 L size not on page)",
+     "source": "https://clydemays.com/alabama-style-whiskey/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "colour",
+     "value": "Deep, glimmering bronze (tasting note)",
+     "source": "https://clydemays.com/alabama-style-whiskey/",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "awards",
+     "value": "2023 Ascot Awards: Gold; 2023 Tasting Panel: 93 points",
+     "source": "https://clydemays.com/alabama-style-whiskey/",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Clyde May's",
+     "nose": "Rich caramel, dried orchard fruit, and green apple",
+     "palate": "Warm and medium-bodied, with black pepper, hints of anise, and toasted oak",
+     "finish": "Smooth",
+     "source": "https://clydemays.com/alabama-style-whiskey/"
+    }
+   ],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Clyde-May-s-Alabama-Style-American-Whiskey-42-5",
+     "rating": "87 (scale not stated on page)",
+     "issue": "Fall 2018",
+     "abv": "42.5%",
+     "scope": "this expression",
+     "nose": null,
+     "palate": null,
+     "finish": null,
+     "note": "not split: caramel, angel food cake, creme brulee, lemon chiffon, apple, citrus, grape soda, leather"
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this expression",
+    "family": [
+     "Sweet & vanilla",
+     "Fruity & floral"
+    ],
+    "intensity": 2,
+    "nose": [
+     "caramel",
+     "apple"
+    ],
+    "palate": [],
+    "finish": [],
+    "sources": [
+     "https://clydemays.com/alabama-style-whiskey/",
+     "https://whiskyadvocate.com/Clyde-May-s-Alabama-Style-American-Whiskey-42-5"
+    ],
+    "note": null
+   },
+   "status": "found",
+   "searched": [
+    "https://clydemays.com/alabama-style-whiskey/",
+    "https://whiskyadvocate.com/Clyde-May-s-Alabama-Style-American-Whiskey-42-5"
+   ]
+  },
+  "1514746": {
+   "name": "Method and Madness Single Grain Irish Whiskey (Bourbon Barrel Matured/Virgin Spanish Oak Finished)",
+   "facts": [],
+   "notes": [],
+   "critics": [],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://www.irishdistillers.ie/article/method-and-madness-launches-world-first-in-irish-whiskey/ (HTTP 403)",
+    "https://www.irishdistillers.ie/our-brands/ (HTTP 403)"
+   ]
+  },
+  "12392": {
+   "name": "Jameson Irish Whiskey (1.75 L)",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Jameson-40",
+     "rating": "82 (scale not stated on page)",
+     "issue": "Fall 2015",
+     "abv": "40%",
+     "scope": "this expression (Jameson 40%)",
+     "nose": [
+      "baked apple strudel",
+      "toasty staves",
+      "bourbon",
+      "sherry cask"
+     ],
+     "palate": [
+      "Braeburn apple",
+      "raspberry",
+      "strawberry",
+      "currants",
+      "mixed peel"
+     ],
+     "finish": [
+      "cinnamon spice",
+      "dull fruit"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://www.jamesonwhiskey.com/en-us/our-whiskey/jameson-irish-whiskey (HTTP 403)",
+    "https://jamesonwhiskey.com/en-UK/ourwhiskeys/jameson-irish-whiskey (HTTP 403)",
+    "https://whiskyadvocate.com/Jameson-40"
+   ]
+  },
+  "1575215": {
+   "name": "Bushmills Red Bush Irish Whiskey (12 x 50 mL)",
+   "facts": [
+    {
+     "field": "strength (site footer only)",
+     "value": "40% Alc./Vol. (80 proof) in the bushmills.com footer; the page has no Red Bush product description",
+     "source": "https://bushmills.com/whiskeys/red-bush/",
+     "kind": "producer",
+     "scope": "range"
+    }
+   ],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Bushmills-Red-Bush-40",
+     "rating": "87 (scale not stated on page)",
+     "issue": "Fall 2017",
+     "abv": "40%",
+     "scope": "this expression",
+     "nose": [
+      "cinnamon",
+      "molasses",
+      "sultanas",
+      "tarte Tatin",
+      "sweet creme brulee"
+     ],
+     "palate": [
+      "spice",
+      "cinnamon",
+      "cooked apple and pear",
+      "caramel popcorn",
+      "bitter vanilla",
+      "spun sugar"
+     ],
+     "finish": [
+      "wood char",
+      "burnt sugar",
+      "toffee apple"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://bushmills.com/whiskeys/red-bush/",
+    "https://whiskyadvocate.com/Bushmills-Red-Bush-40"
+   ]
+  },
+  "12391": {
+   "name": "Jameson Irish Whiskey (750 mL)",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Jameson-40",
+     "rating": "82 (scale not stated on page)",
+     "issue": "Fall 2015",
+     "abv": "40%",
+     "scope": "this expression (Jameson 40%)",
+     "nose": [
+      "baked apple strudel",
+      "toasty staves",
+      "bourbon",
+      "sherry cask"
+     ],
+     "palate": [
+      "Braeburn apple",
+      "raspberry",
+      "strawberry",
+      "currants",
+      "mixed peel"
+     ],
+     "finish": [
+      "cinnamon spice",
+      "dull fruit"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://www.jamesonwhiskey.com/en-us/our-whiskey/jameson-irish-whiskey (HTTP 403)",
+    "https://jamesonwhiskey.com/en-UK/ourwhiskeys/jameson-irish-whiskey (HTTP 403)",
+    "https://whiskyadvocate.com/Jameson-40"
+   ]
+  },
+  "1453334": {
+   "name": "Yamazaki 12 Years Old",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Suntory, Yamazaki Distillery (Japan's first and oldest malt distillery, established 1923)",
+     "source": "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "age",
+     "value": "12 years",
+     "source": "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "casks (range)",
+     "value": "Yamazaki range contains components aged in American, Spanish and Japanese Mizunara oak (not specified for this expression)",
+     "source": "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "colour",
+     "value": "Pure gold (tasting note)",
+     "source": "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "awards",
+     "value": "Gold Medal, International Spirits Challenge 2025 and 2026",
+     "source": "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old",
+     "kind": "producer",
+     "scope": "this bottling"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Suntory (House of Suntory)",
+     "nose": "Peach, pineapple, grapefruit, clove, candied orange, vanilla, Mizunara",
+     "palate": "Coconut, cranberry, butter",
+     "finish": "Sweet ginger, cinnamon, long finish",
+     "source": "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old"
+    }
+   ],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Yamazaki-12-year-old-43",
+     "rating": "93 (scale not stated on page)",
+     "issue": "Spring 2018",
+     "abv": "43%",
+     "scope": "this expression",
+     "nose": [
+      "lychee",
+      "spring blossoms",
+      "lily",
+      "rosewater",
+      "raspberry meringue",
+      "grassy",
+      "star fruit",
+      "kumquat",
+      "kaffir lime"
+     ],
+     "palate": [
+      "silky honey",
+      "soft spices",
+      "crystallized pineapple",
+      "barley sugar",
+      "lemon",
+      "orange"
+     ],
+     "finish": [
+      "spices",
+      "sweet citrus",
+      "honey"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral"
+    ],
+    "intensity": 2,
+    "nose": [
+     "citrus"
+    ],
+    "palate": [],
+    "finish": [
+     "spice",
+     "sweet"
+    ],
+    "sources": [
+     "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old",
+     "https://whiskyadvocate.com/Yamazaki-12-year-old-43"
+    ],
+    "note": null
+   },
+   "status": "found",
+   "searched": [
+    "https://house.suntory.com/yamazaki-whisky/yamazaki-12-years-old",
+    "https://whiskyadvocate.com/Yamazaki-12-year-old-43"
+   ]
+  },
+  "1818129": {
+   "name": "Hatozaki Triple Cask Reserve (46% ABV)",
+   "facts": [],
+   "notes": [],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Hatozaki-Triple-Cask-Reserve-46",
+     "rating": "92 (scale not stated on page)",
+     "issue": null,
+     "abv": "46%",
+     "scope": "this expression",
+     "nose": [
+      "flower shop",
+      "nectarine",
+      "ripe plum",
+      "mandarin peel",
+      "light vanilla"
+     ],
+     "palate": [
+      "orange",
+      "peppery spice",
+      "red apple",
+      "mango",
+      "apricot",
+      "chocolate",
+      "smoke",
+      "blackened oak"
+     ],
+     "finish": null,
+     "note": "Review states bourbon and sherry casks plus 6 months in umeshu plum liqueur casks"
+    }
+   ],
+   "consensus": null,
+   "status": "not-found",
+   "searched": [
+    "https://hatozakiwhisky.com/products/hatozaki-triple-cask (HTTP 429)",
+    "unverified search lead (page not fetched, not recorded as fact): official page may show 42% ABV / 700 ml vs 46% elsewhere",
+    "https://whiskyadvocate.com/Hatozaki-Triple-Cask-Reserve-46"
+   ]
+  },
+  "13591": {
+   "name": "Hibiki Japanese Harmony",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Suntory (House of Suntory)",
+     "source": "https://house.suntory.com/hibiki-whisky/hibiki-japanese-harmony",
+     "kind": "producer",
+     "scope": "range"
+    },
+    {
+     "field": "colour",
+     "value": "Amber (tasting note)",
+     "source": "https://house.suntory.com/hibiki-whisky/hibiki-japanese-harmony",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "awards",
+     "value": "Gold Medal, International Spirits Challenge 2025; Silver Medal 2026",
+     "source": "https://house.suntory.com/hibiki-whisky/hibiki-japanese-harmony",
+     "kind": "producer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength",
+     "value": "43% ABV, from the Whisky Advocate review (producer page does not state ABV)",
+     "source": "https://whiskyadvocate.com/Hibiki-Japanese-Harmony-43-Fall-2024",
+     "kind": "producer",
+     "scope": "this bottling",
+     "note": "source is the magazine, not the producer"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Suntory (House of Suntory)",
+     "nose": "Rose, lychee, hint of rosemary, mature woodiness, sandalwood",
+     "palate": "Honey like sweetness, candied orange peel, white chocolate",
+     "finish": "Subtle, tender long finish, with hint of Mizunara (Japanese oak)",
+     "source": "https://house.suntory.com/hibiki-whisky/hibiki-japanese-harmony"
+    }
+   ],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Hibiki-Japanese-Harmony-43-Fall-2024",
+     "rating": "92 (scale not stated on page)",
+     "issue": "Fall 2024",
+     "abv": "43%",
+     "scope": "this expression",
+     "nose": [
+      "vanilla ice cream",
+      "ripe banana",
+      "peach",
+      "sweetened cereal"
+     ],
+     "palate": [
+      "vanilla",
+      "peach",
+      "coconut",
+      "lemon meringue",
+      "cherry",
+      "blackberry jam",
+      "pepper",
+      "oak"
+     ],
+     "finish": [
+      "long",
+      "spiced",
+      "fruit",
+      "orange-cream",
+      "dark chocolate"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral",
+     "Sweet & vanilla"
+    ],
+    "intensity": 1,
+    "nose": [],
+    "palate": [],
+    "finish": [
+     "long"
+    ],
+    "sources": [
+     "https://house.suntory.com/hibiki-whisky/hibiki-japanese-harmony",
+     "https://whiskyadvocate.com/Hibiki-Japanese-Harmony-43-Fall-2024"
+    ],
+    "note": "Little overlap between the two sources."
+   },
+   "status": "found",
+   "searched": [
+    "https://house.suntory.com/hibiki-whisky/hibiki-japanese-harmony",
+    "https://whiskyadvocate.com/Hibiki-Japanese-Harmony-43-Fall-2024"
+   ]
+  },
+  "13611": {
+   "name": "Ichiro's Malt & Grain Whisky",
+   "facts": [
+    {
+     "field": "producer",
+     "value": "Chichibu Distillery, Saitama, Japan (Ichiro's Malt)",
+     "source": "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+     "kind": "importer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "style",
+     "value": "World blended whisky: Scotch, Canadian rye, American and Irish whiskeys plus Ichiro's own Japanese single malt",
+     "source": "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+     "kind": "importer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "ages",
+     "value": "Japanese single malt aged at least 10 years; sourced whiskies 3-20 years in country of origin then 2-3 more years at Chichibu; no age statement",
+     "source": "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+     "kind": "importer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "strength",
+     "value": "46.5% ABV (may vary slightly batch to batch); matches catalogue",
+     "source": "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+     "kind": "importer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "filtration/colour",
+     "value": "Non-chill filtered; bottled without additives or coloring",
+     "source": "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+     "kind": "importer",
+     "scope": "this bottling"
+    },
+    {
+     "field": "award",
+     "value": "Whisky Advocate 93 points (2025-01-07), as quoted by the importer page",
+     "source": "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+     "kind": "importer",
+     "scope": "range"
+    }
+   ],
+   "notes": [
+    {
+     "by": "Skurnik Wines & Spirits (importer page)",
+     "nose": "Aromas of apricot, popcorn toffee, Meyer lemon zest, and vanilla cream",
+     "palate": "toffee, roasted chestnut, and gingerbread",
+     "finish": "a peppery, honeyed finish",
+     "source": "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery"
+    }
+   ],
+   "critics": [
+    {
+     "by": "Whisky Advocate",
+     "source": "https://whiskyadvocate.com/Ichiro-s-Malt-Grain-Whisky-46-5",
+     "rating": "87 (scale not stated on page)",
+     "issue": "Fall 2017",
+     "abv": "46.5%",
+     "scope": "this expression",
+     "nose": [
+      "chamomile",
+      "marigolds",
+      "gardenias",
+      "peaches",
+      "apples",
+      "vanilla",
+      "biscuity cereal"
+     ],
+     "palate": [
+      "vanilla",
+      "green apples",
+      "malted milk balls",
+      "fresh herbs"
+     ],
+     "finish": [
+      "gentle spice",
+      "warm chocolate",
+      "creamy grain"
+     ],
+     "note": null
+    }
+   ],
+   "consensus": {
+    "basis": "2 sources",
+    "scope": "this expression",
+    "family": [
+     "Fruity & floral",
+     "Sweet & vanilla"
+    ],
+    "intensity": 2,
+    "nose": [
+     "stone fruit (apricot/peach)",
+     "vanilla"
+    ],
+    "palate": [],
+    "finish": [
+     "spice"
+    ],
+    "sources": [
+     "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+     "https://whiskyadvocate.com/Ichiro-s-Malt-Grain-Whisky-46-5"
+    ],
+    "note": null
+   },
+   "status": "found",
+   "searched": [
+    "https://skurnik.com/sku/whisky-ichiros-malt-grain-chichibu-distillery",
+    "https://whiskyadvocate.com/Ichiro-s-Malt-Grain-Whisky-46-5"
+   ]
+  }
+ }
+}
