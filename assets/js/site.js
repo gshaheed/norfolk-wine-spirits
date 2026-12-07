@@ -543,13 +543,19 @@
       ctx.putImageData(img, 0, 0);
     };
     L.run = function (host) {
-      if (still) { L.draw(4000); return; }
+      L.draw(4000);
+      if (still) return;
       var vis = true, last = 0;
       new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(host || cv);
-      var tick = function (t) { if (vis && !doc.hidden && t - last > 33) { L.draw(t); last = t; } requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
+      var tick = function (t) { if (vis && !doc.hidden && t - last > 33) { L.draw(t + 4000); last = t; } requestAnimationFrame(tick); };
+      whenIdle(function () { requestAnimationFrame(tick); });
     };
     return L;
+  }
+  /* Start non-essential animation only once the page has loaded and the main thread is quiet. */
+  function whenIdle(fn) {
+    var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(fn, { timeout: 1500 }); };
+    if (doc.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
   }
   /* Any element with data-light="r,g,b" gets a running light canvas. */
   function hydrateLights(scope) {
@@ -669,5 +675,5 @@
   ageGate();
   doc.addEventListener('DOMContentLoaded', function () { root.classList.remove('pending'); });
   window.NWS = { $: $, $$: $$, esc: esc, money: money, find: find, icon: icon, hydrateIcons: hydrateIcons, card: card, subject: subject, isNum: isNum, Cart: Cart, toast: toast, renderEvents: renderEvents, flashAdded: flashAdded, paintStatus: paintStatus, params: params, EMAIL_RE: EMAIL_RE,
-    cardName: cardName, bottle: bottle, bottleImg: bottleImg, regionOf: regionOf, ageOf: ageOf, abvOf: abvOf, sizeOf: sizeOf, makeLight: makeLight, hydrateLights: hydrateLights, still: still, kids: kids, tidy: tidy, n: n, CATS: CATS, KN: KN };
+    cardName: cardName, bottle: bottle, bottleImg: bottleImg, regionOf: regionOf, ageOf: ageOf, abvOf: abvOf, sizeOf: sizeOf, makeLight: makeLight, whenIdle: whenIdle, hydrateLights: hydrateLights, still: still, kids: kids, tidy: tidy, n: n, CATS: CATS, KN: KN };
 })();

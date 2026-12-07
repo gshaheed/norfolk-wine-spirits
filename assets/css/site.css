@@ -167,7 +167,7 @@ legend { padding: 0; }
 #site-top { min-height: 72px; }
 #site-top:empty { background: rgb(244 236 223 / .94); }
 /* Pages rendered from the catalogue stay hidden until their script has run, so nothing jumps; CSS reveals them anyway after 2.5s. */
-.pending #main { visibility: hidden; animation: reveal 0s 2.5s forwards; }
+.pending #main, .pending #site-bottom { visibility: hidden; animation: reveal 0s 2.5s forwards; }
 @keyframes reveal { to { visibility: visible; } }
 .particulars:empty, .notes:empty, .history:empty { display: none; }
 .site-header { position: relative; background: rgb(244 236 223 / .94); -webkit-backdrop-filter: saturate(1.2) blur(12px); backdrop-filter: saturate(1.2) blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
@@ -400,7 +400,7 @@ dialog[open] { animation: fade .3s; }
 .stage__buy { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
 .stage__buy .price { font: 400 30px/1 var(--serif); font-variant-numeric: lining-nums; }
 .stage__buy s { color: var(--muted); font-size: 16px; margin-right: 8px; }
-.stage__picker { grid-column: 1; grid-row: 2; display: flex; align-items: flex-end; gap: 10px; padding: 18px 0 22px; }
+.stage__picker { min-height: 124px; grid-column: 1; grid-row: 2; display: flex; align-items: flex-end; gap: 10px; padding: 18px 0 22px; }
 .stage__picker button { position: relative; width: 58px; height: 84px; display: grid; place-items: end center; padding: 0 0 8px; border: 0; background: none; border-radius: var(--r); }
 .stage__picker button img { height: 66px; width: auto; transition: transform .4s var(--ease); }
 .stage__picker button::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--line-2); }
@@ -1040,7 +1040,7 @@ dialog[open] { animation: fade .3s; }
   .stage__copy .lede { margin-top: 18px; font-size: 18px; }
   .stage .light { inset: auto; left: -30%; top: 250px; width: 160%; height: 560px; }
   .stage__bottles { grid-column: 1; grid-row: 2; height: 380px; }
-  .stage__card { grid-column: 1; grid-row: 3; margin-top: 8px; }
+  .stage__card { grid-column: 1; grid-row: 3; margin-top: 8px; min-height: 252px; }
   .stage__picker { grid-row: 4; justify-content: space-between; }
   .stage__picker button { width: 54px; }
   .stage__foot { grid-row: 5; }

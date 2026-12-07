@@ -57,8 +57,8 @@
     stage.addEventListener('pointerleave', function () { paused = false; t0 = performance.now() - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL; });
     stage.addEventListener('focusin', function () { tour = false; chips.forEach(function (x) { x.style.removeProperty('--p'); }); });
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(stage);
-    if (N.still) light.draw(4000);
-    else {
+    light.draw(4000);
+    if (!N.still) {
       var last = 0;
       var tick = function (t) {
         if (visible && !document.hidden) {
@@ -71,7 +71,7 @@
         }
         requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      N.whenIdle(function () { t0 = performance.now(); requestAnimationFrame(tick); });
     }
   }
 
