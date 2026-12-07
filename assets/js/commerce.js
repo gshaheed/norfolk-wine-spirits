@@ -8,10 +8,13 @@
   var authKey = 'norfolk.preview.account';
   var checkoutFinished = false;
 
-  function template(title, intro, body) {
+  var PAGE_NAMES = { cart: 'Cart', checkout: 'Checkout', account: 'Account' };
+  function template(title, intro, body, layout) {
     outlet.innerHTML = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li>' +
-      (mode === 'checkout' ? '<li><a href="cart.html">Cart</a></li>' : '') + '</ol></nav><div class="document-layout"><header><h1>' +
-      esc(title) + '</h1><p>' + esc(intro) + '</p></header><div class="sheet document-sheet">' + body + '</div></div>';
+      (mode === 'checkout' ? '<li><a href="cart.html">Cart</a></li>' : '') +
+      '<li aria-current="page">' + esc(PAGE_NAMES[mode] || title) + '</li></ol></nav>' +
+      '<header class="svc-head"><h1 class="svc-title">' + esc(title) + '</h1><p class="lede">' + esc(intro) + '</p></header>' +
+      '<div class="svc-body' + (layout ? ' ' + layout : '') + '">' + body + '</div>';
   }
   function cartLines() {
     return N.Cart.get().map(function (line) {
@@ -21,22 +24,34 @@
   function subtotal(lines) {
     return lines.reduce(function (sum, line) { return sum + Math.round(line.product.price * 100) * line.quantity; }, 0);
   }
+  function thumb(item, cls) {
+    var b = N.bottle(item);
+    return '<span class="' + cls + (b.kind === 'photo' ? ' is-photo' : '') + '" aria-hidden="true"' + (b.tint ? ' style="--tint:' + esc(b.tint) + '"' : '') + '>' +
+      (b.kind === 'none' ? '' : '<img src="' + esc(b.src) + '" alt="" loading="lazy">') + '</span>';
+  }
   function empty() {
-    return '<h2>Your cart is empty</h2><p>Choose a bottle in the catalog to try the local checkout.</p><a href="shop.html" class="btn btn-ink">Browse the catalog</a>';
+    return '<div class="empty-state"><h2>Your cart is empty</h2><p>Choose a bottle in the catalog to try the local checkout.</p><a href="shop.html" class="btn btn-ink">Browse the catalog</a></div>';
   }
   function renderCart() {
     var lines = cartLines();
     template('Your cart', 'Items in this cart are for preview checkout.', lines.length ?
       '<ul class="cart-lines">' + lines.map(function (line) {
-        return '<li data-cart-id="' + esc(line.id) + '"><div><h2><a href="product.html?id=' + encodeURIComponent(line.id) + '">' +
-          esc(line.product.name) + '</a></h2><p>' + N.money(line.product.price) + ' each</p></div><div class="cart-quantity">' +
-          '<div class="stepper" role="group" aria-label="Quantity for ' + esc(line.product.name) + '">' +
+        var item = line.product, size = N.sizeOf(item);
+        return '<li class="cart-line" data-cart-id="' + esc(line.id) + '">' + thumb(item, 'line-img') +
+          '<div class="line-info"><h2><a href="product.html?id=' + encodeURIComponent(line.id) + '">' + esc(N.cardName(item)) + '</a></h2>' +
+          '<p class="line-facts">' + (size ? esc(size) + ' · ' : '') + N.money(item.price) + ' each</p></div>' +
+          '<div class="cart-quantity"><div class="stepper" role="group" aria-label="Quantity for ' + esc(item.name) + '">' +
           '<button type="button" data-quantity="-1" aria-label="Decrease quantity"' + (line.quantity === 1 ? ' disabled' : '') + '>' + N.icon('minus') +
           '</button><output aria-live="polite">' + line.quantity + '</output><button type="button" data-quantity="1" aria-label="Increase quantity"' +
           (line.quantity === 24 ? ' disabled' : '') + '>' + N.icon('plus') + '</button></div><button type="button" class="text-button" data-remove aria-label="Remove ' +
-          esc(line.product.name) + '">Remove</button></div></li>';
-      }).join('') + '</ul><div class="cart-summary"><p>Subtotal <strong>' + N.money(subtotal(lines) / 100) +
-      '</strong></p><a class="btn btn-ink" href="checkout.html">Continue to preview checkout</a></div>' : empty());
+          esc(item.name) + '">Remove</button></div>' +
+          '<p class="line-price num">' + N.money(Math.round(item.price * 100) * line.quantity / 100) + '</p></li>';
+      }).join('') + '</ul><aside class="cart-summary side-panel" aria-label="Order summary"><h2>Summary</h2><p class="sum-row"><span>Subtotal</span> <strong class="num">' + N.money(subtotal(lines) / 100) +
+      '</strong></p><p class="fine">In-store or curbside pickup. Shipping is available within Massachusetts.</p><a class="btn btn-ink" href="checkout.html">Continue to preview checkout</a></aside>' : empty(),
+      lines.length ? 'cart-layout' : '');
+  }
+  function choice(inner, note, cls) {
+    return '<div class="choice' + (cls ? ' ' + cls : '') + '"><label class="choice-main">' + inner + '</label>' + (note || '') + '</div>';
   }
   function renderCheckout() {
     if (checkoutFinished) return;
@@ -46,18 +61,24 @@
     var cents = subtotal(lines);
     var rate = fulfillment.shipping.publishedFirstBottleCents + Math.max(0, count - 1) * fulfillment.shipping.publishedAdditionalBottleCents;
     template('Preview checkout', 'Use the test options below. This checkout does not collect personal information, charge a card, or send an order.', lines.length ?
-      '<form id="preview-checkout" class="preview-form"><fieldset><legend>Fulfillment</legend>' +
-      '<label><input type="radio" name="method" value="pickup" checked> In-store pickup</label>' +
-      '<label><input type="radio" name="method" value="curbside"> Curbside pickup</label>' +
-      '<label><input type="radio" name="method" value="ship"' + (shippable ? '' : ' disabled aria-describedby="ship-note"') + '> Massachusetts shipping</label>' +
-      (shippable ? '' : '<p id="ship-note">An item in your cart is available for pickup only.</p>') + '</fieldset>' +
-      '<div id="mock-destination" hidden><label for="destination">Test destination</label><select id="destination" name="destination"><option value="MA">Norfolk, Massachusetts</option><option value="RI">Providence, Rhode Island</option></select></div>' +
-      '<p id="check-fulfillment">Bring your confirmation email and valid ID. Buyer and collector must be 21 or older.</p>' +
-      '<label><input type="checkbox" name="adult" required> I am 21 or older.</label>' +
-      '<label for="payment">Payment simulation</label><select name="payment" id="payment"><option value="approved">Test approval</option><option value="declined">Test decline</option></select>' +
-      '<p><a href="cart.html">Review cart items</a></p><p class="order-total" id="check-total" aria-live="polite">Items ' + N.money(cents / 100) + ' · preview subtotal</p>' +
-      '<p class="form-error" id="checkout-error" role="alert"></p><button class="btn btn-ink" type="submit">Run checkout simulation</button></form>' :
-      empty());
+      '<form id="preview-checkout" class="preview-form steps">' +
+      '<fieldset class="step"><legend><span class="step-no" aria-hidden="true">1</span>Fulfillment</legend><div class="choices">' +
+      choice('<input type="radio" name="method" value="pickup" checked> <span>In-store pickup</span>') +
+      choice('<input type="radio" name="method" value="curbside"> <span>Curbside pickup</span>') +
+      choice('<input type="radio" name="method" value="ship"' + (shippable ? '' : ' disabled aria-describedby="ship-note"') + '> <span>Massachusetts shipping</span>',
+        shippable ? '' : '<p id="ship-note" class="choice-note">An item in your cart is available for pickup only.</p>') + '</div>' +
+      '<div id="mock-destination" class="field" hidden><label for="destination">Test destination</label><select id="destination" name="destination"><option value="MA">Norfolk, Massachusetts</option><option value="RI">Providence, Rhode Island</option></select></div>' +
+      '<p id="check-fulfillment" class="fine">Bring your confirmation email and valid ID. Buyer and collector must be 21 or older.</p></fieldset>' +
+      '<fieldset class="step"><legend><span class="step-no" aria-hidden="true">2</span>Age confirmation</legend>' +
+      choice('<input type="checkbox" name="adult" required> <span>I am 21 or older.</span>') + '</fieldset>' +
+      '<fieldset class="step"><legend><span class="step-no" aria-hidden="true">3</span>Payment</legend><div class="field"><label for="payment">Payment simulation</label><select name="payment" id="payment"><option value="approved">Test approval</option><option value="declined">Test decline</option></select></div></fieldset>' +
+      '<p class="form-error" id="checkout-error" role="alert"></p><button class="btn btn-ink" type="submit">Run checkout simulation</button></form>' +
+      '<aside class="side-panel checkout-summary" aria-label="Order summary"><h2>Your items</h2><ul class="sum-lines">' + lines.map(function (line) {
+        return '<li>' + thumb(line.product, 'sum-img') + '<span class="sum-name">' + esc(N.cardName(line.product)) + '<small>Quantity ' + line.quantity + '</small></span><span class="num">' +
+          N.money(Math.round(line.product.price * 100) * line.quantity / 100) + '</span></li>';
+      }).join('') + '</ul><p class="order-total num" id="check-total" aria-live="polite">Items ' + N.money(cents / 100) + ' · preview subtotal</p>' +
+      '<p><a href="cart.html">Review cart items</a></p></aside>' :
+      empty(), lines.length ? 'checkout-layout' : '');
     var form = N.$('#preview-checkout');
     if (!form) return;
     form.addEventListener('change', function () {
@@ -93,7 +114,7 @@
       checkoutFinished = true;
       N.Cart.set([]);
       template('Simulation complete', 'No order was placed and no payment was collected.',
-        '<h2>Test checkout passed</h2><p>The preview cart has been cleared.</p><a class="btn btn-ink" href="shop.html">Return to the catalog</a>');
+        '<div class="empty-state"><h2>Test checkout passed</h2><p>The preview cart has been cleared.</p><a class="btn btn-ink" href="shop.html">Return to the catalog</a></div>');
       focusHeading();
     });
   }
@@ -107,13 +128,14 @@
   }
   function renderAccount(active) {
     template('Your account', 'Explore the dashboard with Norfolk’s preview account.', active ?
-      '<h2>Test account</h2><p>' + previewEmail + '</p><h2>Orders</h2><p>This fixture has no order history.</p>' +
-      '<button type="button" id="sign-out" class="btn btn-ink">Sign out of preview</button>' :
-      '<h2>Sign in with the test account</h2><p>Use the provided fixture to see the account dashboard.</p><form id="preview-signin" class="preview-form">' +
-      '<label for="fixture-account">Test account</label><select id="fixture-account" name="fixture" required>' +
-      '<option value="">Choose an account</option><option value="collector">' + previewEmail + '</option></select>' +
-      '<button type="submit" class="btn btn-ink">Sign in to preview</button><p id="account-error" role="alert"></p></form>' +
-      '<p><a href="https://norfolkwineandspirits.com/my-account/">Open Norfolk’s live account site</a></p>');
+      '<section class="acct-sec"><h2>Test account</h2><p class="num">' + previewEmail + '</p></section>' +
+      '<section class="acct-sec"><h2>Orders</h2><p>This fixture has no order history.</p></section>' +
+      '<section class="acct-sec"><button type="button" id="sign-out" class="btn btn-ghost">Sign out of preview</button></section>' :
+      '<section class="acct-sec"><h2>Sign in with the test account</h2><p>Use the provided fixture to see the account dashboard.</p><form id="preview-signin" class="preview-form">' +
+      '<div class="field"><label for="fixture-account">Test account</label><select id="fixture-account" name="fixture" required>' +
+      '<option value="">Choose an account</option><option value="collector">' + previewEmail + '</option></select></div>' +
+      '<p id="account-error" role="alert"></p><div><button type="submit" class="btn btn-ink">Sign in to preview</button></div></form></section>' +
+      '<section class="acct-sec"><p><a href="https://norfolkwineandspirits.com/my-account/">Open Norfolk’s live account site</a></p></section>', 'acct-layout');
     var form = N.$('#preview-signin');
     if (form) form.addEventListener('submit', function (event) {
       event.preventDefault();

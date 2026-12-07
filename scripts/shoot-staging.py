@@ -52,6 +52,8 @@ VIEWS = [
     ('404-1440', 'nope-route/', 1440, 900, False, 1, None),
     ('gate-390', 'index.html', 390, 844, False, 2, 'gate'),
     ('gate-1440', 'index.html', 1440, 900, False, 1, 'gate'),
+    ('guide-1440', 'guide.html', 1440, 900, True, 1, None),
+    ('guide-390', 'guide.html', 390, 844, True, 2, None),
 ]
 
 srv = subprocess.Popen([sys.executable, 'scripts/serve-preview.py', '--port', str(PORT)], cwd=ROOT,

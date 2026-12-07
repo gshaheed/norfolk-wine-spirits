@@ -17,11 +17,14 @@
   var stage = $('[data-stage]');
   if (stage && PICKS.length) {
     var bottles = $('[data-bottles]', stage), cardEl = $('[data-card]', stage), picker = $('[data-picker]', stage);
-    bottles.innerHTML = PICKS.map(function (p, i) {
-      return '<img src="' + esc(p.b.src) + '" alt="" width="' + p.b.w + '" height="' + p.b.h + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + (i ? '' : ' class="is-on"') + '>';
-    }).join('');
+    // The first bottle is in the HTML so it can paint first; the others join it here.
+    var first = $('img', bottles);
+    if (!first || first.getAttribute('src') !== PICKS[0].b.src) bottles.innerHTML = '<img src="' + esc(PICKS[0].b.src) + '" alt="" width="' + PICKS[0].b.w + '" height="' + PICKS[0].b.h + '" class="is-on">';
+    bottles.insertAdjacentHTML('beforeend', PICKS.slice(1).map(function (p) {
+      return '<img src="' + esc(p.b.src) + '" alt="" width="' + p.b.w + '" height="' + p.b.h + '" loading="lazy">';
+    }).join(''));
     picker.innerHTML = PICKS.map(function (p, i) {
-      return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" aria-label="' + esc(p.it.shortName || p.it.name) + '"><img src="' + esc(p.b.src) + '" alt="" loading="lazy"></button>';
+      return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" aria-label="' + esc(p.it.shortName || p.it.name) + '"><img src="' + esc(p.b.src) + '" alt="" width="' + p.b.w + '" height="' + p.b.h + '" loading="lazy"></button>';
     }).join('');
     var cv = document.createElement('canvas'); cv.className = 'light'; cv.setAttribute('aria-hidden', 'true'); stage.insertBefore(cv, stage.firstChild);
     var light = N.makeLight(cv, PICKS[0].dram, { w: 240, h: 150, cx: .52, cy: .55, rx: .42, ry: .5 });

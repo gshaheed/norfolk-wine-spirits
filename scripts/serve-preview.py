@@ -1,5 +1,7 @@
 """Serve the staging website on loopback and exercise observed legacy URL families."""
 from io import BytesIO
+import gzip
+import mimetypes
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import argparse
 import json
@@ -42,6 +44,25 @@ class Preview(SimpleHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         super().end_headers()
 
+    def send_file(self, file, is_asset):
+        """Serve a file the way a production host would: text compressed with gzip, assets cacheable."""
+        data = file.read_bytes()
+        kind = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+        if kind.startswith("text/") or kind in ("application/javascript", "text/javascript"):
+            kind += "; charset=utf-8"
+        packed = "gzip" in self.headers.get("Accept-Encoding", "") and file.suffix in (".html", ".css", ".js", ".txt")
+        if packed:
+            data = gzip.compress(data, 6)
+        self.send_response(200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "public, max-age=86400" if is_asset else "no-cache")
+        if packed:
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
+        self.end_headers()
+        return BytesIO(data)
+
     def redirect(self, location):
         self.send_response(302)
         self.send_header("Location", location)
@@ -59,12 +80,11 @@ class Preview(SimpleHTTPRequestHandler):
         if route in redirects:
             return self.redirect(redirects[route])
         if path == "/":
-            self.path = "/index.html"
-            return super().send_head()
+            return self.send_file(ROOT / "index.html", False)
         is_page = re.fullmatch(r"/[a-z0-9-]+\.html", path)
         is_asset = re.fullmatch(r"/assets/[a-zA-Z0-9_./-]+\.(css|js|woff2|jpg|png|webp)", path) and ".." not in path
         if (is_page or is_asset or path == "/robots.txt") and (ROOT / path.lstrip("/")).is_file():
-            return super().send_head()
+            return self.send_file(ROOT / path.lstrip("/"), bool(is_asset))
         body = (ROOT / "404.html").read_bytes().replace(b"<head>", b'<head><base href="/">', 1)
         self.send_response(404)
         self.send_header("Content-Type", "text/html; charset=utf-8")

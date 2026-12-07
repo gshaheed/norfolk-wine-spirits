@@ -88,11 +88,11 @@ LABEL = {
     'parts': [
         ('Single Cask Nation', 'The bottler', 'An American independent bottler. It bought this cask and bottled it under its own name.'),
         ('Caol Ila', 'The distillery', 'On Islay, near Port Askaig, distilling since 1846. Best known for peated malt.'),
-        ('11 Years Old', 'The age', 'Eleven years in this one cask.'),
+        ('11 Years Old', 'The age', 'The age of the whisky when it was bottled. On a single cask, all of it came from the same cask.'),
         ('Refill Bourbon Hogshead', 'The cask', 'A hogshead (about 250 litres) made from ex-bourbon oak, which had already held Scotch before. A refill cask lets the distillery’s spirit lead.'),
         ('Cask 314029', 'The cask number', 'Every bottle came from this one cask.'),
         ('Selected By Norfolk Whisky Group', 'Who chose it', 'A store pick: chosen for this shop.'),
-        ('56.9% ABV', 'The strength', 'Cask strength, so no water was added before bottling.'),
+        ('56.9% ABV', 'The strength', 'Alcohol by volume. Most whisky is bottled at 40–46%; a strength this high is typical of single casks bottled at or near the strength they came out of the cask.'),
     ],
 }
 

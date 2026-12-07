@@ -54,10 +54,10 @@
       ['Notes', form.notes.value.trim()]
     ].filter(function (r) { return r[1]; });
     var card = $('#tform-card');
-    card.className = 'sheet tform received';
+    card.className = 'tform received';
     card.setAttribute('tabindex', '-1');
-    card.innerHTML = '<h3 id="rcv">Preview request validated.</h3><p style="font:700 1.1rem/var(--ln) var(--font-type);margin:0 0 var(--ln);max-width:none">No message was sent. <a href="tel:+15083840142">Call Norfolk</a> to arrange a tasting.</p>' +
-      '<dl>' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
+    card.innerHTML = '<h3 id="rcv">Preview request validated.</h3><p class="received-note">No message was sent. <a href="tel:+15083840142">Call Norfolk</a> to arrange a tasting.</p>' +
+      '<dl class="svc-dl">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>';
     card.focus();
     card.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });

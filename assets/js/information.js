@@ -17,16 +17,30 @@
   function dateLabel(date) {
     return new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(date + 'T12:00:00Z'));
   }
-  function show(title, parent, intro, body) {
+  function dirHref(path) {
+    return path === '/events/' ? 'tastings.html' : 'info.html?page=' + encodeURIComponent(path.replace(/^\/|\/$/g, ''));
+  }
+  function pageDirectory(current) {
+    return '<nav class="directory" aria-label="Information pages"><p class="directory-title">Information</p><ul>' +
+      Object.keys(data.pages).filter(function (key) { return key.charAt(1) !== '#'; }).map(function (key) {
+        return '<li><a href="' + dirHref(key) + '"' + (key === current ? ' aria-current="page"' : '') + '>' + esc(data.pages[key].title) + '</a></li>';
+      }).join('') + '</ul></nav>';
+  }
+  function show(title, parent, intro, body, opts) {
+    opts = opts || {};
     document.title = title + ' — Norfolk Wine & Spirits';
+    var head = '<header class="svc-head"><h1 class="svc-title">' + esc(title) + '</h1>' + (intro ? '<p class="lede">' + esc(intro) + '</p>' : '') + '</header>';
     outlet.innerHTML = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li>' + directory('Home','index.html') +
-      '</li>' + parent + '</ol></nav><div class="document-layout"><header><h1>' + esc(title) + '</h1><p>' +
-      esc(intro) + '</p></header><div class="sheet document-sheet">' + body + '</div></div>';
+      '</li>' + parent + '<li aria-current="page">' + esc(opts.crumb || title) + '</li></ol></nav>' +
+      (opts.directory ? '<div class="info-layout">' + pageDirectory(opts.directory) + '<div class="info-main">' + head + '<div class="svc-body">' + body + '</div></div></div>' :
+        head + '<div class="svc-body">' + body + '</div>');
   }
   function unavailable() {
     show('We couldn’t find that page', '', 'Find the shop, the tasting calendar or directions to Norfolk.',
-      '<ul class="directory"><li>' + directory('Browse the shop','shop.html') + '</li><li>' +
-      directory('Find a tasting','tastings.html') + '</li><li>' + directory('Visit the shop','visit.html') + '</li></ul>');
+      '<form class="nf-search" role="search" action="shop.html" method="get"><div class="field"><label for="nf-q">Search the shop</label><div class="nf-row"><input type="search" id="nf-q" name="q" autocomplete="off"><button class="btn btn-ink" type="submit">Search</button></div></div></form>' +
+      '<ul class="directory directory--list"><li>' + directory('Browse the shop','shop.html') + '</li><li>' +
+      directory('Find a tasting','tastings.html') + '</li><li>' + directory('Visit the shop','visit.html') + '</li></ul>',
+      { crumb: 'Page not found' });
   }
   function timeLabel(time) {
     return new Intl.DateTimeFormat('en-US', { hour:'numeric', minute:'2-digit', timeZone:'UTC' })
@@ -41,11 +55,11 @@
     var state = { past: 'Past event', upcoming: 'Upcoming event', canceled: 'Canceled event' }[event.status];
     var timing = event.startTime ? timeLabel(event.startTime) + (event.endTime ? ' – ' + timeLabel(event.endTime) : '') + ' Eastern time' : '';
     show(event.title, '<li>' + directory('Events','tastings.html') + '</li>', event.summary,
-      '<h2>' + esc(state) + '</h2><dl class="directory"><div><dt>Date</dt><dd><time datetime="' +
+      '<dl class="svc-dl"><div><dt>Status</dt><dd>' + esc(state) + '</dd></div><div><dt>Date</dt><dd><time datetime="' +
       esc(event.date) + '">' + esc(dateLabel(event.date)) + '</time></dd></div>' +
       (timing ? '<div><dt>Time</dt><dd>' + esc(timing) + '</dd></div>' : '') +
       '<div><dt>Location</dt><dd>' + esc(event.location) + '</dd></div></dl>' +
-      '<a class="btn btn-ink" href="' + source(event.path) + '">Original event listing</a>');
+      '<p class="svc-action"><a class="btn btn-ink" href="' + source(event.path) + '">Original event listing</a></p>', { crumb: event.title });
     return;
   }
   if (mode === '404') { unavailable(); return; }
@@ -55,28 +69,29 @@
   var sections = info.sections.map(function (section) {
     return '<section><h2>' + esc(section.heading) + '</h2><p>' + esc(section.body) + '</p></section>';
   }).join('');
+  sections = sections ? '<div class="prose">' + sections + '</div>' : '';
   if (path === '/blog/') {
-    sections += data.articles.map(function (article) {
+    sections += '<div class="articles">' + data.articles.map(function (article) {
       return '<article><p class="typed"><time datetime="' + esc(article.date) + '">' + esc(dateLabel(article.date)) +
         '</time></p><h2><a href="' + source(article.path) + '">' + esc(article.title) + '</a></h2><p>' +
         esc(article.summary) + '</p></article>';
-    }).join('');
+    }).join('') + '</div>';
   }
   if (path === '/contact-us/') {
-    sections += '<section><h2>Contact form preview</h2><p>Use test details. This form does not send a message.</p>' +
+    sections += '<section class="contact-preview"><h2>Contact form preview</h2><p>Use test details. This form does not send a message.</p>' +
       '<form class="preview-form" id="message-preview">' +
-      '<label for="contact-name">Name</label><input id="contact-name" name="name" required maxlength="80">' +
-      '<label for="contact-email">Email</label><input id="contact-email" name="email" type="email" required maxlength="120">' +
-      '<label for="contact-phone">Phone</label><input id="contact-phone" name="phone" type="tel" required maxlength="24">' +
-      '<label for="contact-subject">Subject</label><input id="contact-subject" name="subject" required maxlength="120">' +
-      '<label for="contact-message">Message</label><textarea id="contact-message" name="message" required maxlength="1500" rows="4"></textarea>' +
-      '<button type="submit" class="btn btn-ink">Validate preview message</button>' +
+      '<div class="field"><label for="contact-name">Name</label><input id="contact-name" name="name" required maxlength="80"></div>' +
+      '<div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" required maxlength="120"></div>' +
+      '<div class="field"><label for="contact-phone">Phone</label><input id="contact-phone" name="phone" type="tel" required maxlength="24"></div>' +
+      '<div class="field"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" required maxlength="120"></div>' +
+      '<div class="field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" required maxlength="1500" rows="4"></textarea></div>' +
+      '<div><button type="submit" class="btn btn-ink">Validate preview message</button></div>' +
       '<p role="status" id="contact-result"></p></form></section>';
   }
-  if (info.link) sections += '<p><a class="btn btn-ink" href="' + localLink(info.link.href) + '">' +
+  if (info.link) sections += '<p class="svc-action"><a class="btn btn-ink" href="' + localLink(info.link.href) + '">' +
     esc(info.link.label) + '</a></p>';
   sections += '<p class="snapshot-source"><a href="' + source(path) + '">Read the current page on Norfolk’s website</a></p>';
-  show(info.title, '', info.intro, sections);
+  show(info.title, '', info.intro, sections, { directory: path });
   var message = N.$('#message-preview');
   if (message) message.addEventListener('submit', function (event) {
     event.preventDefault();

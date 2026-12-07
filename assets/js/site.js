@@ -127,7 +127,7 @@
     box.innerHTML = '<div class="lines">' + lines.map(function (x) {
       var it = x.it, l = x.l;
       var pb = bottle(it);
-      return '<div class="line" data-id="' + esc(it.id) + '"><span class="line-img" aria-hidden="true"' + (pb.tint ? ' style="--tint:' + pb.tint + '"' : '') + '>' + (pb.kind === 'none' ? '' : '<img src="' + esc(pb.src) + '" alt="" loading="lazy">') + '</span><h3><a href="product.html?id=' + esc(it.id) + '">' + esc(it.name) + '</a></h3><span class="lp">' + money(it.price * l.qty) + '</span>' +
+      return '<div class="line" data-id="' + esc(it.id) + '"><span class="line-img" aria-hidden="true"' + (pb.tint ? ' style="--tint:' + pb.tint + '"' : '') + '>' + (pb.kind === 'none' ? '' : '<img src="' + esc(pb.src) + '" alt="" loading="lazy">') + '</span><h3><a href="product.html?id=' + esc(it.id) + '">' + esc(cardName(it)) + '</a></h3><span class="lp">' + money(it.price * l.qty) + '</span>' +
         '<div class="ctl"><div class="stepper" role="group" aria-label="Quantity for ' + esc(it.name) + '"><button type="button" data-q="-1" aria-label="Decrease quantity"' + (l.qty <= 1 ? ' disabled' : '') + '>' + icon('minus') + '</button><output aria-live="polite">' + l.qty + '</output><button type="button" data-q="1" aria-label="Increase quantity">' + icon('plus') + '</button></div>' +
         '<small>' + (l.fulfil === 'ship' ? 'Ship within MA' : 'Pickup') + '</small>' +
         '<button type="button" class="rm" data-rm aria-label="Remove ' + esc(it.name) + '">Remove</button></div></div>';
@@ -667,6 +667,7 @@
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measureChrome);
   setInterval(paintStatus, 60000);
   ageGate();
+  doc.addEventListener('DOMContentLoaded', function () { root.classList.remove('pending'); });
   window.NWS = { $: $, $$: $$, esc: esc, money: money, find: find, icon: icon, hydrateIcons: hydrateIcons, card: card, subject: subject, isNum: isNum, Cart: Cart, toast: toast, renderEvents: renderEvents, flashAdded: flashAdded, paintStatus: paintStatus, params: params, EMAIL_RE: EMAIL_RE,
     cardName: cardName, bottle: bottle, bottleImg: bottleImg, regionOf: regionOf, ageOf: ageOf, abvOf: abvOf, sizeOf: sizeOf, makeLight: makeLight, hydrateLights: hydrateLights, still: still, kids: kids, tidy: tidy, n: n, CATS: CATS, KN: KN };
 })();

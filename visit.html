@@ -16,48 +16,42 @@
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-top"></div>
 
-<main tabindex="-1" id="main">
-  <section class="section oak-deep" id="hours" aria-labelledby="visit-h">
-    <div class="wrap">
-      <div class="visit-grid">
-        <div class="info" id="contact">
-          <h1 id="visit-h">Visit Norfolk</h1>
-          <p class="live" style="margin-top:24px" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></p>
-          <address class="addr">206 Dedham St.<br>Norfolk, MA 02056</address>
-          <a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=206+Dedham+St,+Norfolk,+MA+02056" rel="noopener">Get directions <span data-icon="arrow-right"></span></a>
-          <div class="contact-list">
-            <a href="tel:+15083840142"><span data-icon="phone"></span>(508) 384-0142</a>
-            <a href="mailto:info@norfolkwineandspirits.com"><span data-icon="mail"></span>info@norfolkwineandspirits.com</a>
-            <a href="info.html?page=contact-us">Contact form preview</a>
-          </div>
-          <table class="hours">
-            <caption>Hours</caption>
-            <tbody>
-              <tr data-dow="1"><th scope="row">Monday</th><td>10 AM–10 PM</td></tr>
-              <tr data-dow="2"><th scope="row">Tuesday</th><td>10 AM–10 PM</td></tr>
-              <tr data-dow="3"><th scope="row">Wednesday</th><td>10 AM–10 PM</td></tr>
-              <tr data-dow="4"><th scope="row">Thursday</th><td>10 AM–10 PM</td></tr>
-              <tr data-dow="5"><th scope="row">Friday</th><td>10 AM–10 PM</td></tr>
-              <tr data-dow="6"><th scope="row">Saturday</th><td>10 AM–10 PM</td></tr>
-              <tr data-dow="0"><th scope="row">Sunday</th><td>10 AM–10 PM</td></tr>
-            </tbody>
-          </table>
-          <p class="hours-note">Closed Thanksgiving &amp; Christmas Day.</p>
-        </div>
-        <div class="map" id="map">
-          <div class="directions-card">
-            <span data-icon="map-pin"></span>
-            <address>206 Dedham St.<br>Norfolk, MA 02056</address>
-          </div>
+<main tabindex="-1" id="main" class="wrap document-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Visit</li></ol></nav>
+
+  <div class="visit-grid" id="hours">
+    <div class="visit-info info" id="contact">
+      <h1 class="svc-title visit-title" id="visit-h"><span class="vh">Visit Norfolk: </span>206 Dedham St.<br>Norfolk, MA 02056</h1>
+      <p class="status live" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></p>
+      <div class="visit-actions">
+        <a class="btn btn-ink" href="tel:+15083840142"><span data-icon="phone"></span>(508) 384-0142</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=206+Dedham+St,+Norfolk,+MA+02056" rel="noopener">Get directions <span data-icon="arrow-right"></span></a>
+      </div>
+      <p class="visit-links"><a href="mailto:info@norfolkwineandspirits.com">info@norfolkwineandspirits.com</a> <a href="info.html?page=contact-us">Contact form preview</a></p>
+      <table class="hours">
+        <caption>Hours</caption>
+        <tbody>
+          <tr data-dow="1"><th scope="row">Monday</th><td>10 AM–10 PM</td></tr>
+          <tr data-dow="2"><th scope="row">Tuesday</th><td>10 AM–10 PM</td></tr>
+          <tr data-dow="3"><th scope="row">Wednesday</th><td>10 AM–10 PM</td></tr>
+          <tr data-dow="4"><th scope="row">Thursday</th><td>10 AM–10 PM</td></tr>
+          <tr data-dow="5"><th scope="row">Friday</th><td>10 AM–10 PM</td></tr>
+          <tr data-dow="6"><th scope="row">Saturday</th><td>10 AM–10 PM</td></tr>
+          <tr data-dow="0"><th scope="row">Sunday</th><td>10 AM–10 PM</td></tr>
+        </tbody>
+      </table>
+      <p class="hours-note fine">Closed Thanksgiving &amp; Christmas Day.</p>
+    </div>
+
+    <div class="visit-side">
+      <div class="map" id="map">
+        <div class="directions-card">
+          <span data-icon="map-pin"></span>
+          <address>206 Dedham St.<br>Norfolk, MA 02056</address>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section oak-ground" aria-label="Pickup, shipping and loyalty">
-    <div class="wrap">
-      <div class="rules-grid">
-        <div class="sheet info-sheet" id="pickup">
+      <div class="vfacts" aria-label="Pickup, shipping and loyalty">
+        <section id="pickup">
           <h2>Pickup</h2>
           <div class="body">
             <ul>
@@ -68,39 +62,37 @@
               <li>Sending someone else? Note their full name at checkout.</li>
             </ul>
           </div>
-        </div>
-        <div class="sheet info-sheet" id="shipping">
+        </section>
+        <section id="shipping">
           <h2>Shipping within Massachusetts</h2>
           <div class="body">
             <p>Eligible wine and spirits ship within Massachusetts. <a href="info.html?page=shipping">Shipping policy</a>.</p>
           </div>
-        </div>
-        <div class="sheet info-sheet" id="delivery">
+        </section>
+        <section id="delivery">
           <h2>Delivery</h2>
           <div class="body">
             <p>Local delivery is currently unavailable.</p>
           </div>
-        </div>
-        <div class="sheet info-sheet" id="loyalty">
+        </section>
+        <section id="loyalty">
           <h2>Loyalty program</h2>
           <div class="body">
             <p>Ask at the counter how regulars are rewarded.</p>
             <p><a href="info.html?page=loyalty-program">Read about the loyalty program</a></p>
           </div>
-        </div>
+        </section>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="section oak-deep about-block" aria-labelledby="about-h">
-    <div class="wrap">
-      <div class="split">
-        <div class="l"><h2 id="about-h">About the store</h2>
-          <div class="sheet info-sheet about-card"><h3>Community</h3><div class="body"><p>Proud to support Friends of Wrentham, Wrentham Developmental Center, the Lions Club and Agape International.</p></div></div></div>
-        <div class="r prose">
-          <p>The shop carries more than 1,400 bottlings of Scotch, bourbon, rye and world whisky, alongside Armagnac, brandy, Cognac, gin, rum, tequila, mezcal and vodka — and a wine and craft-beer selection chosen with the same care.</p>
-          <p>We serve Norfolk, neighboring communities, and whisky drinkers from across Greater Boston and Central Massachusetts.</p>
-        </div>
+  <section class="svc-sec about-block" aria-labelledby="about-h">
+    <div class="about-grid">
+      <div class="about-l"><h2 id="about-h">About the store</h2>
+        <h3>Community</h3><p>Proud to support Friends of Wrentham, Wrentham Developmental Center, the Lions Club and Agape International.</p></div>
+      <div class="prose">
+        <p>The shop carries more than 1,400 bottlings of Scotch, bourbon, rye and world whisky, alongside Armagnac, brandy, Cognac, gin, rum, tequila, mezcal and vodka — and a wine and craft-beer selection chosen with the same care.</p>
+        <p>We serve Norfolk, neighboring communities, and whisky drinkers from across Greater Boston and Central Massachusetts.</p>
       </div>
     </div>
   </section>

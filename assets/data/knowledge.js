@@ -255,7 +255,7 @@ window.NORFOLK_KNOWLEDGE = {
    {
     "text": "11 Years Old",
     "what": "The age",
-    "note": "Eleven years in this one cask."
+    "note": "The age of the whisky when it was bottled. On a single cask, all of it came from the same cask."
    },
    {
     "text": "Refill Bourbon Hogshead",
@@ -275,7 +275,7 @@ window.NORFOLK_KNOWLEDGE = {
    {
     "text": "56.9% ABV",
     "what": "The strength",
-    "note": "Cask strength, so no water was added before bottling."
+    "note": "Alcohol by volume. Most whisky is bottled at 40–46%; a strength this high is typical of single casks bottled at or near the strength they came out of the cask."
    }
   ]
  },
