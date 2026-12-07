@@ -144,3 +144,39 @@
   .badge--pick + .badge--sale { top: 38px; }
   .eventsband { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Other ways in: style, bottling, independent bottlers ---------- */
+.ways {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(32px, 4vw, 72px);
+  padding: clamp(36px, 4vw, 56px) max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut))) clamp(48px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+}
+.ways h3 { font: 400 26px/1 var(--serif); margin-bottom: 14px; }
+.ways__list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.ways__list a { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font-size: 15px; transition: color .2s, transform .3s var(--ease); }
+.ways__list a:hover { color: var(--oak); transform: translateX(3px); }
+.ways__list b { margin-left: auto; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ways__q { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: #fbf4e8; color: var(--ink-2); font: 500 13px/1 var(--sans); cursor: help; text-decoration: none; }
+.ways__q:hover, .ways__q[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ways__col--indie p { color: var(--ink-2); font-size: 15px; max-width: 40ch; }
+.ways__houses { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ways__houses a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ink); font: 400 17px/1 var(--serif); text-decoration: none; transition: background .25s, color .25s; }
+.ways__houses a:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- Cask lens over the grid ---------- */
+.lens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 16px; }
+.lens p { font-size: 14px; color: var(--muted); margin-right: 6px; }
+.lens button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fbf4e8; font: 500 14px/1 var(--sans); color: var(--ink); cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+.lens button b { font-weight: 400; color: var(--muted); }
+.lens button:hover { border-color: var(--ink); }
+.lens button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lens button[aria-pressed="true"] b { color: #c9b69a; }
+.tile.is-dim { opacity: .22; filter: saturate(.3); transform: scale(.97); }
+.tile { transition: opacity .45s var(--ease), filter .45s, transform .45s var(--ease); }
+
+@media (max-width: 1060px) { .ways { grid-template-columns: 1fr 1fr; } .ways__col--indie { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .ways { grid-template-columns: 1fr; }
+  .lens { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; }
+  .lens button, .lens p { flex: none; }
+}

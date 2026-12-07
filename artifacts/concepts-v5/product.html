@@ -100,8 +100,17 @@
     </div>
     <div class="buy__info">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><a href="collection.html">Whisky</a><span aria-hidden="true">/</span><a href="#">Scotch Whisky</a></nav>
-      <p class="buy__badges"><span class="badge badge--pick">Store Pick</span><span class="buy__excl">Norfolk Wine &amp; Spirits exclusive</span></p>
+      <p class="buy__badges"><button class="badge badge--pick" type="button" data-term="store-pick">Store Pick</button><span class="buy__excl">Norfolk Wine &amp; Spirits exclusive</span></p>
       <h1 id="pdp-h" class="buy__name"><span>Gordon &amp; MacPhail Speymalt From Macallan Distillery</span> – Aged 19 Years – Sherry Oak Cask – Norfolk Wine &amp; Spirits Exclusive (56.8% ABV) (700 mL)</h1>
+      <ul class="keyfacts" aria-label="Key facts">
+        <li><span>Region</span>Speyside</li>
+        <li><span>Distillery</span>Macallan</li>
+        <li><span>Bottler</span><button type="button" data-term="independent">Gordon &amp; MacPhail</button></li>
+        <li><span>Age</span>19 years</li>
+        <li><span>Strength</span>56.8% ABV</li>
+        <li><span>Cask</span><button type="button" data-term="sherry">Sherry oak</button></li>
+        <li><span>Size</span>700 mL</li>
+      </ul>
       <p class="buy__price">$399.99</p>
       <p class="buy__stock"><span class="status is-open">In stock</span></p>
       <form class="cartform" data-cartform>
@@ -111,7 +120,7 @@
           <input id="qty" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
           <button type="button" data-step="1" aria-label="Increase quantity">+</button>
         </div>
-        <button class="btn cartform__add" type="submit" data-add-main>Add to cart</button>
+        <button class="btn cartform__add" type="submit" data-add-main data-item="{&quot;id&quot;: &quot;gm-speymalt-19&quot;, &quot;name&quot;: &quot;Gordon &amp; MacPhail Speymalt From Macallan Distillery \u2013 Aged 19 Years \u2013 Sherry Oak Cask \u2013 Norfolk Wine &amp; Spirits Exclusive (56.8% ABV) (700 mL)&quot;, &quot;price&quot;: 399.99, &quot;img&quot;: &quot;img/gm-speymalt-19.webp&quot;}">Add to cart</button>
       </form>
       <div class="wish">
         <button class="linkbtn wish__open" type="button" aria-expanded="false" aria-controls="wishpanel" data-wish>
@@ -151,8 +160,22 @@
       </div>
     </div>
     <dl class="specs__list">
-      <div><dt>Producer</dt><dd>Gordon &amp; MacPhail</dd></div><div><dt>Distillery</dt><dd>Macallan (bottled as “Speymalt from Macallan”)</dd></div><div><dt>Region</dt><dd>Speyside, Scotland</dd></div><div><dt>Age</dt><dd>19 years</dd></div><div><dt>Cask</dt><dd>Sherry oak</dd></div><div><dt>Strength</dt><dd>56.8% ABV</dd></div><div><dt>Size</dt><dd>700 mL</dd></div><div><dt>Availability</dt><dd>Norfolk Wine &amp; Spirits exclusive</dd></div>
+      <div><dt>Producer</dt><dd>Gordon &amp; MacPhail</dd></div><div><dt>Distillery</dt><dd>Macallan (bottled as “Speymalt from Macallan”)</dd></div><div><dt>Region</dt><dd>Speyside, Scotland</dd></div><div><dt>Age</dt><dd>19 years</dd></div><div><dt>Cask</dt><dd>Sherry oak</dd></div><div><dt>Strength</dt><dd>56.8% ABV, cask strength</dd></div><div><dt>Size</dt><dd>700 mL</dd></div><div><dt>Availability</dt><dd>Norfolk Wine &amp; Spirits exclusive</dd></div>
     </dl>
+  </section>
+
+  <section class="history" aria-labelledby="hist-h">
+    <div class="history__head">
+      <h2 id="hist-h">At the shop</h2>
+      <p>This bottle is linked to these Norfolk Wine &amp; Spirits events.</p>
+    </div>
+    <ol class="history__list">
+      <li><span class="history__when">Launch</span><b>Launching our Gordon &amp; MacPhail Speymalt from Macallan Distillery</b></li>
+      <li><time class="history__when" datetime="2024-11-09">Nov 9, 2024</time><b>Gordon &amp; MacPhail tasting at Da Vinci Bistro</b></li>
+      <li><time class="history__when" datetime="2025-06-13">Jun 13, 2025</time><b>Signatory, Gordon &amp; MacPhail and Lindores Abbey tasting seminar</b></li>
+      <li><span class="history__when">Tasting</span><b>Sweet &amp; Peat: Part II</b></li>
+      <li><time class="history__when" datetime="2025-12">Dec 2025</time><b>Eligible for the December 2025 <a href="#">Loyalty Program</a> raffle</b></li>
+    </ol>
   </section>
 
   <section class="notes" aria-labelledby="notes-h">
@@ -163,26 +186,30 @@
   <section class="related" aria-labelledby="rel-h">
     <h2 id="rel-h">Related products</h2>
     <ul class="grid grid--4">
-      <li class="tile" style="--tint:#ece3d4; --glow:218, 205, 180" data-price="179.99" data-i="">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><img src="img/1595255.webp" alt="" width="234" height="903" loading="lazy" draggable="false"></a>
+      <li class="tile" style="--tint:#ece3d4; --glow:218, 205, 180" data-price="179.99" data-i="" data-cask="" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="tile__abv" aria-hidden="true">55.5%</span><span class="tile__where" style="--rc:#5f7d6e" aria-hidden="true">Islands</span><img src="img/1595255.webp" alt="" width="234" height="903" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>The Single Malts of Scotland</b> – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine &amp; Spirits (NWG#65, 55.5% ABV)</a></h3>
-          <p class="tile__meta">55.5% ABV</p>
-          <p class="tile__buy"><span>$179.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#e2d7cb; --glow:147, 124, 119" data-price="109.99" data-i="">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><img src="img/1698280.webp" alt="" width="594" height="1680" loading="lazy" draggable="false"></a>
+          <p class="sr">Islands, 55.5% ABV</p>
+          <p class="tile__chips"><span class="chip chip--peat">Peated</span><span class="chip">17 years</span></p>
+          <p class="tile__buy"><span>$179.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1595255&quot;, &quot;name&quot;: &quot;The Single Malts of Scotland \u2013 Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine &amp; Spirits (NWG#65, 55.5% ABV)&quot;, &quot;price&quot;: 179.99, &quot;img&quot;: &quot;img/1595255.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#e2d7cb; --glow:147, 124, 119" data-price="109.99" data-i="" data-cask="sherry" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="tile__abv" aria-hidden="true">60.6%</span><span class="tile__where" style="--rc:#56707f" aria-hidden="true">Washington</span><img src="img/1698280.webp" alt="" width="594" height="1680" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Westland Single Cask</b> – Cask No. 6231 – Madeira Cask Finish (Selected by Norfolk Wine &amp; Spirits NWG #100, 60.6% ABV)</a></h3>
-          <p class="tile__meta">60.6% ABV</p>
-          <p class="tile__buy"><span>$109.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#ded2c5; --glow:117, 91, 83" data-price="59.99" data-i="">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="badge badge--sale">Sale!</span><img src="img/new-riff-17918.webp" alt="" width="216" height="902" loading="lazy" draggable="false"></a>
+          <p class="sr">Washington, 60.6% ABV</p>
+          <p class="tile__chips"><span class="chip chip--sherry">Sherry & wine cask</span></p>
+          <p class="tile__buy"><span>$109.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1698280&quot;, &quot;name&quot;: &quot;Westland Single Cask \u2013 Cask No. 6231 \u2013 Madeira Cask Finish (Selected by Norfolk Wine &amp; Spirits NWG #100, 60.6% ABV)&quot;, &quot;price&quot;: 109.99, &quot;img&quot;: &quot;img/1698280.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#ded2c5; --glow:117, 91, 83" data-price="59.99" data-i="" data-cask="oak" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="badge badge--sale">Sale!</span><span class="tile__where" style="--rc:#9c3b1c" aria-hidden="true">Kentucky</span><img src="img/new-riff-17918.webp" alt="" width="216" height="902" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>New Riff Single Barrel Bourbon</b> (Barrel No. 17918, Selected by Norfolk Whisky Group)</a></h3>
-          <p class="tile__meta">United States · Kentucky</p>
-          <p class="tile__buy"><span><s><span class="sr">Was </span>$64.99</s> <ins><span class="sr">Now </span>$59.99</ins></span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#eae0ce; --glow:199, 187, 144" data-price="114.99" data-i="">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><img src="img/1595256.webp" alt="" width="236" height="903" loading="lazy" draggable="false"></a>
+          <p class="sr">Kentucky</p>
+          <p class="tile__chips"><span class="chip chip--oak">Bourbon & American oak</span></p>
+          <p class="tile__buy"><span><s><span class="sr">Was </span>$64.99</s> <ins><span class="sr">Now </span>$59.99</ins></span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;new-riff-17918&quot;, &quot;name&quot;: &quot;New Riff Single Barrel Bourbon (Barrel No. 17918, Selected by Norfolk Whisky Group)&quot;, &quot;price&quot;: 59.99, &quot;img&quot;: &quot;img/new-riff-17918.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#eae0ce; --glow:199, 187, 144" data-price="114.99" data-i="" data-cask="oak" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="tile__abv" aria-hidden="true">56.9%</span><span class="tile__where" style="--rc:#4f6b73" aria-hidden="true">Islay</span><img src="img/1595256.webp" alt="" width="236" height="903" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Single Cask Nation</b> – Caol Ila – 11 Years Old – Refill Bourbon Hogshead – Cask 314029 (Selected By Norfolk Whisky Group, 56.9% ABV)</a></h3>
-          <p class="tile__meta">56.9% ABV</p>
-          <p class="tile__buy"><span>$114.99</span><button class="add" type="button" data-add>Add to cart</button></p>
+          <p class="sr">Islay, 56.9% ABV</p>
+          <p class="tile__chips"><span class="chip chip--oak">Bourbon & American oak</span><span class="chip chip--peat">Peated</span><span class="chip">11 years</span></p>
+          <p class="tile__buy"><span>$114.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1595256&quot;, &quot;name&quot;: &quot;Single Cask Nation \u2013 Caol Ila \u2013 11 Years Old \u2013 Refill Bourbon Hogshead \u2013 Cask 314029 (Selected By Norfolk Whisky Group, 56.9% ABV)&quot;, &quot;price&quot;: 114.99, &quot;img&quot;: &quot;img/1595256.webp&quot;}">Add to cart</button></p>
         </li>
     </ul>
   </section>
@@ -195,6 +222,19 @@
   <p>There are no upcoming events.</p>
   <a class="arrow-link" href="#">View all events</a>
 </aside>
+
+<section class="news" aria-labelledby="news-h">
+  <div>
+    <h2 id="news-h">The shop newsletter</h2>
+    <p>News from Norfolk Wine &amp; Spirits, by email. Unsubscribe any time.</p>
+  </div>
+  <form data-news novalidate>
+    <label for="news-email">Email address</label>
+    <input id="news-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <button class="btn" type="submit">Subscribe</button>
+    <p data-news-msg aria-live="polite"></p>
+  </form>
+</section>
 
 <footer class="foot">
   <div class="foot__cols">

@@ -89,3 +89,18 @@
   refine.addEventListener('keydown', (e) => { if (e.key === 'Escape' && refine.classList.contains('is-open')) sheet(false); });
   if (new URLSearchParams(location.search).get('filters') === 'open') sheet(true);
 })();
+
+/* Cask lens: dim the bottles on this page that don't match, without reshuffling the grid */
+(() => {
+  const { $$ } = window.NWS;
+  const btns = $$('[data-lens]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.lens;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('[data-grid] .tile').forEach((t) => {
+      const hit = !k || t.dataset.cask === k || (k === 'peated' && t.dataset.peated);
+      t.classList.toggle('is-dim', !hit);
+      t.toggleAttribute('inert', !hit);
+    });
+  }));
+})();

@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# third-party captures stay local (reference only)
+artifacts/research/

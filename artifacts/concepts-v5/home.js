@@ -3,18 +3,17 @@
 
   /* ---------- 1. Stage: store picks, one at a time ---------- */
   const picks = [
-    { title: 'Gordon & MacPhail Speymalt from Macallan, 19 years', facts: 'Sherry oak cask · 56.8% ABV · 700 mL · Norfolk Wine & Spirits exclusive', price: '$399.99', dram: [156, 59, 28] },
-    { title: 'New Riff Single Barrel Bourbon', facts: 'Barrel No. 17918 · Selected by Norfolk Whisky Group', was: '$64.99', price: '$59.99', dram: [168, 86, 34] },
-    { title: 'The Single Malts of Scotland, Ledaig 17 years', facts: 'Cask 50 · NWG #65 · 55.5% ABV · Selected by Norfolk Wine & Spirits', price: '$179.99', dram: [214, 172, 78] },
-    { title: 'Single Cask Nation, Caol Ila 11 years', facts: 'Refill bourbon hogshead · Cask 314029 · 56.9% ABV · Selected by Norfolk Whisky Group', price: '$114.99', dram: [206, 180, 98] },
-    { title: 'L’Encantada L’Espirit Armagnac, Domaine Artigaux 1993', facts: 'Bas Armagnac · Cask strength #23 · Wet cellar · 27 years · Selected by Norfolk Whisky Group', price: '$199.99', dram: [142, 54, 26] },
+    { id: 'gm-speymalt-19', full: 'Gordon & MacPhail Speymalt From Macallan Distillery – Aged 19 Years – Sherry Oak Cask – Norfolk Wine & Spirits Exclusive (56.8% ABV) (700 mL)', title: 'Gordon & MacPhail Speymalt from Macallan, 19 years', facts: 'Sherry oak cask · 56.8% ABV · 700 mL · Norfolk Wine & Spirits exclusive', price: '$399.99', dram: [156, 59, 28] },
+    { id: 'new-riff-17918', full: 'New Riff Single Barrel Bourbon (Barrel No. 17918, Selected by Norfolk Whisky Group)', title: 'New Riff Single Barrel Bourbon', facts: 'Barrel No. 17918 · Selected by Norfolk Whisky Group', was: '$64.99', price: '$59.99', dram: [168, 86, 34] },
+    { id: '1595255', full: 'The Single Malts of Scotland – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine & Spirits (NWG#65, 55.5% ABV)', title: 'The Single Malts of Scotland, Ledaig 17 years', facts: 'Cask 50 · NWG #65 · 55.5% ABV · Selected by Norfolk Wine & Spirits', price: '$179.99', dram: [214, 172, 78] },
+    { id: '1595256', full: 'Single Cask Nation – Caol Ila – 11 Years Old – Refill Bourbon Hogshead – Cask 314029 (Selected By Norfolk Whisky Group, 56.9% ABV)', title: 'Single Cask Nation, Caol Ila 11 years', facts: 'Refill bourbon hogshead · Cask 314029 · 56.9% ABV · Selected by Norfolk Whisky Group', price: '$114.99', dram: [206, 180, 98] },
+    { id: '1562567', full: 'L’Encantada L’Espirit Armagnac – Domaine Artigaux 1993 Bas Armagnac – Cask Strength #23 Wet Cellar – Aged 27 Years (Selected by Norfolk Whisky Group)', title: 'L’Encantada L’Espirit Armagnac, Domaine Artigaux 1993', facts: 'Bas Armagnac · Cask strength #23 · Wet cellar · 27 years · Selected by Norfolk Whisky Group', price: '$199.99', dram: [142, 54, 26] },
   ];
   const stage = $('[data-stage]'), card = $('[data-card]');
   const bottles = $$('img', $('[data-bottles]'));
   const chips = $$('button', $('[data-pick]'));
   const cardAdd = $('[data-add]', card);
   let cur = 0, target = [...picks[0].dram];
-  const added = new Set();
 
   const show = (i, fromUser) => {
     if (i === cur && fromUser !== 'init') return;
@@ -26,14 +25,16 @@
     $('[data-title]', card).textContent = p.title;
     $('[data-facts]', card).textContent = p.facts;
     $('[data-price]', card).innerHTML = p.was ? `<s><span class="sr">Was </span>${p.was}</s><ins><span class="sr">Now </span>${p.price}</ins>` : p.price;
-    const done = added.has(i);
-    cardAdd.classList.toggle('is-added', done); cardAdd.textContent = done ? 'Added' : 'Add to cart';
+    cardAdd.classList.remove('is-added'); cardAdd.textContent = 'Add to cart';
     card.classList.remove('is-swapping'); void card.offsetWidth; card.classList.add('is-swapping');
     target = [...p.dram];
     stage.style.setProperty('--dram', `rgb(${p.dram.join(' ')})`);
     cur = i;
   };
-  cardAdd.addEventListener('click', () => { if (!added.has(cur)) { added.add(cur); addToCart(cardAdd); } });
+  cardAdd.addEventListener('click', () => {
+    const p = picks[cur];
+    addToCart(cardAdd, 1, false, { id: p.id, name: p.full, price: parseFloat(p.price.slice(1)), img: bottles[cur].getAttribute('src') });
+  });
 
   // Auto tour: 7s per pick, stops for good once the visitor chooses
   let tour = !still, t0 = performance.now(), paused = false;
@@ -109,6 +110,7 @@
   }), { threshold }).observe(el);
   if (still || params.has('lit')) $('[data-flight]').classList.add('is-poured'); else reveal($('[data-flight]'), 'is-poured', .3);
   reveal($('.visit__photo'), 'is-in', .2);
+  ['.why', '.loyal'].forEach((s) => (still || params.has('lit') ? $(s).classList.add('is-in') : reveal($(s), 'is-in', .25)));
 
   /* ---------- 5. Shelf: tabs with a sliding pill, rails you can drag ---------- */
   const tabs = $$('[data-tab]');

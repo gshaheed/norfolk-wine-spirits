@@ -28,7 +28,7 @@ EVENTS_BAND = '''
 def page(title, desc, css, body, js):
     h = re.sub(r'<title>.*?</title>', f'<title>{e(title)}</title>', head, flags=re.S)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', h)
-    return (h + f'<link rel="stylesheet" href="{css}">\n</head>\n' + chrome_top + body + chrome_foot.replace('<footer class="foot">', EVENTS_BAND + '\n<footer class="foot">', 1)
+    return (h + f'<link rel="stylesheet" href="{css}">\n</head>\n' + chrome_top + body + chrome_foot.replace('<section class="news"', EVENTS_BAND + '\n<section class="news"', 1)
             + f'<script src="site.js"></script>\n<script src="{js}"></script>\n</body>\n</html>\n')
 
 
@@ -64,26 +64,64 @@ def money(v):
     return f'${v:,.2f}'
 
 
+# Whisky facts shown on cards. Sources, per field:
+#   region  - the distillery's public location (e.g. Caol Ila is on Islay; Ledaig is made at Tobermory on Mull, an island)
+#   abv/age - the product name or the snapshot
+#   cask    - the cask stated in the product name ("Sherry Oak Cask", "Madeira Cask Finish", "Refill Bourbon Hogshead"...)
+#   peated  - the product name ("Peat Smoke", "Peat Smoked") or a distillery whose whisky is peated by default (Caol Ila,
+#             Lagavulin, Ledaig, Torabhaig)
+# Nothing here is a tasting note; flavour profiles need the shop's own palate (see docs/research/WHISKEYLAB_ANALYSIS.md).
+REGION_COL = {'Speyside': '#b4642a', 'Islay': '#4f6b73', 'Islands': '#5f7d6e', 'Highland': '#8a6a3a', 'Kentucky': '#9c3b1c', 'Texas': '#b0803c', 'Washington': '#56707f'}
+FACTS = {
+    'macallan-diamonds': dict(region='Speyside'),
+    'gm-speymalt-19': dict(region='Speyside', age=19, abv='56.8%', cask='sherry', terms=['independent']),
+    'new-riff-17918': dict(region='Kentucky', cask='oak', single=True),
+    '1791257': dict(region='Highland', age=10, peated=True),
+    '1711950': dict(region='Islay', age=11, cask='rum', peated=True),
+    '1595255': dict(region='Islands', age=17, abv='55.5%', peated=True),
+    '1595256': dict(region='Islay', age=11, abv='56.9%', cask='oak', peated=True),
+    '1877357': dict(region='Islands', abv='46%', peated=True),
+    '1533083': dict(region='Speyside', abv='46%', peated=True),
+    '1792517': dict(region='Highland', age=12),
+    '1863476': dict(region='Islands', abv='62.3%', cask='sherry', peated=True),
+    '15643': dict(region='Islands', abv='46.8%'),
+    '14390': dict(region='Speyside', age=14, abv='43%', cask='rum'),
+    '1763666': dict(region='Texas', cask='oak'),
+    '1702297': dict(region='Kentucky', age=13, abv='62.55%', cask='oak'),
+    '1698280': dict(region='Washington', abv='60.6%', cask='sherry'),
+}
+CASK = {'sherry': ('Sherry & wine cask', 'sherry'), 'oak': ('Bourbon & American oak', 'oak'), 'rum': ('Rum cask finish', 'rum')}
+
+
 def tile(pid, rel=''):
-    p = P[pid]
+    p = P[pid]; f = FACTS.get(pid, {})
     path = img_for(pid)
     tint, glow = colours(path)
     src = path.relative_to(HERE).as_posix() if path.is_relative_to(HERE) else '../concepts-v4/img/' + path.name
     w, h = Image.open(path).size
-    b, rest = split_name(re.sub(r'\s+', ' ', p['name']).strip())
+    full = re.sub(r'\s+', ' ', p['name']).strip()
+    b, rest = split_name(full)
     price = (f'<s><span class="sr">Was </span>{money(p["wasPrice"])}</s> <ins><span class="sr">Now </span>{money(p["price"])}</ins>'
              if p.get('wasPrice') else money(p['price']))
     badges = ''.join([
         '<span class="badge badge--pick">Store Pick</span>' if p.get('pick') else '',
         '<span class="badge badge--sale">Sale!</span>' if p.get('wasPrice') else '',
     ])
-    meta = ' · '.join(x for x in [p.get('origin'), p.get('region'), p.get('abv') and f'{p["abv"]} ABV'] if x)
+    abv = f.get('abv') or p.get('abv')
+    over = (f'<span class="tile__abv" aria-hidden="true">{e(abv)}</span>' if abv else '') +            (f'<span class="tile__where" style="--rc:{REGION_COL[f["region"]]}" aria-hidden="true">{e(f["region"])}</span>' if f.get('region') else '')
+    chips = []
+    if f.get('cask'): chips.append(f'<span class="chip chip--{CASK[f["cask"]][1]}">{CASK[f["cask"]][0]}</span>')
+    if f.get('peated'): chips.append('<span class="chip chip--peat">Peated</span>')
+    if f.get('age'): chips.append(f'<span class="chip">{f["age"]} years</span>')
+    facts_sr = ', '.join(x for x in [f.get('region'), abv and f'{abv} ABV'] if x)
     href = 'product.html' if pid == 'gm-speymalt-19' else '#'
-    return f'''<li class="tile" style="--tint:{tint}; --glow:{glow}" data-price="{p['price']}" data-i="{rel}">
-          <a class="tile__img" href="{href}" tabindex="-1" aria-hidden="true">{badges}<img src="{src}" alt="" width="{w}" height="{h}" loading="lazy" draggable="false"></a>
+    item = json.dumps({'id': pid, 'name': full, 'price': p['price'], 'img': src})
+    return f'''<li class="tile" style="--tint:{tint}; --glow:{glow}" data-price="{p['price']}" data-i="{rel}" data-cask="{f.get('cask', '')}" data-peated="{'1' if f.get('peated') else ''}">
+          <a class="tile__img" href="{href}" tabindex="-1" aria-hidden="true">{badges}{over}<img src="{src}" alt="" width="{w}" height="{h}" loading="lazy" draggable="false"></a>
           <h3><a href="{href}"><b>{e(b)}</b>{e(rest)}</a></h3>
-          {f'<p class="tile__meta">{e(meta)}</p>' if meta else ''}
-          <p class="tile__buy"><span>{price}</span><button class="add" type="button" data-add>Add to cart</button></p>
+          {f'<p class="sr">{e(facts_sr)}</p>' if facts_sr else ''}
+          {f'<p class="tile__chips">{"".join(chips)}</p>' if chips else ''}
+          <p class="tile__buy"><span>{price}</span><button class="add" type="button" data-add data-item="{e(item)}">Add to cart</button></p>
         </li>'''
 
 
@@ -110,6 +148,17 @@ country_opts = ['Austria', 'Belgium', 'Canada', 'England', 'France', 'Germany', 
 region_opts = ['Highland', 'Islay', 'Speyside', 'Kentucky', 'Tennessee', 'California', 'Chicago', 'Brittany']
 cat_opts = [re.sub(r' Whiske?y$', '', c['name']) for c in countries[:10]]
 
+# Ways in: real category counts for styles, real filter counts for bottlings, independent bottlers actually on the shelf
+country_ids = {c['id'] for c in countries}
+styles = sorted([c for c in CATS if c['parent'] in country_ids and 'flavored' not in c['slug'] and c['name'].count('Whisk') < 2],
+                key=lambda c: -c['count'])[:8]
+ways_styles = ''.join(f'<li><a href="#">{e(c["name"])}<b>{c["count"]:,}</b></a></li>' for c in styles)
+LENSES = [('sherry', 'Sherry & wine cask'), ('oak', 'Bourbon & American oak'), ('rum', 'Rum cask finish'), ('peated', 'Peated')]
+lens_n = {k: sum(1 for i in grid_ids if (FACTS.get(i, {}).get('cask') == k) or (k == 'peated' and FACTS.get(i, {}).get('peated'))) for k, _ in LENSES}
+lenses = f'<button type="button" aria-pressed="true" data-lens="">All <b>{len(grid_ids)}</b></button>' + ''.join(
+    f'<button type="button" aria-pressed="false" data-lens="{k}">{e(t)} <b>{lens_n[k]}</b></button>' for k, t in LENSES)
+INDIE = ['Gordon & MacPhail', 'Signatory', 'The Single Malts of Scotland', 'Single Cask Nation', 'Rare Character']
+
 collection = f'''<main id="main" class="coll">
   <section class="chead" aria-labelledby="coll-h">
     <canvas class="chead__light" aria-hidden="true" data-light></canvas>
@@ -124,6 +173,28 @@ collection = f'''<main id="main" class="coll">
       <ul class="wall__index" id="wall-index">{''.join(index)}</ul>
       <button class="linkbtn wall__all" type="button" aria-expanded="false" aria-controls="wall-index" data-wall-all>Show all {len(countries)} countries</button>
     </figure>
+  </section>
+
+  <section class="ways" aria-labelledby="ways-h">
+    <h2 id="ways-h" class="sr">Other ways in</h2>
+    <div class="ways__col">
+      <h3>By style</h3>
+      <ul class="ways__list">{ways_styles}</ul>
+    </div>
+    <div class="ways__col">
+      <h3>By bottling</h3>
+      <ul class="ways__list">
+        <li><a href="#">Cask strength<b>62</b></a><button class="ways__q" type="button" data-term="cask-strength"><span aria-hidden="true">?</span><span class="sr">What does “Cask strength” mean?</span></button></li>
+        <li><a href="#">Non chill-filtered<b>137</b></a><button class="ways__q" type="button" data-term="ncf"><span aria-hidden="true">?</span><span class="sr">What does “Non chill-filtered” mean?</span></button></li>
+        <li><a href="#">Natural color<b>120</b></a><button class="ways__q" type="button" data-term="natural-color"><span aria-hidden="true">?</span><span class="sr">What does “Natural color” mean?</span></button></li>
+        <li><a href="#">Store picks &amp; single barrels</a><button class="ways__q" type="button" data-term="store-pick"><span aria-hidden="true">?</span><span class="sr">What does “Store picks” mean?</span></button></li>
+      </ul>
+    </div>
+    <div class="ways__col ways__col--indie">
+      <h3><button type="button" data-term="independent">Independent bottlers</button></h3>
+      <p>Casks bought from distilleries and bottled under the bottler’s own name. Norfolk Wine &amp; Spirits carries bottles from:</p>
+      <ul class="ways__houses">{''.join(f'<li><a href="#">{e(n)}</a></li>' for n in INDIE)}</ul>
+    </div>
   </section>
 
   <div class="cbody">
@@ -171,6 +242,7 @@ collection = f'''<main id="main" class="coll">
           </select>
         </label>
       </div>
+      <div class="lens" role="group" aria-labelledby="lens-h"><p id="lens-h">On this page, by cask</p>{lenses}</div>
       <ul class="chips" data-chips aria-label="Active filters"></ul>
       <ul class="grid" data-grid>
         {''.join(tile(pid, str(i)) for i, pid in enumerate(grid_ids))}
@@ -194,7 +266,7 @@ b, rest = split_name(name)
 bottle = img_for('gm-speymalt-19')
 bw, bh = Image.open(bottle).size
 specs = [('Producer', 'Gordon & MacPhail'), ('Distillery', 'Macallan (bottled as “Speymalt from Macallan”)'), ('Region', 'Speyside, Scotland'),
-         ('Age', '19 years'), ('Cask', 'Sherry oak'), ('Strength', '56.8% ABV'), ('Size', '700 mL'), ('Availability', 'Norfolk Wine & Spirits exclusive')]
+         ('Age', '19 years'), ('Cask', 'Sherry oak'), ('Strength', '56.8% ABV, cask strength'), ('Size', '700 mL'), ('Availability', 'Norfolk Wine & Spirits exclusive')]
 related = ['1595255', '1698280', 'new-riff-17918', '1595256']
 years = ''.join(f'<i style="--n:{i}"></i>' for i in range(19))
 product = f'''<main id="main" class="pdp">
@@ -208,8 +280,17 @@ product = f'''<main id="main" class="pdp">
     </div>
     <div class="buy__info">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><a href="collection.html">Whisky</a><span aria-hidden="true">/</span><a href="#">Scotch Whisky</a></nav>
-      <p class="buy__badges"><span class="badge badge--pick">Store Pick</span><span class="buy__excl">Norfolk Wine &amp; Spirits exclusive</span></p>
+      <p class="buy__badges"><button class="badge badge--pick" type="button" data-term="store-pick">Store Pick</button><span class="buy__excl">Norfolk Wine &amp; Spirits exclusive</span></p>
       <h1 id="pdp-h" class="buy__name"><span>{e(b)}</span>{e(rest)}</h1>
+      <ul class="keyfacts" aria-label="Key facts">
+        <li><span>Region</span>Speyside</li>
+        <li><span>Distillery</span>Macallan</li>
+        <li><span>Bottler</span><button type="button" data-term="independent">Gordon &amp; MacPhail</button></li>
+        <li><span>Age</span>19 years</li>
+        <li><span>Strength</span>56.8% ABV</li>
+        <li><span>Cask</span><button type="button" data-term="sherry">Sherry oak</button></li>
+        <li><span>Size</span>700 mL</li>
+      </ul>
       <p class="buy__price">{money(p['price'])}</p>
       <p class="buy__stock"><span class="status is-open">In stock</span></p>
       <form class="cartform" data-cartform>
@@ -219,7 +300,7 @@ product = f'''<main id="main" class="pdp">
           <input id="qty" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
           <button type="button" data-step="1" aria-label="Increase quantity">+</button>
         </div>
-        <button class="btn cartform__add" type="submit" data-add-main>Add to cart</button>
+        <button class="btn cartform__add" type="submit" data-add-main data-item="{e(json.dumps({'id': 'gm-speymalt-19', 'name': name, 'price': p['price'], 'img': bottle.relative_to(HERE).as_posix()}))}">Add to cart</button>
       </form>
       <div class="wish">
         <button class="linkbtn wish__open" type="button" aria-expanded="false" aria-controls="wishpanel" data-wish>
@@ -261,6 +342,20 @@ product = f'''<main id="main" class="pdp">
     <dl class="specs__list">
       {''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in specs)}
     </dl>
+  </section>
+
+  <section class="history" aria-labelledby="hist-h">
+    <div class="history__head">
+      <h2 id="hist-h">At the shop</h2>
+      <p>This bottle is linked to these Norfolk Wine &amp; Spirits events.</p>
+    </div>
+    <ol class="history__list">
+      <li><span class="history__when">Launch</span><b>Launching our Gordon &amp; MacPhail Speymalt from Macallan Distillery</b></li>
+      <li><time class="history__when" datetime="2024-11-09">Nov 9, 2024</time><b>Gordon &amp; MacPhail tasting at Da Vinci Bistro</b></li>
+      <li><time class="history__when" datetime="2025-06-13">Jun 13, 2025</time><b>Signatory, Gordon &amp; MacPhail and Lindores Abbey tasting seminar</b></li>
+      <li><span class="history__when">Tasting</span><b>Sweet &amp; Peat: Part II</b></li>
+      <li><time class="history__when" datetime="2025-12">Dec 2025</time><b>Eligible for the December 2025 <a href="#">Loyalty Program</a> raffle</b></li>
+    </ol>
   </section>
 
   <section class="notes" aria-labelledby="notes-h">

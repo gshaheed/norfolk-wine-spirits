@@ -105,6 +105,28 @@
     </figure>
   </section>
 
+  <section class="ways" aria-labelledby="ways-h">
+    <h2 id="ways-h" class="sr">Other ways in</h2>
+    <div class="ways__col">
+      <h3>By style</h3>
+      <ul class="ways__list"><li><a href="#">Single Malt Scotch Whisky<b>714</b></a></li><li><a href="#">Bourbon Whiskey<b>156</b></a></li><li><a href="#">American Rye Whiskey<b>74</b></a></li><li><a href="#">Blended Malt Scotch Whisky<b>53</b></a></li><li><a href="#">Single Malt Indian Whisky<b>53</b></a></li><li><a href="#">Blended Scotch Whisky<b>52</b></a></li><li><a href="#">American Malt Whiskey<b>47</b></a></li><li><a href="#">Blended Irish Whiskey<b>44</b></a></li></ul>
+    </div>
+    <div class="ways__col">
+      <h3>By bottling</h3>
+      <ul class="ways__list">
+        <li><a href="#">Cask strength<b>62</b></a><button class="ways__q" type="button" data-term="cask-strength"><span aria-hidden="true">?</span><span class="sr">What does “Cask strength” mean?</span></button></li>
+        <li><a href="#">Non chill-filtered<b>137</b></a><button class="ways__q" type="button" data-term="ncf"><span aria-hidden="true">?</span><span class="sr">What does “Non chill-filtered” mean?</span></button></li>
+        <li><a href="#">Natural color<b>120</b></a><button class="ways__q" type="button" data-term="natural-color"><span aria-hidden="true">?</span><span class="sr">What does “Natural color” mean?</span></button></li>
+        <li><a href="#">Store picks &amp; single barrels</a><button class="ways__q" type="button" data-term="store-pick"><span aria-hidden="true">?</span><span class="sr">What does “Store picks” mean?</span></button></li>
+      </ul>
+    </div>
+    <div class="ways__col ways__col--indie">
+      <h3><button type="button" data-term="independent">Independent bottlers</button></h3>
+      <p>Casks bought from distilleries and bottled under the bottler’s own name. Norfolk Wine &amp; Spirits carries bottles from:</p>
+      <ul class="ways__houses"><li><a href="#">Gordon &amp; MacPhail</a></li><li><a href="#">Signatory</a></li><li><a href="#">The Single Malts of Scotland</a></li><li><a href="#">Single Cask Nation</a></li><li><a href="#">Rare Character</a></li></ul>
+    </div>
+  </section>
+
   <div class="cbody">
     <aside class="refine" id="refine" aria-labelledby="refine-h" data-refine>
       <div class="refine__head">
@@ -150,88 +172,105 @@
           </select>
         </label>
       </div>
+      <div class="lens" role="group" aria-labelledby="lens-h"><p id="lens-h">On this page, by cask</p><button type="button" aria-pressed="true" data-lens="">All <b>16</b></button><button type="button" aria-pressed="false" data-lens="sherry">Sherry &amp; wine cask <b>3</b></button><button type="button" aria-pressed="false" data-lens="oak">Bourbon &amp; American oak <b>4</b></button><button type="button" aria-pressed="false" data-lens="rum">Rum cask finish <b>2</b></button><button type="button" aria-pressed="false" data-lens="peated">Peated <b>7</b></button></div>
       <ul class="chips" data-chips aria-label="Active filters"></ul>
       <ul class="grid" data-grid>
-        <li class="tile" style="--tint:#e8e0d4; --glow:188, 184, 185" data-price="749.99" data-i="0">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><img src="img/macallan-diamonds.webp" alt="" width="443" height="899" loading="lazy" draggable="false"></a>
+        <li class="tile" style="--tint:#e8e0d4; --glow:188, 184, 185" data-price="749.99" data-i="0" data-cask="" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="tile__where" style="--rc:#b4642a" aria-hidden="true">Speyside</span><img src="img/macallan-diamonds.webp" alt="" width="443" height="899" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>The Macallan Diamonds Are Forever 55th Anniversary Release</b></a></h3>
-          <p class="tile__meta">Scotland · Speyside</p>
-          <p class="tile__buy"><span>$749.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#dfd1c2; --glow:124, 81, 63" data-price="399.99" data-i="1">
-          <a class="tile__img" href="product.html" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><img src="img/gm-speymalt-19.webp" alt="" width="252" height="904" loading="lazy" draggable="false"></a>
+          <p class="sr">Speyside</p>
+          
+          <p class="tile__buy"><span>$749.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;macallan-diamonds&quot;, &quot;name&quot;: &quot;The Macallan Diamonds Are Forever 55th Anniversary Release&quot;, &quot;price&quot;: 749.99, &quot;img&quot;: &quot;img/macallan-diamonds.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#dfd1c2; --glow:124, 81, 63" data-price="399.99" data-i="1" data-cask="sherry" data-peated="">
+          <a class="tile__img" href="product.html" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="tile__abv" aria-hidden="true">56.8%</span><span class="tile__where" style="--rc:#b4642a" aria-hidden="true">Speyside</span><img src="img/gm-speymalt-19.webp" alt="" width="252" height="904" loading="lazy" draggable="false"></a>
           <h3><a href="product.html"><b>Gordon &amp; MacPhail Speymalt From Macallan Distillery</b> – Aged 19 Years – Sherry Oak Cask – Norfolk Wine &amp; Spirits Exclusive (56.8% ABV) (700 mL)</a></h3>
-          <p class="tile__meta">Scotland · Speyside · 56.8% ABV</p>
-          <p class="tile__buy"><span>$399.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#ded2c5; --glow:117, 91, 83" data-price="59.99" data-i="2">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="badge badge--sale">Sale!</span><img src="img/new-riff-17918.webp" alt="" width="216" height="902" loading="lazy" draggable="false"></a>
+          <p class="sr">Speyside, 56.8% ABV</p>
+          <p class="tile__chips"><span class="chip chip--sherry">Sherry & wine cask</span><span class="chip">19 years</span></p>
+          <p class="tile__buy"><span>$399.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;gm-speymalt-19&quot;, &quot;name&quot;: &quot;Gordon &amp; MacPhail Speymalt From Macallan Distillery \u2013 Aged 19 Years \u2013 Sherry Oak Cask \u2013 Norfolk Wine &amp; Spirits Exclusive (56.8% ABV) (700 mL)&quot;, &quot;price&quot;: 399.99, &quot;img&quot;: &quot;img/gm-speymalt-19.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#ded2c5; --glow:117, 91, 83" data-price="59.99" data-i="2" data-cask="oak" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="badge badge--sale">Sale!</span><span class="tile__where" style="--rc:#9c3b1c" aria-hidden="true">Kentucky</span><img src="img/new-riff-17918.webp" alt="" width="216" height="902" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>New Riff Single Barrel Bourbon</b> (Barrel No. 17918, Selected by Norfolk Whisky Group)</a></h3>
-          <p class="tile__meta">United States · Kentucky</p>
-          <p class="tile__buy"><span><s><span class="sr">Was </span>$64.99</s> <ins><span class="sr">Now </span>$59.99</ins></span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#ede4d7; --glow:220, 213, 206" data-price="49.99" data-i="3">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><img src="img/1791257.webp" alt="" width="584" height="901" loading="lazy" draggable="false"></a>
+          <p class="sr">Kentucky</p>
+          <p class="tile__chips"><span class="chip chip--oak">Bourbon & American oak</span></p>
+          <p class="tile__buy"><span><s><span class="sr">Was </span>$64.99</s> <ins><span class="sr">Now </span>$59.99</ins></span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;new-riff-17918&quot;, &quot;name&quot;: &quot;New Riff Single Barrel Bourbon (Barrel No. 17918, Selected by Norfolk Whisky Group)&quot;, &quot;price&quot;: 59.99, &quot;img&quot;: &quot;img/new-riff-17918.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#ede4d7; --glow:220, 213, 206" data-price="49.99" data-i="3" data-cask="" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><span class="tile__where" style="--rc:#8a6a3a" aria-hidden="true">Highland</span><img src="img/1791257.webp" alt="" width="584" height="901" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>The Glenturret 10 Years Old Peat Smoked</b> (2023 Release)</a></h3>
-          
-          <p class="tile__buy"><span><s><span class="sr">Was </span>$79.99</s> <ins><span class="sr">Now </span>$49.99</ins></span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#eae1d1; --glow:204, 191, 164" data-price="99.99" data-i="4">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><img src="img/1711950.webp" alt="" width="505" height="902" loading="lazy" draggable="false"></a>
+          <p class="sr">Highland</p>
+          <p class="tile__chips"><span class="chip chip--peat">Peated</span><span class="chip">10 years</span></p>
+          <p class="tile__buy"><span><s><span class="sr">Was </span>$79.99</s> <ins><span class="sr">Now </span>$49.99</ins></span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1791257&quot;, &quot;name&quot;: &quot;The Glenturret 10 Years Old Peat Smoked (2023 Release)&quot;, &quot;price&quot;: 49.99, &quot;img&quot;: &quot;img/1791257.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#eae1d1; --glow:204, 191, 164" data-price="99.99" data-i="4" data-cask="rum" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="tile__where" style="--rc:#4f6b73" aria-hidden="true">Islay</span><img src="img/1711950.webp" alt="" width="505" height="902" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Lagavulin Offerman Edition:</b> Caribbean Rum Cask Finish Aged 11 Years</a></h3>
-          
-          <p class="tile__buy"><span>$99.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#ece3d4; --glow:218, 205, 180" data-price="179.99" data-i="5">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><img src="img/1595255.webp" alt="" width="234" height="903" loading="lazy" draggable="false"></a>
+          <p class="sr">Islay</p>
+          <p class="tile__chips"><span class="chip chip--rum">Rum cask finish</span><span class="chip chip--peat">Peated</span><span class="chip">11 years</span></p>
+          <p class="tile__buy"><span>$99.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1711950&quot;, &quot;name&quot;: &quot;Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years&quot;, &quot;price&quot;: 99.99, &quot;img&quot;: &quot;img/1711950.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#ece3d4; --glow:218, 205, 180" data-price="179.99" data-i="5" data-cask="" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="tile__abv" aria-hidden="true">55.5%</span><span class="tile__where" style="--rc:#5f7d6e" aria-hidden="true">Islands</span><img src="img/1595255.webp" alt="" width="234" height="903" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>The Single Malts of Scotland</b> – Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine &amp; Spirits (NWG#65, 55.5% ABV)</a></h3>
-          <p class="tile__meta">55.5% ABV</p>
-          <p class="tile__buy"><span>$179.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#eae0ce; --glow:199, 187, 144" data-price="114.99" data-i="6">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><img src="img/1595256.webp" alt="" width="236" height="903" loading="lazy" draggable="false"></a>
+          <p class="sr">Islands, 55.5% ABV</p>
+          <p class="tile__chips"><span class="chip chip--peat">Peated</span><span class="chip">17 years</span></p>
+          <p class="tile__buy"><span>$179.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1595255&quot;, &quot;name&quot;: &quot;The Single Malts of Scotland \u2013 Ledaig Aged 17 Years (Cask 50) Selected By Norfolk Wine &amp; Spirits (NWG#65, 55.5% ABV)&quot;, &quot;price&quot;: 179.99, &quot;img&quot;: &quot;img/1595255.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#eae0ce; --glow:199, 187, 144" data-price="114.99" data-i="6" data-cask="oak" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="tile__abv" aria-hidden="true">56.9%</span><span class="tile__where" style="--rc:#4f6b73" aria-hidden="true">Islay</span><img src="img/1595256.webp" alt="" width="236" height="903" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Single Cask Nation</b> – Caol Ila – 11 Years Old – Refill Bourbon Hogshead – Cask 314029 (Selected By Norfolk Whisky Group, 56.9% ABV)</a></h3>
-          <p class="tile__meta">56.9% ABV</p>
-          <p class="tile__buy"><span>$114.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#e4dccc; --glow:164, 155, 127" data-price="49.99" data-i="7">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><img src="img/1877357.webp" alt="" width="424" height="901" loading="lazy" draggable="false"></a>
+          <p class="sr">Islay, 56.9% ABV</p>
+          <p class="tile__chips"><span class="chip chip--oak">Bourbon & American oak</span><span class="chip chip--peat">Peated</span><span class="chip">11 years</span></p>
+          <p class="tile__buy"><span>$114.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1595256&quot;, &quot;name&quot;: &quot;Single Cask Nation \u2013 Caol Ila \u2013 11 Years Old \u2013 Refill Bourbon Hogshead \u2013 Cask 314029 (Selected By Norfolk Whisky Group, 56.9% ABV)&quot;, &quot;price&quot;: 114.99, &quot;img&quot;: &quot;img/1595256.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#e4dccc; --glow:164, 155, 127" data-price="49.99" data-i="7" data-cask="" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><span class="tile__abv" aria-hidden="true">46%</span><span class="tile__where" style="--rc:#5f7d6e" aria-hidden="true">Islands</span><img src="img/1877357.webp" alt="" width="424" height="901" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Torabhaig Taigh</b> (46% ABV)</a></h3>
-          <p class="tile__meta">46% ABV</p>
-          <p class="tile__buy"><span><s><span class="sr">Was </span>$51.99</s> <ins><span class="sr">Now </span>$49.99</ins></span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#eadcc9; --glow:198, 158, 109" data-price="59.99" data-i="8">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><img src="img/1533083.webp" alt="" width="543" height="901" loading="lazy" draggable="false"></a>
+          <p class="sr">Islands, 46% ABV</p>
+          <p class="tile__chips"><span class="chip chip--peat">Peated</span></p>
+          <p class="tile__buy"><span><s><span class="sr">Was </span>$51.99</s> <ins><span class="sr">Now </span>$49.99</ins></span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1877357&quot;, &quot;name&quot;: &quot;Torabhaig Taigh (46% ABV)&quot;, &quot;price&quot;: 49.99, &quot;img&quot;: &quot;img/1877357.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#eadcc9; --glow:198, 158, 109" data-price="59.99" data-i="8" data-cask="" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="tile__abv" aria-hidden="true">46%</span><span class="tile__where" style="--rc:#b4642a" aria-hidden="true">Speyside</span><img src="img/1533083.webp" alt="" width="543" height="901" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Benromach Peat Smoke Distilled 2007</b></a></h3>
-          <p class="tile__meta">Scotland · Speyside · 46% ABV</p>
-          <p class="tile__buy"><span>$59.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#ebe2d6; --glow:209, 200, 194" data-price="99.99" data-i="9">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><img src="img/1792517.webp" alt="" width="582" height="902" loading="lazy" draggable="false"></a>
+          <p class="sr">Speyside, 46% ABV</p>
+          <p class="tile__chips"><span class="chip chip--peat">Peated</span></p>
+          <p class="tile__buy"><span>$59.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1533083&quot;, &quot;name&quot;: &quot;Benromach Peat Smoke Distilled 2007&quot;, &quot;price&quot;: 59.99, &quot;img&quot;: &quot;img/1533083.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#ebe2d6; --glow:209, 200, 194" data-price="99.99" data-i="9" data-cask="" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><span class="tile__where" style="--rc:#8a6a3a" aria-hidden="true">Highland</span><img src="img/1792517.webp" alt="" width="582" height="902" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>The Glenturret 12 Years Old</b> (2023 Release)</a></h3>
-          
-          <p class="tile__buy"><span><s><span class="sr">Was </span>$109.99</s> <ins><span class="sr">Now </span>$99.99</ins></span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#dad1c3; --glow:95, 82, 67" data-price="139.99" data-i="10">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><img src="img/1863476.webp" alt="" width="522" height="848" loading="lazy" draggable="false"></a>
+          <p class="sr">Highland</p>
+          <p class="tile__chips"><span class="chip">12 years</span></p>
+          <p class="tile__buy"><span><s><span class="sr">Was </span>$109.99</s> <ins><span class="sr">Now </span>$99.99</ins></span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1792517&quot;, &quot;name&quot;: &quot;The Glenturret 12 Years Old (2023 Release)&quot;, &quot;price&quot;: 99.99, &quot;img&quot;: &quot;img/1792517.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#dad1c3; --glow:95, 82, 67" data-price="139.99" data-i="10" data-cask="sherry" data-peated="1">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="tile__abv" aria-hidden="true">62.3%</span><span class="tile__where" style="--rc:#5f7d6e" aria-hidden="true">Islands</span><img src="img/1863476.webp" alt="" width="522" height="848" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Torabhaig</b> – Signature Reserve – Single Cask – FF Madeira Cask – NWG Exclusive (62.3% abv)</a></h3>
-          <p class="tile__meta">62.3% ABV</p>
-          <p class="tile__buy"><span>$139.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#d2cbc0; --glow:40, 45, 47" data-price="79.99" data-i="11">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><img src="img/15643.webp" alt="" width="528" height="694" loading="lazy" draggable="false"></a>
+          <p class="sr">Islands, 62.3% ABV</p>
+          <p class="tile__chips"><span class="chip chip--sherry">Sherry & wine cask</span><span class="chip chip--peat">Peated</span></p>
+          <p class="tile__buy"><span>$139.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1863476&quot;, &quot;name&quot;: &quot;Torabhaig \u2013 Signature Reserve \u2013 Single Cask \u2013 FF Madeira Cask \u2013 NWG Exclusive (62.3% abv)&quot;, &quot;price&quot;: 139.99, &quot;img&quot;: &quot;img/1863476.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#d2cbc0; --glow:40, 45, 47" data-price="79.99" data-i="11" data-cask="" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><span class="tile__abv" aria-hidden="true">46.8%</span><span class="tile__where" style="--rc:#5f7d6e" aria-hidden="true">Islands</span><img src="img/15643.webp" alt="" width="528" height="694" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Highland Park Valknut</b></a></h3>
-          <p class="tile__meta">Scotland · Highland, Island · 46.8% ABV</p>
-          <p class="tile__buy"><span><s><span class="sr">Was </span>$99.99</s> <ins><span class="sr">Now </span>$79.99</ins></span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#e5d7c5; --glow:167, 126, 82" data-price="99.99" data-i="12">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><img src="img/14390.webp" alt="" width="307" height="902" loading="lazy" draggable="false"></a>
-          <h3><a href="#"><b>The Balvenie Caribbean Cask Aged 14 Years</b></a></h3>
-          <p class="tile__meta">Scotland · Speyside · 43% ABV</p>
-          <p class="tile__buy"><span>$99.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#e4dacd; --glow:159, 143, 133" data-price="14.99" data-i="13">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><img src="img/1763666.webp" alt="" width="435" height="768" loading="lazy" draggable="false"></a>
-          <h3><a href="#"><b>Devils River Agave Bourbon</b></a></h3>
+          <p class="sr">Islands, 46.8% ABV</p>
           
-          <p class="tile__buy"><span><s><span class="sr">Was </span>$32.99</s> <ins><span class="sr">Now </span>$14.99</ins></span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#d8d0c4; --glow:80, 79, 75" data-price="229.99" data-i="14">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><img src="img/1702297.webp" alt="" width="904" height="1753" loading="lazy" draggable="false"></a>
+          <p class="tile__buy"><span><s><span class="sr">Was </span>$99.99</s> <ins><span class="sr">Now </span>$79.99</ins></span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;15643&quot;, &quot;name&quot;: &quot;Highland Park Valknut&quot;, &quot;price&quot;: 79.99, &quot;img&quot;: &quot;img/15643.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#e5d7c5; --glow:167, 126, 82" data-price="99.99" data-i="12" data-cask="rum" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="tile__abv" aria-hidden="true">43%</span><span class="tile__where" style="--rc:#b4642a" aria-hidden="true">Speyside</span><img src="img/14390.webp" alt="" width="307" height="902" loading="lazy" draggable="false"></a>
+          <h3><a href="#"><b>The Balvenie Caribbean Cask Aged 14 Years</b></a></h3>
+          <p class="sr">Speyside, 43% ABV</p>
+          <p class="tile__chips"><span class="chip chip--rum">Rum cask finish</span><span class="chip">14 years</span></p>
+          <p class="tile__buy"><span>$99.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;14390&quot;, &quot;name&quot;: &quot;The Balvenie Caribbean Cask Aged 14 Years&quot;, &quot;price&quot;: 99.99, &quot;img&quot;: &quot;img/14390.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#e4dacd; --glow:159, 143, 133" data-price="14.99" data-i="13" data-cask="oak" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--sale">Sale!</span><span class="tile__where" style="--rc:#b0803c" aria-hidden="true">Texas</span><img src="img/1763666.webp" alt="" width="435" height="768" loading="lazy" draggable="false"></a>
+          <h3><a href="#"><b>Devils River Agave Bourbon</b></a></h3>
+          <p class="sr">Texas</p>
+          <p class="tile__chips"><span class="chip chip--oak">Bourbon & American oak</span></p>
+          <p class="tile__buy"><span><s><span class="sr">Was </span>$32.99</s> <ins><span class="sr">Now </span>$14.99</ins></span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1763666&quot;, &quot;name&quot;: &quot;Devils River Agave Bourbon&quot;, &quot;price&quot;: 14.99, &quot;img&quot;: &quot;img/1763666.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#d8d0c4; --glow:80, 79, 75" data-price="229.99" data-i="14" data-cask="oak" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="tile__abv" aria-hidden="true">62.55%</span><span class="tile__where" style="--rc:#9c3b1c" aria-hidden="true">Kentucky</span><img src="img/1702297.webp" alt="" width="904" height="1753" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Rare Character</b> – The Exceptional Series – Kentucky Straight Malt Whiskey – Aged 13 Years 7 Months (NWG# 94, 62.55% ABV)</a></h3>
-          <p class="tile__meta">62.55% ABV</p>
-          <p class="tile__buy"><span>$229.99</span><button class="add" type="button" data-add>Add to cart</button></p>
-        </li><li class="tile" style="--tint:#e2d7cb; --glow:147, 124, 119" data-price="109.99" data-i="15">
-          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><img src="img/1698280.webp" alt="" width="594" height="1680" loading="lazy" draggable="false"></a>
+          <p class="sr">Kentucky, 62.55% ABV</p>
+          <p class="tile__chips"><span class="chip chip--oak">Bourbon & American oak</span><span class="chip">13 years</span></p>
+          <p class="tile__buy"><span>$229.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1702297&quot;, &quot;name&quot;: &quot;Rare Character \u2013 The Exceptional Series \u2013 Kentucky Straight Malt Whiskey \u2013 Aged 13 Years 7 Months (NWG# 94, 62.55% ABV)&quot;, &quot;price&quot;: 229.99, &quot;img&quot;: &quot;img/1702297.webp&quot;}">Add to cart</button></p>
+        </li><li class="tile" style="--tint:#e2d7cb; --glow:147, 124, 119" data-price="109.99" data-i="15" data-cask="sherry" data-peated="">
+          <a class="tile__img" href="#" tabindex="-1" aria-hidden="true"><span class="badge badge--pick">Store Pick</span><span class="tile__abv" aria-hidden="true">60.6%</span><span class="tile__where" style="--rc:#56707f" aria-hidden="true">Washington</span><img src="img/1698280.webp" alt="" width="594" height="1680" loading="lazy" draggable="false"></a>
           <h3><a href="#"><b>Westland Single Cask</b> – Cask No. 6231 – Madeira Cask Finish (Selected by Norfolk Wine &amp; Spirits NWG #100, 60.6% ABV)</a></h3>
-          <p class="tile__meta">60.6% ABV</p>
-          <p class="tile__buy"><span>$109.99</span><button class="add" type="button" data-add>Add to cart</button></p>
+          <p class="sr">Washington, 60.6% ABV</p>
+          <p class="tile__chips"><span class="chip chip--sherry">Sherry & wine cask</span></p>
+          <p class="tile__buy"><span>$109.99</span><button class="add" type="button" data-add data-item="{&quot;id&quot;: &quot;1698280&quot;, &quot;name&quot;: &quot;Westland Single Cask \u2013 Cask No. 6231 \u2013 Madeira Cask Finish (Selected by Norfolk Wine &amp; Spirits NWG #100, 60.6% ABV)&quot;, &quot;price&quot;: 109.99, &quot;img&quot;: &quot;img/1698280.webp&quot;}">Add to cart</button></p>
         </li>
       </ul>
       <nav class="pages" aria-label="Product pagination">
@@ -250,6 +289,19 @@
   <p>There are no upcoming events.</p>
   <a class="arrow-link" href="#">View all events</a>
 </aside>
+
+<section class="news" aria-labelledby="news-h">
+  <div>
+    <h2 id="news-h">The shop newsletter</h2>
+    <p>News from Norfolk Wine &amp; Spirits, by email. Unsubscribe any time.</p>
+  </div>
+  <form data-news novalidate>
+    <label for="news-email">Email address</label>
+    <input id="news-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <button class="btn" type="submit">Subscribe</button>
+    <p data-news-msg aria-live="polite"></p>
+  </form>
+</section>
 
 <footer class="foot">
   <div class="foot__cols">

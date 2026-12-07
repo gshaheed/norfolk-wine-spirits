@@ -129,6 +129,16 @@
     </div>
   </section>
 
+  <!-- 1b. Why a store pick: three plain facts -->
+  <section class="why" aria-labelledby="why-h">
+    <h2 id="why-h">What a <button type="button" data-term="store-pick">store pick</button> means</h2>
+    <ol class="why__list">
+      <li style="--i:0"><span class="why__n" aria-hidden="true">01</span><h3>Selected in Norfolk</h3><p>Each pick is a single barrel or cask chosen by the Norfolk Whisky Group and bottled for this shop.</p></li>
+      <li style="--i:1"><span class="why__n" aria-hidden="true">02</span><h3>Every detail on the label</h3><p>The cask number, strength and cask type are part of the name. Our Caol Ila from Single Cask Nation, for example: Cask 314029, 56.9% ABV, refill bourbon hogshead.</p></li>
+      <li style="--i:2"><span class="why__n" aria-hidden="true">03</span><h3>When it’s gone, it’s gone</h3><p>One <button type="button" data-term="single-barrel">barrel</button> fills a limited number of bottles. When they sell, that pick is finished.</p></li>
+    </ol>
+  </section>
+
   <!-- 2. Who we are, lit word by word as you scroll -->
   <section class="say" aria-label="About the shop">
     <p class="say__text" data-words>Some customers call us a candy store for adults. Whisky is our bread and butter: more than 1,400 bottles of Scotch, bourbon, rye and world whisky, with wine and craft beer chosen with the same care.</p>
@@ -237,6 +247,35 @@
     </div>
   </section>
 
+  <!-- 5b. Loyalty Program: the published rules, drawn as raffle tickets -->
+  <section class="loyal" aria-labelledby="loyal-h">
+    <div class="loyal__text">
+      <h2 id="loyal-h">The Loyalty Program</h2>
+      <p class="loyal__lede">A point for every eligible dollar you spend, in the shop or online. Points never expire, and they are how you enter raffles for rare and allocated bottles.</p>
+      <ul class="loyal__perks">
+        <li>Discounts</li><li>Exclusive events</li><li>Raffles</li><li>Priority access to selected bottles</li>
+      </ul>
+      <p class="loyal__join">Join at checkout, in the shop or online, with your name, phone number and email.</p>
+      <a class="arrow-link" href="#">Read the full program rules</a>
+    </div>
+    <ol class="tickets" aria-label="How raffles work">
+      <li class="ticket" style="--i:0"><span class="ticket__no" aria-hidden="true">No. 1</span><b>Earn</b><p>One point per eligible dollar. Lottery, tobacco and shipping don’t earn points.</p></li>
+      <li class="ticket" style="--i:1"><span class="ticket__no" aria-hidden="true">No. 2</span><b>Enter</b><p>Spend points to enter a raffle. If your entry doesn’t win, the points come back to you.</p></li>
+      <li class="ticket" style="--i:2"><span class="ticket__no" aria-hidden="true">No. 3</span><b>Win</b><p>A winning entry uses its points. Winners have one week to buy the bottle.</p></li>
+    </ol>
+  </section>
+
+  <!-- 5c. Ask us -->
+  <section class="ask" aria-labelledby="ask-h">
+    <h2 id="ask-h">Not sure which bottle? <em>Ask us.</em></h2>
+    <p>Tell us what you like, who it’s for or what you want to spend. We’ll point you to the right shelf.</p>
+    <p class="ask__ways">
+      <a class="btn" href="tel:+15083840142">Call (508) 384-0142</a>
+      <a class="btn btn--line" href="mailto:info@norfolkwineandspirits.com">Email the shop</a>
+      <a class="arrow-link" href="#">Book a private tasting</a>
+    </p>
+  </section>
+
   <!-- 6. Visit: the shop, live -->
   <section class="visit" aria-labelledby="visit-h">
     <div class="visit__photo">
@@ -258,6 +297,19 @@
   </section>
 
 </main>
+
+<section class="news" aria-labelledby="news-h">
+  <div>
+    <h2 id="news-h">The shop newsletter</h2>
+    <p>News from Norfolk Wine &amp; Spirits, by email. Unsubscribe any time.</p>
+  </div>
+  <form data-news novalidate>
+    <label for="news-email">Email address</label>
+    <input id="news-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <button class="btn" type="submit">Subscribe</button>
+    <p data-news-msg aria-live="polite"></p>
+  </form>
+</section>
 
 <footer class="foot">
   <div class="foot__cols">
