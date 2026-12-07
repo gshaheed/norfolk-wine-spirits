@@ -37,6 +37,13 @@
   function empty() {
     return '<div class="empty-state"><h2>Your cart is empty</h2><p>Choose a bottle in the catalog to try the local checkout.</p><a href="shop.html" class="btn btn-ink">Browse the catalog</a></div>';
   }
+  /* An empty cart still leads to a bottle: three in-stock Norfolk Picks, as on the 404 page. */
+  function picksBlock() {
+    var picks = (window.CATALOG || []).filter(function (i) { return i.pick && i.stock !== 'out' && i.price != null; }).slice(0, 3);
+    if (!picks.length) return '';
+    return '<section class="svc-sec" aria-labelledby="cart-picks-h"><h2 id="cart-picks-h">Or start with a Norfolk Pick</h2><div class="grid grid--3" style="margin-top:28px">' +
+      picks.map(function (i) { return N.card(i); }).join('') + '</div></section>';
+  }
   function renderCart() {
     var lines = cartLines();
     template('Your cart', 'Items in this cart are for preview checkout.', lines.length ?
@@ -54,7 +61,7 @@
       }).join('') + '</ul><aside class="cart-summary side-panel" aria-label="Order summary"><h2>Summary</h2><p class="sum-row"><span>Subtotal</span> <strong class="num">' + N.money(subtotal(lines) / 100) +
       '</strong></p><p class="fine">In-store or curbside pickup. Or ship within Massachusetts: $35 for the first bottle and $5 for each additional bottle (published rate). You choose pickup or shipping at checkout.</p><a class="btn btn-ink" id="cart-go" href="checkout.html">Continue to preview checkout</a>' +
       '<a class="continue-link" href="shop.html">Continue shopping</a></aside>' +
-      '<div class="cart-bar" id="cart-bar" hidden><p class="cart-bar__sum"><span>Subtotal</span> <strong class="num">' + N.money(subtotal(lines) / 100) + '</strong></p><a class="btn btn-ink" href="checkout.html">Checkout</a></div>' : empty(),
+      '<div class="cart-bar" id="cart-bar" hidden><p class="cart-bar__sum"><span>Subtotal</span> <strong class="num">' + N.money(subtotal(lines) / 100) + '</strong></p><a class="btn btn-ink" href="checkout.html">Checkout</a></div>' : empty() + picksBlock(),
       lines.length ? 'cart-layout' : '');
     if (barWatch) { barWatch.disconnect(); barWatch = null; }
     var go = N.$('#cart-go'), bar = N.$('#cart-bar'), root = document.documentElement;
@@ -67,7 +74,11 @@
     };
     root.classList.remove('has-cartbar');
     if (go && bar && window.IntersectionObserver) {
-      barWatch = new IntersectionObserver(function (entries) { paint(entries[entries.length - 1].isIntersecting); }, { rootMargin: '0px 0px -72px 0px' });
+      /* The top of the viewport starts under the sticky header, so a button scrolled beneath the header counts as hidden.
+         "Visible" means the whole button is in view, so at maximum scroll either it is fully showing or the bar is. */
+      var header = N.$('#site-header');
+      var top = header ? header.offsetHeight : 0;
+      barWatch = new IntersectionObserver(function (entries) { paint(entries[entries.length - 1].intersectionRatio >= .98); }, { rootMargin: '-' + top + 'px 0px -72px 0px', threshold: [0, .5, .98, 1] });
       barWatch.observe(go);
     } else if (bar) paint(false);
   }
@@ -218,6 +229,8 @@
     });
     document.addEventListener('norfolk-cart-change', renderCart);
     renderCart();
+    var lastW = innerWidth;
+    addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; renderCart(); } });
   } else if (mode === 'checkout') {
     outlet.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-ship-remove]');

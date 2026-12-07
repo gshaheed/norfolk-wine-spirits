@@ -214,15 +214,19 @@
     var colour = (KN.regionColour && KN.regionColour[reg]) || '';
     var facts = [age && age + ' years', it.style && it.style.length && it.style.join(', '), abvOf(it) && abvOf(it) + ' ABV', sizeOf(it)].filter(Boolean);
     var flags = it.pick ? '<span class="flag">Norfolk Pick</span>' : '';
+    /* A faint glow of the dram's own colour behind a cutout of whisky or a brown spirit: CSS only, kept in the warm band. */
+    var brown = it.category === 'whisky' || (it.category === 'spirits' && (it.drawer === 'brandy' || it.drawer === 'rum'));
+    var glow = b.kind === 'cutout' && brown && b.dram && b.dram.length === 3 ? warm(b.dram).join(' ') : '';
     return '<article class="icard' + (out ? ' is-out' : '') + '" data-id="' + esc(it.id) + '"' + (b.tint ? ' style="--tint:' + b.tint + '"' : '') + '>' +
-      '<a class="icard-pack' + (b.kind === 'photo' ? ' is-photo' : '') + '" href="' + href + '" tabindex="-1" aria-hidden="true">' + bottleImg(it, '', seq < 2 ? 'high' : seq < (opts.eager || 4)) +
+      '<a class="icard-pack' + (b.kind === 'photo' ? ' is-photo' : '') + (glow ? ' has-dram' : '') + '"' + (glow ? ' style="--dram:' + glow + '"' : '') + ' href="' + href + '" tabindex="-1" aria-hidden="true">' + bottleImg(it, '', seq < 2 ? 'high' : seq < (opts.eager || 4)) +
       (out ? '<span class="icard-out">Out of stock</span>' : '') + '</a>' +
       (flags && !opts.compact ? '<p class="icard-flags">' + flags + '</p>' : '') +
-      (place ? '<p class="icard-maker">' + (colour ? '<span class="tag" style="--c:' + colour + '">' + esc(place) + '</span>' : esc(place)) + '</p>' : '') +
+      '<p class="icard-maker"' + (place ? '' : ' aria-hidden="true"') + '>' + (place ? (colour ? '<span class="tag" style="--c:' + colour + '">' + esc(place) + '</span>' : esc(place)) : '') + '</p>' +
       '<h3 class="icard-name"><a href="' + href + '">' + esc(name) + '</a></h3>' +
       (facts.length ? '<p class="icard-facts">' + esc(facts.join(' · ')) + '</p>' : '') +
-      '<div class="icard-price"><span class="price' + (it.wasPrice ? ' is-sale' : '') + '">' + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' +
-      (it.wasPrice ? '<span class="flag flag--sale">Reduced</span><s><span class="vh">was </span>' + money(it.wasPrice) + '</s>' : '') +
+      '<div class="icard-price"><span class="pcol"><span class="prow"><span class="price' + (it.wasPrice ? ' is-sale' : '') + '">' + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' +
+      (it.wasPrice ? '<span class="flag flag--sale">Reduced</span>' : '') + '</span>' +
+      (it.wasPrice ? '<s><span class="vh">was </span>' + money(it.wasPrice) + '</s>' : '') + '</span>' +
       (opts.compact ? '' : '<button type="button" class="btn-add" data-add="' + esc(it.id) + '"' + (out ? ' disabled' : '') +
         ' aria-label="' + (out ? 'Unavailable: ' + esc(name) : 'Add ' + esc(name) + ' to cart') + '">' + (out ? 'Unavailable' : 'Add') + '</button>') +
       '</div></article>';
@@ -313,7 +317,8 @@
     if (dept === 'whisky') {
       var styles = (KN.styles || []).filter(function (x) { return x.count; }).slice(0, 7);
       var hc = head('By country');
-      return '<div>' + all + hc[0] + '<ul' + hc[1] + '>' + kids('whisky').slice(0, 8).map(function (c) { return catLink(c, tidy(c.name)); }).join('') + '</ul></div>' +
+      return '<div>' + all + hc[0] + '<ul' + hc[1] + '>' + kids('whisky').slice(0, 8).map(function (c) { return catLink(c, tidy(c.name)); }).join('') +
+        '<li><a href="shop.html?drawer=whisky#wall">All ' + (KN.whiskyCountries || []).length + ' countries</a></li></ul></div>' +
         col('By style', styles.map(function (x) { return catLink({ slug: x.slug, count: x.count }, x.name); }).join('')) +
         col('Ways in', '<li><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a></li><li><a href="shop.html?drawer=whisky&amp;independent=1">Independent bottlings</a></li>' +
           '<li><a href="shop.html?drawer=bourbon">Bourbon</a></li><li><a href="shop.html?drawer=rye">Rye</a></li><li><a href="guide.html">How to read a label</a></li><li><a href="guide.html#casks">Casks, explained</a></li>') + pickFeature();
@@ -364,7 +369,7 @@
       '<div class="searchbar" id="searchbar"><div class="wrap"><form role="search" action="shop.html" method="get" id="search-form">' +
       '<div class="search-field">' + icon('search') + '<input type="search" id="hdr-q" name="q" aria-label="Search the catalogue" placeholder="Distillery, region, bottler, age…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" aria-haspopup="listbox" aria-describedby="suggest-sum"><button type="submit" class="btn btn-sm">Search</button></div>' +
       '<p class="vh" id="suggest-sum" aria-live="polite"></p><div class="suggest" id="suggest" role="listbox" aria-label="Search suggestions" hidden></div><div class="suggest-empty-wrap" id="suggest-empty" hidden></div></form></div></div>' +
-      '<div class="menu-panel" id="menu"><button type="button" class="menu-search" data-menu-search>' + icon('search') + 'Search the shop</button><nav aria-label="Mobile">' + navLinks(true) + '</nav>' +
+      '<div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Menu"><button type="button" class="menu-search" data-menu-search>' + icon('search') + 'Search the shop</button><nav aria-label="Mobile">' + navLinks(true) + '</nav>' +
       '<div class="small"><a href="tel:+15083840142">' + icon('phone') + '(508) 384-0142</a><a href="visit.html#map">' + icon('map-pin') + '206 Dedham St, Norfolk, MA</a><a href="account.html">' + icon('user') + 'Your account</a><a href="info.html?page=loyalty-program">' + icon('star') + 'Loyalty program</a></div>' +
       '<div class="menu-status">' + STATUS + '</div></div></header>';
   }
@@ -394,6 +399,7 @@
     var tog = $('.search-toggle'), bar = $('#searchbar'), mbtn = $('.menu-btn'), menu = $('#menu'), q = $('#hdr-q');
     function setSearch(open) {
       bar.classList.toggle('open', open); bar.hidden = !open; tog.setAttribute('aria-expanded', open);
+      root.classList.toggle('search-open', open);
       var scrim = $('#search-scrim');
       if (scrim) { scrim.hidden = !open; if (open) scrim.style.top = $('#site-header').getBoundingClientRect().bottom + 'px'; }
       if (!open) sgActivate(-1);
@@ -449,7 +455,9 @@
       if (open || was) behind().forEach(function (el) { el.inert = open; });
       if (open) {
         setSearch(false);
-        $('.menu-search', menu).focus({ preventScroll: true });
+        /* The first item in the menu is its own search button, not the header's. */
+        var first = $('.menu-search', menu) || $('a[href], button', menu);
+        if (first) first.focus({ preventScroll: true });
       } else if (was && doc.activeElement === doc.body) mbtn.focus({ preventScroll: true });
     }
     menu.hidden = true;
@@ -476,6 +484,15 @@
         if (disclosure.open) departments.forEach(function (other) { if (other !== disclosure) other.open = false; });
       });
       disclosure.addEventListener('keydown', function (event) {
+        /* Left and Right move between the top-level department triggers (wrapping); an open panel follows. */
+        if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && event.target === $('summary', disclosure) && !event.altKey && !event.ctrlKey && !event.metaKey) {
+          event.preventDefault();
+          var at = departments.indexOf(disclosure), to = departments[(at + (event.key === 'ArrowRight' ? 1 : departments.length - 1)) % departments.length];
+          var wasOpen = disclosure.open;
+          $('summary', to).focus();
+          if (wasOpen) { disclosure.open = false; to.open = true; }
+          return;
+        }
         if (event.key === 'Escape' && disclosure.open) {
           disclosure.open = false;
           $('summary', disclosure).focus();
@@ -860,7 +877,7 @@
       $('#age-yes').addEventListener('click', function () {
         try { localStorage.setItem('nws.age21', '1'); } catch (e) { /* ignore */ }
         dlg.close(); doc.body.style.overflow = '';
-
+        var main = $('#main'); if (main) main.focus({ preventScroll: true });
       });
       $('#age-no').addEventListener('click', function () {
         $('.gate', dlg).innerHTML = '<div class="g-head"></div><p class="msg" id="gate-msg">Sorry — come back when you’re 21.</p><p class="sorry" style="margin:18px 0 0;font-family:var(--font-ui)"><a href="https://www.responsibility.org/" rel="noopener" id="resp">Visit responsibility.org</a></p>';

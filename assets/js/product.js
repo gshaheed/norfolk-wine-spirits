@@ -45,6 +45,18 @@
   var place = reg && item.origin && reg !== item.origin ? reg + ', ' + item.origin : (reg || item.origin || '');
   var colour = (KN.regionColour && KN.regionColour[reg]) || '';
 
+  /* One availability line from the catalogue snapshot: stock as captured, with the capture date. */
+  function capturedOn() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(window.CATALOG_DATE || '');
+    if (!m) return 'the catalogue snapshot';
+    return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
+  }
+  function availLine() {
+    if (item.stock === 'in') return '<p class="avail">In stock when this preview was captured (' + esc(capturedOn()) + ') · pickup usually ready within 24 business hours</p>';
+    if (item.stock === 'out') return '<p class="avail">Out of stock when this preview was captured</p>';
+    return '';
+  }
+
   var picture = b.kind === 'none' ? N.subject(item) :
     '<button type="button" class="pdp-bottle' + (b.kind === 'photo' ? ' is-photo' : '') + '" id="zoom" aria-pressed="false" aria-label="Zoom into the label"' + (b.kind === 'photo' ? ' disabled' : '') + '>' +
     '<img src="' + esc(b.src) + '" alt="' + esc(item.name) + '" width="' + (b.w || 600) + '" height="' + (b.h || 600) + '" fetchpriority="high" decoding="async"></button>' +
@@ -55,9 +67,9 @@
     (flags ? '<p class="pdp-flags">' + flags + '</p>' : '') +
     (place ? '<p class="pdp-maker">' + (colour ? '<span class="tag" style="--c:' + colour + '">' + esc(place) + '</span>' : esc(place)) + '</p>' : '') +
     '<h1>' + esc(name) + '</h1>' +
-    (name !== item.name ? '<p class="pdp-full">' + esc(item.name) + '</p>' : '') +
+    (name !== item.name ? '<p class="pdp-full"><span>Full listing name:</span> ' + esc(item.name) + '</p>' : '') +
     (facts.length ? '<section class="product-facts" aria-label="Key facts"><dl class="keyfacts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl></section>' : '') +
-    '<div class="price-row"><span class="price">' + (item.price == null ? 'Price unavailable' : N.money(item.price)) + '</span>' + (item.wasPrice ? '<s><span class="vh">was </span>' + N.money(item.wasPrice) + '</s>' : '') + '</div>' +
+    '<div class="price-row"><span class="price">' + (item.price == null ? 'Price unavailable' : N.money(item.price)) + '</span>' + (item.wasPrice ? '<s><span class="vh">was </span>' + N.money(item.wasPrice) + '</s>' : '') + '</div>' + availLine() +
     (available ? '<div class="product-actions"><div class="stepper" role="group" aria-label="Quantity"><button type="button" id="q-minus" aria-label="Decrease quantity" disabled>' +
       N.icon('minus') + '</button><output id="qty" aria-live="polite">1</output><button type="button" id="q-plus" aria-label="Increase quantity">' + N.icon('plus') +
       '</button></div><button type="button" class="btn btn-ink" id="add-pdp">Add to cart</button></div>' +
@@ -103,27 +115,22 @@
       '<div class="dossier">' + dossier.join('') + '</div>';
   }
 
-  /* The particulars: a night band with age and strength drawn, and every recorded detail */
-  /* Key facts already show region, age, strength, size, cask and maker, so only what they don't say is listed here. */
-  var hasDistilleryCard = !!(distillery && KN.distilleries[distillery]), hasBottlerCard = !!(bottler && KN.bottlers[bottler]);
-  var rows = [['Full listing name', item.name], ['Distillery', !hasDistilleryCard && distillery !== item.maker && distillery], ['Bottler', !hasBottlerCard && bottler]]
-    .filter(function (r) { return r[1]; });
+  /* The particulars: one compact strip on paper with strength on its scale and age as rings. Everything else is already in the key facts. */
   var part = $('#particulars');
   if (part) {
     var abvN = parseFloat(abv), ageN = parseInt(age, 10);
-    part.innerHTML = '<h2>The particulars</h2><div class="part-figs">' +
-      (ageN ? '<div><p class="fig__label">Age</p><div class="rings" style="--step:' + (60 / Math.max(ageN, 1)).toFixed(2) + '%" aria-hidden="true">' + Array.from({ length: Math.min(ageN, 30) }, function (_, i) { return '<i style="--n:' + i + '"></i>'; }).join('') + '</div><p class="fig__value">' + ageN + ' years in oak</p></div>' : '') +
-      (abvN ? '<div><p class="fig__label">Strength</p><div class="abv-bar" aria-hidden="true"><span style="--abv:' + abvN + '"></span></div><div class="abv-scale" aria-hidden="true"><span>0%</span><span>40% · the legal minimum for Scotch</span><span>70%</span></div><p class="fig__value">' + esc(abv) + ' ABV' + ((item.style || []).indexOf('Cask strength') > -1 ? ' · bottled at <button type="button" data-term="Cask strength">cask strength</button>' : '') + '</p></div>' : '') +
-      '</div>';
-    /* Two rows or fewer: no table. The rings and the strength bar sit side by side; the full listing name is already under the title. */
-    var compact = rows.length <= 2 && (abvN || ageN);
-    if (compact) {
-      part.classList.add('particulars--figs');
-      var extra = rows.filter(function (r) { return r[0] !== 'Full listing name'; });
-      if (extra.length) part.insertAdjacentHTML('beforeend', '<p class="part-note">' + extra.map(function (r) { return esc(r[0]) + ': ' + esc(r[1]); }).join(' · ') + '</p>');
-    } else part.insertAdjacentHTML('beforeend', '<dl class="pf">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>');
-    if (!abvN && !ageN) part.querySelector('.part-figs').remove();
-    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { part.classList.add('is-in'); o.disconnect(); } }, { threshold: .25 }).observe(part);
+    var scotch = (item.categories || []).indexOf('scotch-whisky') > -1 || item.drawer === 'scotch';
+    var ABV_MAX = 70, abvPct = Math.min(100, abvN / ABV_MAX * 100);
+    if (!abvN && !ageN) part.remove();
+    else {
+      part.innerHTML = '<h2>The particulars</h2><div class="part-figs">' +
+        (abvN ? '<div class="fig"><p class="fig__label">Strength</p><div class="abv-bar" aria-hidden="true"><span style="--abv:' + abvPct.toFixed(1) + '"></span>' + (scotch ? '<i class="abv-min" style="--at:' + (40 / ABV_MAX * 100).toFixed(1) + '%"></i>' : '') + '</div>' +
+          '<div class="abv-scale" aria-hidden="true"><span>0%</span>' + (scotch ? '<span class="abv-scale__min" style="--at:' + (40 / ABV_MAX * 100).toFixed(1) + '%">40% · legal minimum for Scotch</span>' : '') + '<span>' + ABV_MAX + '%</span></div>' +
+          '<p class="fig__value">' + esc(abv) + ' ABV' + ((item.style || []).indexOf('Cask strength') > -1 ? ' · bottled at <button type="button" data-term="Cask strength">cask strength</button>' : '') + '</p></div>' : '') +
+        (ageN ? '<div class="fig"><p class="fig__label">Age</p><div class="rings" style="--step:' + (60 / Math.max(ageN, 1)).toFixed(2) + '%" aria-hidden="true">' + Array.from({ length: Math.min(ageN, 30) }, function (_, i) { return '<i style="--n:' + i + '"></i>'; }).join('') + '</div><p class="fig__value">' + ageN + ' years in oak</p></div>' : '') +
+        '</div>';
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { part.classList.add('is-in'); o.disconnect(); } }, { threshold: .25 }).observe(part);
+    }
   }
 
   /* This bottle at the shop: events and releases it is tagged with in the shop's own catalogue, newest first, at most three. */

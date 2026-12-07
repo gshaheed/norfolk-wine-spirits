@@ -285,6 +285,9 @@
   }
   /* Long lists show the COLLAPSE_AT highest counts plus anything checked, with a disclosure for the rest. */
   function groupHTML(key, legend, opts) {
+    /* Options with a live count of 0 are hidden unless checked; a group with nothing left is dropped. */
+    opts = opts.filter(function (o) { return o.on || o.count > 0; });
+    if (!opts.length) return '';
     var all = opts.length > COLLAPSE_AT, open = !!expanded[key], shown = opts;
     if (all && !open) {
       var top = opts.slice().sort(function (a, b) { return (b.count - a.count) || a.label.localeCompare(b.label); }).slice(0, COLLAPSE_AT);
@@ -348,8 +351,9 @@
   }
   function renderResults() {
     var sc = scope(), items = apply(sc), n = items.length, total = sc.length;
-    var pages = Math.max(1, Math.ceil(n / pageSize));
+    var pages = Math.max(1, Math.ceil(n / pageSize)), asked = state.page;
     state.page = Math.min(state.page, pages);
+    if (state.page !== asked) syncUrl(false); /* out-of-range page: show the last page and correct the address */
     var start = (state.page - 1) * pageSize;
     $('#page-controls').hidden = pages < 2;
     $('#page-controls').innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-page="' + (state.page - 1) + '"' + (state.page === 1 ? ' disabled' : '') + '>Previous</button><span>Page ' + state.page + ' of ' + pages + '</span><span class="range">' + (start + 1) + '–' + Math.min(start + pageSize, n) + ' of ' + n + '</span><button type="button" class="btn btn-ghost btn-sm" data-page="' + (state.page + 1) + '"' + (state.page === pages ? ' disabled' : '') + '>Next</button>';
@@ -357,6 +361,8 @@
     $('#grid').innerHTML = n ? items.slice(start, start + pageSize).map(function (i) { return N.card(i); }).join('') : emptyHTML(total);
     var bare = total === 0;
     $('.shop-body').classList.toggle('is-bare', bare);
+    /* The Picks page is a handful of bottles: no filter rail, no Filters button, full-width grid. */
+    $('.shop-body').classList.toggle('is-picks', state.picks && !bare);
     $('#result-n').innerHTML = bare ? '' : '<b>' + n + '</b> ' + (n === 1 ? 'product' : 'products') + (state.q ? ' for “' + esc(state.q) + '”' : '');
     var c = activeCount();
     $('#fbtn-label').textContent = 'Filters' + (c ? ' (' + c + ')' : '');

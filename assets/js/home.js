@@ -70,13 +70,21 @@
       cardEl.classList.remove('is-swapping'); void cardEl.offsetWidth; cardEl.classList.add('is-swapping');
       renderCard(PICKS[i]);
     };
-    // Gentle tour until the visitor takes over; paused while pointer or focus is inside.
-    var DWELL = 6500, tour = !N.still, paused = false, visible = true, t0 = performance.now();
+    // Gentle tour until the visitor takes over; paused while pointer or focus is inside, while search is open and while the page is hidden.
+    var DWELL = 6500, tour = !N.still, hover = false, visible = true, t0 = performance.now();
+    // After the visitor presses Play, hover and focus pausing is ignored until the pointer has left the stage and focus has left it once.
+    var ignoreHover = false, ignoreFocus = false;
+    var rebase = function (t) { t0 = t - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL; };
+    var isPaused = function () { return (hover && !ignoreHover) || document.documentElement.classList.contains('search-open'); };
     chips.forEach(function (c, i) { c.addEventListener('click', function () { setTour(false); cardEl.setAttribute('aria-live', 'polite'); show(i, true); }); });
-    if (tourBtn) tourBtn.addEventListener('click', function () { setTour(!tour); });
-    stage.addEventListener('pointerenter', function () { paused = true; });
-    stage.addEventListener('pointerleave', function () { paused = false; t0 = performance.now() - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL; });
-    stage.addEventListener('focusin', function (e) { if (!tourBtn || e.target !== tourBtn) setTour(false); });
+    if (tourBtn) tourBtn.addEventListener('click', function () {
+      setTour(!tour);
+      if (tour) { ignoreHover = hover; ignoreFocus = true; } else { ignoreHover = false; ignoreFocus = false; }
+    });
+    stage.addEventListener('pointerenter', function () { hover = true; });
+    stage.addEventListener('pointerleave', function () { hover = false; ignoreHover = false; rebase(performance.now()); });
+    stage.addEventListener('focusin', function (e) { if (ignoreFocus || (tourBtn && e.target === tourBtn)) return; setTour(false); });
+    stage.addEventListener('focusout', function (e) { if (!e.relatedTarget || !stage.contains(e.relatedTarget)) ignoreFocus = false; });
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(stage);
     light.draw(4000);
     if (!N.still) {
@@ -84,12 +92,15 @@
       var tick = function (t) {
         if (visible && !document.hidden) {
           if (t - last > 33) { light.draw(t); last = t; }
-          if (tour && !paused) {
-            var k = (t - t0) / DWELL;
-            chips[cur].style.setProperty('--p', Math.min(100, k * 100) + '%');
-            if (k >= 1) { t0 = t; show((cur + 1) % PICKS.length, false); }
-          } else if (paused) t0 = t - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL;
-        }
+          if (tour) {
+            if (isPaused()) rebase(t);
+            else {
+              var k = (t - t0) / DWELL;
+              chips[cur].style.setProperty('--p', Math.min(100, k * 100) + '%');
+              if (k >= 1) { t0 = t; show((cur + 1) % PICKS.length, false); }
+            }
+          }
+        } else if (tour) rebase(t);
         requestAnimationFrame(tick);
       };
       N.whenIdle(function () { t0 = performance.now(); requestAnimationFrame(tick); });
