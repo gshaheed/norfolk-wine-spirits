@@ -16,17 +16,29 @@
     }
   }
 
-  var links = $$('.gtoc a');
-  var spy = new IntersectionObserver(function (es) {
-    es.forEach(function (en) {
-      if (en.isIntersecting) links.forEach(function (a) {
-        var hit = a.hash === '#' + en.target.id;
-        a.classList.toggle('is-on', hit);
-        if (hit) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-      });
+  /* Contents follow your reading: the last section whose top has passed a line a third of the way down the window.
+     Above the first section (the page head) nothing is marked. */
+  var links = $$('.gtoc a'), secs = $$('.gsec'), toc = $('.gtoc ol'), curId = null, queued = false;
+  function spyNow() {
+    queued = false;
+    var line = innerHeight * .35, cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s; });
+    var id = cur ? cur.id : null;
+    if (id === curId) return;
+    curId = id;
+    links.forEach(function (a) {
+      var hit = !!id && a.hash === '#' + id;
+      a.classList.toggle('is-on', hit);
+      if (hit) {
+        a.setAttribute('aria-current', 'location');
+        /* The phone contents row scrolls sideways: keep the current chip in view without moving the page. */
+        if (toc && toc.scrollWidth > toc.clientWidth) toc.scrollLeft = a.offsetLeft - toc.clientWidth / 2 + a.offsetWidth / 2;
+      } else a.removeAttribute('aria-current');
     });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  $$('.gsec').forEach(function (s) { spy.observe(s); });
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spyNow); } }, { passive: true });
+  addEventListener('resize', spyNow);
+  spyNow();
 
   var world = $('[data-world]');
   if (world) {

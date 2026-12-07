@@ -32,7 +32,8 @@
     var head = '<header class="svc-head"><h1 class="svc-title">' + esc(title) + '</h1>' + (intro ? '<p class="lede">' + esc(intro) + '</p>' : '') + '</header>';
     outlet.innerHTML = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li>' + directory('Home','index.html') +
       '</li>' + parent + '<li aria-current="page">' + esc(opts.crumb || title) + '</li></ol></nav>' +
-      (opts.directory ? '<div class="info-layout">' + pageDirectory(opts.directory) + '<div class="info-main">' + head + '<div class="svc-body">' + body + '</div></div></div>' :
+      (opts.aside ? '<div class="event-layout"><div class="event-main">' + head + '<div class="svc-body">' + body + '</div></div>' + opts.aside + '</div>' :
+      opts.directory ? '<div class="info-layout">' + pageDirectory(opts.directory) + '<div class="info-main">' + head + '<div class="svc-body">' + body + '</div></div></div>' :
         head + '<div class="svc-body">' + body + '</div>');
   }
   function unavailable() {
@@ -59,7 +60,9 @@
       esc(event.date) + '">' + esc(dateLabel(event.date)) + '</time></dd></div>' +
       (timing ? '<div><dt>Time</dt><dd>' + esc(timing) + '</dd></div>' : '') +
       '<div><dt>Location</dt><dd>' + esc(event.location) + '</dd></div></dl>' +
-      '<p class="svc-action"><a class="btn btn-ink" href="' + source(event.path) + '">Original event listing</a></p>', { crumb: event.title });
+      '<p class="svc-action"><a class="btn btn-ink" href="' + source(event.path) + '">Original event listing</a></p>', { crumb: event.title,
+        aside: '<aside class="event-aside" aria-label="Tastings at the shop"><figure><img src="assets/img/editorial/tasting-glasses.webp" width="620" height="333" decoding="async" alt="Four tasting glasses in a row on a dark wooden bar, holding whisky from pale gold to deep red-brown."></figure>' +
+          '<h2>Want a tasting of your own?</h2><p><a class="btn btn-ghost" href="tastings.html#private">Ask about a private tasting</a></p></aside>' });
     return;
   }
   if (mode === '404') { unavailable(); return; }

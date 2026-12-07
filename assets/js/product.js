@@ -17,7 +17,10 @@
   var drawer = window.DRAWERS[item.drawer];
   var crumbs = [['Home', 'index.html'], [department.label, 'shop.html?drawer=' + item.category]];
   if (drawer && drawer !== department) crumbs.push([drawer.label, 'shop.html?drawer=' + item.drawer]);
-  $('#crumbs').innerHTML = '<ol>' + crumbs.map(function (c) { return '<li><a href="' + c[1] + '">' + esc(c[0]) + '</a></li>'; }).join('') + '<li aria-current="page">' + esc(name) + '</li></ol>';
+  /* Wide screens get the full trail; phones get one link back to the parent shelf, so nothing wraps to an orphan "/". */
+  var parent = crumbs[crumbs.length - 1];
+  $('#crumbs').innerHTML = '<ol>' + crumbs.map(function (c) { return '<li><a href="' + c[1] + '">' + esc(c[0]) + '</a></li>'; }).join('') + '<li aria-current="page">' + esc(name) + '</li></ol>' +
+    '<a class="crumbs-back" href="' + parent[1] + '"><span aria-hidden="true">←</span> ' + esc(parent[0]) + '</a>';
 
   var reg = N.regionOf(item), age = N.ageOf(item), abv = N.abvOf(item), size = N.sizeOf(item);
   var prod = (KN.producers && KN.producers[item.id]) || {};
@@ -28,12 +31,16 @@
   if (desc) desc.setAttribute('content', [name, reg || item.origin, age && age + ' years', abv && abv + ' ABV', size].filter(Boolean).join(', ') + '. Pickup in Norfolk, MA' + (ship ? ' or shipping within Massachusetts.' : '.'));
 
   /* Light colour: the dram, warmed toward honey so pale or dark labels don't wash it out */
+  /* The light belongs to whisky and the brown spirits (brandy, armagnac, cognac, rum, agave); never beer, wine, cider, seltzer or RTD. */
+  var cats = (item.categories || []).join(' ');
+  var brown = item.category === 'whisky' || /^(rum|agave|brandy)$/.test(item.drawer || '') || /armagnac|cognac|brandy|\brum\b|tequila|mezcal|agave/.test(cats);
   var DRAM = { 'gm-speymalt-19': [118, 38, 20], 'new-riff-17918': [204, 116, 26], '1595255': [226, 180, 70], '1595256': [206, 192, 108], '1562567': [136, 60, 44] };
   var dram = DRAM[item.id] || (b.dram ? b.dram.map(function (v, i) { return Math.round(v * .45 + [200, 132, 52][i] * .55); }) : [200, 132, 52]);
 
   /* Key facts (kept in .product-facts) */
   var facts = [['Region', reg && item.origin && reg !== item.origin ? reg + ', ' + item.origin : (reg || item.origin)], ['Age', age && age + ' years'], ['Strength', abv && abv + ' ABV'],
-    ['Cask and style', item.style && item.style.length ? item.style.join(', ') : null], ['Size', size], ['Made by', item.maker]].filter(function (f) { return f[1]; });
+    ['Cask and style', item.style && item.style.length ? item.style.join(', ') : null], ['Size', size]]
+    .concat(distillery && bottler ? [['Distillery', distillery], ['Bottler', bottler]] : [['Producer', item.maker]]).filter(function (f) { return f[1]; });
   var flags = (item.pick ? '<span class="flag">Norfolk Pick</span>' : '') + (item.exclusive ? '<span class="flag">Norfolk exclusive</span>' : '') + (item.wasPrice ? '<span class="flag flag--sale">Reduced</span>' : '');
   var place = reg && item.origin && reg !== item.origin ? reg + ', ' + item.origin : (reg || item.origin || '');
   var colour = (KN.regionColour && KN.regionColour[reg]) || '';
@@ -43,7 +50,7 @@
     '<img src="' + esc(b.src) + '" alt="' + esc(item.name) + '" width="' + (b.w || 600) + '" height="' + (b.h || 600) + '" fetchpriority="high" decoding="async"></button>' +
     (b.kind === 'cutout' ? '<p class="pdp-hint" aria-hidden="true">Select the bottle to zoom into the label</p>' : '');
 
-  page.innerHTML = '<div class="pdp"><div class="pdp-shelf" data-light="' + dram.join(',') + '" data-light-o=\'{"w":200,"h":190,"cx":0.5,"cy":0.56,"rx":0.36,"ry":0.44}\'>' + picture + '</div>' +
+  page.innerHTML = '<div class="pdp"><div class="pdp-shelf"' + (brown ? ' data-light="' + dram.join(',') + '" data-light-o=\'{"w":170,"h":200,"cx":0.5,"cy":0.52,"rx":0.5,"ry":0.5}\'' : '') + '>' + picture + '</div>' +
     '<div class="pdp-main">' +
     (flags ? '<p class="pdp-flags">' + flags + '</p>' : '') +
     (place ? '<p class="pdp-maker">' + (colour ? '<span class="tag" style="--c:' + colour + '">' + esc(place) + '</span>' : esc(place)) + '</p>' : '') +
@@ -67,14 +74,14 @@
   /* About this bottle: public producer facts and definitions, only when we have them */
   var dossier = [];
   if (distillery && KN.distilleries[distillery]) {
-    var D = KN.distilleries[distillery], yr = (D.text.match(/\b(1[6-9]\d\d|20[0-2]\d)\b/) || [])[1];
+    var D = KN.distilleries[distillery];
     dossier.push('<article class="dcard"><p class="kicker">The distillery</p><h3>' + esc(distillery) + '<span>' + esc(D.where) + '</span></h3><p>' + esc(D.text) + '</p>' +
-      '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(distillery) + '">More from ' + esc(distillery) + '</a>' + (yr ? '<span class="dcard__year" aria-hidden="true" data-year="' + yr + '"></span>' : '') + '</article>');
+      '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(distillery) + '">More from ' + esc(distillery) + '</a></article>');
   }
   if (bottler && KN.bottlers[bottler]) {
-    var B = KN.bottlers[bottler], by = (B.text.match(/\b(1[6-9]\d\d|20[0-2]\d)\b/) || [])[1];
+    var B = KN.bottlers[bottler];
     dossier.push('<article class="dcard"><p class="kicker">The bottler · <button type="button" data-term="Independent bottler">independent</button></p><h3>' + esc(bottler) + '<span>' + esc(B.where) + '</span></h3><p>' + esc(B.text) + '</p>' +
-      '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(bottler) + '">More from ' + esc(bottler) + '</a>' + (by ? '<span class="dcard__year" aria-hidden="true" data-year="' + by + '"></span>' : '') + '</article>');
+      '<a class="arrow-link" href="shop.html?q=' + encodeURIComponent(bottler) + '">More from ' + esc(bottler) + '</a></article>');
   }
   var R = reg && (KN.regions || []).filter(function (r) { return r.name.toLowerCase().indexOf(reg.toLowerCase().replace(/s$/, '')) === 0; })[0];
   if (R) dossier.push('<article class="dcard"><p class="kicker">The region</p><h3>' + esc(R.name) + '<span>Scotland</span></h3><p>' + esc(R.where) + '</p><p class="dcard__usual"><b>What the region usually brings</b>' + esc(R.usual) + '</p></article>');
@@ -119,15 +126,34 @@
     new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { part.classList.add('is-in'); o.disconnect(); } }, { threshold: .25 }).observe(part);
   }
 
-  /* At the shop: events and releases this bottle is tagged with in the shop's own catalogue */
+  /* This bottle at the shop: events and releases it is tagged with in the shop's own catalogue, newest first, at most three. */
   var EVENTISH = /tasting|seminar|raffle|launch|release party|class/i;
+  var MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  var MON_RE = '\\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?';
+  function tagDate(t) {
+    var m = t.match(/\((?:[A-Za-z]+,\s*)?(\d{1,2})\/(\d{1,2})\/(\d{4})\)/);
+    if (m) return { y: +m[3], m: +m[1], d: +m[2], text: MONTHS[+m[1] - 1].replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + (+m[2]) + ', ' + m[3], strip: m[0] };
+    m = t.match(new RegExp(MON_RE + '\\s+(\\d{1,2})(?:st|nd|rd|th)?,\\s*(\\d{4})', 'i'));
+    if (!m) m = t.match(new RegExp(MON_RE + '\\s+()(\\d{4})', 'i'));
+    if (!m) return null;
+    var mi = MONTHS.findIndex(function (n) { return n.indexOf(m[1].toLowerCase().slice(0, 3)) === 0; });
+    return { y: +m[3], m: mi + 1, d: m[2] ? +m[2] : 0, text: MONTHS[mi].replace(/^./, function (c) { return c.toUpperCase(); }) + (m[2] ? ' ' + (+m[2]) + ',' : '') + ' ' + m[3], strip: m[0] };
+  }
   var hist = (item.tags || []).filter(function (t) { return t.length > 14 && EVENTISH.test(t); })
-    .filter(function (t, i, all) { return !all.some(function (o) { return o !== t && o.indexOf(t) > -1; }); });
+    .filter(function (t, i, all) { return !all.some(function (o) { return o !== t && o.indexOf(t) > -1; }); })
+    .map(function (t) {
+      var dt = tagDate(t), title = t.replace(/ - Eligible Items$/i, ': eligible bottle');
+      if (dt) title = title.replace(/\s*\([^)]*\d{4}[^)]*\)\s*$/, '').replace(new RegExp('^' + dt.strip.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), '');
+      return { title: title.replace(/[\s,]+$/, ''), dt: dt };
+    })
+    .sort(function (a, b) { return (b.dt ? b.dt.y * 10000 + b.dt.m * 100 + b.dt.d : -1) - (a.dt ? a.dt.y * 10000 + a.dt.m * 100 + a.dt.d : -1); })
+    .slice(0, 3);
   var hh = $('#history');
   if (hh && hist.length) {
     hh.hidden = false;
-    hh.innerHTML = '<div class="history__head"><h2>At the shop</h2><p>Events and releases this bottle is linked to in Norfolk’s own catalogue.</p></div><ol>' +
-      hist.map(function (t) { return '<li><b>' + esc(t.replace(/ - Eligible Items$/i, ': eligible bottle')) + '</b></li>'; }).join('') + '</ol>';
+    hh.setAttribute('aria-labelledby', 'history-h');
+    hh.innerHTML = '<div class="history__head"><h2 id="history-h">This bottle at the shop</h2><p>Events and releases this bottle is linked to in Norfolk’s own catalogue, newest first.</p></div><ol>' +
+      hist.map(function (h) { return '<li><b>' + esc(h.title) + '</b>' + (h.dt ? '<span class="typed">' + esc(h.dt.text) + '</span>' : '') + '</li>'; }).join('') + '</ol>';
   }
 
   /* Tasting notes: we don't invent them */
@@ -167,10 +193,12 @@
       note.textContent = qty >= 24 ? '24 is the most this cart takes for one bottle.' : '';
     };
     var addToCart = function (btn) {
-      if (N.Cart.add(item.id, qty)) {
-        N.flashAdded(btn);
-        N.toast('Added to your cart · ' + name, true);
-      }
+      var added = N.Cart.add(item.id, qty);
+      if (added === false) return;
+      /* Cart.add reports how many bottles it actually added; 0 means the cart is already at the 24 limit. Any other return counts as success. */
+      if (added === 0) { N.toast('Limit reached: 24 of this bottle are already in your cart.'); return; }
+      N.flashAdded(btn);
+      N.toast('Added to your cart · ' + name, true);
     };
     minus.addEventListener('click', function () { setQuantity(qty - 1); });
     plus.addEventListener('click', function () { setQuantity(qty + 1); });
@@ -187,6 +215,7 @@
     var paintBar = function () {
       var show = small.matches && addOut;
       bar.hidden = !show;
+      document.documentElement.style.setProperty('--bar-h', show ? bar.offsetHeight + 'px' : '0px');
       document.documentElement.classList.toggle('has-buybar', show);
     };
     new IntersectionObserver(function (entries) { addOut = !entries[entries.length - 1].isIntersecting; paintBar(); }).observe(add);

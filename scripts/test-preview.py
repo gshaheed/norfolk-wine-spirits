@@ -129,7 +129,7 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Sign out of preview").click()
     expect(page.get_by_role("button", name="Sign in to preview")).to_be_visible()
     go("tastings.html")
-    expect(page.get_by_text("No upcoming tastings are listed")).to_be_visible()
+    expect(page.get_by_text("The next tasting will be listed here as soon as it’s announced.")).to_be_visible()
     page.get_by_role("link", name="Beers & ciders with Elias Aoude").click()
     heading("Beers & ciders with Elias Aoude")
     expect(page.get_by_text("Past event")).to_be_visible()

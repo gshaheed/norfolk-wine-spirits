@@ -7,7 +7,15 @@
     'new-riff-17918': 'New Riff Single Barrel Bourbon, No. 17918',
     'macallan-diamonds': 'The Macallan Diamonds Are Forever',
     '1595255': 'The Single Malts of Scotland Ledaig, 17 Year, Cask 50',
-    '1595256': 'Single Cask Nation Caol Ila, 11 Year, Cask 314029'
+    '1595256': 'Single Cask Nation Caol Ila, 11 Year, Cask 314029',
+    '1863476': 'Torabhaig Signature Reserve Single Cask, FF Madeira Cask',
+    '1702297': 'Rare Character Kentucky Straight Malt, 13 Years 7 Months',
+    '1698280': 'Westland Single Cask No. 6231, Madeira Cask Finish',
+    '1575043': 'Barrell Gray Label 16 Years Old Seagrass Rye',
+    '1514746': 'Method and Madness Single Grain Irish Whiskey',
+    '1655859': 'Raising Glasses Yowie 16 Year Rum',
+    '1562567': 'L’Encantada L’Espirit Bas Armagnac 1993, Cask #23',
+    '1567134': 'Bhakta 2707 Armagnac Bonbonne: Kindred Spirits'
   };
   window.CATALOG = snapshot.products.map(function (item) {
     return Object.assign({}, item, { shortName: displayNames[item.id] });

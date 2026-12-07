@@ -19,27 +19,20 @@
 
 <main tabindex="-1" id="main" class="wrap document-page">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Tastings</li></ol></nav>
-  <header class="svc-head">
-    <h1 class="svc-title" id="t-h1">At the tasting table</h1>
-    <p class="lede">Join Norfolk for in-store beer, wine and spirits tastings, sometimes led by the people who make them.</p>
+  <header class="svc-head tasting-head">
+    <div class="tasting-head__copy">
+      <h1 class="svc-title" id="t-h1">At the tasting table</h1>
+      <p class="lede">Book a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.</p>
+      <p class="tasting-head__actions"><a class="btn btn-ink" href="#private">Ask about a private tasting</a><a class="arrow-link" href="#archive">Recently poured</a></p>
+    </div>
+    <figure class="tasting-head__photo"><img src="assets/img/editorial/tasting-glasses.webp" width="620" height="333" decoding="async" fetchpriority="high" alt="Four tasting glasses in a row on a dark wooden bar, holding whisky from pale gold to deep red-brown."></figure>
   </header>
-
-  <section class="svc-sec" id="upcoming" aria-labelledby="up-h">
-    <h2 id="up-h">Upcoming tastings</h2>
-    <div id="events-up"></div>
-  </section>
-
-  <section class="svc-sec" id="archive" aria-labelledby="past-h">
-    <h2 id="past-h">Recently poured</h2>
-    <div class="past" id="events-past"></div>
-  </section>
 
   <section class="svc-sec private" id="private" aria-labelledby="private-h">
     <div class="private-grid">
       <div class="private-copy prose">
         <h2 id="private-h">Private tastings</h2>
-        <p class="lede">Book a private in-person or virtual wine, whisky, rum, or tequila tasting for family, friends, or a corporate event.</p>
-        <p>Use the form to preview an inquiry with your tasting format, group size and preferred date. <a href="tel:+15083840142">Call Norfolk</a> to arrange a booking.</p>
+        <p>Join Norfolk for in-store beer, wine and spirits tastings, sometimes led by the people who make them, or book your own. Use the form to preview an inquiry with your tasting format, group size and preferred date. <a href="tel:+15083840142">Call Norfolk</a> to arrange a booking.</p>
       </div>
       <div class="private-form" id="tform-host">
         <div class="tform" id="tform-card">
@@ -88,6 +81,16 @@
       </div>
     </div>
   </section>
+  <section class="svc-sec" id="upcoming" aria-labelledby="up-h">
+    <h2 id="up-h">Upcoming tastings</h2>
+    <div id="events-up"></div>
+  </section>
+
+  <section class="svc-sec" id="archive" aria-labelledby="past-h">
+    <h2 id="past-h">Recently poured</h2>
+    <div class="past" id="events-past"></div>
+  </section>
+
 </main>
 
 <div id="site-bottom"></div>

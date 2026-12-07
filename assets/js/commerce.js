@@ -7,6 +7,11 @@
   var previewEmail = 'collector@example.test';
   var authKey = 'norfolk.preview.account';
   var checkoutFinished = false, barWatch = null;
+  /* Polite live region that outlives re-renders, for messages like "Removed X. Shipping is now available." */
+  var announcer = document.createElement('div');
+  announcer.className = 'vh'; announcer.setAttribute('aria-live', 'polite'); announcer.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(announcer);
+  function announce(msg) { announcer.textContent = ''; setTimeout(function () { announcer.textContent = msg; }, 60); }
 
   var PAGE_NAMES = { cart: 'Cart', checkout: 'Checkout', account: 'Account' };
   function template(title, intro, body, layout) {
@@ -52,11 +57,19 @@
       '<div class="cart-bar" id="cart-bar" hidden><p class="cart-bar__sum"><span>Subtotal</span> <strong class="num">' + N.money(subtotal(lines) / 100) + '</strong></p><a class="btn btn-ink" href="checkout.html">Checkout</a></div>' : empty(),
       lines.length ? 'cart-layout' : '');
     if (barWatch) { barWatch.disconnect(); barWatch = null; }
-    var go = N.$('#cart-go'), bar = N.$('#cart-bar');
+    var go = N.$('#cart-go'), bar = N.$('#cart-bar'), root = document.documentElement;
+    /* The sticky bar shows only while the summary's own Checkout button is out of view. The viewport is measured above the bar
+       itself, so a button hidden behind it counts as out of view and the bar can't flicker. */
+    var paint = function (visible) {
+      bar.hidden = visible;
+      root.style.setProperty('--bar-h', visible ? '0px' : bar.offsetHeight + 'px');
+      root.classList.toggle('has-cartbar', !visible && getComputedStyle(bar).display !== 'none');
+    };
+    root.classList.remove('has-cartbar');
     if (go && bar && window.IntersectionObserver) {
-      barWatch = new IntersectionObserver(function (entries) { bar.hidden = entries[entries.length - 1].isIntersecting; });
+      barWatch = new IntersectionObserver(function (entries) { paint(entries[entries.length - 1].isIntersecting); }, { rootMargin: '0px 0px -72px 0px' });
       barWatch.observe(go);
-    } else if (bar) bar.hidden = false;
+    } else if (bar) paint(false);
   }
   function choice(inner, note, cls) {
     return '<div class="choice' + (cls ? ' ' + cls : '') + '"><label class="choice-main">' + inner + '</label>' + (note || '') + '</div>';
@@ -96,12 +109,14 @@
       choice('<input type="checkbox" name="adult" aria-describedby="adult-error"> <span>I am 21 or older.</span>') +
       '<p class="form-error" id="adult-error" role="alert" hidden>Confirm that you are 21 or older to continue.</p></fieldset>' +
       '<fieldset class="step"><legend><span class="step-no" aria-hidden="true">3</span>Payment</legend><div class="field"><label for="payment">Payment simulation</label><select name="payment" id="payment"><option value="approved">Test approval</option><option value="declined">Test decline</option></select></div></fieldset>' +
-      '<p class="form-error" id="checkout-error" role="alert"></p><button class="btn btn-ink" type="submit">Run checkout simulation</button></form>' +
+      '</form>' +
       '<aside class="side-panel checkout-summary" aria-label="Order summary"><h2>Your items</h2><ul class="sum-lines">' + lines.map(function (line) {
         return '<li>' + thumb(line.product, 'sum-img') + '<span class="sum-name">' + esc(N.cardName(line.product)) + '<small>Quantity ' + line.quantity + '</small></span><span class="num">' +
           N.money(Math.round(line.product.price * 100) * line.quantity / 100) + '</span></li>';
       }).join('') + '</ul>' + totalsBlock(cents) +
-      '<p><a href="cart.html">Review cart items</a></p></aside>' :
+      '<p><a href="cart.html">Review cart items</a></p></aside>' +
+      /* Outside the form but tied to it, so on phones the order summary and Total come before the button. */
+      '<div class="checkout-submit"><p class="form-error" id="checkout-error" role="alert"></p><button class="btn btn-ink" type="submit" form="preview-checkout">Run checkout simulation</button></div>' :
       empty(), lines.length ? 'checkout-layout' : '');
     var form = N.$('#preview-checkout');
     if (!form) return;
@@ -207,7 +222,10 @@
     outlet.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-ship-remove]');
       if (!button) return;
+      var gone = N.find(button.dataset.shipRemove);
       N.Cart.remove(button.dataset.shipRemove);
+      var left = cartLines().filter(function (line) { return !window.shipEligible(line.product); }).length;
+      announce('Removed ' + (gone ? shortName(gone) : 'the item') + '. ' + (left ? (left === 1 ? 'One pickup-only item is still in your cart.' : left + ' pickup-only items are still in your cart.') : 'Shipping is now available.'));
       var next = N.$('input[value="ship"]:not(:disabled)') || N.$('button[data-ship-remove]') || N.$('#preview-checkout input');
       if (next) next.focus(); else focusHeading();
     });

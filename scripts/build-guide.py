@@ -123,7 +123,7 @@ sec = lambda i, sid, lede, body: (
 
 total = cats['whisky']['count']
 main = f'''<main tabindex="-1" id="main">
-  <header class="ghead" data-light="200,138,46" data-light-o='{{"w":200,"h":140,"cx":0.62,"cy":0.42,"rx":0.42,"ry":0.62}}'>
+  <header class="ghead">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="shop.html?drawer=whisky">Whisky</a></li><li aria-current="page">The whisky guide</li></ol></nav>
     <h1>The whisky guide</h1>
     <p class="lede">What the words on a whisky label mean, where the styles come from and what a cask does. Written for the {n(total)} whiskies on our shelves, whether you’re choosing your first single malt or your fiftieth single barrel.</p>

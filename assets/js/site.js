@@ -102,10 +102,13 @@
     set: function (l) { try { localStorage.setItem(this.key, JSON.stringify(l)); } catch (e) { /* storage unavailable */ } Cart.paint(); },
     count: function () { return this.get().reduce(function (a, l) { return a + l.qty; }, 0); },
     add: function (id, qty, fulfil) {
-      var it = find(id); if (!it || it.stock === 'out' || it.price == null) return false;
-      var l = this.get(), ex = l.filter(function (x) { return x.id === id; })[0];
-      if (ex) { ex.qty = Math.min(24, ex.qty + (qty || 1)); if (fulfil) ex.fulfil = fulfil; } else l.push({ id: id, qty: qty || 1, fulfil: fulfil || 'pickup' });
-      this.set(l); return true;
+      /* Returns the quantity actually added: 0 when unavailable or the line is already at its 24 maximum. */
+      var it = find(id); if (!it || it.stock === 'out' || it.price == null) return 0;
+      var l = this.get(), ex = l.filter(function (x) { return x.id === id; })[0], had = ex ? ex.qty : 0;
+      var added = Math.max(0, Math.min(24, had + (qty || 1)) - had);
+      if (ex) { ex.qty = had + added; if (fulfil) ex.fulfil = fulfil; } else if (added) l.push({ id: id, qty: added, fulfil: fulfil || 'pickup' });
+      if (added || (ex && fulfil)) this.set(l);
+      return added;
     },
     setQty: function (id, q) { var l = this.get(); l.forEach(function (x) { if (x.id === id) x.qty = Math.max(1, Math.min(24, q)); }); this.set(l); },
     remove: function (id) { this.set(this.get().filter(function (x) { return x.id !== id; })); },
@@ -210,18 +213,18 @@
     var place = reg && it.origin && reg !== it.origin ? reg + ', ' + it.origin : (reg || it.origin || '');
     var colour = (KN.regionColour && KN.regionColour[reg]) || '';
     var facts = [age && age + ' years', it.style && it.style.length && it.style.join(', '), abvOf(it) && abvOf(it) + ' ABV', sizeOf(it)].filter(Boolean);
-    var flags = (it.pick ? '<span class="flag">Norfolk Pick</span>' : '') + (it.wasPrice ? '<span class="flag flag--sale">Reduced</span>' : '');
+    var flags = it.pick ? '<span class="flag">Norfolk Pick</span>' : '';
     return '<article class="icard' + (out ? ' is-out' : '') + '" data-id="' + esc(it.id) + '"' + (b.tint ? ' style="--tint:' + b.tint + '"' : '') + '>' +
-      '<a class="icard-pack' + (b.kind === 'photo' ? ' is-photo' : '') + '" href="' + href + '" tabindex="-1" aria-hidden="true">' + bottleImg(it, '', seq < 4 ? 'high' : seq < 8) +
+      '<a class="icard-pack' + (b.kind === 'photo' ? ' is-photo' : '') + '" href="' + href + '" tabindex="-1" aria-hidden="true">' + bottleImg(it, '', seq < 4 ? 'high' : seq < (opts.eager || 8)) +
       (out ? '<span class="icard-out">Out of stock</span>' : '') + '</a>' +
       (flags && !opts.compact ? '<p class="icard-flags">' + flags + '</p>' : '') +
       (place ? '<p class="icard-maker">' + (colour ? '<span class="tag" style="--c:' + colour + '">' + esc(place) + '</span>' : esc(place)) + '</p>' : '') +
       '<h3 class="icard-name"><a href="' + href + '">' + esc(name) + '</a></h3>' +
       (facts.length ? '<p class="icard-facts">' + esc(facts.join(' · ')) + '</p>' : '') +
       '<div class="icard-price"><span class="price' + (it.wasPrice ? ' is-sale' : '') + '">' + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' +
-      (it.wasPrice ? '<s><span class="vh">was </span>' + money(it.wasPrice) + '</s>' : '') +
+      (it.wasPrice ? '<span class="flag flag--sale">Reduced</span><s><span class="vh">was </span>' + money(it.wasPrice) + '</s>' : '') +
       (opts.compact ? '' : '<button type="button" class="btn-add" data-add="' + esc(it.id) + '"' + (out ? ' disabled' : '') +
-        ' aria-label="' + (out ? 'Unavailable: ' : 'Add to cart: ') + esc(it.name) + '">' + (out ? 'Unavailable' : 'Add') + '</button>') +
+        ' aria-label="' + (out ? 'Unavailable: ' + esc(name) : 'Add ' + esc(name) + ' to cart') + '">' + (out ? 'Unavailable' : 'Add') + '</button>') +
       '</div></article>';
   }
 
@@ -243,7 +246,7 @@
   }
   /* Tastings page: the one place that says there is nothing upcoming. */
   function emptyEvents() {
-    return '<div class="sheet empty"><p class="empty-line">No upcoming tastings are listed. Recent ones are below, and you can <a href="tastings.html#private">ask about a private tasting</a>.</p></div>';
+    return '<div class="sheet empty"><p class="empty-line">The next tasting will be listed here as soon as it’s announced.</p></div>';
   }
   function renderEvents(upEl, pastEl) {
     var upcoming = upcomingEvents();
@@ -357,9 +360,10 @@
       '<a class="icon-btn acct" href="account.html" aria-label="Your account">' + icon('user') + '</a>' +
       '<button type="button" class="icon-btn cart-btn" data-open-cart aria-haspopup="dialog">' + icon('shopping-bag') + '<span class="badge cart-badge" data-n="0" aria-hidden="true">0</span></button>' +
       '<button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">' + icon('menu') + '</button></div></div>' +
+      '<div class="search-scrim" id="search-scrim" hidden></div>' +
       '<div class="searchbar" id="searchbar"><div class="wrap"><form role="search" action="shop.html" method="get" id="search-form">' +
-      '<div class="search-field">' + icon('search') + '<input type="search" id="hdr-q" name="q" aria-label="Search the catalogue" placeholder="Distillery, region, bottler, age…" autocomplete="off" aria-describedby="suggest-sum"><button type="submit" class="btn btn-sm">Search</button></div>' +
-      '<p class="vh" id="suggest-sum" aria-live="polite"></p><div class="suggest" id="suggest"></div></form></div></div>' +
+      '<div class="search-field">' + icon('search') + '<input type="search" id="hdr-q" name="q" aria-label="Search the catalogue" placeholder="Distillery, region, bottler, age…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" aria-haspopup="listbox" aria-describedby="suggest-sum"><button type="submit" class="btn btn-sm">Search</button></div>' +
+      '<p class="vh" id="suggest-sum" aria-live="polite"></p><div class="suggest" id="suggest" role="listbox" aria-label="Search suggestions" hidden></div><div class="suggest-empty-wrap" id="suggest-empty" hidden></div></form></div></div>' +
       '<div class="menu-panel" id="menu"><button type="button" class="menu-search" data-menu-search>' + icon('search') + 'Search the shop</button><nav aria-label="Mobile">' + navLinks(true) + '</nav>' +
       '<div class="small"><a href="tel:+15083840142">' + icon('phone') + '(508) 384-0142</a><a href="visit.html#map">' + icon('map-pin') + '206 Dedham St, Norfolk, MA</a><a href="account.html">' + icon('user') + 'Your account</a><a href="info.html?page=loyalty-program">' + icon('star') + 'Loyalty program</a></div>' +
       '<div class="menu-status">' + STATUS + '</div></div></header>';
@@ -390,6 +394,10 @@
     var tog = $('.search-toggle'), bar = $('#searchbar'), mbtn = $('.menu-btn'), menu = $('#menu'), q = $('#hdr-q');
     function setSearch(open) {
       bar.classList.toggle('open', open); bar.hidden = !open; tog.setAttribute('aria-expanded', open);
+      var scrim = $('#search-scrim');
+      if (scrim) { scrim.hidden = !open; if (open) scrim.style.top = $('#site-header').getBoundingClientRect().bottom + 'px'; }
+      if (!open) sgActivate(-1);
+      sgExpanded();
       if (open) {
         setMenu(false);
         bar.style.setProperty('--menu-top', $('#site-header').getBoundingClientRect().bottom + 'px');
@@ -401,11 +409,21 @@
     tog.addEventListener('click', function () { setSearch(!bar.classList.contains('open')); });
     bar.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { setSearch(false); tog.focus(); return; }
-      var opts = $$('#suggest a'); if (!opts.length || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
-      e.preventDefault();
-      var i = opts.indexOf(doc.activeElement), next = e.key === 'ArrowDown' ? i + 1 : i - 1;
-      if (next < 0) { q.focus(); return; }
-      opts[Math.min(next, opts.length - 1)].focus();
+    });
+    /* Combobox: focus stays in the input; arrow keys move aria-activedescendant, Enter follows the active option. */
+    q.addEventListener('keydown', function (e) {
+      var o = sgOptions();
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && o.length && bar.classList.contains('open')) {
+        e.preventDefault();
+        var next = e.key === 'ArrowDown' ? (sgActive + 1 >= o.length ? -1 : sgActive + 1) : (sgActive < 0 ? o.length - 1 : sgActive - 1);
+        sgActivate(next);
+      } else if (e.key === 'Enter' && sgActive > -1 && o[sgActive]) {
+        e.preventDefault(); o[sgActive].click();
+      }
+    });
+    $('#suggest').addEventListener('mousemove', function (e) {
+      var a = e.target.closest('[role=option]'); if (!a) return;
+      var i = sgOptions().indexOf(a); if (i !== sgActive) sgActivate(i);
     });
     doc.addEventListener('pointerdown', function (e) { if (bar.classList.contains('open') && !bar.contains(e.target) && !tog.contains(e.target)) setSearch(false); });
     doc.addEventListener('keydown', function (e) {
@@ -489,10 +507,17 @@
       var add = t.closest('[data-add]');
       if (add && !add.disabled) {
         var id = add.getAttribute('data-add');
-        if (Cart.add(id, 1)) {
-          var it = find(id);
+        var it = find(id), got = Cart.add(id, 1);
+        if (got) {
+          var name = it ? cardName(it) : '', label = add.getAttribute('aria-label'), fresh = !add._t;
           flashAdded(add);
-          toast('Added to your cart · ' + (it ? cardName(it) : ''), true);
+          if (fresh && label) {
+            add.setAttribute('aria-label', 'Added ' + name + ' to cart');
+            setTimeout(function () { add.setAttribute('aria-label', label); }, 1650);
+          }
+          toast('Added to your cart · ' + name, true);
+        } else if (it && it.stock !== 'out' && it.price != null) {
+          toast('Limit reached: 24 of this bottle are already in your cart.', true);
         }
       }
     });
@@ -598,40 +623,104 @@
     });
     return best && best.d > 0 ? { label: best.label, href: best.href, q: q } : null;
   }
+  /* Combobox state: options live in #suggest (role=listbox); the input keeps focus and points at the active one. */
+  var sgActive = -1, sgSeq = 0, PRODUCERS = null, REGIONS = null;
+  function sgOptions() { return $$('#suggest [role=option]'); }
+  function sgExpanded() {
+    var q = $('#hdr-q'), bar = $('#searchbar'), box = $('#suggest'); if (!q) return;
+    q.setAttribute('aria-expanded', String(!!(bar && bar.classList.contains('open') && box && !box.hidden && sgOptions().length)));
+  }
+  function sgActivate(i) {
+    var q = $('#hdr-q'), o = sgOptions();
+    o.forEach(function (el, k) { var on = k === i; el.setAttribute('aria-selected', on ? 'true' : 'false'); el.classList.toggle('is-active', on); });
+    sgActive = i >= 0 && i < o.length ? i : -1;
+    if (!q) return;
+    if (sgActive > -1) { q.setAttribute('aria-activedescendant', o[sgActive].id); if (o[sgActive].scrollIntoView) o[sgActive].scrollIntoView({ block: 'nearest' }); }
+    else q.removeAttribute('aria-activedescendant');
+  }
+  function sgOption(href, inner, cls) {
+    return '<a role="option" aria-selected="false" tabindex="-1" id="sg-' + (++sgSeq) + '"' + (cls ? ' class="' + cls + '"' : '') + ' href="' + href + '">' + inner + '</a>';
+  }
+  function sgGroup(label, items, cls) {
+    return items.length ? '<div role="group" class="sg' + (cls ? ' ' + cls : '') + '" aria-label="' + esc(label) + '"><p class="sg-h" aria-hidden="true">' + esc(label) + '</p>' + items.join('') + '</div>' : '';
+  }
+  function producerList() {
+    if (PRODUCERS) return PRODUCERS;
+    var seen = {}; PRODUCERS = [];
+    Object.keys(KN.producers || {}).forEach(function (id) {
+      var p = KN.producers[id];
+      [['distillery', 'Distillery'], ['bottler', 'Bottler']].forEach(function (k) {
+        var name = p[k[0]], key = fold(name); if (!name || seen[key]) return; seen[key] = 1;
+        PRODUCERS.push({ name: name, kind: k[1], fold: key });
+      });
+    });
+    return PRODUCERS;
+  }
+  function regionList() {
+    if (REGIONS) return REGIONS;
+    var by = {}; REGIONS = [];
+    (window.CATALOG || []).forEach(function (i) { var r = regionOf(i); if (r) (by[r] = by[r] || { name: r, fold: fold(r), count: 0 }).count++; });
+    Object.keys(by).forEach(function (k) { REGIONS.push(by[k]); });
+    return REGIONS.sort(function (a, b) { return b.count - a.count; });
+  }
   function suggest(raw) {
-    var box = $('#suggest'), sum = $('#suggest-sum'); if (!box) return;
-    var toks = fold(raw).split(/\s+/).filter(Boolean), cats, prods, pages = [];
+    var box = $('#suggest'), sum = $('#suggest-sum'), none = $('#suggest-empty'); if (!box) return;
+    var toks = fold(raw).split(/\s+/).filter(Boolean), cats, prods, pages = [], makers = [], regions = [], picks = false;
+    sgSeq = 0;
     if (!toks.length) {
       cats = kids('whisky').slice(0, 5).map(function (c) { return { name: tidy(c.name) + ' whisky', slug: c.slug, count: c.count }; });
       prods = (window.CATALOG || []).filter(function (i) { return i.pick && i.stock !== 'out'; }).slice(0, 6);
     } else {
-      cats = SNAP.categories.filter(function (c) { var f = fold(c.name); return toks.every(function (t) { return f.indexOf(t) > -1; }); })
+      var all = function (f) { return toks.every(function (t) { return f.indexOf(t) > -1; }); };
+      cats = SNAP.categories.filter(function (c) { return all(fold(c.name)); })
         .sort(function (a, b) { return b.count - a.count; }).slice(0, 5).map(function (c) { return { name: c.name, slug: c.slug, count: c.count }; });
       prods = searchCatalog(raw).slice(0, 6);
-      pages = PAGES.filter(function (p) { var f = fold(p[0] + ' ' + p[2]); return toks.every(function (t) { return f.indexOf(t) > -1; }); }).slice(0, 3);
+      pages = PAGES.filter(function (p) { return all(fold(p[0] + ' ' + p[2])); }).slice(0, 3);
+      makers = producerList().filter(function (p) { return all(p.fold); }).slice(0, 4);
+      regions = regionList().filter(function (r) { return all(r.fold); }).slice(0, 3);
+      picks = toks.every(function (t) { return t.length >= 3 && 'norfolk picks'.indexOf(t) > -1; });
     }
-    var left = (cats.length ? '<h3>' + (toks.length ? 'Categories' : 'Whisky by country') + '</h3>' + cats.map(function (c) {
-      return '<a href="shop.html?drawer=' + esc(c.slug) + '">' + mark(tidy(c.name), toks) + '<b>' + n(c.count) + '</b></a>'; }).join('') : '') +
-      (pages.length ? '<h3 style="margin-top:22px">Pages</h3>' + pages.map(function (p) { return '<a href="' + p[1] + '">' + esc(p[0]) + '</a>'; }).join('') : '');
-    var right = prods.length ? '<h3>' + (toks.length ? 'Bottles' : 'Norfolk Picks') + '</h3><div class="suggest-products">' + prods.map(function (i) {
+    var left = sgGroup(toks.length ? 'Categories' : 'Whisky by country', cats.map(function (c) {
+        return sgOption('shop.html?drawer=' + esc(c.slug), mark(tidy(c.name), toks) + '<b>' + n(c.count) + '</b>'); })) +
+      sgGroup('Distilleries & bottlers', makers.map(function (p) {
+        return sgOption('shop.html?q=' + encodeURIComponent(p.name), mark(p.name, toks) + '<b>' + p.kind + '</b>'); })) +
+      sgGroup('Regions', regions.map(function (r) {
+        return sgOption('shop.html?region%5B%5D=' + encodeURIComponent(r.name), mark(r.name, toks) + '<b>' + n(r.count) + '</b>'); })) +
+      sgGroup('Pages', (picks ? [sgOption('shop.html?drawer=whisky&amp;picks=1', 'Norfolk Picks')] : []).concat(pages.map(function (p) { return sgOption(p[1], esc(p[0])); })));
+    var right = sgGroup(toks.length ? 'Bottles' : 'Norfolk Picks', prods.length ? ['<div class="suggest-products">' + prods.map(function (i) {
       var b = bottle(i), meta = [regionOf(i) || i.origin, ageOf(i) && ageOf(i) + ' years', abvOf(i)].filter(Boolean).join(' · ');
-      return '<a class="sp" href="product.html?id=' + encodeURIComponent(i.id) + '"><span class="sp-img"' + (b.tint ? ' style="--tint:' + b.tint + '"' : '') + '>' +
+      return sgOption('product.html?id=' + encodeURIComponent(i.id), '<span class="sp-img"' + (b.tint ? ' style="--tint:' + b.tint + '"' : '') + '>' +
         (b.kind === 'none' ? '' : '<img src="' + esc(b.src) + '" alt="" loading="lazy">') + '</span><span><span class="sp-name">' + mark(i.shortName || i.name, toks) + '</span>' +
-        (meta ? '<span class="sp-meta">' + esc(meta) + (i.stock === 'out' ? ' · Out of stock' : '') + '</span>' : '') + '</span><span class="sp-price">' + (i.price == null ? '' : money(i.price)) + '</span></a>';
-    }).join('') + '</div>' : '';
-    if (toks.length && !cats.length && !prods.length && !pages.length) {
-      box.classList.add('is-wide');
-      box.innerHTML = '<p class="suggest-empty">Nothing in the preview catalogue matches “' + esc(raw.trim()) + '”. Try a distillery, a region or a bottler, or <a href="visit.html#contact">ask the shop</a>.</p>';
-      sum.textContent = 'No suggestions.'; return;
+        (meta ? '<span class="sp-meta">' + esc(meta) + (i.stock === 'out' ? ' · Out of stock' : '') + '</span>' : '') + '</span><span class="sp-price">' + (i.price == null ? '' : money(i.price)) + '</span>', 'sp');
+    }).join('') + '</div>'] : []);
+    if (toks.length && !left && !right) {
+      box.hidden = true; box.innerHTML = '';
+      none.hidden = false;
+      none.innerHTML = '<p class="suggest-empty">Nothing in the preview catalogue matches “' + esc(raw.trim()) + '”. Try a distillery, a region or a bottler, or <a href="visit.html#contact">ask the shop</a>.</p>';
+      sum.textContent = 'No suggestions.'; sgActivate(-1); sgExpanded(); return;
     }
+    none.hidden = true; none.innerHTML = ''; box.hidden = false;
     box.classList.toggle('is-wide', !left);
     box.innerHTML = '<div class="suggest-cats">' + left + '</div><div>' + right +
-      (toks.length ? '<p class="suggest-foot"><a class="link-arrow" href="shop.html?q=' + encodeURIComponent(raw.trim()) + '">See every result for “' + esc(raw.trim()) + '”' + icon('arrow-right') + '</a></p>' : '') + '</div>';
-    sum.textContent = toks.length ? prods.length + ' bottles and ' + cats.length + ' categories suggested. Use the down arrow to move through them.' : '';
+      (toks.length ? sgGroup('All results', [sgOption('shop.html?q=' + encodeURIComponent(raw.trim()), 'See every result for “' + esc(raw.trim()) + '”' + icon('arrow-right'), 'link-arrow')], 'suggest-foot') : '') + '</div>';
+    sgActivate(-1); sgExpanded();
+    sum.textContent = toks.length ? sgOptions().length + ' suggestions. Use the up and down arrows to move through them, then Enter.' : '';
   }
 
   /* ---------- Light through a dram: dappled caustics in a whisky's colour ---------- */
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Keep every dram in a warm whisky band: hue 18-42 degrees, saturated, mid-light, so a dark sherry cask reads
+     deep russet-amber instead of the dusty pink a dark red turns into when it is laid over paper. */
+  function warm(rgb) {
+    var r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, h = 0, s = 0;
+    if (d) {
+      s = d / (1 - Math.abs(2 * l - 1));
+      h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60;
+    }
+    h = Math.max(18, Math.min(42, h > 180 ? 18 : h)); s = Math.max(.74, Math.min(.92, s)); l = Math.max(.36, Math.min(.54, l));
+    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, v = h < 60 ? [c, x, 0] : [x, c, 0];
+    return v.map(function (u) { return Math.round((u + m) * 255); });
+  }
   function makeLight(cv, rgb, o) {
     o = o || {};
     var ctx = cv.getContext('2d'), W = o.w || 220, H = o.h || 130; cv.width = W; cv.height = H;
@@ -641,10 +730,10 @@
       var dx = (x / W - cx) / rx, dy = (y / H - cy) / ry;
       mask[y * W + x] = Math.pow(Math.max(0, 1 - dx * dx - dy * dy), 1.3);
     }
-    var HL = [255, 236, 186], body = o.body || .68, L = { target: rgb.slice(), colour: rgb.slice() };
+    var HL = [255, 236, 186], body = o.body || .68, L = { target: rgb.slice(), colour: warm(rgb) };
     L.draw = function (t) {
       var s = t * .00028, c = L.colour;
-      for (var i = 0; i < 3; i++) c[i] += (L.target[i] - c[i]) * .04;
+      var tw = warm(L.target); for (var i = 0; i < 3; i++) c[i] += (tw[i] - c[i]) * .04;
       var r = c[0], g = c[1], b = c[2];
       /* The bright caustic lines stay in the dram's own hue (lightened, not swapped for cream), so a dark whisky reads dark. */
       var hr = r + (HL[0] - r) * .5, hg = g + (HL[1] - g) * .5, hb = b + (HL[2] - b) * .5;
@@ -704,7 +793,7 @@
       var btn = e.target.closest && e.target.closest('[data-term]');
       if (!btn) { if (open && !open.tip.contains(e.target)) close(); return; }
       if (open && open.btn === btn) { close(); return; }
-      close();
+      if (open) close(); /* another term was open: switch to this one in the same click */
       var key = btn.getAttribute('data-term').toLowerCase();
       var t = (KN.terms || []).filter(function (x) { return x.term.toLowerCase() === key || x.term.toLowerCase().indexOf(key) === 0; })[0];
       if (!t) return;
@@ -714,8 +803,14 @@
       /* Sit below the trigger when it fits, above when it doesn't, so the lines around it stay readable. */
       var r = btn.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
       var below = innerHeight - r.bottom, above = r.top, up = below < h + 20 && above > below;
-      tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left)) + scrollX + 'px';
-      tip.style.top = (up ? r.top - h - 8 : r.bottom + 8) + scrollY + 'px';
+      var left = Math.max(12, Math.min(innerWidth - w - 12, r.left)), top = up ? r.top - h - 8 : r.bottom + 8;
+      /* Wide screens: beside the trigger, so the rows under it (and their buttons) stay uncovered. */
+      if (innerWidth >= 900) {
+        if (innerWidth - r.right - 16 >= w) { left = r.right + 12; top = Math.max(12, Math.min(innerHeight - h - 12, r.top - 8)); }
+        else if (r.left - 16 >= w) { left = r.left - w - 12; top = Math.max(12, Math.min(innerHeight - h - 12, r.top - 8)); }
+      }
+      tip.style.left = left + scrollX + 'px';
+      tip.style.top = top + scrollY + 'px';
       btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-controls', tip.id);
       open = { btn: btn, tip: tip };
       if (e.detail === 0) $('a', tip).focus();
@@ -822,5 +917,5 @@
   ageGate();
   doc.addEventListener('DOMContentLoaded', function () { root.classList.remove('pending'); });
   window.NWS = { $: $, $$: $$, esc: esc, money: money, find: find, icon: icon, hydrateIcons: hydrateIcons, card: card, subject: subject, isNum: isNum, Cart: Cart, toast: toast, renderEvents: renderEvents, renderHomeEvents: renderHomeEvents, flashAdded: flashAdded, paintStatus: paintStatus, params: params, EMAIL_RE: EMAIL_RE,
-    search: searchCatalog, didYouMean: didYouMean, cardName: cardName, bottle: bottle, bottleImg: bottleImg, regionOf: regionOf, ageOf: ageOf, abvOf: abvOf, sizeOf: sizeOf, resetCards: resetCards, makeLight: makeLight, whenIdle: whenIdle, hydrateLights: hydrateLights, still: still, kids: kids, tidy: tidy, n: n, CATS: CATS, KN: KN };
+    search: searchCatalog, didYouMean: didYouMean, cardName: cardName, bottle: bottle, bottleImg: bottleImg, regionOf: regionOf, ageOf: ageOf, abvOf: abvOf, sizeOf: sizeOf, resetCards: resetCards, makeLight: makeLight, warmDram: warm, whenIdle: whenIdle, hydrateLights: hydrateLights, still: still, kids: kids, tidy: tidy, n: n, CATS: CATS, KN: KN };
 })();
