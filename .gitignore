@@ -3,3 +3,4 @@ __pycache__/
 
 # third-party captures stay local (reference only)
 artifacts/research/
+artifacts/review/r[0-9]*/

@@ -8,6 +8,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243a30">
 <link rel="icon" href="assets/img/editorial/brand-mark.png">
+<link rel="preload" href="assets/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-surface="shop">
@@ -15,14 +17,17 @@
 <div id="site-top"></div>
 
 <main tabindex="-1" id="main">
-  <div class="wrap drawer-head">
+  <div class="wrap drawer-head" id="drawer-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"><li><a href="index.html">Home</a></li></ol></nav>
     <div class="dh-face">
       <h1><span id="dh-title">Whisky</span></h1>
-      <p id="dh-desc"></p>
+      <div><p id="dh-desc"></p><p class="dh-stats" id="dh-stats"></p></div>
     </div>
+    <figure class="wall" id="wall" hidden></figure>
     <nav class="tabs tabs-rail dh-tabs" id="dh-tabs" aria-label="Product categories"></nav>
     <details class="category-index" id="category-index"><summary>Browse all subcategories</summary><ul id="category-results"></ul></details>
   </div>
+  <div class="wrap"><div class="ways" id="ways" hidden></div></div>
 
   <div class="wrap shop-body">
     <aside class="rail" id="rail" aria-label="Filters">
@@ -62,6 +67,8 @@
 <script src="assets/data/catalog-snapshot.js"></script>
 <script src="assets/data/services.js"></script>
 <script src="assets/js/catalog.js"></script>
+<script src="assets/data/knowledge.js"></script>
+<script src="assets/data/bottles.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/shop.js"></script>
 </body>

@@ -26,6 +26,8 @@
     minus: '<path d="M5 12h14"/>',
     'chevron-right': '<path d="m9 18 6-6-6-6"/>',
     'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    'arrow-up': '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
     filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/>',
     instagram: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
     facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
@@ -119,12 +121,13 @@
     var lines = Cart.get().map(function (l) { return { l: l, it: find(l.id) }; }).filter(function (x) { return x.it; });
     var sub = lines.reduce(function (a, x) { return a + x.it.price * x.l.qty; }, 0);
     if (!lines.length) {
-      box.innerHTML = '<div class="lines"><p class="empty-msg">Your cart is empty. Browse the catalog to get started.</p><a class="btn btn-ink" href="shop.html">Browse the catalog</a></div>';
+      box.innerHTML = '<div class="lines"><p class="empty-msg">Your cart is empty.</p><a class="btn btn-ink" href="shop.html?drawer=whisky">Browse the whisky</a></div>';
       return;
     }
     box.innerHTML = '<div class="lines">' + lines.map(function (x) {
       var it = x.it, l = x.l;
-      return '<div class="line" data-id="' + esc(it.id) + '"><h3><a href="product.html?id=' + esc(it.id) + '">' + esc(it.name) + '</a></h3><span class="lp">' + money(it.price * l.qty) + '</span>' +
+      var pb = bottle(it);
+      return '<div class="line" data-id="' + esc(it.id) + '"><span class="line-img" aria-hidden="true"' + (pb.tint ? ' style="--tint:' + pb.tint + '"' : '') + '>' + (pb.kind === 'none' ? '' : '<img src="' + esc(pb.src) + '" alt="" loading="lazy">') + '</span><h3><a href="product.html?id=' + esc(it.id) + '">' + esc(it.name) + '</a></h3><span class="lp">' + money(it.price * l.qty) + '</span>' +
         '<div class="ctl"><div class="stepper" role="group" aria-label="Quantity for ' + esc(it.name) + '"><button type="button" data-q="-1" aria-label="Decrease quantity"' + (l.qty <= 1 ? ' disabled' : '') + '>' + icon('minus') + '</button><output aria-live="polite">' + l.qty + '</output><button type="button" data-q="1" aria-label="Increase quantity">' + icon('plus') + '</button></div>' +
         '<small>' + (l.fulfil === 'ship' ? 'Ship within MA' : 'Pickup') + '</small>' +
         '<button type="button" class="rm" data-rm aria-label="Remove ' + esc(it.name) + '">Remove</button></div></div>';
@@ -151,30 +154,61 @@
     t.addEventListener('focusout', arm);
   }
 
-  /* ---------- Index card renderer ---------- */
+  /* ---------- Bottle card ---------- */
+  var KN = window.NORFOLK_KNOWLEDGE || {}, BOTTLES = window.NORFOLK_BOTTLES || {};
   function isNum(a) { return a != null && a !== '' && !isNaN(parseFloat(a)); }
   function subject(it) {
     var head = it.region || it.origin || 'Photo unavailable';
     var sub = it.style && it.style.length ? it.style.join(' · ') : (it.age ? it.age + ' year' : '');
     return '<span class="subject"><b>' + esc(head) + '</b>' + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</span>';
   }
+  /* Picture for a product: the transparent cutout when there is one, the store photo otherwise. */
+  function bottle(it) {
+    var b = BOTTLES[it.id];
+    if (b && b.kind === 'cutout') return { kind: 'cutout', src: b.src, w: b.w, h: b.h, tint: b.tint, dram: b.dram };
+    if (b && b.kind === 'none') return { kind: 'none' };
+    if (b && b.kind === 'photo') return { kind: 'photo', src: b.src };
+    return it.img ? { kind: 'photo', src: it.img } : { kind: 'none' };
+  }
+  function bottleImg(it, cls, eager) {
+    var b = bottle(it);
+    if (b.kind === 'none') return subject(it);
+    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(b.src) + '" alt="" width="' + (b.w || 600) + '" height="' + (b.h || 600) + '" decoding="async"' + (eager ? '' : ' loading="lazy"') + '>';
+  }
+  function knownFacts(it) { return (KN.facts && KN.facts[it.id]) || {}; }
+  function regionOf(it) { var f = knownFacts(it); return f.region || it.region || ''; }
+  function ageOf(it) { var f = knownFacts(it); var a = f.age || it.age; return isNum(a) ? String(parseInt(a, 10)) : ''; }
+  function abvOf(it) { var f = knownFacts(it); return f.abv || it.abv || ''; }
+  function sizeOf(it) { return it.size ? it.size.replace(/\s+(?=(?:mL|cl|L|oz)\b)/gi, ' ') : ''; }
+  /* Card name: the listing name without parentheticals that only repeat the ABV or the pick note shown beside it. */
+  function cardName(it) {
+    if (it.shortName) return it.shortName;
+    var n = it.name.replace(/\s*\((?:\d+(?:\.\d+)?%\s*ABV)\)/gi, '');
+    if (it.pick) n = n.replace(/\s*\((?:Selected by[^)]*)\)/gi, '').replace(/\s*[–-]\s*Selected by .*$/i, '');
+    return n.trim() || it.name;
+  }
   function card(it, opts) {
     opts = opts || {};
     var out = it.stock === 'out' || it.price == null;
-    var name = it.shortName || it.name;
+    var name = cardName(it);
     var href = 'product.html?id=' + encodeURIComponent(it.id);
-    var pack = it.img ? '<img src="' + esc(it.img) + '" alt="" width="240" height="240" decoding="async" loading="lazy">' : subject(it);
-    var facts = [it.origin, it.abv && it.abv + ' ABV', it.size && it.size.replace(/\s+(?=(?:mL|cl|L|oz)\b)/gi, ' ')].filter(Boolean).join(' · ');
-    return '<article class="icard" data-id="' + esc(it.id) + '">' +
-      '<a class="icard-pack" href="' + href + '" tabindex="-1" aria-hidden="true">' + pack + '</a>' +
+    var b = bottle(it), reg = regionOf(it), age = ageOf(it);
+    var place = reg && it.origin && reg !== it.origin ? reg + ', ' + it.origin : (reg || it.origin || '');
+    var colour = (KN.regionColour && KN.regionColour[reg]) || '';
+    var facts = [age && age + ' years', it.style && it.style.length && it.style.join(', '), abvOf(it) && abvOf(it) + ' ABV', sizeOf(it)].filter(Boolean);
+    var flags = (it.pick ? '<span class="flag">Norfolk Pick</span>' : '') + (it.wasPrice ? '<span class="flag flag--sale">Reduced</span>' : '');
+    return '<article class="icard' + (out ? ' is-out' : '') + '" data-id="' + esc(it.id) + '"' + (b.tint ? ' style="--tint:' + b.tint + '"' : '') + '>' +
+      '<a class="icard-pack' + (b.kind === 'photo' ? ' is-photo' : '') + '" href="' + href + '" tabindex="-1" aria-hidden="true">' + bottleImg(it) +
+      (out ? '<span class="icard-out">Out of stock</span>' : '') + '</a>' +
+      (flags && !opts.compact ? '<p class="icard-flags">' + flags + '</p>' : '') +
+      (place ? '<p class="icard-maker">' + (colour ? '<span class="tag" style="--c:' + colour + '">' + esc(place) + '</span>' : esc(place)) + '</p>' : '') +
       '<h3 class="icard-name"><a href="' + href + '">' + esc(name) + '</a></h3>' +
-      (facts ? '<p class="icard-facts">' + esc(facts) + '</p>' : '') +
-      '<div class="icard-price">' + (it.pick && !opts.compact ? '<span class="product-note">Norfolk Pick</span>' : '') +
-      '<span class="price">' + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' +
-      (it.wasPrice ? '<s aria-label="was ' + money(it.wasPrice) + '">' + money(it.wasPrice) + '</s>' : '') + '</div>' +
+      (facts.length ? '<p class="icard-facts">' + esc(facts.join(' · ')) + '</p>' : '') +
+      '<div class="icard-price"><span class="price' + (it.wasPrice ? ' is-sale' : '') + '">' + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' +
+      (it.wasPrice ? '<s><span class="vh">was </span>' + money(it.wasPrice) + '</s>' : '') +
       (opts.compact ? '' : '<button type="button" class="btn-add" data-add="' + esc(it.id) + '"' + (out ? ' disabled' : '') +
-        ' aria-label="' + (out ? 'Unavailable: ' : 'Add to cart: ') + esc(it.name) + '">' + (out ? 'Unavailable' : 'Add to cart') + '</button>') +
-      '</article>';
+        ' aria-label="' + (out ? 'Unavailable: ' : 'Add to cart: ') + esc(it.name) + '">' + (out ? 'Unavailable' : 'Add') + '</button>') +
+      '</div></article>';
   }
 
   /* ---------- Events ---------- */
@@ -211,7 +245,19 @@
   });
 
   /* ---------- Chrome ---------- */
-  var NAV = [['Whisky', 'shop.html?drawer=whisky'], ['Wine', 'shop.html?drawer=wine'], ['Beer', 'shop.html?drawer=beer'], ['Spirits', 'shop.html?drawer=spirits'], ['Events', 'tastings.html'], ['Visit', 'visit.html']];
+  var SNAP = window.NORFOLK_SNAPSHOT || { categories: [] };
+  var CATS = {}; SNAP.categories.forEach(function (c) { CATS[c.slug] = c; });
+  function kids(slug, skip) {
+    var p = CATS[slug]; if (!p) return [];
+    return SNAP.categories.filter(function (c) { return c.parent === p.id && (!skip || skip.indexOf(c.slug) < 0); })
+      .sort(function (x, y) { return y.count - x.count; });
+  }
+  function n(v) { return Number(v).toLocaleString('en-US'); }
+  function catLink(c, label) { return '<li><a href="shop.html?drawer=' + esc(c.slug) + '">' + esc(label || tidy(c.name)) + (c.count ? '<b>' + n(c.count) + '</b>' : '') + '</a></li>'; }
+  function tidy(name) { return name.replace(/&amp;/g, '&').replace(/ (Whisky|Whiskey|Wines?)$/, '').replace(/^Rum & Cane Sugar$/, 'Rum and cane'); }
+  var DEPTS = ['whisky', 'wine', 'beer', 'spirits'];
+  var DEPT_LABEL = { whisky: 'Whisky', wine: 'Wine', beer: 'Beer', spirits: 'Spirits' };
+  var LINKS = [['Tastings', 'tastings.html'], ['Guide', 'guide.html'], ['Visit', 'visit.html']];
   function currentFor(href) {
     var file = location.pathname.split('/').pop() || 'index.html';
     var p = href.split('?'); if (p[0] !== file) return false;
@@ -223,76 +269,121 @@
     }
     return true;
   }
-  var SECTIONS = {
-    Whisky: [['Scotch','scotch'], ['American whiskey','american'], ['Irish whiskey','irish'], ['Japanese whisky','japanese'], ['World whisky','world'], ['Norfolk Picks','whisky&amp;picks=1'], ['Independent bottlings','whisky&amp;independent=1']],
-    Wine: [['Red wine','wine-red'], ['White wine','wine-white'], ['Sparkling wine','sparkling-wine'], ['Rosé','rose-blush-wine']],
-    Beer: [['Craft beer','craft-beer'], ['Cider','hard-cider'], ['Hard seltzer','hard-seltzer']],
-    Spirits: [['Agave','agave'], ['Gin','gin'], ['Rum and cane','rum'], ['Brandy','brandy'], ['Vodka','vodka']],
-    Events: [['Upcoming events','tastings.html'], ['Private tastings','tastings.html#private']],
-    Visit: [['About Norfolk','info.html?page=about-us'], ['Hours and directions','visit.html'], ['Loyalty program','info.html?page=loyalty-program'], ['Journal','info.html?page=blog']]
-  };
-  function navLinks(mobile) {
-    return NAV.map(function (entry) {
-      var label = entry[0], href = entry[1];
-      var links = SECTIONS[label].map(function (item) {
-        var destination = item[1].includes('.html') ? item[1] : 'shop.html?drawer=' + item[1];
-        return '<li><a href="' + destination + '">' + esc(item[0]) + '</a></li>';
-      }).join('');
-      return '<details class="department"><summary' + (currentFor(href) ? ' class="active"' : '') + '>' + esc(label) +
-        '</summary><ul><li><a href="' + href + '"' + (currentFor(href) ? ' aria-current="page"' : '') +
-        '>' + (['Events','Visit'].includes(label) ? 'View ' + label.toLowerCase() : 'Shop all ' + label.toLowerCase()) +
-        '</a></li>' + links + '</ul></details>';
-    }).join('') + (mobile ? '<a class="mobile-all" href="shop.html">All products</a>' : '');
+  function pickFeature() {
+    var it = find('gm-speymalt-19'); if (!it) return '';
+    var b = bottle(it);
+    return '<a class="mega-feature" href="product.html?id=' + esc(it.id) + '"' + (b.tint ? ' style="background:' + b.tint + '"' : '') + '><span><span class="flag">Norfolk Pick</span>' +
+      '<strong>' + esc(it.shortName || it.name) + '</strong><p>Sherry oak cask, 56.8% ABV. Bottled as a Norfolk Wine &amp; Spirits exclusive.</p>' +
+      '<span class="link-arrow">See the bottle' + icon('arrow-right') + '</span></span>' + (b.kind === 'cutout' ? '<img src="' + esc(b.src) + '" alt="" width="' + b.w + '" height="' + b.h + '" loading="lazy">' : '') + '</a>';
   }
+  function megaFor(dept) {
+    var all = '<a class="mega-all" href="shop.html?drawer=' + dept + '">All ' + DEPT_LABEL[dept].toLowerCase() + (dept === 'spirits' ? '' : ' <b>' + n((CATS[dept] || {}).count || '') + '</b>') + '</a>';
+    var col = function (title, items) { return '<div><h3>' + title + '</h3><ul>' + items + '</ul></div>'; };
+    if (dept === 'whisky') {
+      var styles = (KN.styles || []).filter(function (x) { return x.count; }).slice(0, 7);
+      return '<div>' + all + '<h3>By country</h3><ul>' + kids('whisky').slice(0, 8).map(function (c) { return catLink(c, tidy(c.name)); }).join('') + '</ul></div>' +
+        col('By style', styles.map(function (x) { return catLink({ slug: x.slug, count: x.count }, x.name); }).join('')) +
+        col('Ways in', '<li><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a></li><li><a href="shop.html?drawer=whisky&amp;independent=1">Independent bottlings</a></li>' +
+          '<li><a href="shop.html?drawer=bourbon">Bourbon</a></li><li><a href="shop.html?drawer=rye">Rye</a></li><li><a href="guide.html">How to read a label</a></li><li><a href="guide.html#casks">Casks, explained</a></li>') + pickFeature();
+    }
+    if (dept === 'wine') {
+      var types = ['red-wine', 'white-wine', 'sparkling-wine', 'rose-blush-wine', 'dessert-fortified-wine', 'sake-plum-wine'];
+      var lands = ['portuguese-wine', 'italian-wines', 'french-wines', 'spanish-wines'];
+      return '<div>' + all + '</div>' + col('By type', types.filter(function (s) { return CATS[s]; }).map(function (s) { return catLink(CATS[s]); }).join('')) +
+        col('By country', lands.filter(function (s) { return CATS[s]; }).map(function (s) { return catLink(CATS[s], tidy(CATS[s].name)); }).join(''));
+    }
+    if (dept === 'beer') return '<div>' + all + '</div>' + col('By kind', kids('beer').map(function (c) { return catLink(c); }).join(''));
+    var sp = kids('spirits', ['whisky']);
+    return '<div>' + all + '</div>' + col('By spirit', sp.slice(0, 6).map(function (c) { return catLink(c, tidy(c.name)); }).join('')) +
+      col('And more', sp.slice(6).map(function (c) { return catLink(c, tidy(c.name)); }).join(''));
+  }
+  function mobileList(dept) {
+    var items = dept === 'whisky' ? kids('whisky').slice(0, 7).map(function (c) { return [tidy(c.name), 'shop.html?drawer=' + c.slug]; })
+      .concat([['Norfolk Picks', 'shop.html?drawer=whisky&amp;picks=1'], ['Independent bottlings', 'shop.html?drawer=whisky&amp;independent=1']])
+      : (dept === 'spirits' ? kids('spirits', ['whisky']).slice(0, 8) : kids(dept).slice(0, 8)).map(function (c) { return [tidy(c.name), 'shop.html?drawer=' + c.slug]; });
+    return '<li><a href="shop.html?drawer=' + dept + '">All ' + DEPT_LABEL[dept].toLowerCase() + '</a></li>' +
+      items.map(function (x) { return '<li><a href="' + x[1] + '">' + esc(x[0]) + '</a></li>'; }).join('');
+  }
+  function navLinks(mobile) {
+    return DEPTS.map(function (dept) {
+      var href = 'shop.html?drawer=' + dept, on = currentFor(href);
+      return '<details class="department" data-mega="' + dept + '"><summary' + (on ? ' class="active"' : '') + '>' + DEPT_LABEL[dept] + '</summary>' +
+        (mobile ? '<ul>' + mobileList(dept) + '</ul>' : '<div class="mega"><div class="wrap mega-in">' + megaFor(dept) + '</div></div>') + '</details>';
+    }).join('') + LINKS.map(function (l) {
+      var on = currentFor(l[1]);
+      return '<a class="' + (mobile ? 'mobile-all' : 'nav-link') + '" href="' + l[1] + '"' + (on ? ' aria-current="page"' : '') + '>' + l[0] + '</a>';
+    }).join('');
+  }
+  var STATUS = '<span class="status" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></span>';
+  var WORDMARK = '<a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b><span>Wine &amp; Spirits</span></a>';
 
   function buildTop() {
     var host = $('#site-top'); if (!host) return;
     host.innerHTML =
-      '<div class="strip" data-live-wrap><div class="wrap"><span class="status"><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></span>' +
-      '<span class="mid"><a href="visit.html#map">' + icon('map-pin') + '<span class="address-full">206 Dedham St, Norfolk, MA</span><span class="address-short">Norfolk, MA</span></a></span>' +
-      '<span class="right">Pickup · Massachusetts shipping</span></div></div>' +
-      '<header class="site-header" id="site-header"><div class="wrap hdr">' +
-      '<a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b> <span>Wine &amp; Spirits</span></a>' +
+      '<header class="site-header" id="site-header"><div class="wrap hdr">' + WORDMARK +
       '<nav class="nav" aria-label="Primary">' + navLinks() + '</nav>' +
+      '<span class="hdr-status">' + STATUS + '</span>' +
       '<div class="hdr-actions">' +
-      '<button type="button" class="icon-btn search-toggle" aria-expanded="false" aria-controls="searchbar" aria-label="Search the catalogue">' + icon('search') + '<span class="utility-label">Search</span></button>' +
+      '<button type="button" class="hdr-search search-toggle" aria-expanded="false" aria-controls="searchbar"><span class="label">Search the shop</span><kbd aria-hidden="true">/</kbd>' + icon('search') + '</button>' +
       '<a class="icon-btn acct" href="account.html" aria-label="Your account">' + icon('user') + '</a>' +
       '<button type="button" class="icon-btn cart-btn" data-open-cart aria-haspopup="dialog">' + icon('shopping-bag') + '<span class="badge cart-badge" data-n="0" aria-hidden="true">0</span></button>' +
       '<button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">' + icon('menu') + '</button></div></div>' +
-      '<div class="searchbar" id="searchbar"><div><div class="wrap"><form role="search" action="shop.html" method="get"><div class="slot" style="flex:1"><input type="search" id="hdr-q" name="q" aria-label="Search the catalogue" placeholder="Search distillery, region, age…" autocomplete="off"><button type="submit">' + icon('search') + 'Search</button></div></form></div></div></div>' +
-      '<div class="menu-panel" id="menu"><button type="button" class="menu-search" data-menu-search>Search the catalog</button><nav aria-label="Mobile">' + navLinks('big') + '</nav>' +
-      '<div class="small"><a href="tel:+15083840142">' + icon('phone') + '(508) 384-0142</a><a href="visit.html#map">' + icon('map-pin') + '206 Dedham St, Norfolk, MA</a><a href="account.html">' + icon('user') + 'Your account</a></div></div></header>';
+      '<div class="searchbar" id="searchbar"><div class="wrap"><form role="search" action="shop.html" method="get" id="search-form">' +
+      '<div class="search-field">' + icon('search') + '<input type="search" id="hdr-q" name="q" aria-label="Search the catalogue" placeholder="Distillery, region, bottler, age…" autocomplete="off" aria-describedby="suggest-sum"><button type="submit" class="btn btn-sm">Search</button></div>' +
+      '<p class="vh" id="suggest-sum" aria-live="polite"></p><div class="suggest" id="suggest"></div></form></div></div>' +
+      '<div class="menu-panel" id="menu"><button type="button" class="menu-search" data-menu-search>' + icon('search') + 'Search the shop</button><nav aria-label="Mobile">' + navLinks(true) + '</nav>' +
+      '<div class="small"><a href="tel:+15083840142">' + icon('phone') + '(508) 384-0142</a><a href="visit.html#map">' + icon('map-pin') + '206 Dedham St, Norfolk, MA</a><a href="account.html">' + icon('user') + 'Your account</a><a href="info.html?page=loyalty-program">' + icon('star') + 'Loyalty program</a></div>' +
+      '<div class="menu-status">' + STATUS + '</div></div></header>';
   }
   function buildBottom() {
     var host = $('#site-bottom'); if (!host) return;
     host.innerHTML =
       '<footer class="site-footer"><div class="wrap">' +
-      '<div class="foot-top"><div class="foot-news"><h2>Get the tasting list</h2><p>Try the email signup in preview. No email will be sent.</p>' +
-      '<form class="news-form" id="news-form" novalidate><div class="slot"><input type="email" name="email" autocomplete="email" aria-label="Email address" placeholder="you@example.com" required aria-describedby="news-msg"><button type="submit">Subscribe</button></div></form><p class="news-msg" id="news-msg" role="status" aria-live="polite"></p>' +
-      '<div class="foot-brand"><a class="wordmark" href="index.html" aria-label="Norfolk Wine &amp; Spirits, home"><b>Norfolk</b> <span>Wine &amp; Spirits</span></a></div></div>' +
-      '<div class="foot-cols"><nav aria-label="Shop"><h3>Shop</h3><a href="shop.html">All products</a><a href="shop.html?drawer=whisky">Whisky</a><a href="shop.html?drawer=wine">Wine</a><a href="shop.html?drawer=beer">Beer</a><a href="shop.html?drawer=spirits">Spirits</a><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a></nav>' +
-      '<nav aria-label="Visit"><h3>Visit</h3><a href="visit.html#hours">Hours &amp; directions</a><a href="info.html?page=about-us">About Norfolk</a><a href="tastings.html">Events</a><a href="tastings.html#private">Private tastings</a><a href="info.html?page=loyalty-program">Loyalty program</a><a href="info.html?page=blog">Journal</a><a href="info.html?page=careers">Careers</a></nav>' +
-      '<nav aria-label="Help"><h3>Help</h3><a href="info.html?page=in-store-and-curbside-pickup">Pickup</a><a href="info.html?page=shipping">Shipping within MA</a><a href="info.html?page=local-delivery">Local delivery status</a><a href="info.html?page=returns-and-refunds">Returns &amp; refunds</a><a href="visit.html#contact">Contact</a><a href="info.html?page=privacy-policy">Privacy</a><a href="info.html?page=terms-and-conditions">Terms</a></nav></div></div>' +
-      '<div class="foot-bottom"><div><p>You must be 21+ to purchase. Valid ID required at pickup. Please enjoy responsibly.</p><p>© 2016–2026 Norfolk Wine &amp; Spirits</p></div>' +
+      '<div class="foot-news"><div><h2>Get the <em>tasting list</em></h2><p>Hear about tastings and events at the shop. In this preview the address is checked and nothing is sent.</p></div>' +
+      '<div><form class="news-form" id="news-form" novalidate><label for="news-email">Email address</label><div class="slot"><input type="email" id="news-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="news-msg"><button type="submit">Subscribe</button></div></form><p class="news-msg" id="news-msg" role="status" aria-live="polite"></p></div></div>' +
+      '<div class="foot-cols"><div class="foot-visit"><h3>Visit the shop</h3><address>206 Dedham St<br>Norfolk, Massachusetts</address>' +
+      '<p><a href="tel:+15083840142">(508) 384-0142</a> · Open daily 10 AM – 10 PM</p>' + STATUS + '</div>' +
+      '<nav aria-label="Shop"><h3>Shop</h3><a href="shop.html?drawer=whisky">Whisky</a><a href="shop.html?drawer=wine">Wine</a><a href="shop.html?drawer=beer">Beer</a><a href="shop.html?drawer=spirits">Spirits</a><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a><a href="shop.html">All products</a></nav>' +
+      '<nav aria-label="The shop"><h3>The shop</h3><a href="info.html?page=about-us">About Norfolk</a><a href="tastings.html">Tastings</a><a href="tastings.html#private">Private tastings</a><a href="info.html?page=loyalty-program">Loyalty program</a><a href="guide.html">Whisky guide</a><a href="info.html?page=blog">Journal</a><a href="info.html?page=careers">Careers</a></nav>' +
+      '<nav aria-label="Help"><h3>Help</h3><a href="info.html?page=in-store-and-curbside-pickup">Pickup</a><a href="info.html?page=shipping">Shipping within MA</a><a href="info.html?page=local-delivery">Local delivery status</a><a href="info.html?page=returns-and-refunds">Returns &amp; refunds</a><a href="visit.html#contact">Contact</a></nav></div>' +
+      '<p class="foot-mark" aria-hidden="true">Norfolk</p>' +
+      '<div class="foot-bottom"><div><p>You must be 21+ to purchase. Valid ID required at pickup. Please enjoy responsibly.</p><p>© 2016–2026 Norfolk Wine &amp; Spirits · <a href="info.html?page=privacy-policy">Privacy</a> · <a href="info.html?page=terms-and-conditions">Terms</a></p></div>' +
       '<div class="socials"><a href="https://www.facebook.com/norfolkwineandspirits/" rel="noopener" aria-label="Norfolk Wine &amp; Spirits on Facebook">' + icon('facebook') + '</a><a href="https://www.instagram.com/norfolkwineandspirits/" rel="noopener" aria-label="Norfolk Wine &amp; Spirits on Instagram">' + icon('instagram') + '</a></div></div>' +
       '</div></footer>' +
       '<div class="toast-region" id="toasts" role="status" aria-live="polite" aria-atomic="true"></div>' +
-      '<dialog id="cart" aria-labelledby="cart-title"><div class="sheet slip"><div class="s-head"><h2 id="cart-title">Your cart</h2><button type="button" data-close-cart aria-label="Close your cart">' + icon('x') + '</button></div><div id="cart-body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div></dialog>' +
+      '<button type="button" class="totop" aria-label="Back to top">' + icon('arrow-up') + '</button>' +
+      '<dialog id="cart" aria-labelledby="cart-title"><div class="slip"><div class="s-head"><h2 id="cart-title">Your cart</h2><button type="button" data-close-cart aria-label="Close your cart">' + icon('x') + '</button></div><div id="cart-body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div></dialog>' +
       '<dialog id="age-gate" aria-labelledby="gate-msg"></dialog>';
   }
 
   function wire() {
-    var tog = $('.search-toggle'), bar = $('#searchbar'), mbtn = $('.menu-btn'), menu = $('#menu');
+    var tog = $('.search-toggle'), bar = $('#searchbar'), mbtn = $('.menu-btn'), menu = $('#menu'), q = $('#hdr-q');
     function setSearch(open) {
       bar.classList.toggle('open', open); bar.hidden = !open; tog.setAttribute('aria-expanded', open);
       if (open) {
         setMenu(false);
-        $('#hdr-q').focus({ preventScroll: true });
+        bar.style.setProperty('--menu-top', $('#site-header').getBoundingClientRect().bottom + 'px');
+        suggest(q.value);
+        q.focus({ preventScroll: true });
       }
     }
     bar.hidden = true;
     tog.addEventListener('click', function () { setSearch(!bar.classList.contains('open')); });
-    bar.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setSearch(false); tog.focus(); } });
+    bar.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setSearch(false); tog.focus(); return; }
+      var opts = $$('#suggest a'); if (!opts.length || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+      e.preventDefault();
+      var i = opts.indexOf(doc.activeElement), next = e.key === 'ArrowDown' ? i + 1 : i - 1;
+      if (next < 0) { q.focus(); return; }
+      opts[Math.min(next, opts.length - 1)].focus();
+    });
+    doc.addEventListener('pointerdown', function (e) { if (bar.classList.contains('open') && !bar.contains(e.target) && !tog.contains(e.target)) setSearch(false); });
+    doc.addEventListener('keydown', function (e) {
+      var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !doc.querySelector('dialog[open]')) { e.preventDefault(); setSearch(true); }
+    });
+    var timer;
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { suggest(q.value); }, 90); });
     function setMenu(open) {
       if (open) { menu.style.setProperty('--menu-top', ($('#site-header').getBoundingClientRect().bottom) + 'px'); }
       menu.classList.toggle('open', open); menu.hidden = !open; mbtn.setAttribute('aria-expanded', open);
@@ -329,6 +420,13 @@
     doc.addEventListener('pointerdown', function (event) {
       if (!primary.contains(event.target)) departments.forEach(function (disclosure) { disclosure.open = false; });
     });
+    /* Hover intent on fine pointers: open after a short rest, close after leaving the panel. */
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) departments.forEach(function (d) {
+      var t;
+      d.addEventListener('mouseenter', function () { clearTimeout(t); t = setTimeout(function () { d.open = true; }, departments.some(function (o) { return o.open; }) ? 0 : 140); });
+      d.addEventListener('mouseleave', function () { clearTimeout(t); t = setTimeout(function () { d.open = false; }, 220); });
+    });
+    $$('.mega a', primary).forEach(function (a) { a.addEventListener('click', function () { departments.forEach(function (d) { d.open = false; }); }); });
     primary.addEventListener('focusout', function (event) {
       if (!primary.contains(event.relatedTarget)) departments.forEach(function (disclosure) { disclosure.open = false; });
     });
@@ -364,6 +462,138 @@
       }
     });
   }
+  /* ---------- Predictive search: categories, bottles and pages ---------- */
+  var PAGES = [['Whisky guide', 'guide.html', 'guide label cask casks region terms learn'], ['Tastings and events', 'tastings.html', 'tasting tastings event events class'],
+    ['Private tastings', 'tastings.html#private', 'private tasting party group'], ['Hours and directions', 'visit.html', 'hours open directions visit address map parking'],
+    ['Loyalty program', 'info.html?page=loyalty-program', 'loyalty points rewards raffle'], ['Pickup', 'info.html?page=in-store-and-curbside-pickup', 'pickup curbside collect'],
+    ['Shipping within Massachusetts', 'info.html?page=shipping', 'shipping ship delivery deliver massachusetts']];
+  function fold(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and'); }
+  function mark(text, toks) {
+    var out = esc(text);
+    toks.forEach(function (t) { if (t.length > 1) out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
+    return out;
+  }
+  function suggest(raw) {
+    var box = $('#suggest'), sum = $('#suggest-sum'); if (!box) return;
+    var toks = fold(raw).split(/\s+/).filter(Boolean), cats, prods, pages = [];
+    if (!toks.length) {
+      cats = kids('whisky').slice(0, 5).map(function (c) { return { name: tidy(c.name) + ' whisky', slug: c.slug, count: c.count }; });
+      prods = (window.CATALOG || []).filter(function (i) { return i.pick && i.stock !== 'out'; }).slice(0, 6);
+    } else {
+      cats = SNAP.categories.filter(function (c) { var f = fold(c.name); return toks.every(function (t) { return f.indexOf(t) > -1; }); })
+        .sort(function (a, b) { return b.count - a.count; }).slice(0, 5).map(function (c) { return { name: c.name, slug: c.slug, count: c.count }; });
+      prods = (window.CATALOG || []).map(function (i) {
+        var hay = fold([i.name, i.maker, i.region, i.origin, (i.style || []).join(' '), (KN.producers && KN.producers[i.id] && [KN.producers[i.id].distillery, KN.producers[i.id].bottler].join(' '))].join(' '));
+        if (!toks.every(function (t) { return hay.indexOf(t) > -1; })) return null;
+        var name = fold(i.shortName || i.name), score = toks.reduce(function (a, t) { return a + (name.indexOf(t) === 0 ? 3 : name.indexOf(' ' + t) > -1 ? 2 : 1); }, 0);
+        return { i: i, s: score + (i.stock === 'out' ? -2 : 0) };
+      }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 6).map(function (x) { return x.i; });
+      pages = PAGES.filter(function (p) { var f = fold(p[0] + ' ' + p[2]); return toks.every(function (t) { return f.indexOf(t) > -1; }); }).slice(0, 3);
+    }
+    var left = (cats.length ? '<h3>' + (toks.length ? 'Categories' : 'Whisky by country') + '</h3>' + cats.map(function (c) {
+      return '<a href="shop.html?drawer=' + esc(c.slug) + '">' + mark(tidy(c.name), toks) + '<b>' + n(c.count) + '</b></a>'; }).join('') : '') +
+      (pages.length ? '<h3 style="margin-top:22px">Pages</h3>' + pages.map(function (p) { return '<a href="' + p[1] + '">' + esc(p[0]) + '</a>'; }).join('') : '');
+    var right = prods.length ? '<h3>' + (toks.length ? 'Bottles' : 'Norfolk Picks') + '</h3><div class="suggest-products">' + prods.map(function (i) {
+      var b = bottle(i), meta = [regionOf(i) || i.origin, ageOf(i) && ageOf(i) + ' years', abvOf(i)].filter(Boolean).join(' · ');
+      return '<a class="sp" href="product.html?id=' + encodeURIComponent(i.id) + '"><span class="sp-img"' + (b.tint ? ' style="--tint:' + b.tint + '"' : '') + '>' +
+        (b.kind === 'none' ? '' : '<img src="' + esc(b.src) + '" alt="" loading="lazy">') + '</span><span><span class="sp-name">' + mark(i.shortName || i.name, toks) + '</span>' +
+        (meta ? '<span class="sp-meta">' + esc(meta) + (i.stock === 'out' ? ' · Out of stock' : '') + '</span>' : '') + '</span><span class="sp-price">' + (i.price == null ? '' : money(i.price)) + '</span></a>';
+    }).join('') + '</div>' : '';
+    if (toks.length && !cats.length && !prods.length && !pages.length) {
+      box.classList.add('is-wide');
+      box.innerHTML = '<p class="suggest-empty">Nothing in the preview catalogue matches “' + esc(raw.trim()) + '”. Try a distillery, a region or a bottler, or <a href="visit.html#contact">ask the shop</a>.</p>';
+      sum.textContent = 'No suggestions.'; return;
+    }
+    box.classList.toggle('is-wide', !left);
+    box.innerHTML = '<div class="suggest-cats">' + left + '</div><div>' + right +
+      (toks.length ? '<p class="suggest-foot"><a class="link-arrow" href="shop.html?q=' + encodeURIComponent(raw.trim()) + '">See every result for “' + esc(raw.trim()) + '”' + icon('arrow-right') + '</a></p>' : '') + '</div>';
+    sum.textContent = toks.length ? prods.length + ' bottles and ' + cats.length + ' categories suggested. Use the down arrow to move through them.' : '';
+  }
+
+  /* ---------- Light through a dram: dappled caustics in a whisky's colour ---------- */
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function makeLight(cv, rgb, o) {
+    o = o || {};
+    var ctx = cv.getContext('2d'), W = o.w || 220, H = o.h || 130; cv.width = W; cv.height = H;
+    var img = ctx.createImageData(W, H), px = img.data, mask = new Float32Array(W * H);
+    var cx = o.cx == null ? .5 : o.cx, cy = o.cy == null ? .6 : o.cy, rx = o.rx || .4, ry = o.ry || .48;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var dx = (x / W - cx) / rx, dy = (y / H - cy) / ry;
+      mask[y * W + x] = Math.pow(Math.max(0, 1 - dx * dx - dy * dy), 1.3);
+    }
+    var HL = [255, 236, 186], L = { target: rgb.slice(), colour: rgb.slice() };
+    L.draw = function (t) {
+      var s = t * .00028, c = L.colour;
+      for (var i = 0; i < 3; i++) c[i] += (L.target[i] - c[i]) * .04;
+      var r = c[0], g = c[1], b = c[2];
+      for (var yy = 0, q = 0; yy < H; yy++) {
+        var ny = yy / H * 4.2;
+        for (var xx = 0; xx < W; xx++, q += 4) {
+          var m = mask[yy * W + xx];
+          if (m <= 0) { px[q + 3] = 0; continue; }
+          var nx = xx / W * 7;
+          var v1 = Math.sin(nx * 1.7 + s * 2.1 + Math.sin(ny * 2.3 - s * 1.6) * 1.3);
+          var v2 = Math.sin(ny * 2.6 - s * 1.8 + Math.sin(nx * 1.2 + s * 1.3) * 1.5);
+          var k = 1 - Math.min(1, Math.abs(v1 + v2) * .9); k = k * k * k * k * k;
+          var h = Math.min(1, k * m * 1.4);
+          px[q] = r + (HL[0] - r) * h; px[q + 1] = g + (HL[1] - g) * h; px[q + 2] = b + (HL[2] - b) * h;
+          px[q + 3] = Math.min(255, (m * .5 + h * .55) * 255);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    };
+    L.run = function (host) {
+      if (still) { L.draw(4000); return; }
+      var vis = true, last = 0;
+      new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(host || cv);
+      var tick = function (t) { if (vis && !doc.hidden && t - last > 33) { L.draw(t); last = t; } requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+    return L;
+  }
+  /* Any element with data-light="r,g,b" gets a running light canvas. */
+  function hydrateLights(scope) {
+    $$('[data-light]', scope).forEach(function (host) {
+      if (host._light) return;
+      var cv = doc.createElement('canvas'); cv.className = 'light'; cv.setAttribute('aria-hidden', 'true');
+      host.insertBefore(cv, host.firstChild);
+      var o = {}; try { o = JSON.parse(host.getAttribute('data-light-o') || '{}'); } catch (e) { /* defaults */ }
+      host._light = makeLight(cv, host.getAttribute('data-light').split(',').map(Number), o);
+      host._light.run(host);
+    });
+  }
+
+  /* ---------- Term popovers: [data-term="<term from the guide>"] ---------- */
+  function wireTerms() {
+    var open = null;
+    function close(focusBack) {
+      if (!open) return;
+      open.tip.remove(); open.btn.setAttribute('aria-expanded', 'false');
+      if (focusBack) open.btn.focus();
+      open = null;
+    }
+    doc.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-term]');
+      if (!btn) { if (open && !open.tip.contains(e.target)) close(); return; }
+      if (open && open.btn === btn) { close(); return; }
+      close();
+      var key = btn.getAttribute('data-term').toLowerCase();
+      var t = (KN.terms || []).filter(function (x) { return x.term.toLowerCase() === key || x.term.toLowerCase().indexOf(key) === 0; })[0];
+      if (!t) return;
+      var tip = doc.createElement('div'); tip.className = 'tip'; tip.id = 'tip-' + Date.now(); tip.setAttribute('role', 'note');
+      tip.innerHTML = '<b>' + esc(t.term) + '</b>' + esc(t.text) + '<br><a href="guide.html#terms">More in the whisky guide</a>';
+      doc.body.appendChild(tip);
+      var r = btn.getBoundingClientRect(), w = tip.offsetWidth;
+      tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + scrollX + 'px';
+      tip.style.top = r.bottom + scrollY + 10 + 'px';
+      btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-controls', tip.id);
+      open = { btn: btn, tip: tip };
+      if (e.detail === 0) $('a', tip).focus();
+    });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) close(true); });
+    addEventListener('resize', function () { close(); });
+  }
+
   function flashAdded(btn) {
     if (btn._t) return;
     var orig = btn.innerHTML; btn._orig = orig;
@@ -414,18 +644,29 @@
   }
 
   function measureChrome() {
-    var s = $('.strip'), h = $('#site-header');
-    if (s && h) root.style.setProperty('--chrome-h', (s.offsetHeight + h.offsetHeight) + 'px');
+    var h = $('#site-header');
+    if (h) root.style.setProperty('--chrome-h', h.offsetHeight + 'px');
+  }
+  function wireScroll() {
+    var top = $('.totop'), y0 = -1;
+    function on() {
+      var y = scrollY; if (y === y0) return; y0 = y;
+      root.classList.toggle('is-scrolled', y > 8);
+      if (top) top.classList.toggle('is-on', y > innerHeight * 1.6);
+    }
+    addEventListener('scroll', on, { passive: true }); on();
+    if (top) top.addEventListener('click', function () { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); var m = $('main'); if (m) m.focus({ preventScroll: true }); });
   }
 
   /* ---------- init ---------- */
   buildTop(); buildBottom(); hydrateIcons(doc);
   if ($('.search-toggle')) wire();
-  wireNews(); Cart.paint(); paintStatus(); measureChrome();
+  wireNews(); Cart.paint(); paintStatus(); measureChrome(); wireScroll(); hydrateLights(doc); wireTerms();
   addEventListener('resize', measureChrome);
   addEventListener('storage', function (event) { if (event.key === Cart.key || event.key === null) Cart.paint('storage'); });
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measureChrome);
   setInterval(paintStatus, 60000);
   ageGate();
-  window.NWS = { $: $, $$: $$, esc: esc, money: money, find: find, icon: icon, hydrateIcons: hydrateIcons, card: card, subject: subject, isNum: isNum, Cart: Cart, toast: toast, renderEvents: renderEvents, flashAdded: flashAdded, paintStatus: paintStatus, params: params, EMAIL_RE: EMAIL_RE };
+  window.NWS = { $: $, $$: $$, esc: esc, money: money, find: find, icon: icon, hydrateIcons: hydrateIcons, card: card, subject: subject, isNum: isNum, Cart: Cart, toast: toast, renderEvents: renderEvents, flashAdded: flashAdded, paintStatus: paintStatus, params: params, EMAIL_RE: EMAIL_RE,
+    cardName: cardName, bottle: bottle, bottleImg: bottleImg, regionOf: regionOf, ageOf: ageOf, abvOf: abvOf, sizeOf: sizeOf, makeLight: makeLight, hydrateLights: hydrateLights, still: still, kids: kids, tidy: tidy, n: n, CATS: CATS, KN: KN };
 })();

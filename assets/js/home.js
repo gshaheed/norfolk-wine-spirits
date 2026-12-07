@@ -1,0 +1,185 @@
+/* Homepage: the Norfolk Pick stage, whisky shelf, lit statement, departments, flight, label teaser and rail. */
+(function () {
+  'use strict';
+  var N = window.NWS, $ = N.$, $$ = N.$$, esc = N.esc, KN = N.KN;
+
+  /* ---------- 1. Stage ---------- */
+  // Facts below are read from each bottle's full listing name; dram colours are the liquid, picked by eye from the photo.
+  var PICKS = [
+    { id: 'gm-speymalt-19', facts: 'Sherry oak cask · 19 years · 56.8% ABV · 700 mL · Norfolk Wine & Spirits exclusive', dram: [156, 59, 28] },
+    { id: 'new-riff-17918', facts: 'Single barrel bourbon · Barrel No. 17918 · Selected by the Norfolk Whisky Group', dram: [168, 86, 34] },
+    { id: '1595255', facts: 'Cask 50 · 17 years · 55.5% ABV · Selected by Norfolk Wine & Spirits (NWG #65)', dram: [214, 172, 78] },
+    { id: '1595256', facts: 'Refill bourbon hogshead · Cask 314029 · 11 years · 56.9% ABV · Selected by the Norfolk Whisky Group', dram: [206, 180, 98] },
+    { id: '1562567', facts: 'Bas Armagnac · Domaine Artigaux 1993 · Cask strength #23 · 27 years · Selected by the Norfolk Whisky Group', dram: [142, 54, 26] }
+  ].map(function (p) { p.it = N.find(p.id); p.b = p.it && N.bottle(p.it); return p; })
+    .filter(function (p) { return p.it && p.b && p.b.kind === 'cutout'; });
+
+  var stage = $('[data-stage]');
+  if (stage && PICKS.length) {
+    var bottles = $('[data-bottles]', stage), cardEl = $('[data-card]', stage), picker = $('[data-picker]', stage);
+    bottles.innerHTML = PICKS.map(function (p, i) {
+      return '<img src="' + esc(p.b.src) + '" alt="" width="' + p.b.w + '" height="' + p.b.h + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + (i ? '' : ' class="is-on"') + '>';
+    }).join('');
+    picker.innerHTML = PICKS.map(function (p, i) {
+      return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" aria-label="' + esc(p.it.shortName || p.it.name) + '"><img src="' + esc(p.b.src) + '" alt="" loading="lazy"></button>';
+    }).join('');
+    var cv = document.createElement('canvas'); cv.className = 'light'; cv.setAttribute('aria-hidden', 'true'); stage.insertBefore(cv, stage.firstChild);
+    var light = N.makeLight(cv, PICKS[0].dram, { w: 240, h: 150, cx: .52, cy: .55, rx: .42, ry: .5 });
+    var imgs = $$('img', bottles), chips = $$('button', picker), cur = 0;
+    var renderCard = function (p) {
+      var it = p.it;
+      cardEl.innerHTML = '<p class="kicker">Norfolk Pick · ' + (cur + 1) + ' of ' + PICKS.length + '</p>' +
+        '<h2><a href="product.html?id=' + encodeURIComponent(it.id) + '">' + esc(it.shortName || it.name) + '</a></h2>' +
+        '<p class="stage__facts">' + esc(p.facts) + '</p>' +
+        '<div class="stage__buy"><span>' + (it.wasPrice ? '<s><span class="vh">was </span>' + N.money(it.wasPrice) + '</s>' : '') + '<span class="price">' + N.money(it.price) + '</span></span>' +
+        '<button type="button" class="btn" data-add="' + esc(it.id) + '"' + (it.stock === 'out' ? ' disabled' : '') + ' aria-label="Add to cart: ' + esc(it.name) + '">' + (it.stock === 'out' ? 'Out of stock' : 'Add to cart') + '</button></div>';
+      stage.style.setProperty('--dram', 'rgb(' + p.dram.join(' ') + ')');
+    };
+    renderCard(PICKS[0]);
+    var show = function (i, fromUser) {
+      if (i === cur) return;
+      imgs[cur].classList.remove('is-on'); imgs[cur].classList.add('is-off');
+      var was = imgs[cur]; setTimeout(function () { was.classList.remove('is-off'); }, 900);
+      cur = i; imgs[i].classList.add('is-on');
+      chips.forEach(function (c, k) { c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); c.style.removeProperty('--p'); });
+      light.target = PICKS[i].dram.slice();
+      cardEl.setAttribute('aria-live', fromUser ? 'polite' : 'off');
+      cardEl.classList.remove('is-swapping'); void cardEl.offsetWidth; cardEl.classList.add('is-swapping');
+      renderCard(PICKS[i]);
+    };
+    chips.forEach(function (c, i) { c.addEventListener('click', function () { tour = false; show(i, true); }); });
+    // Gentle tour until the visitor takes over; paused while pointer or focus is inside.
+    var DWELL = 6500, tour = !N.still, paused = false, visible = true, t0 = performance.now();
+    stage.addEventListener('pointerenter', function () { paused = true; });
+    stage.addEventListener('pointerleave', function () { paused = false; t0 = performance.now() - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL; });
+    stage.addEventListener('focusin', function () { tour = false; chips.forEach(function (x) { x.style.removeProperty('--p'); }); });
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(stage);
+    if (N.still) light.draw(4000);
+    else {
+      var last = 0;
+      var tick = function (t) {
+        if (visible && !document.hidden) {
+          if (t - last > 33) { light.draw(t); last = t; }
+          if (tour && !paused) {
+            var k = (t - t0) / DWELL;
+            chips[cur].style.setProperty('--p', Math.min(100, k * 100) + '%');
+            if (k >= 1) { t0 = t; show((cur + 1) % PICKS.length, false); }
+          } else if (paused) t0 = t - (parseFloat(chips[cur].style.getPropertyValue('--p')) || 0) / 100 * DWELL;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
+
+  /* ---------- 2. Whisky shelf ---------- */
+  var whisky = (window.CATALOG || []).filter(function (i) { return i.category === 'whisky'; });
+  var abvNum = function (i) { return parseFloat(N.abvOf(i)) || 0; };
+  var SHELVES = {
+    picks: function () { return (window.CATALOG || []).filter(function (i) { return i.pick; }); },
+    scotch: function () { return whisky.filter(function (i) { return i.categories.indexOf('scotch-whisky') > -1; }); },
+    american: function () { return whisky.filter(function (i) { return i.categories.indexOf('american-whiskey') > -1; }); },
+    cask: function () { return whisky.filter(function (i) { return abvNum(i) >= 50; }).sort(function (a, b) { return abvNum(b) - abvNum(a); }); },
+    reduced: function () { return whisky.filter(function (i) { return i.wasPrice; }); }
+  };
+  var grid = $('#shelf-grid'), tabs = $$('[data-shelf]');
+  function fill(key, focus) {
+    var list = SHELVES[key]().filter(function (i) { return i.stock !== 'out'; }).slice(0, 8);
+    grid.innerHTML = list.map(function (i) { return N.card(i); }).join('');
+    tabs.forEach(function (t) { var on = t.getAttribute('data-shelf') === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) { grid.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); } });
+  }
+  if (grid) {
+    fill('picks');
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { fill(t.getAttribute('data-shelf')); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); fill(tabs[(i + d + tabs.length) % tabs.length].getAttribute('data-shelf'), true);
+      });
+    });
+  }
+
+  /* ---------- 3. Statement lit word by word ---------- */
+  var say = $('[data-words]');
+  if (say) {
+    var GOLD = /candy|store|adults|Whisky|first/;
+    say.innerHTML = say.textContent.split(/(\s+)/).map(function (w) {
+      return /\s/.test(w) ? w : '<span class="w' + (GOLD.test(w) ? ' is-gold' : '') + '">' + esc(w) + '</span>';
+    }).join('');
+    var words = $$('.w', say);
+    if (N.still) words.forEach(function (w) { w.classList.add('is-lit'); });
+    else {
+      var lit = function () {
+        var r = say.getBoundingClientRect(), p = (innerHeight * .85 - r.top) / (r.height + innerHeight * .35);
+        var k = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+        words.forEach(function (w, i) { w.classList.toggle('is-lit', i < k); });
+      };
+      addEventListener('scroll', lit, { passive: true }); lit();
+    }
+  }
+
+  /* ---------- 4. Departments with real counts ---------- */
+  var rooms = $('[data-rooms]');
+  if (rooms) {
+    var subs = {
+      whisky: N.kids('whisky').slice(0, 6), wine: N.kids('wine').slice(0, 6),
+      beer: N.kids('beer').slice(0, 5), spirits: N.kids('spirits', ['whisky']).slice(0, 6)
+    };
+    var names = { whisky: 'Whisky', wine: 'Wine', beer: 'Beer', spirits: 'Spirits' };
+    rooms.innerHTML = Object.keys(names).map(function (d) {
+      var c = N.CATS[d] || {};
+      return '<li class="room"><a href="shop.html?drawer=' + d + '">' + names[d] + '</a><ul>' + subs[d].map(function (s) {
+        return '<li><a href="shop.html?drawer=' + esc(s.slug) + '">' + esc(N.tidy(s.name)) + '</a></li>';
+      }).join('') + '</ul><span class="n">' + N.n(d === 'spirits' ? N.kids('spirits', ['whisky']).reduce(function (a, k) { return a + k.count; }, 0) : c.count) + ' listed' + '</span></li>';
+    }).join('');
+  }
+
+  /* ---------- 5. Tasting flight + events ---------- */
+  var flight = $('[data-flight]');
+  if (flight) {
+    var LIQ = ['#e8c06a', '#c88a2e', '#9c4a1c', '#6e2a12'];
+    flight.innerHTML = LIQ.map(function (c, i) {
+      var id = 'gl' + i;
+      return '<svg viewBox="0 0 100 170" style="--i:' + i + '"><defs><clipPath id="' + id + '"><path d="M22 10h56c2 30-2 58-14 74-6 8-8 12-8 22v40h18v8H26v-8h18v-40c0-10-2-14-8-22C24 68 20 40 22 10Z"/></clipPath></defs>' +
+        '<g clip-path="url(#' + id + ')"><rect class="liquid" x="0" y="' + (52 + i * 2) + '" width="100" height="60" fill="' + c + '"/></g>' +
+        '<path d="M22 10h56c2 30-2 58-14 74-6 8-8 12-8 22v40h18v8H26v-8h18v-40c0-10-2-14-8-22C24 68 20 40 22 10Z" fill="none" stroke="#6b4423" stroke-width="1.4" opacity=".55"/></svg>';
+    }).join('');
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { flight.classList.add('is-poured'); o.disconnect(); } }, { threshold: .4 }).observe(flight);
+  }
+  if ($('#home-events')) N.renderEvents($('#home-events'), null);
+
+  /* ---------- 6. Label teaser from the guide's own data ---------- */
+  var lab = $('[data-label-teaser]');
+  if (lab && KN.label) {
+    lab.innerHTML = KN.label.parts.map(function (p, i) {
+      return '<span><sup>' + (i + 1) + '</sup>' + esc(p.text) + '</span>';
+    }).join('<span class="lab-sep"> · </span>');
+  }
+
+  /* ---------- 7. Beyond whisky rail ---------- */
+  var rail = $('#rail'), rtabs = $$('[data-rail]'), bar = $('.rail-bar i');
+  function railFill(dept, focus) {
+    var list = (window.CATALOG || []).filter(function (i) { return i.category === dept && i.stock !== 'out' && N.bottle(i).kind !== 'none'; })
+      .sort(function (a, b) { return (N.bottle(b).kind === 'cutout') - (N.bottle(a).kind === 'cutout'); }).slice(0, 10);
+    rail.innerHTML = list.map(function (i) { return N.card(i); }).join('');
+    rail.scrollLeft = 0; railBar();
+    rtabs.forEach(function (t) { var on = t.getAttribute('data-rail') === dept; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) { rail.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); } });
+  }
+  function railBar() {
+    if (!bar) return;
+    var w = rail.clientWidth / rail.scrollWidth, x = rail.scrollLeft / rail.scrollWidth;
+    bar.style.setProperty('--w', (w * 100) + '%'); bar.style.setProperty('--x', (x * 100) + '%');
+    bar.parentNode.hidden = w >= .999;
+  }
+  if (rail) {
+    railFill('wine');
+    rail.addEventListener('scroll', railBar, { passive: true }); addEventListener('resize', railBar);
+    rtabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { railFill(t.getAttribute('data-rail')); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); railFill(rtabs[(i + d + rtabs.length) % rtabs.length].getAttribute('data-rail'), true);
+      });
+    });
+  }
+})();

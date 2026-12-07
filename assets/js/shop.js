@@ -131,8 +131,73 @@
       .sort(function (a, b) { return D[a].label.localeCompare(D[b].label); }).map(function (key) {
         return '<li><a href="shop.html?drawer=' + encodeURIComponent(key) + q + '">' + esc(D[key].label) + '</a></li>';
       }).join('');
+    renderStory(d, fam);
     $('#source-category').hidden = !d.source;
     if (d.source) $('#source-category').href = d.source;
+  }
+
+  /* ----- the department story: breadcrumbs, real shelf counts, the whisky wall and ways in ----- */
+  var WALL = ['#8e3a1a', '#b4642a', '#c88a2e', '#7a5a2e', '#5e3a1c', '#4f6b73', '#6f7f5a', '#a0522d', '#8a6a3a', '#56707f'];
+  function renderStory(d, fam) {
+    var slug = state.drawer, cat = N.CATS[slug] || (D[slug] && D[slug].cat === slug ? N.CATS[slug] : null);
+    var crumbs = '<li><a href="index.html">Home</a></li>';
+    if (d.cat && d.cat !== slug) crumbs += '<li><a href="shop.html?drawer=' + d.cat + '">' + esc(D[d.cat].label) + '</a></li>';
+    crumbs += '<li aria-current="page">' + esc($('#dh-title').textContent) + '</li>';
+    $('#crumbs').innerHTML = crumbs;
+    var listed = cat ? cat.count : (window.DRAWERS[slug] && N.CATS[{ scotch: 'scotch-whisky', american: 'american-whiskey', irish: 'irish-whiskey', japanese: 'japanese-whisky', 'wine-red': 'red-wine', 'wine-white': 'white-wine', agave: 'tequila-agave', rum: 'rum-cane-sugar' }[slug]] || {}).count;
+    var preview = scope().length;
+    $('#dh-stats').innerHTML = state.q ? '' : (listed ? '<span><b>' + N.n(listed) + '</b> listed at the shop</span>' : '') +
+      (slug === 'whisky' ? '<span><b>' + N.KN.whiskyCountries.length + '</b> countries</span>' : '') +
+      '<span><b>' + preview + '</b> in this preview</span>';
+    var head = $('#drawer-head'), dram = { whisky: '200,128,54', scotch: '200,128,54', wine: '150,40,52', beer: '214,160,60', spirits: '190,140,80' };
+    var colour = dram[slug] || dram[d.cat] || '200,138,70';
+    if (!head._light) { head.setAttribute('data-light', colour); head.setAttribute('data-light-o', '{"w":200,"h":130,"cx":0.6,"cy":0.5,"rx":0.45,"ry":0.5}'); N.hydrateLights(document); }
+    else head._light.target = colour.split(',').map(Number);
+    // The wall: every whisky country as a band, width by the number of bottles listed
+    var wall = $('#wall'), isWhisky = slug === 'whisky' && !state.q;
+    wall.hidden = !isWhisky;
+    if (isWhisky && !wall.innerHTML) {
+      var C = N.KN.whiskyCountries, total = C.reduce(function (a, c) { return a + c.count; }, 0);
+      var top = C.slice(0, 9), rest = C.slice(9), restN = rest.reduce(function (a, c) { return a + c.count; }, 0);
+      var bands = top.map(function (c, i) { return { name: N.tidy(c.name), slug: c.slug, count: c.count, c: WALL[i] }; });
+      bands.push({ name: rest.length + ' more countries', slug: 'world', count: restN, c: '#7d6a55' });
+      wall.innerHTML = '<figcaption><span>The whisky wall: <b>' + N.n(N.KN.whiskyTotal) + '</b> bottles from ' + C.length + ' countries, by country</span><span aria-live="polite" id="wall-hot"></span></figcaption>' +
+        '<div class="wall__bar" aria-hidden="true">' + bands.map(function (b, i) {
+          var w = b.count / total * 100;
+          return '<a href="shop.html?drawer=' + b.slug + '" tabindex="-1" data-i="' + i + '" style="--w:' + w.toFixed(2) + '%;--c:' + b.c + '">' + (w > 7 ? '<span>' + esc(b.name) + '</span><b>' + N.n(b.count) + '</b>' : '') + '</a>';
+        }).join('') + '</div>' +
+        '<ul class="wall__index">' + C.map(function (c, i) {
+          var b = i < 9 ? i : 9;
+          return '<li' + (i >= 8 ? ' class="more"' : '') + '><a href="shop.html?drawer=' + c.slug + '" data-i="' + b + '"><i style="--c:' + (bands[b].c) + '"></i>' + esc(N.tidy(c.name)) + '<b>' + N.n(c.count) + '</b></a></li>';
+        }).join('') + '</ul><button type="button" class="text-button wall__all" aria-expanded="false">All ' + C.length + ' countries</button>';
+      var hot = function (i) {
+        wall.classList.toggle('is-hovering', i != null);
+        $$('[data-i]', wall).forEach(function (a) { a.classList.toggle('is-hot', a.getAttribute('data-i') === String(i)); });
+      };
+      wall.addEventListener('pointerover', function (e) { var a = e.target.closest('[data-i]'); hot(a ? a.getAttribute('data-i') : null); });
+      wall.addEventListener('pointerleave', function () { hot(null); });
+      wall.addEventListener('focusin', function (e) { var a = e.target.closest('[data-i]'); if (a) hot(a.getAttribute('data-i')); });
+      wall.addEventListener('focusout', function () { hot(null); });
+      $('.wall__all', wall).addEventListener('click', function (e) { var on = wall.classList.toggle('is-all'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Fewer countries' : 'All ' + C.length + ' countries'; });
+    }
+    // Ways in: style definitions, bottling terms, independent houses
+    var ways = $('#ways'), whiskyFam = (FAM.whisky || []).indexOf(slug) > -1 && !state.q;
+    ways.hidden = !whiskyFam;
+    if (whiskyFam && !ways.innerHTML) {
+      var styles = (N.KN.styles || []).filter(function (x) { return x.count; }).slice(0, 7);
+      var q = function (term) { return '<button type="button" class="ways__q" data-term="' + esc(term) + '" aria-label="What is ' + esc(term.toLowerCase()) + '?">?</button>'; };
+      var st = function (label, value, term) { return '<li><a href="shop.html?drawer=whisky&amp;style%5B%5D=' + encodeURIComponent(value) + '">' + esc(label) + '</a>' + (term ? q(term) : '') + '</li>'; };
+      ways.innerHTML =
+        '<div><h2>By style</h2><ul>' + styles.map(function (x) { return '<li><a href="shop.html?drawer=' + esc(x.slug) + '">' + esc(x.name) + '<b>' + N.n(x.count) + '</b></a></li>'; }).join('') + '</ul></div>' +
+        '<div><h2>By how it was bottled</h2><ul>' +
+          '<li><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a></li>' +
+          st('Single barrel or cask', 'Single barrel', 'Single cask / single barrel') + st('Cask strength', 'Cask strength', 'Cask strength') +
+          st('Non-chill filtered', 'Non-chill filtered', 'Non chill-filtered (NCF)') + st('Natural colour', 'Natural color', 'Natural colour') +
+          '<li><a href="shop.html?drawer=whisky&amp;independent=1">Independent bottlings</a>' + q('Independent bottler') + '</li></ul></div>' +
+        '<div><h2>Independent bottlers</h2><p>Houses that buy casks from distilleries and bottle them under their own name, often one cask at a time.</p><p class="houses">' +
+          Object.keys(N.KN.bottlers || {}).map(function (b) { return '<a href="shop.html?drawer=whisky&amp;q=' + encodeURIComponent(b) + '">' + esc(b) + '</a>'; }).join('') +
+          '</p><p style="margin-top:18px"><a class="arrow-link" href="guide.html">The whisky guide</a></p></div>';
+    }
   }
 
   /* ----- rail ----- */
@@ -143,14 +208,15 @@
       if (!values.length) return;
       h += '<fieldset><legend>' + facets[key] + '</legend>' + values.map(function (value) {
         var on = state[key].some(function (selected) { return selected.toLowerCase() === value.toLowerCase(); });
-        return '<label class="opt"><input type="checkbox" name="' + key + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + '>' + esc(value) + '</label>';
+        var count = items.filter(function (item) { return (facetValue(key, item[key]) || '').toLowerCase() === value.toLowerCase(); }).length;
+        return '<label class="opt"><input type="checkbox" name="' + key + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + '><span>' + esc(value) + '</span><span class="n" aria-hidden="true">' + count + '</span></label>';
       }).join('') + '</fieldset>';
     });
     var whisky = items.some(function (i) { return i.category === 'whisky'; });
     if (whisky || state.style.length) {
       h += '<fieldset><legend>Style</legend>' + STYLES.map(function (s) {
         var n = items.filter(function (i) { return (i.style || []).indexOf(s) > -1; }).length, on = state.style.indexOf(s) > -1;
-        return '<label class="opt"><input type="checkbox" name="style" value="' + esc(s) + '"' + (on ? ' checked' : '') + (n === 0 && !on ? ' disabled' : '') + '>' + esc(s) + ' <span style="opacity:.7">(' + n + ')</span></label>';
+        return '<label class="opt"><input type="checkbox" name="style" value="' + esc(s) + '"' + (on ? ' checked' : '') + (n === 0 && !on ? ' disabled' : '') + '><span>' + esc(s) + '</span><span class="n" aria-hidden="true">' + n + '</span></label>';
       }).join('') + '</fieldset>';
     }
     h += '<fieldset><legend>Price</legend>' + PRICES.map(function (p) {

@@ -6,66 +6,146 @@
 <title>Norfolk Wine &amp; Spirits | Independent Whisky Merchant in Norfolk, MA</title>
 <meta name="description" content="Shop independent bottlings, Norfolk barrel picks, wine and craft beer from Norfolk Wine &amp; Spirits in Massachusetts.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#243a30">
+<meta name="theme-color" content="#f4ecdf">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LiquorStore","name":"Norfolk Wine & Spirits","url":"https://norfolkwineandspirits.com/","telephone":"+1-508-384-0142","address":{"@type":"PostalAddress","streetAddress":"206 Dedham St.","addressLocality":"Norfolk","addressRegion":"MA","postalCode":"02056","addressCountry":"US"}}</script>
 <link rel="icon" href="assets/img/editorial/brand-mark.png">
-<link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-surface="home">
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-top"></div>
 <main tabindex="-1" id="main">
-  <div class="wrap home-opening">
-    <section class="merchant-hero" aria-labelledby="hero-h">
-      <div class="merchant-intro">
-        <h1 id="hero-h">A wider world<br>of <em>whisky.</em></h1>
-        <p>Independent bottlings, single barrels selected by the Norfolk Whisky Group, and everyday favorites from our shop in Norfolk, Massachusetts.</p>
-        <div class="hero-actions">
-          <a class="btn btn-ink" href="shop.html?drawer=whisky">Shop whisky <span data-icon="arrow-right"></span></a>
-          <a class="link-arrow" href="shop.html?drawer=whisky&amp;picks=1">Explore Norfolk Picks</a>
+
+  <!-- The stage: one Norfolk Pick at a time, standing in light the colour of the dram -->
+  <section class="stage" aria-labelledby="stage-h" data-stage>
+    <div class="stage__copy">
+      <h1 id="stage-h">Single barrels, <em>chosen in Norfolk.</em></h1>
+      <p class="lede">Independent bottlings, single casks picked by the Norfolk Whisky Group, and 1,572 whiskies from 26 countries, at our shop on Dedham Street.</p>
+    </div>
+    <div class="stage__bottles" data-bottles aria-hidden="true"></div>
+    <div class="stage__card" data-card aria-live="polite"></div>
+    <div class="stage__picker" role="group" aria-label="Choose a Norfolk Pick" data-picker></div>
+    <p class="stage__foot"><a class="arrow-link" href="shop.html?drawer=whisky&amp;picks=1">Every Norfolk Pick</a></p>
+    <div class="stage-rule" aria-hidden="true"></div>
+  </section>
+
+  <!-- What a pick is: three plain facts, ruled -->
+  <section class="band band--tight" aria-labelledby="why-h">
+    <h2 id="why-h" class="vh">What a Norfolk Pick is</h2>
+    <ol class="picks-why">
+      <li><b>One</b><h3>Selected in Norfolk</h3><p>Each pick is a single barrel or cask chosen by the Norfolk Whisky Group and bottled for this shop.</p></li>
+      <li><b>Two</b><h3>Everything on the label</h3><p>The cask number, strength and cask type are part of the name. Our Caol Ila from Single Cask Nation: cask 314029, 56.9% ABV, refill bourbon hogshead.</p></li>
+      <li><b>Three</b><h3>When it’s gone, it’s gone</h3><p>One <button type="button" data-term="Single cask / single barrel">barrel</button> fills a limited number of bottles. When they sell, that pick is finished.</p></li>
+    </ol>
+  </section>
+
+  <!-- The whisky shelf: dense, real data -->
+  <section class="band band--paper2" aria-labelledby="shelf-h">
+    <div class="band-head">
+      <div><h2 id="shelf-h">On the whisky shelf</h2><p>Region, age, cask and strength on every bottle, so you can compare without opening a page.</p></div>
+      <a class="arrow-link" href="shop.html?drawer=whisky">All 1,572 whiskies</a>
+    </div>
+    <div class="shelf-tabs" role="tablist" aria-label="Whisky shelf" data-shelf-tabs>
+      <button type="button" role="tab" aria-selected="true" aria-controls="shelf-grid" id="st-picks" data-shelf="picks">Norfolk Picks</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-scotch" data-shelf="scotch" tabindex="-1">Scotch</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-american" data-shelf="american" tabindex="-1">American</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-cask" data-shelf="cask" tabindex="-1">Cask strength</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-reduced" data-shelf="reduced" tabindex="-1">Reduced</button>
+    </div>
+    <div class="grid" id="shelf-grid" role="tabpanel" aria-labelledby="st-picks" tabindex="0"></div>
+    <p class="footnote">This preview shows a sample of the catalogue. Counts in the menus are the shop’s full listings.</p>
+  </section>
+
+  <!-- The shop in the owner's words, lit word by word -->
+  <section class="band band--night say" aria-label="About the shop">
+    <p class="say__text" data-words>“A candy store for adults.” Whisky first: Scotch, bourbon, rye and whisky from 26 countries, with wine, craft beer and every other spirit chosen with the same care.</p>
+    <p class="say__sign">How the owner describes Norfolk Wine &amp; Spirits · <a href="info.html?page=about-us">About the shop</a></p>
+  </section>
+
+  <!-- Departments as type, with real counts -->
+  <section class="band" aria-labelledby="rooms-h">
+    <div class="band-head"><h2 id="rooms-h">Four rooms, one shop</h2></div>
+    <ul class="rooms" data-rooms></ul>
+  </section>
+
+  <!-- Tastings: a flight that pours itself -->
+  <section class="band band--linen" aria-labelledby="table-h">
+    <div class="table">
+      <div class="flight" aria-hidden="true" data-flight></div>
+      <div>
+        <h2 id="table-h">At the tasting table</h2>
+        <p class="lede" style="margin-top:16px">Beer, wine and spirits tastings at the shop, and private tastings for your group.</p>
+        <div class="table__events" id="home-events"></div>
+        <div class="table__more">
+          <a href="tastings.html#private"><b>Private tastings</b><span>Wine, whisky, rum or tequila, in person or virtual, for your group.</span></a>
+          <a href="tastings.html#archive"><b>Past tastings</b><span>The archive of tastings held at the shop, from local beer to independent whisky.</span></a>
         </div>
       </div>
-      <img class="merchant-photo" src="assets/img/editorial/norfolk-barrel-selection.webp" width="615" height="548"
-        alt="Whisky bottles from Norfolk’s single-barrel selection, photographed together on a barrel" fetchpriority="high" decoding="async">
-    </section>
-    <nav class="department-index" aria-label="Shop departments">
-      <a href="shop.html?drawer=whisky">Whisky <span data-icon="arrow-right"></span></a>
-      <a href="shop.html?drawer=wine">Wine <span data-icon="arrow-right"></span></a>
-      <a href="shop.html?drawer=beer">Beer <span data-icon="arrow-right"></span></a>
-      <a href="shop.html?drawer=spirits">Other spirits <span data-icon="arrow-right"></span></a>
-    </nav>
-  </div>
-
-  <section class="wrap section selections" aria-labelledby="picks-h">
-    <div class="section-top">
-      <div><h2 id="picks-h">Norfolk Picks</h2><p>Single barrels and exclusive bottlings selected for our shop.</p></div>
-      <a class="link-arrow" href="shop.html?drawer=whisky&amp;picks=1">View all picks <span data-icon="arrow-right"></span></a>
     </div>
-    <div class="grid" id="picks-cards"></div>
   </section>
 
-  <section class="event-feature" aria-labelledby="events-h">
-    <div class="wrap event-feature-grid">
-      <img src="assets/img/editorial/tasting-glasses.webp" width="620" height="333" alt="Four nosing glasses arranged for a whisky tasting" loading="lazy" decoding="async">
+  <!-- Loyalty: the published rules, as raffle tickets -->
+  <section class="band" aria-labelledby="loyal-h">
+    <div class="loyal">
       <div>
-        <h2 id="events-h">At the tasting table</h2>
-        <p>Explore Norfolk’s tasting archive or ask about a private whisky, wine, rum or tequila tasting.</p>
-        <a href="tastings.html" class="link-arrow">Tastings &amp; events <span data-icon="arrow-right"></span></a>
+        <h2 id="loyal-h">The Loyalty Program</h2>
+        <p class="lede" style="margin-top:16px">A point for every eligible dollar, in the shop or online. Points never expire, and they’re how you enter raffles for rare and allocated bottles.</p>
+        <ul class="loyal__perks"><li>Discounts</li><li>Exclusive events</li><li>Raffles</li><li>Priority access to selected bottles</li></ul>
+        <p style="margin-top:20px;color:var(--ink-2)">Join at checkout, in the shop or online, with your name, phone number and email.</p>
+        <p style="margin-top:8px"><a class="arrow-link" href="info.html?page=loyalty-program">The full program rules</a></p>
+      </div>
+      <ol class="tickets" aria-label="How raffles work">
+        <li class="ticket"><span class="ticket__no" aria-hidden="true">No. 1</span><b>Earn</b><p>One point per eligible dollar. Lottery, tobacco and shipping don’t earn points.</p></li>
+        <li class="ticket"><span class="ticket__no" aria-hidden="true">No. 2</span><b>Enter</b><p>Spend points to enter a raffle. If your entry doesn’t win, the points come back to you.</p></li>
+        <li class="ticket"><span class="ticket__no" aria-hidden="true">No. 3</span><b>Win</b><p>A winning entry uses its points. Winners have one week to buy the bottle.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Guide teaser: a real label, explained -->
+  <section class="band band--paper2" aria-labelledby="guide-h">
+    <div class="label-teaser">
+      <figure><img src="assets/img/bottles/1595256.webp" width="236" height="903" alt="Single Cask Nation Caol Ila 11 year bottle" loading="lazy"></figure>
+      <div>
+        <p class="kicker">The whisky guide</p>
+        <h2 id="guide-h" style="margin:10px 0 18px">Every word on a label means something</h2>
+        <p class="lab-name" data-label-teaser></p>
+        <p style="margin-top:22px;color:var(--ink-2);max-width:56ch">Bottler, distillery, age, cask, cask number, who chose it and how strong it is. The guide takes this Norfolk Pick apart, then explains regions, casks and the terms you’ll see on our shelves.</p>
+        <p style="margin-top:14px"><a class="arrow-link" href="guide.html">Read the guide</a></p>
       </div>
     </div>
   </section>
 
-  <section class="wrap section home-visit" aria-labelledby="visit-h">
-    <div>
-      <h2 id="visit-h">Visit Norfolk</h2>
-      <p class="store-address">206 Dedham St.<br>Norfolk, MA 02056</p>
-      <p data-live-status>Open daily 10 AM – 10 PM</p>
-      <a class="link-arrow" href="visit.html#contact">Hours &amp; directions <span data-icon="arrow-right"></span></a>
+  <!-- Wine and beer rail -->
+  <section class="band" aria-labelledby="more-h">
+    <div class="band-head">
+      <h2 id="more-h">Beyond whisky</h2>
+      <div class="shelf-tabs" role="tablist" aria-label="Beyond whisky" style="margin:0;border:0" data-rail-tabs>
+        <button type="button" role="tab" aria-selected="true" aria-controls="rail" id="rt-wine" data-rail="wine">Wine</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="rail" id="rt-beer" data-rail="beer" tabindex="-1">Beer &amp; cider</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="rail" id="rt-spirits" data-rail="spirits" tabindex="-1">Other spirits</button>
+      </div>
     </div>
-    <div class="home-services">
-      <div><h3>In-store &amp; curbside pickup</h3><p>Wait for your ready email and bring valid ID. Orders are held for 21 days.</p><a href="info.html?page=in-store-and-curbside-pickup">Pickup details</a></div>
-      <div><h3>Massachusetts shipping</h3><p>Eligible wine and spirits ship within the state. Adult signature is required.</p><a href="info.html?page=shipping">Shipping policy</a></div>
+    <div class="rail-row" id="rail" role="tabpanel" aria-labelledby="rt-wine" tabindex="0"></div>
+    <div class="rail-bar" aria-hidden="true"><i></i></div>
+  </section>
+
+  <!-- Visit -->
+  <section class="band band--linen" aria-labelledby="visit-h">
+    <div class="visit">
+      <img src="assets/img/editorial/norfolk-barrel-selection.webp" width="615" height="548" alt="Norfolk Wine &amp; Spirits single-barrel bottlings standing on a barrel head" loading="lazy" decoding="async">
+      <div>
+        <p class="status" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></p>
+        <h2 id="visit-h">206 Dedham St.<br>Norfolk, MA 02056</h2>
+        <p class="visit__actions"><a class="btn" href="visit.html#map">Hours &amp; directions</a><a class="arrow-link" href="tel:+15083840142">(508) 384-0142</a></p>
+        <dl class="facts">
+          <div><dt>Hours</dt><dd>Every day, 10 AM – 10 PM. Closed Thanksgiving and Christmas Day.</dd></div>
+          <div><dt><a href="info.html?page=in-store-and-curbside-pickup">Pickup</a></dt><dd>In-store and curbside. Wait for your ready email and bring valid ID. Orders are held for 21 days.</dd></div>
+          <div><dt><a href="info.html?page=shipping">Shipping</a></dt><dd>Eligible wine and spirits ship within Massachusetts. An adult signature (21+) is required.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
@@ -73,13 +153,9 @@
 <script src="assets/data/catalog-snapshot.js"></script>
 <script src="assets/data/services.js"></script>
 <script src="assets/js/catalog.js"></script>
+<script src="assets/data/knowledge.js"></script>
+<script src="assets/data/bottles.js"></script>
 <script src="assets/js/site.js"></script>
-<script>
-(function () {
-  var N = window.NWS;
-  document.querySelector('#picks-cards').innerHTML = ['new-riff-17918', 'gm-speymalt-19', '1595255']
-    .map(N.find).filter(Boolean).map(function (item) { return N.card(item, { compact: true }); }).join('');
-})();
-</script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>
