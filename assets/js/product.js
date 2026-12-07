@@ -83,9 +83,34 @@
     '<p class="ask">Preview catalogue snapshot. <a href="' + esc(item.url) + '">See current price and availability at Norfolk</a></p>' +
     '</div></div>';
 
+  /* Structured data for search. Written without the notes first; replaced when the notes arrive. */
+  var ld = document.createElement('script'); ld.type = 'application/ld+json';
+  function setLd(P) {
+    var ldProps = P.facts.filter(function (f) { return f.source && !/norfolkwineandspirits/.test(f.source); }).map(function (f) {
+      return { '@type': 'PropertyValue', name: f.label, value: f.value, url: f.source };
+    });
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: item.name, image: b.src ? new URL(b.src, location.href).href : undefined,
+      brand: item.maker ? { '@type': 'Brand', name: item.maker } : undefined, sku: String(item.wooId || item.id),
+      additionalProperty: ldProps.length ? ldProps : undefined,
+      offers: item.price == null ? undefined : { '@type': 'Offer', priceCurrency: 'USD', price: item.price.toFixed(2), availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: item.url } });
+  }
+  var EMPTY = { facts: [], notes: [], critics: [], consensus: null, merchant: [], conflicts: [] };
+  setLd(EMPTY);
+  document.head.appendChild(ld);
+
   /* ---------- The dossier: everything known about this bottle, each fact with its source ---------- */
-  var NOTES = window.NORFOLK_NOTES || { checked: '', products: {} };
-  var P = (NOTES.products || {})[item.id] || { facts: [], notes: [], critics: [], consensus: null, merchant: [], conflicts: [] };
+  var tick0 = function () { return window.scheduler && scheduler.yield ? scheduler.yield() : new Promise(function (r) { setTimeout(r, 0); }); };
+  async function renderDossier(P, checked) {
+  var dos = $('#dos'), dosBody = null, flushed = 0;
+  /* Each section is built as one string and inserted once; the page yields between sections so no task runs long. */
+  async function chunk() {
+    if (dos && flushed < sections.length) {
+      if (!dosBody) { dos.innerHTML = '<nav class="dos-index" aria-label="On this page"><p class="kicker">On this page</p><ol></ol></nav><div class="dos-body"></div>'; dosBody = $('.dos-body', dos); dos.hidden = false; }
+      dosBody.insertAdjacentHTML('beforeend', sections.slice(flushed).map(function (x) { return x.html; }).join(''));
+      flushed = sections.length;
+    }
+    await tick0();
+  }
   var MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function longDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
@@ -271,6 +296,7 @@
     }).join('') + '</dl>');
   }
 
+  await chunk();
   /* a2. From the shop's listing: the shop's product-page text, quoted. Some of it is the brand's or distributor's copy. */
   var listed = (P.merchant || []).filter(function (m) { return m.kind === 'listing'; });
   var listNotes = P.notes.filter(function (n) { return n.by === 'The shop’s listing'; });
@@ -282,6 +308,7 @@
     section('s-listing', 'From the shop’s listing', '', '<figure class="quote quote--listing">' + lbody + '<figcaption>Text on the shop’s product page' + (listed[0] && listed[0].date ? ', published <span class="typed">' + esc(longDate(listed[0].date)) + '</span>' : '') + ' · <a href="' + esc(lurl) + '">Read the listing</a>' + sup(lurl) + '. Some listings carry the brand’s or distributor’s own copy.</figcaption></figure>');
   }
 
+  await chunk();
   /* b. The label, decoded */
   var parts = (function () {
     var bits = item.name.split(/\s+[–—]\s+|\s+-\s+|:\s+|\s*\(([^()]*)\)\s*/), out = [];
@@ -326,6 +353,7 @@
       '<ol class="decode">' + decoded.map(function (d) { return '<li><span class="decode__t">' + esc(d.text) + '</span>' + (d.note ? '<span class="decode__n">' + esc(d.note) + '</span>' : '') + '</li>'; }).join('') + '</ol>');
   }
 
+  await chunk();
   /* c. Why Norfolk chose it: only where the shop's own data states a reason */
   var whyQuotes = (P.merchant || []).filter(function (m) { return m.kind === 'why'; });
   if (whyQuotes.length) {
@@ -336,6 +364,7 @@
     }).join(''));
   }
 
+  await chunk();
   /* d. How it tastes: the consensus profile */
   var CS = P.consensus;
   if (CS) {
@@ -366,6 +395,7 @@
       (srcList ? '<details class="taste__src"><summary>The ' + detail.length + ' sources</summary><ul>' + srcList + '</ul></details>' : ''));
   }
 
+  await chunk();
   /* e. In the producer’s words */
   var words = P.notes.filter(function (n) { return n.by !== 'The shop’s listing'; }).map(function (n) {
     var body = n.text ? '<p>' + esc(n.text.replace(/^"|"$/g, '')) + '</p>' : ['nose', 'palate', 'finish'].filter(function (k) { return n[k]; }).map(function (k) { return '<p><b>' + k.charAt(0).toUpperCase() + k.slice(1) + '</b> ' + esc(n[k]) + '</p>'; }).join('');
@@ -375,6 +405,7 @@
   }).join('');
   if (words) section('s-words', 'In the producer’s words', 'Published by the producer or bottler, quoted short and credited.', words);
 
+  await chunk();
   /* f. Where it comes from */
   var cards = [];
   function cardFacts(keys) {
@@ -406,6 +437,7 @@
   if (bottler) lead.push('Bottled by <em>' + esc(bottler) + '</em>, an independent bottler.');
   if (cards.length) section('s-origin', 'Where it comes from', lead.join(' '), '<div class="dossier">' + cards.join('') + '</div>', 'ds--wide');
 
+  await chunk();
   /* g. The numbers */
   var figs = [];
   if (proofN) figs.push(['Proof', String(num(proofN)), 'US proof is twice the ABV.']);
@@ -428,6 +460,7 @@
       (figs.length ? '<dl class="figs">' + figs.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd class="num">' + esc(f[1]) + '</dd><dd class="figs__n">' + esc(f[2]) + '</dd></div>'; }).join('') + '</dl>' : ''), 'ds--numbers');
   }
 
+  await chunk();
   /* h, i, k. Specification (this bottle, then the range), disagreements, and sources. Both fold away on phones. */
   function howHtml(v) {
     var parts2 = [];
@@ -447,45 +480,15 @@
       (rrows.length ? '<tr class="spec__sub"><th scope="colgroup" colspan="3">About the range, not this bottle</th></tr>' + specRows(rrows) : '') + '</tbody></table>' +
       (P.conflicts.length ? '<div class="spec__conf"><h3>Where a source and the listing disagree</h3>' + P.conflicts.map(function (c3) { srcAdd(c3.source); return '<p>' + esc(c3.text) + (c3.source ? ' <a href="' + esc(c3.source) + '">' + esc(publisher(c3.source)) + '</a>' : '') + '</p>'; }).join('') + '<p class="spec__keep">The table shows the shop’s listing value.</p></div>' : ''), '', 'Full specification · ' + nFields + ' fields');
   }
+  await chunk();
   if (sources.length) {
-    section('s-sources', 'Sources', 'Checked ' + esc(longDate(NOTES.checked)) + '. Links go to the publisher’s own page.',
+    section('s-sources', 'Sources', 'Checked ' + esc(longDate(checked)) + '. Links go to the publisher’s own page.',
       '<ol class="sources">' + sources.map(function (s2, i) {
-        return '<li id="src-' + (i + 1) + '"><span class="sources__n" aria-hidden="true">' + (i + 1) + '</span><b>' + esc(publisher(s2.url)) + '</b><span class="sources__what">' + esc((covers[s2.url] || s2.covers).join('; ').replace(/^./, function (ch) { return ch.toUpperCase(); })) + '</span><a href="' + esc(s2.url) + '">' + esc(hostOf(s2.url)) + '</a><span class="typed">checked ' + esc(longDate(NOTES.checked)) + '</span></li>';
+        return '<li id="src-' + (i + 1) + '"><span class="sources__n" aria-hidden="true">' + (i + 1) + '</span><b>' + esc(publisher(s2.url)) + '</b><span class="sources__what">' + esc((covers[s2.url] || s2.covers).join('; ').replace(/^./, function (ch) { return ch.toUpperCase(); })) + '</span><a href="' + esc(s2.url) + '">' + esc(hostOf(s2.url)) + '</a><span class="typed">checked ' + esc(longDate(checked)) + '</span></li>';
       }).join('') + '</ol>', '', 'Sources · ' + sources.length);
   }
 
-  /* Index and body */
-  var dos = $('#dos');
-  if (dos && sections.length) {
-    dos.hidden = false;
-    var indexItems = sections.map(function (s3) { return [s3.id, s3.title]; });
-    dos.innerHTML = '<nav class="dos-index" aria-label="On this page"><p class="kicker">On this page</p><ol>' + indexItems.map(function (it) { return '<li><a href="#' + it[0] + '">' + esc(it[1]) + '</a></li>'; }).join('') + '</ol></nav><div class="dos-body">' + sections.map(function (s3) { return s3.html; }).join('') + '</div>';
-    /* Specification and Sources fold away on phones and stay open on wider screens. */
-    var folds = $$('details.ds--fold', dos), phone = matchMedia('(max-width: 759px)');
-    var settle = function () { if (!phone.matches) folds.forEach(function (d) { d.open = true; }); };
-    settle(); phone.addEventListener('change', settle);
-    folds.forEach(function (d) { $('summary', d).addEventListener('click', function (e) { if (!phone.matches) e.preventDefault(); }); });
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
-      var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))), d = t && t.closest('details.ds--fold');
-      if (d && !d.open) d.open = true;
-    });
-    var links = $$('.dos-index a', dos);
-    var paint = function () {
-      var line = (window.innerWidth <= 760 ? 130 : 110), cur = null;
-      sections.forEach(function (s3) { var el = document.getElementById(s3.id); if (el && el.getBoundingClientRect().top <= line + 40) cur = s3.id; });
-      var hh2 = $('#history');
-      if (hh2 && !hh2.hidden && links.length && document.getElementById('hist-link') && hh2.getBoundingClientRect().top <= line + 40) cur = 'history';
-      links.forEach(function (a) { if (a.getAttribute('href') === '#' + cur) { if (a.getAttribute('aria-current') !== 'location') { a.setAttribute('aria-current', 'location'); var ol = a.closest('ol'); if (ol && ol.scrollWidth > ol.clientWidth) { var ra = a.getBoundingClientRect(), ro = ol.getBoundingClientRect(); if (ra.left < ro.left + 16) ol.scrollBy({ left: ra.left - ro.left - 16, behavior: 'smooth' }); else if (ra.right > ro.right - 16) ol.scrollBy({ left: ra.right - ro.right + 16, behavior: 'smooth' }); } } } else a.removeAttribute('aria-current'); });
-    };
-    var tick = 0;
-    addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; paint(); }); }, { passive: true });
-    addEventListener('resize', paint);
-    paint();
-    var numbers = $('#s-numbers');
-    if (numbers) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { numbers.classList.add('is-in'); o.disconnect(); } }, { threshold: .25 }).observe(numbers);
-  }
-
+  await chunk();
   /* This bottle at the shop: events and releases it is tagged with in the shop's own catalogue, newest first, at most three. */
   var EVENTISH = /tasting|seminar|raffle|launch|release party|class/i;
   var MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -522,18 +525,66 @@
       hist.map(function (h) { return '<li><b>' + (h.url ? '<a href="' + esc(h.url) + '">' + esc(h.title) + '</a>' : esc(h.title)) + '</b>' + (h.dt ? '<span class="typed">' + esc(h.dt.text) + '</span>' : '') + (h.note ? '<span class="history__note">' + esc(h.note) + '</span>' : h.sale ? '<span class="history__note">Listed in a sale guide.</span>' : '') + '</li>'; }).join('') + '</ol>';
   }
 
-  /* Structured data for search */
-  var ldProps = P.facts.filter(function (f) { return f.source && !/norfolkwineandspirits/.test(f.source); }).map(function (f) {
-    return { '@type': 'PropertyValue', name: f.label, value: f.value, url: f.source };
-  });
-  var ld = document.createElement('script'); ld.type = 'application/ld+json';
-  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: item.name, image: b.src ? new URL(b.src, location.href).href : undefined,
-    brand: item.maker ? { '@type': 'Brand', name: item.maker } : undefined, sku: String(item.wooId || item.id),
-    additionalProperty: ldProps.length ? ldProps : undefined,
-    offers: item.price == null ? undefined : { '@type': 'Offer', priceCurrency: 'USD', price: item.price.toFixed(2), availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: item.url } });
-  document.head.appendChild(ld);
+  await chunk();
+  /* Index and body */
+  if (dos && sections.length) {
+    $('.dos-index ol', dos).innerHTML = sections.map(function (s3) { return '<li><a href="#' + s3.id + '">' + esc(s3.title) + '</a></li>'; }).join('');
+    /* Specification and Sources fold away on phones and stay open on wider screens. */
+    var folds = $$('details.ds--fold', dos), phone = matchMedia('(max-width: 759px)');
+    var settle = function () { if (!phone.matches) folds.forEach(function (d) { d.open = true; }); };
+    settle(); phone.addEventListener('change', settle);
+    folds.forEach(function (d) { $('summary', d).addEventListener('click', function (e) { if (!phone.matches) e.preventDefault(); }); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))), d = t && t.closest('details.ds--fold');
+      if (d && !d.open) d.open = true;
+    });
+    var links = $$('.dos-index a', dos);
+    /* Scroll-spy: the last section whose top has passed the reading line is current, taken from observer entries. No layout reads while the page renders. */
+    var spy = null, cur = null, ids = sections.map(function (s3) { return s3.id; });
+    var mark = function () {
+      links.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + cur) {
+          if (a.getAttribute('aria-current') !== 'location') {
+            a.setAttribute('aria-current', 'location'); var ol = a.closest('ol');
+            if (ol && ol.scrollWidth > ol.clientWidth) { var ra = a.getBoundingClientRect(), ro = ol.getBoundingClientRect(); if (ra.left < ro.left + 16) ol.scrollBy({ left: ra.left - ro.left - 16, behavior: 'smooth' }); else if (ra.right > ro.right - 16) ol.scrollBy({ left: ra.right - ro.right + 16, behavior: 'smooth' }); }
+          }
+        } else a.removeAttribute('aria-current');
+      });
+    };
+    var watch = function () {
+      if (spy) spy.disconnect();
+      var line = (innerWidth <= 760 ? 130 : 110) + 80, bottom = Math.max(0, innerHeight - line), passed = {};
+      spy = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { passed[e.target.id] = e.boundingClientRect.top <= line; });
+        cur = null;
+        ids.concat(['history']).forEach(function (id) { if (passed[id]) cur = id; });
+        mark();
+      }, { rootMargin: '0px 0px -' + bottom + 'px 0px' });
+      ids.concat(['history']).forEach(function (id) { var el = document.getElementById(id); if (el && !el.hidden) spy.observe(el); });
+    };
+    var rz = 0;
+    addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(watch, 150); });
+    watch();
+    var numbers = $('#s-numbers');
+    if (numbers) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { numbers.classList.add('is-in'); o.disconnect(); } }, { threshold: .25 }).observe(numbers);
+  }
+
+    setLd(P);
+  }
+
 
   N.hydrateLights(document);
+
+  /* The notes load per product, after the buy box is drawn. No file, or a failed fetch, means the dossier is built from the catalogue and reference notes alone. */
+  function loadDossier() {
+    var id = encodeURIComponent(item.id);
+    function done(n) { renderDossier(n || EMPTY, (n && n.checked) || '').catch(function (e) { if (window.console) console.warn('Dossier not drawn', e); }); }
+    fetch('assets/data/notes/index.json').then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (ix) { return ix && ix[item.id] ? fetch('assets/data/notes/' + id + '.json').then(function (r) { return r.ok ? r.json() : null; }) : null; })
+      .catch(function () { return null; }).then(done);
+  }
+  requestAnimationFrame(function () { setTimeout(loadDossier, 0); });
 
   /* Zoom: click to magnify where you pointed; move to pan; Escape or click again to leave */
   var zoom = $('#zoom');
