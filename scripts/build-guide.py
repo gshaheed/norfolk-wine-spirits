@@ -108,7 +108,7 @@ def term_slug(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
 
-terms = '<dl class="gterms">' + ''.join(f'<div id="term-{term_slug(t)}"><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in K.TERMS) + '</dl>'
+terms = '<div style="margin-bottom:18px;max-width:420px"><label for="term-filter" class="vh">Filter glossary terms</label><input type="search" id="term-filter" placeholder="Filter glossary terms (e.g. cask strength, NCF, terroir)…"></div>' + '<dl class="gterms" id="gterms-list">' + ''.join(f'<div id="term-{term_slug(t)}" data-term-row="{e((t + " " + d).lower())}"><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in K.TERMS) + '</dl>'
 
 # 7. Bottlers
 def bottled_by(name):
@@ -123,11 +123,18 @@ sec = lambda i, sid, lede, body: (
 
 total = cats['whisky']['count']
 main = f'''<main tabindex="-1" id="main">
-  <header class="ghead">
-    <img class="ghead__bottle" src="{e(lab_b["src"])}" width="{lab_b["w"]}" height="{lab_b["h"]}" alt="" fetchpriority="low">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="shop.html?drawer=whisky">Whisky</a></li><li aria-current="page">The whisky guide</li></ol></nav>
-    <h1>The whisky guide</h1>
-    <p class="lede">What the words on a whisky label mean, where the styles come from and what a cask does. Written for the {n(total)} whiskies on our shelves, whether you’re choosing your first single malt or your fiftieth single barrel.</p>
+  <header class="hub-hero">
+    <img class="hub-hero__bg" src="assets/img/editorial/craft/copper-stills.webp" width="1280" height="714" alt="" fetchpriority="high">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="shop.html?drawer=whisky">Whisky</a></li><li aria-current="page">The Field Guide</li></ol></nav>
+    <p class="band-eyebrow">Norfolk Spirits Encyclopedia</p>
+    <h1>The <em>Field Guide</em></h1>
+    <p class="lede">What every word on a whisky label promises, how oak casks transform spirit, and how Scotland’s regions and 26 countries compare across the {n(total)} whiskies on our shelves.</p>
+    <div class="hub-tabs">
+      <a class="hub-tab is-on" href="#label" style="text-decoration:none">Read a Label</a>
+      <a class="hub-tab" href="flavors.html" style="text-decoration:none">Flavor Atlas →</a>
+      <a class="hub-tab" href="regions.html" style="text-decoration:none">Region Atlas →</a>
+      <a class="hub-tab" href="bottlers.html" style="text-decoration:none">Bottlers &amp; Distilleries →</a>
+    </div>
   </header>
   <div class="wrap gbody">
     <nav class="gtoc" aria-label="In this guide"><p>In this guide</p><ol>{''.join(f'<li><a href="#{s}"><span>{i + 1}</span>{e(t)}</a></li>' for i, (s, t) in enumerate(TOC))}</ol></nav>
@@ -156,7 +163,7 @@ page = f'''<!DOCTYPE html>
 <title>The whisky guide: labels, styles, regions and casks — Norfolk Wine &amp; Spirits</title>
 <meta name="description" content="How to read a whisky label, the main whisky styles and Scotch regions, what casks do, and the independent bottlers on our shelves in Norfolk, MA.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f4ecdf">
+<meta name="theme-color" content="#0f0e0c">
 <link rel="icon" href="assets/img/editorial/brand-mark.png">
 <link rel="preload" href="assets/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -173,7 +180,10 @@ page = f'''<!DOCTYPE html>
 <script src="assets/js/catalog.js"></script>
 <script src="assets/data/knowledge.js"></script>
 <script src="assets/data/bottles.js"></script>
+<script src="assets/data/profiles.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/compare.js"></script>
+<script src="assets/js/finder.js"></script>
 <script src="assets/js/guide.js"></script>
 </body>
 </html>

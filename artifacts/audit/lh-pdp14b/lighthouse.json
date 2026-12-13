@@ -1,0 +1,52 @@
+[
+  {
+    "formFactor": "mobile",
+    "path": "product.html?id=gm-speymalt-19",
+    "perf": 74,
+    "a11y": 100,
+    "bp": 96,
+    "seo": 60,
+    "lcp": "3.3 s",
+    "cls": "0",
+    "tbt": "590 ms",
+    "fails": [
+      "first-contentful-paint (2.3 s)",
+      "largest-contentful-paint (3.3 s)",
+      "speed-index (3.4 s)",
+      "total-blocking-time (590 ms)",
+      "max-potential-fid (300 ms)",
+      "errors-in-console",
+      "interactive (4.4 s)",
+      "mainthread-work-breakdown (8.2 s)",
+      "bootup-time (3.2 s)",
+      "largest-contentful-paint-element (3,270 ms)",
+      "prioritize-lcp-image (Est savings of 830 ms)",
+      "uses-long-cache-ttl (18 resources found)"
+    ]
+  },
+  {
+    "formFactor": "desktop",
+    "path": "product.html?id=gm-speymalt-19",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 96,
+    "seo": 60,
+    "lcp": "0.8 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "fails": [
+      "errors-in-console",
+      "mainthread-work-breakdown (2.4 s)",
+      "prioritize-lcp-image (Est savings of 150 ms)",
+      "uses-long-cache-ttl (18 resources found)",
+      "render-blocking-resources (Est savings of 200 ms)",
+      "unminified-css (Est savings of 4 KiB)",
+      "unminified-javascript (Est savings of 8 KiB)",
+      "unused-css-rules (Est savings of 18 KiB)",
+      "uses-responsive-images (Est savings of 68 KiB)",
+      "dom-size (831 elements)",
+      "is-crawlable",
+      "cache-insight (Est savings of 127 KiB)"
+    ]
+  }
+]

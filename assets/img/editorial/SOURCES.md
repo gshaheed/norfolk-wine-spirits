@@ -1,9 +1,20 @@
-﻿# Editorial photographs
+﻿# Editorial Image Provenance
 
-| Asset | Source and treatment |
-|---|---|
-| norfolk-barrel-selection.webp | [Norfolk single-barrel feature](https://norfolkwineandspirits.com/wp-content/uploads/2021/12/home-single-barrels-banner-desktop.jpg). Cropped to its bottle photograph, excluding the original promotional text, and re-encoded as WebP. This is a historical merchant photograph and does not attest to current inventory. |
-| tasting-glasses.webp | [Norfolk tasting feature](https://norfolkwineandspirits.com/wp-content/uploads/2024/07/home-join-us-weekly-beer-wine-and-spirits-tastings-620x523-1.jpg). Cropped to the tasting glasses and removed the area containing the promotional wording. |
-| brand-mark.png | Original local raster letter mark in the staging storefront colors. |
+## Authentic Norfolk Wine & Spirits Merchant Photography
+- `norfolk-barrel-selection.webp` — Authentic merchant photograph of Norfolk Wine & Spirits single-barrel picks on a barrel head.
+- `tasting-glasses.webp` — Authentic merchant photograph of four tasting glasses in a flight on a wooden bar.
+- `brand-mark.png` — Storefront favicon / mark.
+- All product bottle cutouts and photographs under `assets/img/bottles/` and `assets/img/products/` are 100% authentic merchant photographs from Norfolk Wine & Spirits.
 
-Confirm rights to any merchant photographs before public redistribution. No image in this directory was generated to represent store merchandise or premises.
+## Art-Directed Editorial Atmosphere & Terroir Visuals (Bespoke)
+Generated specifically for regional atlases, cask education, and distillery craft storytelling (never depicting Norfolk's storefront interior or substituting for real product photography):
+- `regions/speyside.webp` — Misty River Spey valley autumn landscape
+- `regions/islay.webp` — Hebridean coastal warehouse and Atlantic mist
+- `regions/highlands.webp` — Scottish Highland glen and loch at dusk
+- `regions/islands.webp` — Rugged Scottish island basalt sea stacks at twilight
+- `regions/campbeltown.webp` — Historic Scottish coastal harbor and stone warehouse
+- `regions/kentucky.webp` — Charred American oak bourbon rickhouse interior
+- `regions/japan.webp` — Misty Japanese mountain cedar forest and stream
+- `regions/wine-terroir.webp` — European hillside vineyard rows at golden hour
+- `craft/copper-stills.webp` — Traditional swan-neck copper pot stills
+- `craft/sherry-casks.webp` — Dunnage warehouse sherry oak casks in amber light

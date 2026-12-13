@@ -20,7 +20,10 @@ catalog = read_embedded("catalog-snapshot.js")
 content = read_embedded("services.js")
 redirects = {"/shop/": "/shop.html", "/cart/": "/cart.html", "/checkout/": "/checkout.html",
              "/my-account/": "/account.html", "/events/": "/tastings.html",
-             "/private-tastings/": "/tastings.html#private", "/contact-us/": "/visit.html#contact"}
+             "/private-tastings/": "/tastings.html#private", "/contact-us/": "/visit.html#contact",
+             "/flavors/": "/flavors.html", "/tasting-profiles/": "/flavors.html",
+             "/regions/": "/regions.html", "/bottlers/": "/bottlers.html",
+             "/distilleries/": "/bottlers.html", "/guide/": "/guide.html"}
 for path in content["pages"]:
     if path not in redirects and path != "/#newsletter":
         redirects[path] = "/info.html?" + urlencode({"page": path.strip("/")})
@@ -48,9 +51,9 @@ class Preview(SimpleHTTPRequestHandler):
         """Serve a file the way a production host would: text compressed with gzip, assets cacheable."""
         data = file.read_bytes()
         kind = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
-        if kind.startswith("text/") or kind in ("application/javascript", "text/javascript"):
+        if kind.startswith("text/") or kind in ("application/javascript", "text/javascript", "application/json", "image/svg+xml"):
             kind += "; charset=utf-8"
-        packed = "gzip" in self.headers.get("Accept-Encoding", "") and file.suffix in (".html", ".css", ".js", ".txt")
+        packed = "gzip" in self.headers.get("Accept-Encoding", "") and file.suffix in (".html", ".css", ".js", ".json", ".svg", ".txt")
         if packed:
             data = gzip.compress(data, 6)
         self.send_response(200)
@@ -82,7 +85,7 @@ class Preview(SimpleHTTPRequestHandler):
         if path == "/":
             return self.send_file(ROOT / "index.html", False)
         is_page = re.fullmatch(r"/[a-z0-9-]+\.html", path)
-        is_asset = re.fullmatch(r"/assets/[a-zA-Z0-9_./-]+\.(css|js|woff2|jpg|png|webp)", path) and ".." not in path
+        is_asset = re.fullmatch(r"/assets/[a-zA-Z0-9_./-]+\.(css|js|json|svg|woff2|jpg|png|webp)", path) and ".." not in path
         if (is_page or is_asset or path == "/robots.txt") and (ROOT / path.lstrip("/")).is_file():
             return self.send_file(ROOT / path.lstrip("/"), bool(is_asset))
         body = (ROOT / "404.html").read_bytes().replace(b"<head>", b'<head><base href="/">', 1)

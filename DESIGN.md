@@ -1,32 +1,35 @@
 ﻿---
 name: Norfolk Wine & Spirits
-description: Editorial storefront for an independent Massachusetts whisky merchant.
+description: High-contrast obsidian-and-ivory encyclopedic merchant storefront for Norfolk Wine & Spirits, MA.
 colors:
-  merchant: "#243a30"
-  merchant-deep: "#1a2d24"
-  paper: "#faf8f2"
-  panel: "#f0ede3"
-  photo-mat: "#f4f1e9"
-  ink: "#232722"
-  muted: "#5c6159"
-  accent: "#773e35"
+  obsidian: "#0f0e0c"
+  obsidian-elevated: "#1a1714"
+  ivory: "#f7f4ee"
+  ivory-2: "#eee9df"
+  surface: "#ffffff"
+  ink: "#171411"
+  ink-2: "#474037"
+  muted: "#6b6257"
+  copper: "#c5863d"
+  copper-bright: "#dfa255"
+  emerald: "#1b3f32"
+  emerald-soft: "#ebf3ef"
+  sale: "#a32818"
 typography:
   display:
-    fontFamily: "Instrument Serif, Georgia, serif"
+    fontFamily: "Gambetta, Iowan Old Style, Georgia, serif"
     fontWeight: 400
   body:
-    fontFamily: "Libre Franklin, system-ui, sans-serif"
+    fontFamily: "Switzer, Helvetica Neue, Arial, sans-serif"
     fontWeight: 400
 ---
 
-# Norfolk Wine & Spirits
+# Norfolk Wine & Spirits — Encyclopedic Luxury Design System
 
-Use the care of an independent merchant as the visual reference. Give the real bottle photograph the most room on the homepage. Use Instrument Serif for the wordmark and editorial headings, and Libre Franklin for search, filters, reading and purchase actions.
+An elevated, high-contrast editorial storefront where **The Whiskey Lab** is the baseline floor and Norfolk surpasses it across visual depth, product transparency, multi-category encyclopedic hubs, and interactive discovery tools.
 
-- Use the off-white canvas for everyday shopping. Deep green signals merchant navigation and the primary action. Muted red marks a relevant selection or error.
-- Put the department index after the homepage introduction. Show named product selections in a consistent frame with a visible product name and price. Use a separate editorial composition for events.
-- Keep filter and product facts on a plain background. The archive, account, forms and policies use the same type, controls and line rules.
-- Keep dividers thin and edges square. Use actual photography without overlays. Explain snapshot limits at the places where someone might act on a price or availability.
-- Preserve product IDs, route parameters, responsive navigation, visible focus and the preview commerce boundary.
-
-The cabinet-based visual language belongs to the earlier checkpoint recorded in the [design reassessment](docs/DESIGN_REASSESSMENT.md).
+- **Obsidian ↔ Ivory Rhythm:** Deep obsidian (`#0f0e0c`) hero stages, 3-beat manifestos, cask dossiers, region showcases, and loyalty allocation panels alternate purposefully with crisp warm-alabaster (`#f7f4ee`) and pure white (`#ffffff`) elevated shopping surfaces.
+- **Editorial Accents:** Warm copper-gold (`#c5863d`) illuminates italic serif display emphasis and numbered manifesto markers; deep merchant emerald (`#1b3f32` / `#ebf3ef`) frames "Why Norfolk Chose It" story callouts and live open status.
+- **Scannable Product Cards:** Crisp white studio cards feature corner Region + Peated badges, top-right ABV chips, tracked uppercase Bottler/Producer kickers, non-truncated serif names, WCAG AA Flavor Profile pills with intensity dots, and clean price/Add/Compare actions below the photo (never overlapping bottle art).
+- **Authentic Product Photography + Bespoke Editorial Atmosphere:** Every bottle uses authentic Norfolk merchant photography; regional atlases and craft storytelling sections pair bespoke atmospheric editorial photography.
+- **Full Provenance & Accessibility:** WCAG 2.2 AA contrast (≥ 4.5:1 across all flavor pills and dark/light surfaces), keyboard-accessible dialogs, preserved WooCommerce IDs/routes, and transparent preview commerce boundaries.

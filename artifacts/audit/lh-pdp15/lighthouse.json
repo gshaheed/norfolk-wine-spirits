@@ -1,0 +1,102 @@
+[
+  {
+    "formFactor": "mobile",
+    "path": "product.html?id=gm-speymalt-19",
+    "perf": 94,
+    "a11y": 100,
+    "bp": 96,
+    "seo": 60,
+    "lcp": "2.9 s",
+    "cls": "0",
+    "tbt": "50 ms",
+    "fails": [
+      "first-contentful-paint (1.8 s)",
+      "largest-contentful-paint (2.9 s)",
+      "errors-in-console",
+      "mainthread-work-breakdown (4.5 s)",
+      "bootup-time (2.4 s)",
+      "largest-contentful-paint-element (2,930 ms)",
+      "prioritize-lcp-image (Est savings of 460 ms)",
+      "uses-long-cache-ttl (18 resources found)",
+      "render-blocking-resources (Est savings of 1,140 ms)",
+      "unminified-css (Est savings of 4 KiB)",
+      "unminified-javascript (Est savings of 8 KiB)",
+      "unused-css-rules (Est savings of 17 KiB)"
+    ]
+  },
+  {
+    "formFactor": "mobile",
+    "path": "index.html",
+    "perf": 89,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 60,
+    "lcp": "2.5 s",
+    "cls": "0.148",
+    "tbt": "160 ms",
+    "fails": [
+      "max-potential-fid (220 ms)",
+      "cumulative-layout-shift (0.148)",
+      "mainthread-work-breakdown (5.5 s)",
+      "bootup-time (2.7 s)",
+      "layout-shifts (2 layout shifts found)",
+      "uses-long-cache-ttl (36 resources found)",
+      "offscreen-images (Est savings of 62 KiB)",
+      "render-blocking-resources (Est savings of 230 ms)",
+      "unminified-css (Est savings of 4 KiB)",
+      "unminified-javascript (Est savings of 5 KiB)",
+      "unused-css-rules (Est savings of 17 KiB)",
+      "uses-responsive-images (Est savings of 126 KiB)"
+    ]
+  },
+  {
+    "formFactor": "desktop",
+    "path": "product.html?id=gm-speymalt-19",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 96,
+    "seo": 60,
+    "lcp": "0.7 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "fails": [
+      "errors-in-console",
+      "prioritize-lcp-image (Est savings of 100 ms)",
+      "uses-long-cache-ttl (18 resources found)",
+      "render-blocking-resources (Est savings of 290 ms)",
+      "unminified-css (Est savings of 4 KiB)",
+      "unminified-javascript (Est savings of 8 KiB)",
+      "unused-css-rules (Est savings of 18 KiB)",
+      "uses-responsive-images (Est savings of 68 KiB)",
+      "dom-size (831 elements)",
+      "is-crawlable",
+      "cache-insight (Est savings of 127 KiB)",
+      "forced-reflow-insight"
+    ]
+  },
+  {
+    "formFactor": "desktop",
+    "path": "index.html",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 60,
+    "lcp": "0.5 s",
+    "cls": "0.003",
+    "tbt": "0 ms",
+    "fails": [
+      "uses-long-cache-ttl (36 resources found)",
+      "render-blocking-resources (Est savings of 60 ms)",
+      "unminified-css (Est savings of 4 KiB)",
+      "unminified-javascript (Est savings of 5 KiB)",
+      "unused-css-rules (Est savings of 18 KiB)",
+      "uses-responsive-images (Est savings of 176 KiB)",
+      "dom-size (1,004 elements)",
+      "is-crawlable",
+      "cache-insight (Est savings of 219 KiB)",
+      "forced-reflow-insight",
+      "image-delivery-insight (Est savings of 174 KiB)",
+      "network-dependency-tree-insight"
+    ]
+  }
+]

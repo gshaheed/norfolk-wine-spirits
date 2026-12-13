@@ -18,7 +18,10 @@ cats = {c['slug']: c for c in DATA['categories']}
 
 knowledge = {
     'styles': [{'slug': s, 'name': n, 'text': t, 'count': cats.get(s, {}).get('count')} for s, n, t in K.STYLES],
-    'regions': [{'name': n, 'where': w, 'usual': u, 'examples': ex} for n, w, u, ex in K.SCOTCH_REGIONS],
+    'flavorProfiles': K.FLAVOR_PROFILES,
+    'regions': [{'name': n, 'where': w, 'usual': u, 'examples': ex, **(K.REGION_META.get(n, {}))} for n, w, u, ex in K.SCOTCH_REGIONS],
+    'regionMeta': K.REGION_META,
+    'worldTerroirs': K.WORLD_TERROIRS,
     'countries': [{'slug': s, 'text': t, 'name': cats[s]['name'], 'count': cats[s]['count']} for s, t in K.COUNTRIES.items() if s in cats],
     'casks': [{'key': k, 'name': n, 'what': w, 'usual': u} for k, n, w, u in K.CASKS],
     'sizes': [{'name': n, 'litres': v} for n, v in K.SIZES],
@@ -26,6 +29,7 @@ knowledge = {
     'label': {'id': K.LABEL['id'], 'parts': [{'text': t, 'what': w, 'note': d} for t, w, d in K.LABEL['parts']]},
     'distilleries': {k: {'where': w, 'text': t} for k, (w, t) in K.DISTILLERIES.items()},
     'bottlers': {n: {'where': w, 'text': t} for n, w, t in K.BOTTLERS},
+    'producersCatalog': K.PRODUCERS_CATALOG,
     'facts': K.FACTS,
     'producers': {k: {'distillery': d, 'bottler': b} for k, (d, b) in K.PRODUCERS.items()},
     'regionColour': K.REGION_COLOUR,

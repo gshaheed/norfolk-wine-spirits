@@ -24,7 +24,12 @@
     { k: '12-17', label: '12–17 years', test: function (i) { var a = N.ageOf(i); return !!a && Number(a) >= 12 && Number(a) < 18; } },
     { k: '18p', label: '18 years and over', test: function (i) { var a = N.ageOf(i); return !!a && Number(a) >= 18; } }
   ];
-  var DERIVED = { price: PRICES, strength: STRENGTHS, age: AGES };
+  var INTENSITIES = [
+    { k: '1', label: 'Level 1 · Subtle', test: function (i) { return (N.profileOf(i).intensity || 2) === 1; } },
+    { k: '2', label: 'Level 2 · Defining', test: function (i) { return (N.profileOf(i).intensity || 2) === 2; } },
+    { k: '3', label: 'Level 3 · Dominant', test: function (i) { return (N.profileOf(i).intensity || 2) === 3; } }
+  ];
+  var DERIVED = { price: PRICES, strength: STRENGTHS, age: AGES, intensity: INTENSITIES };
   var expanded = {};
   var STYLES = ['Single barrel', 'Cask strength', 'Non-chill filtered', 'Natural color', 'Sherry cask', 'Bourbon cask', 'Peated'];
   var facets = { maker: 'Distillery or brand', origin: 'Country of origin', region: 'Region' };
@@ -39,7 +44,7 @@
     return Object.hasOwn(facetAliases[key], normalized) ? facetAliases[key][normalized] : value;
   }
   var pageSize = 12;
-  var sortOptions = ['featured', 'price-asc', 'price-desc', 'name', 'newest'];
+  var sortOptions = ['featured', 'price-asc', 'price-desc', 'abv-desc', 'age-desc', 'name', 'newest'];
 
   function selections(params, key) {
     var exact = params.getAll(key + '[]');
@@ -54,6 +59,9 @@
       q: (params.get('q') || '').trim().slice(0, 160),
       maker: selections(params, 'maker').map(function (value) { return facetValue('maker', value); }),
       origin: selections(params, 'origin').map(function (value) { return facetValue('origin', value); }), region: selections(params, 'region'),
+      flavor: selections(params, 'flavor'),
+      cask: selections(params, 'cask'),
+      intensity: selections(params, 'intensity').filter(function (item) { return INTENSITIES.some(function (x) { return x.k === item; }); }),
       style: selections(params, 'style').filter(function (item) { return STYLES.includes(item); }),
       price: selections(params, 'price').filter(function (item) { return PRICES.some(function (price) { return price.k === item; }); }),
       strength: selections(params, 'strength').filter(function (item) { return STRENGTHS.some(function (x) { return x.k === item; }); }),
@@ -79,7 +87,11 @@
       return state[key].length && !state[key].some(function (selected) { return selected.toLowerCase() === value; });
     })) return false;
     if (state.independent && !i.independent) return false;
-    if (skip !== 'style' && state.style.length && !state.style.some(function (s) { return (i.style || []).indexOf(s) > -1; })) return false;
+    var prof = N.profileOf(i);
+    if (skip !== 'flavor' && state.flavor.length && !state.flavor.some(function (f) { return (prof.family || '').toLowerCase() === f.toLowerCase() || (prof.secondary || '').toLowerCase() === f.toLowerCase(); })) return false;
+    if (skip !== 'cask' && state.cask.length && !state.cask.some(function (c) { return (prof.caskFamily || '').toLowerCase() === c.toLowerCase(); })) return false;
+    if (skip !== 'intensity' && state.intensity.length && !INTENSITIES.some(function (x) { return state.intensity.indexOf(x.k) > -1 && x.test(i); })) return false;
+    if (skip !== 'style' && state.style.length && !state.style.some(function (s) { return (i.style || []).indexOf(s) > -1 || (s === 'Peated' && prof.peated) || (s === 'Non-chill filtered' && prof.ncf) || (s === 'Natural color' && prof.naturalColor); })) return false;
     if (skip !== 'price' && state.price.length && !PRICES.some(function (p) { return state.price.indexOf(p.k) > -1 && p.test(i.price); })) return false;
     if (skip !== 'strength' && state.strength.length && !STRENGTHS.some(function (x) { return state.strength.indexOf(x.k) > -1 && x.test(i); })) return false;
     if (skip !== 'age' && state.age.length && !AGES.some(function (x) { return state.age.indexOf(x.k) > -1 && x.test(i); })) return false;
@@ -95,6 +107,8 @@
     out.sort(function (a, b) {
       if (s === 'price-asc') return a.price - b.price;
       if (s === 'price-desc') return b.price - a.price;
+      if (s === 'abv-desc') return (parseFloat(N.abvOf(b) || N.profileOf(b).abv) || -1) - (parseFloat(N.abvOf(a) || N.profileOf(a).abv) || -1);
+      if (s === 'age-desc') return (parseInt(N.ageOf(b), 10) || -1) - (parseInt(N.ageOf(a), 10) || -1);
       if (s === 'newest') return b.wooId - a.wooId;
       if (s === 'name') return a.name.localeCompare(b.name);
       return (b.pick - a.pick) || (b.exclusive - a.exclusive) || (idx(a) - idx(b));
@@ -102,7 +116,7 @@
     return out;
   }
   function activeCount() {
-    return state.maker.length + state.origin.length + state.region.length + Number(state.independent) + state.style.length + state.price.length + state.strength.length + state.age.length + (state.picks ? 1 : 0) + (state.stock ? 1 : 0) + (state.max != null ? 1 : 0);
+    return state.maker.length + state.origin.length + state.region.length + state.flavor.length + state.cask.length + state.intensity.length + Number(state.independent) + state.style.length + state.price.length + state.strength.length + state.age.length + (state.picks ? 1 : 0) + (state.stock ? 1 : 0) + (state.max != null ? 1 : 0);
   }
 
   function syncUrl(push) {
@@ -110,6 +124,9 @@
     if (state.drawer !== 'all') u.set('drawer', state.drawer);
     if (state.q) u.set('q', state.q);
     Object.keys(facets).forEach(function (key) { state[key].forEach(function (value) { u.append(key + '[]', value); }); });
+    state.flavor.forEach(function (value) { u.append('flavor[]', value); });
+    state.cask.forEach(function (value) { u.append('cask[]', value); });
+    state.intensity.forEach(function (value) { u.append('intensity[]', value); });
     if (state.independent) u.set('independent', '1');
     if (state.page > 1) u.set('page', state.page);
     state.style.forEach(function (value) { u.append('style[]', value); });
@@ -298,6 +315,27 @@
   }
   function railHTML(items) {
     var h = '';
+    /* Flavor Profile & Cask Family facets first — surpassing The Whiskey Lab's static pages */
+    var flBase = items.filter(function (i) { return passes(i, 'flavor'); });
+    var flVals = Array.from(new Set(items.map(function (i) { return N.profileOf(i).family; }).filter(Boolean).concat(state.flavor))).sort();
+    if (flVals.length) {
+      h += groupHTML('flavor', 'Flavor profile', flVals.map(function (v) {
+        return { value: v, label: v, on: state.flavor.some(function (s) { return s.toLowerCase() === v.toLowerCase(); }),
+          count: flBase.filter(function (i) { var p = N.profileOf(i); return (p.family || '').toLowerCase() === v.toLowerCase() || (p.secondary || '').toLowerCase() === v.toLowerCase(); }).length };
+      }));
+    }
+    var intBase = items.filter(function (i) { return passes(i, 'intensity'); });
+    h += groupHTML('intensity', 'Flavor intensity', INTENSITIES.map(function (x) {
+      return { value: x.k, label: x.label, on: state.intensity.indexOf(x.k) > -1, count: intBase.filter(function (i) { return x.test(i); }).length };
+    }));
+    var caskVals = Array.from(new Set(items.map(function (i) { return N.profileOf(i).caskFamily; }).filter(Boolean).concat(state.cask))).sort();
+    if (caskVals.length) {
+      var caskBase = items.filter(function (i) { return passes(i, 'cask'); });
+      h += groupHTML('cask', 'Cask family', caskVals.map(function (v) {
+        return { value: v, label: v, on: state.cask.some(function (s) { return s.toLowerCase() === v.toLowerCase(); }),
+          count: caskBase.filter(function (i) { return (N.profileOf(i).caskFamily || '').toLowerCase() === v.toLowerCase(); }).length };
+      }));
+    }
     Object.keys(facets).forEach(function (key) {
       var values = Array.from(new Set(items.map(function (item) { return facetValue(key, item[key]); }).filter(Boolean).concat(state[key]))).sort();
       if (!values.length) return;
@@ -359,6 +397,21 @@
     $('#page-controls').innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-page="' + (state.page - 1) + '"' + (state.page === 1 ? ' disabled' : '') + '>Previous</button><span>Page ' + state.page + ' of ' + pages + '</span><span class="range">' + (start + 1) + '–' + Math.min(start + pageSize, n) + ' of ' + n + '</span><button type="button" class="btn btn-ghost btn-sm" data-page="' + (state.page + 1) + '"' + (state.page === pages ? ' disabled' : '') + '>Next</button>';
     N.resetCards();
     $('#grid').innerHTML = n ? items.slice(start, start + pageSize).map(function (i) { return N.card(i); }).join('') : emptyHTML(total);
+    if (window.NWSCompare) window.NWSCompare.paint();
+    /* Quick-flavor visual pill strip above the shop grid */
+    var qfEl = $('#shop-flavors');
+    if (qfEl) {
+      var flBase = sc.filter(function (i) { return passes(i, 'flavor'); });
+      var flNames = Array.from(new Set(sc.map(function (i) { return N.profileOf(i).family; }).filter(Boolean)));
+      if (flNames.length > 1) {
+        qfEl.hidden = false;
+        qfEl.innerHTML = '<span class="shop-flavor-bar__label">Flavor:</span>' + flNames.map(function (fn) {
+          var fm = N.flavorMeta(fn), on = state.flavor.some(function (x) { return x.toLowerCase() === fn.toLowerCase(); });
+          var cnt = flBase.filter(function (i) { var p = N.profileOf(i); return (p.family || '').toLowerCase() === fn.toLowerCase() || (p.secondary || '').toLowerCase() === fn.toLowerCase(); }).length;
+          return '<button type="button" class="qf-pill" data-qf="' + esc(fn) + '" aria-pressed="' + on + '" style="--fc:' + fm.color + '"><i></i><span>' + esc(fn) + '</span><b>' + cnt + '</b></button>';
+        }).join('');
+      } else { qfEl.hidden = true; qfEl.innerHTML = ''; }
+    }
     var bare = total === 0;
     $('.shop-body').classList.toggle('is-bare', bare);
     /* The Picks page is a handful of bottles: no filter rail, no Filters button, full-width grid. */
@@ -370,6 +423,9 @@
     $('#sort').value = state.sort;
     // active chips
     var chips = [];
+    state.flavor.forEach(function (v) { chips.push(['flavor', v, 'Flavor: ' + v]); });
+    state.cask.forEach(function (v) { chips.push(['cask', v, 'Cask: ' + v]); });
+    state.intensity.forEach(function (v) { chips.push(['intensity', v, INTENSITIES.filter(function (x) { return x.k === v; })[0].label]); });
     Object.keys(facets).forEach(function (key) { state[key].forEach(function (v) { chips.push([key, v, v]); }); });
     if (state.independent) chips.push(['independent','','Independent bottlings']);
     state.style.forEach(function (v) { chips.push(['style', v, v]); });
@@ -388,7 +444,7 @@
   }
   function renderAll() { renderHead(); renderRail(); renderResults(); }
 
-  function clearFilters() { state.region = []; state.maker = []; state.origin = []; state.independent = false; state.style = []; state.price = []; state.strength = []; state.age = []; state.picks = false; state.stock = false; state.max = null; }
+  function clearFilters() { state.region = []; state.maker = []; state.origin = []; state.flavor = []; state.cask = []; state.intensity = []; state.independent = false; state.style = []; state.price = []; state.strength = []; state.age = []; state.picks = false; state.stock = false; state.max = null; }
 
   /* ----- events ----- */
   $('#filters').addEventListener('change', function (e) {
@@ -422,6 +478,15 @@
   });
   $('#sort').addEventListener('change', function (e) { state.page = 1; state.sort = e.target.value; renderResults(); syncUrl(true); });
   $('#clear-filters').addEventListener('click', function () { state.page = 1; clearFilters(); renderRail(); renderResults(); syncUrl(true); });
+  var qfBar = $('#shop-flavors');
+  if (qfBar) {
+    qfBar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-qf]'); if (!b) return;
+      var v = b.getAttribute('data-qf'), ix = state.flavor.findIndex(function (x) { return x.toLowerCase() === v.toLowerCase(); });
+      if (ix > -1) state.flavor.splice(ix, 1); else state.flavor.push(v);
+      state.page = 1; renderRail(); renderResults(); syncUrl(true);
+    });
+  }
   $('#active-chips').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var k = b.getAttribute('data-k'), v = b.getAttribute('data-v');

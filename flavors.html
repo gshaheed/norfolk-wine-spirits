@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore by Flavor &amp; Tasting Profiles — Norfolk Wine &amp; Spirits</title>
+<meta name="description" content="Explore Norfolk Wine &amp; Spirits by tasting profile, intensity 1–3, sensory notes, and cask maturation across whisky, wine, craft beer and spirits.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="assets/img/editorial/brand-mark.png">
+<link rel="preload" href="assets/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-surface="flavors">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-top"></div>
+<main tabindex="-1" id="main">
+  <header class="hub-hero">
+    <img class="hub-hero__bg" src="assets/img/editorial/craft/sherry-casks.webp" width="1280" height="714" alt="" fetchpriority="high">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Explore by Flavor</li></ol></nav>
+    <p class="band-eyebrow">Sensory Architecture</p>
+    <h1>Explore by <em>Flavor Profile</em></h1>
+    <p class="lede">Every bottle on Norfolk’s shelf is classified into a clear tasting family and a 1–3 intensity scale—drawn from published producer and critic notes, so you can shop by what’s actually in the glass.</p>
+    <div class="hub-tabs" role="group" aria-label="Department" id="flavor-dept-tabs">
+      <button type="button" class="hub-tab" data-fdept="whisky" aria-pressed="true">Whisky (5 Profiles)</button>
+      <button type="button" class="hub-tab" data-fdept="wine" aria-pressed="false">Wine</button>
+      <button type="button" class="hub-tab" data-fdept="beer" aria-pressed="false">Craft Beer &amp; Cider</button>
+      <button type="button" class="hub-tab" data-fdept="spirits" aria-pressed="false">Other Spirits</button>
+    </div>
+  </header>
+
+  <section class="band band--ivory" aria-labelledby="profiles-h">
+    <div class="band-head">
+      <div><p class="band-eyebrow">Tasting Families</p><h2 id="profiles-h">The profiles, <em>decoded</em></h2></div>
+      <button type="button" class="btn btn-ink" data-open-finder>Launch Guided Bottle Finder</button>
+    </div>
+    <div class="flavor-grid" id="flavor-cards"></div>
+  </section>
+
+  <!-- Reading the Scale: Intensity 1-3 & Maturation vs. Finish -->
+  <section class="band band--white" aria-labelledby="scale-h">
+    <div style="max-width:820px;margin:0 auto;text-align:center">
+      <p class="band-eyebrow" style="justify-content:center">Reading the scale</p>
+      <h2 id="scale-h">Intensity <em>1 to 3</em></h2>
+      <p class="lede" style="margin:12px auto 0;max-width:60ch">Intensity isn’t about quality—a Level 1 whisky isn’t milder in craft than a Level 3. It tells you how forcefully the primary flavor profile commands the glass.</p>
+    </div>
+    <div class="manifesto-grid" style="border-top-color:var(--line);margin-top:36px">
+      <div style="text-align:center;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper)">
+        <div class="intensity-pips" style="justify-content:center;margin-bottom:14px"><i class="on"></i><i></i><i></i></div>
+        <h3 style="font-size:22px;margin-bottom:8px">Level 1 · Subtle</h3>
+        <p style="font-size:14.5px;color:var(--ink-2);line-height:1.6">The profile is present in the background while distillery character, malt sweetness or crisp terroir shares the stage equally.</p>
+      </div>
+      <div style="text-align:center;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper)">
+        <div class="intensity-pips" style="justify-content:center;margin-bottom:14px"><i class="on"></i><i class="on"></i><i></i></div>
+        <h3 style="font-size:22px;margin-bottom:8px">Level 2 · Defining</h3>
+        <p style="font-size:14.5px;color:var(--ink-2);line-height:1.6">The unmistakable lead character of the pour. Supporting flavors add layered complexity without competing for attention.</p>
+      </div>
+      <div style="text-align:center;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper)">
+        <div class="intensity-pips" style="justify-content:center;margin-bottom:14px"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <h3 style="font-size:22px;margin-bottom:8px">Level 3 · Dominant</h3>
+        <p style="font-size:14.5px;color:var(--ink-2);line-height:1.6">Full commitment—think 1st-fill Oloroso sherry bombs, cask-strength Islay peat, or high-rye single barrels that command the glass.</p>
+      </div>
+    </div>
+
+    <div class="split-profiles" style="margin-top:40px">
+      <article class="prof-card prof-card--light">
+        <span class="prof-card__k">Cask Education</span>
+        <h3>Full Maturation</h3>
+        <p>The spirit spent its entire life in one type of cask. Every year in the wood shapes its structure—a 19-year single malt fully matured in a 1st-fill sherry hogshead has nearly two decades of dried fruit, oak tannin and deep colour baked into its core.</p>
+      </article>
+      <article class="prof-card prof-card--dark">
+        <span class="prof-card__k">Cask Education</span>
+        <h3>Cask Finish</h3>
+        <p>After maturing in an initial cask (commonly ex-bourbon oak), the whisky is transferred to a second cask—such as Madeira, Caribbean rum, or PX sherry—for its final months or years, layering fresh aromatics on top of the original spirit.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Interactive Sensory Note Explorer (Surpasses WL!) -->
+  <section class="band band--ivory" aria-labelledby="note-ex-h">
+    <div class="band-head">
+      <div>
+        <p class="band-eyebrow">Interactive Note Explorer</p>
+        <h2 id="note-ex-h">Shop by <em>specific tasting note</em></h2>
+        <p style="margin-top:8px;color:var(--ink-2)">Pick any flavor descriptor below to immediately surface matching bottles from Norfolk’s catalog.</p>
+      </div>
+      <a class="arrow-link" href="shop.html">Open Full Faceted Shop</a>
+    </div>
+    <div class="note-cloud" id="note-cloud" role="group" aria-label="Filter by tasting note"></div>
+    <p id="note-status" style="font-size:14px;color:var(--muted);margin-bottom:16px" aria-live="polite"></p>
+    <div class="grid" id="note-results"></div>
+  </section>
+</main>
+<div id="site-bottom"></div>
+<script src="assets/data/catalog-snapshot.js"></script>
+<script src="assets/data/services.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/data/knowledge.js"></script>
+<script src="assets/data/bottles.js"></script>
+<script src="assets/data/profiles.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/compare.js"></script>
+<script src="assets/js/finder.js"></script>
+<script src="assets/js/flavors.js"></script>
+</body>
+</html>

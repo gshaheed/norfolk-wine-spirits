@@ -1,14 +1,12 @@
-"""Descriptive whisky content for the v5 prototype.
+"""Descriptive spirits, wine and beer encyclopedia content for Norfolk Wine & Spirits.
 
-Rules for this file (see docs/research/WHISKEYLAB_ANALYSIS.md):
-- Definitions, legal rules and public facts about producers only. Nothing here describes how a specific bottle tastes.
-- Regional and cask notes are written as what a style or cask *usually* brings, never as a claim about one bottle.
-- Shelf counts come from the catalogue snapshot, never from this file.
-- Anything the owner should confirm before launch is marked CHECK.
+Rules for this file:
+- Definitions, legal rules, public producer/regional facts, and general category craft only.
+- Individual bottle tasting notes live in docs/research/product-sources/ (compiled via build-product-notes.py).
+- Shelf counts come from the catalogue snapshot, never hard-coded here.
 """
 
 STYLES = [
-    # (category slug, name, definition)
     ('single-malt-scotch-whisky', 'Single malt Scotch',
      'Made at one distillery in Scotland, from malted barley only, in pot stills, and aged at least three years in oak casks in Scotland.'),
     ('bourbon-whiskey', 'Bourbon',
@@ -27,8 +25,150 @@ STYLES = [
      'Malted barley whisky from one Indian distillery. In a hot climate whisky matures much faster than in Scotland.'),
 ]
 
+FLAVOR_PROFILES = [
+    # Whisky — 5 core profiles (matching & surpassing The Whiskey Lab with WCAG AA contrast)
+    {
+        'key': 'rich-dried-fruit', 'name': 'Rich & Dried Fruit', 'dept': 'whisky',
+        'color': '#6e1d32', 'ink': '#ffffff',
+        'tagline': 'Sherry, Madeira & Port cask depth',
+        'summary': 'Raisins, dried figs, dark chocolate, orange marmalade, roasted nuts and baking spice. Driven by European oak and fortified wine casks—Oloroso, Pedro Ximénez, Madeira or Tawny Port.',
+        'casks': '1st-fill Oloroso & PX sherry butts, Madeira casks, Port pipes',
+        'notes': ['raisins', 'orange marmalade', 'dark chocolate', 'dried fig', 'cinnamon', 'toffee', 'espresso'],
+    },
+    {
+        'key': 'oak-spice', 'name': 'Oak & Spice', 'dept': 'whisky',
+        'color': '#7a4d19', 'ink': '#ffffff',
+        'tagline': 'Charred oak, baking spice & toasted caramel',
+        'summary': 'Vanilla bean, toasted caramel, clove, cracked black pepper, rye spice and warm charred oak. Classic territory for single-barrel bourbons, bold ryes and active American oak malts.',
+        'casks': 'New charred American white oak, refill bourbon hogsheads, virgin oak',
+        'notes': ['vanilla', 'caramel', 'clove', 'cinnamon', 'toasted oak', 'baking spice', 'rye spice'],
+    },
+    {
+        'key': 'bright-fruity', 'name': 'Bright & Fruity', 'dept': 'whisky',
+        'color': '#946510', 'ink': '#ffffff',
+        'tagline': 'Orchard fruit, honey & citrus lift',
+        'summary': 'Crisp green apple, poached pear, heather honey, lemon zest, apricot and delicate floral malt. Spirit-forward whiskies where distillate purity and refill or rum casks shine.',
+        'casks': 'Ex-bourbon barrels, refill hogsheads, Caribbean rum finishes',
+        'notes': ['green apple', 'honey', 'citrus', 'pear', 'vanilla', 'tropical fruit', 'floral'],
+    },
+    {
+        'key': 'coastal-maritime', 'name': 'Coastal & Maritime', 'dept': 'whisky',
+        'color': '#145c63', 'ink': '#ffffff',
+        'tagline': 'Sea spray, mineral salinity & crisp air',
+        'summary': 'Salt air, wet stone, oyster shell, lemon oil and clean briny poise. Shaped by coastal and island warehouses where maritime air breathes through the oak across years of maturation.',
+        'casks': 'Refill hogsheads, coastal dunnage barrels, ex-bourbon oak',
+        'notes': ['sea salt', 'brine', 'mineral', 'citrus peel', 'heather', 'wax', 'oyster shell'],
+    },
+    {
+        'key': 'smoke-peat', 'name': 'Smoke & Peat', 'dept': 'whisky',
+        'color': '#2d3136', 'ink': '#ffffff',
+        'tagline': 'Campfire embers, peat & maritime smoke',
+        'summary': 'Kiln-dried peated barley delivering anything from wispy woodsmoke and charred citrus at lower intensity to commanding medicinal tar, bonfire ash and smoked salt at level 3.',
+        'casks': 'Islay & Island peated malts in bourbon, sherry or rum casks',
+        'notes': ['peat smoke', 'campfire', 'charred oak', 'ash', 'brine', 'tobacco', 'black pepper'],
+    },
+    # Wine profiles
+    {
+        'key': 'full-structured-red', 'name': 'Full & Structured Red', 'dept': 'wine',
+        'color': '#5a1626', 'ink': '#ffffff',
+        'tagline': 'Noble tannins, dark fruit & cellar depth',
+        'summary': 'Blackberry, dried rose, cedar, tobacco leaf and firm tannic structure built for decanting, rich meals and bottle age—from Barolo Nebbiolo to California Cabernet Sauvignon.',
+        'casks': 'Large Slavonian oak casks, French & American oak barriques',
+        'notes': ['blackberry', 'rose', 'earth', 'cedar', 'cocoa', 'spice'],
+    },
+    {
+        'key': 'juicy-medium-red', 'name': 'Juicy & Medium Red', 'dept': 'wine',
+        'color': '#802235', 'ink': '#ffffff',
+        'tagline': 'Supple berry fruit & weeknight poise',
+        'summary': 'Ripe red cherry, plum, soft spice and silky tannins that open easily in the glass alongside everyday dinners.',
+        'casks': 'Neutral oak & stainless steel',
+        'notes': ['red cherry', 'plum', 'berry', 'soft spice', 'mocha'],
+    },
+    {
+        'key': 'rich-oaked-white', 'name': 'Rich & Oaked White', 'dept': 'wine',
+        'color': '#8a6318', 'ink': '#ffffff',
+        'tagline': 'Creamy orchard fruit & toasted oak',
+        'summary': 'Baked apple, ripe pear, lemon curd, hazelnut and subtle vanilla oak from barrel fermentation and lees stirring.',
+        'casks': 'French oak barrels & sur-lie ageing',
+        'notes': ['baked apple', 'lemon curd', 'brioche', 'vanilla', 'hazelnut'],
+    },
+    {
+        'key': 'crisp-mineral-white', 'name': 'Crisp & Mineral White', 'dept': 'wine',
+        'color': '#266150', 'ink': '#ffffff',
+        'tagline': 'Zesty citrus, wet stone & bright acidity',
+        'summary': 'Grapefruit, passionfruit, white blossom, saline minerality and mouth-watering freshness from cool maritime and limestone vineyards.',
+        'casks': 'Stainless steel & concrete vats',
+        'notes': ['grapefruit', 'lime', 'mineral', 'white peach', 'herbs'],
+    },
+    {
+        'key': 'sparkling-fresh', 'name': 'Sparkling & Fresh', 'dept': 'wine',
+        'color': '#35536b', 'ink': '#ffffff',
+        'tagline': 'Fine bubbles, white peach & crisp finish',
+        'summary': 'Traditional-method Crémant, Blanc de Blancs and Italian Prosecco with bright apple, pear, citrus zest and lively perlage.',
+        'casks': 'Traditional bottle fermentation or Charmat tank',
+        'notes': ['green apple', 'white peach', 'citrus', 'brioche', 'floral'],
+    },
+    # Beer & Cider profiles
+    {
+        'key': 'bright-hoppy', 'name': 'Bright & Hoppy', 'dept': 'beer',
+        'color': '#255936', 'ink': '#ffffff',
+        'tagline': 'Pine resin, grapefruit & crisp bitterness',
+        'summary': 'Aromatic American hops driving bright citrus peel, pine needles and a clean, dry finish.',
+        'casks': 'Dry-hopped stainless steel',
+        'notes': ['grapefruit', 'pine', 'citrus zest', 'floral hops', 'crisp malt'],
+    },
+    {
+        'key': 'hazy-juicy', 'name': 'Hazy & Juicy', 'dept': 'beer',
+        'color': '#9c5c12', 'ink': '#ffffff',
+        'tagline': 'Tropical stone fruit & soft mouthfeel',
+        'summary': 'New England-style unfiltered ales bursting with mango, tangerine, peach and low bitterness.',
+        'casks': 'Late & dry-hopped unfiltered conditioning',
+        'notes': ['mango', 'tangerine', 'peach', 'oats', 'tropical hops'],
+    },
+    {
+        'key': 'crisp-malty', 'name': 'Crisp & Malty', 'dept': 'beer',
+        'color': '#6b4c28', 'ink': '#ffffff',
+        'tagline': 'Clean lagers, pilsners & rich maple ales',
+        'summary': 'From snappy Bavarian-inspired Czech pilsners to dark maple-kissed New England seasonal ales.',
+        'casks': 'Cold lagering & specialty malt bills',
+        'notes': ['bready malt', 'noble hops', 'maple', 'toasted biscuit', 'crisp'],
+    },
+    {
+        'key': 'orchard-cider', 'name': 'Orchard Cider', 'dept': 'beer',
+        'color': '#7d3528', 'ink': '#ffffff',
+        'tagline': 'Fresh-pressed New England apples',
+        'summary': 'Unfiltered and crisp dry ciders fermented from local New England orchard blends.',
+        'casks': 'Cold-fermented fresh apple press',
+        'notes': ['crisp apple', 'orchard pear', 'dry finish', 'tart citrus'],
+    },
+    # Spirits profiles
+    {
+        'key': 'cask-aged-rich', 'name': 'Cask-Aged Rich', 'dept': 'spirits',
+        'color': '#6a381f', 'ink': '#ffffff',
+        'tagline': 'Vintage Armagnac, aged rum & añejo depth',
+        'summary': 'Decades in Gascon black oak or tropical casks bringing rancio, dried apricot, molasses, cocoa and warm spice.',
+        'casks': 'Gascon oak, ex-bourbon, Calvados & sherry casks',
+        'notes': ['dried apricot', 'molasses', 'rancio', 'toffee', 'cocoa', 'oak spice'],
+    },
+    {
+        'key': 'botanical-herbal', 'name': 'Botanical & Herbal', 'dept': 'spirits',
+        'color': '#1f5446', 'ink': '#ffffff',
+        'tagline': 'Juniper, Highland botanicals & aromatic spice',
+        'summary': 'Crisp juniper, sea buckthorn, angelica, citrus peel, ginger and traditional vapor-distilled botanicals.',
+        'casks': 'Copper pot & Carterhead vapor infusion',
+        'notes': ['juniper', 'citrus peel', 'ginger', 'anise', 'coriander', 'pine'],
+    },
+    {
+        'key': 'bright-clean', 'name': 'Bright & Clean', 'dept': 'spirits',
+        'color': '#39526b', 'ink': '#ffffff',
+        'tagline': 'Pure agave, mineral clarity & crisp spirits',
+        'summary': 'Unaged highland agave, crisp charcoal-filtered spirits and bright fruit-forward pours.',
+        'casks': 'Stainless steel & copper stills',
+        'notes': ['roasted agave', 'white pepper', 'citrus', 'clean mineral', 'berry'],
+    },
+]
+
 SCOTCH_REGIONS = [
-    # (name, where, what to expect, example store bottles by snapshot id)
     ('Speyside', 'The valley of the River Spey in north-east Scotland, home to more malt distilleries than any other region.',
      'Often fruity and elegant, and many are matured in sherry casks.', ['gm-speymalt-19', '14390', '1533083']),
     ('Highlands', 'The largest region: most of the mainland north of the Lowlands that isn’t Speyside.',
@@ -43,8 +183,34 @@ SCOTCH_REGIONS = [
      'Traditionally lighter, grassy and floral; some distilleries triple distil.', []),
 ]
 
+REGION_META = {
+    'Speyside': {'image': 'assets/img/editorial/regions/speyside.webp', 'accent': '#b4642a', 'signature': 'Honeyed fruit, orchard apple & sherry-cask richness', 'query': 'shop.html?drawer=scotch-whisky&region[]=Speyside', 'country': 'Scotland'},
+    'Islay': {'image': 'assets/img/editorial/regions/islay.webp', 'accent': '#3d636e', 'signature': 'Peat smoke, Atlantic sea spray & maritime iodine', 'query': 'shop.html?drawer=scotch-whisky&region[]=Islay', 'country': 'Scotland'},
+    'Highlands': {'image': 'assets/img/editorial/regions/highlands.webp', 'accent': '#6c5a34', 'signature': 'Heather honey, waxy fruit & mountain spice', 'query': 'shop.html?drawer=scotch-whisky&region[]=Highland', 'country': 'Scotland'},
+    'Islands': {'image': 'assets/img/editorial/regions/islands.webp', 'accent': '#2d6864', 'signature': 'Coastal brine, peppered smoke & wild sea air', 'query': 'shop.html?drawer=scotch-whisky&region[]=Islands', 'country': 'Scotland'},
+    'Campbeltown': {'image': 'assets/img/editorial/regions/campbeltown.webp', 'accent': '#5a4a78', 'signature': 'Oily texture, maritime brine & gentle dunnage smoke', 'query': 'shop.html?drawer=scotch-whisky&q=Campbeltown', 'country': 'Scotland'},
+    'Lowlands': {'image': 'assets/img/editorial/regions/speyside.webp', 'accent': '#5c7448', 'signature': 'Delicate cereal, grass, citrus blossom & triple-distilled poise', 'query': 'shop.html?drawer=scotch-whisky&q=Lowland', 'country': 'Scotland'},
+    'Kentucky': {'image': 'assets/img/editorial/regions/kentucky.webp', 'accent': '#9c3b1c', 'signature': 'Charred white oak, limestone water, caramel & rye spice', 'query': 'shop.html?drawer=bourbon', 'country': 'United States'},
+    'Japan': {'image': 'assets/img/editorial/regions/japan.webp', 'accent': '#3c5f56', 'signature': 'Precision blending, Mizunara sandalwood, mountain water & poise', 'query': 'shop.html?drawer=japanese', 'country': 'Japan'},
+    'Wine Terroir': {'image': 'assets/img/editorial/regions/wine-terroir.webp', 'accent': '#6e1d32', 'signature': 'Barolo Crus, Graves limestone, Napa hillsides & Marlborough valleys', 'query': 'shop.html?drawer=wine', 'country': 'World'},
+}
+
+WORLD_TERROIRS = [
+    {'name': 'Kentucky & American Heartland', 'dept': 'whisky', 'country': 'United States', 'image': 'assets/img/editorial/regions/kentucky.webp', 'accent': '#9c3b1c',
+     'where': 'Limestone-filtered water, hot summers and cold winters drive rapid extraction from new charred American white oak.',
+     'usual': 'Rich vanilla, toasted caramel, baking spice and bold single-barrel character.', 'href': 'shop.html?drawer=american-whiskey', 'catSlug': 'american-whiskey'},
+    {'name': 'Japan', 'dept': 'whisky', 'country': 'Japan', 'image': 'assets/img/editorial/regions/japan.webp', 'accent': '#3c5f56',
+     'where': 'Mountain distilleries from Kyoto’s Yamazaki valley to Saitama’s Chichibu combine Scottish pot-still craft with Japanese oak and extreme seasonal shifts.',
+     'usual': 'Layered orchard fruit, incense, sandalwood and pinpoint balance.', 'href': 'shop.html?drawer=japanese-whisky', 'catSlug': 'japanese-whisky'},
+    {'name': 'Piedmont & Bordeaux', 'dept': 'wine', 'country': 'Italy & France', 'image': 'assets/img/editorial/regions/wine-terroir.webp', 'accent': '#6e1d32',
+     'where': 'Historic European appellations—Nebbiolo from Barolo’s Cannubi, Liste and Fossati crus, plus crisp Graves Blanc from gravelly Bordeaux soils.',
+     'usual': 'Expressive terroir, food-friendly acidity and cellar longevity.', 'href': 'shop.html?drawer=wine', 'catSlug': 'wine'},
+    {'name': 'New England Craft Brewing', 'dept': 'beer', 'country': 'MA · ME · VT · NH', 'image': 'assets/img/editorial/craft/copper-stills.webp', 'accent': '#255936',
+     'where': 'Local and regional independent breweries across Massachusetts, Maine, Vermont and New Hampshire—from Framingham and Worcester to Freeport and Stowe.',
+     'usual': 'Fresh hop-forward IPAs, precision German-style lagers and pressed orchard ciders.', 'href': 'shop.html?drawer=beer', 'catSlug': 'beer'},
+]
+
 COUNTRIES = {
-    # category slug -> one honest line
     'scotch-whisky': 'Made in Scotland and aged at least three years in oak there. Single malts, blends and grain whisky.',
     'american-whiskey': 'Bourbon, rye, wheat and malt whiskey. New charred oak is what gives bourbon its vanilla and caramel.',
     'irish-whiskey': 'Aged at least three years on the island of Ireland. Home of single pot still whiskey.',
@@ -58,31 +224,33 @@ COUNTRIES = {
 }
 
 CASKS = [
-    # (key, name, what it is, what it usually brings)
-    ('bourbon', 'Ex-bourbon barrel', 'American white oak, about 200 litres, used once for bourbon and then sold on. Most Scotch matures in these.',
-     'Vanilla, honey, coconut and soft spice.'),
-    ('sherry', 'Sherry cask', 'Usually European oak that held or was seasoned with sherry, most often oloroso or Pedro Ximénez (PX).',
-     'Dried fruit, raisin, nuts and spice, and a deeper colour.'),
-    ('wine', 'Wine, port and Madeira casks', 'Casks that held wine or fortified wine, usually used to finish a whisky for its last months or years.',
-     'Red fruit, sweetness and a tannic grip, depending on the wine.'),
-    ('rum', 'Rum cask', 'Casks that held rum, mostly used for finishing.',
-     'Tropical fruit, molasses and brown-sugar sweetness.'),
+    ('bourbon', 'Ex-bourbon barrel', 'American white oak (Quercus alba), about 200 litres, charred and used once for bourbon before travelling to Scotland and beyond. Most Scotch matures in these.',
+     'Vanilla, honey, toasted coconut, sweet corn and soft baking spice.'),
+    ('sherry', 'Sherry cask', 'Usually European oak (Quercus robur) seasoned with dry Oloroso or syrupy Pedro Ximénez (PX) sherry in Jerez, Spain. Larger butts hold around 500 litres.',
+     'Dried fruit, raisin, fig, roasted nuts, orange marmalade, clove and deep mahogany colour.'),
+    ('wine', 'Wine, port and Madeira casks', 'Oak casks that previously held table wine or fortified wine (Madeira, Tawny/Ruby Port, Sauternes), prized for secondary finishing.',
+     'Red berries, spiced plum, baked orchard fruit and a structured tannic grip.'),
+    ('rum', 'Rum cask', 'Barrels that aged Caribbean or tropical cane rum, frequently used for a final chapter of finishing.',
+     'Tropical fruit, Demerara sugar, molasses and warm sweet spice.'),
 ]
 
-SIZES = [('Barrel', 200), ('Hogshead', 250), ('Butt', 500)]  # litres, approximate
+SIZES = [('Barrel', 200), ('Hogshead', 250), ('Puncheon / Butt', 500)]
 
 TERMS = [
-    ('Age statement', 'The age on the label is the age of the youngest whisky in the bottle.'),
-    ('Cask strength', 'Bottled as it comes out of the cask, without water to bring it down to a standard strength. Usually 50–65% ABV. Try it neat first, then add a few drops of water.'),
-    ('Single cask / single barrel', 'Every bottle comes from one cask. No two casks are the same, so each release is different and it ends when the cask is empty.'),
-    ('Non chill-filtered (NCF)', 'Chill filtering cools whisky and filters out oils that can make it cloudy when cold. Skipping it keeps more of the texture.'),
-    ('Natural colour', 'Scotch is allowed a little caramel colouring (E150a) to keep colour consistent. Natural colour means none was added.'),
-    ('First fill / refill', 'A first-fill cask is being used for whisky for the first time since it held bourbon, sherry or wine, and gives the most flavour. A refill cask has held whisky before and gives less, letting the spirit show.'),
-    ('Maturation and finish', 'Maturation is the whole time in the cask. A finish is a second cask for the last months or years, adding a layer on top.'),
-    ('Independent bottler', 'A company that buys casks from distilleries and bottles them under its own name, often as single casks at full strength.'),
+    ('Age statement', 'The age on the label is the age of the youngest whisky in the bottle. If no age appears (NAS), the blend may include younger casks chosen for flavour rather than calendar age.'),
+    ('Cask strength', 'Bottled straight from the cask without water added to reduce it to 40–46%. Usually 50–65% ABV. Taste it neat first, then experiment with a few drops of spring water.'),
+    ('Single cask / single barrel', 'Every bottle comes from one individual cask—no vatting or blending with other barrels. Once its outturn sells out, that exact bottling can never be repeated.'),
+    ('Non chill-filtered (NCF)', 'Chill filtering cools whisky and strips natural fatty acids and esters so it stays crystal-clear over ice. Skipping filtration preserves fuller texture, oiliness and aroma.'),
+    ('Natural colour', 'Scotch regulations permit caramel colouring (E150a) for batch uniformity. Natural colour guarantees every shade in the glass came purely from oak maturation.'),
+    ('First fill / refill', 'A first-fill cask holds whisky for the first time after bourbon, sherry or wine and imparts intense flavour. A refill cask has held whisky before, yielding gentler wood influence so the distillery’s spirit leads.'),
+    ('Maturation and finish', 'Full maturation means the spirit spent its entire life in one cask type. A finish transfers matured whisky into a second cask (e.g. Madeira, rum, PX sherry) for its final months or years.'),
+    ('Independent bottler', 'A specialist house that buys casks directly from distilleries—or fills its own oak with their new-make spirit—and bottles single casks under its own label, typically at cask strength and natural colour.'),
+    ('Bottled-in-Bond', 'A strict 1897 US federal standard: whiskey from one distillery and one distilling season, aged at least 4 years in a federally bonded warehouse, bottled at exactly 100 proof (50% ABV).'),
+    ('Outturn', 'The exact total number of bottles yielded by a single cask after years of evaporation ("the angels’ share"). An older 200-litre barrel may yield fewer than 180 bottles.'),
+    ('Terroir & Cru', 'In wine, terroir describes the combined imprint of soil, slope, elevation and microclimate on the grape; a Cru (such as Barolo’s Cannubi or Liste) designates a historically prized single vineyard site.'),
+    ('Rancio', 'The prized aromatic complexity found in decades-old Armagnac, Cognac and fortified wines—savoury notes of roasted walnut, dried apricot, cedar box, mushroom and orange peel.'),
 ]
 
-# The annotated label: a real store pick, explained part by part
 LABEL = {
     'id': '1595256',
     'parts': [
@@ -97,56 +265,100 @@ LABEL = {
 }
 
 DISTILLERIES = {
-    'Macallan': ('Speyside', 'Founded in 1824 at Easter Elchies, above the River Spey near Craigellachie, and among the first distilleries to be licensed in Scotland. Macallan is known for its long use of sherry-seasoned oak casks.'),
-    'Caol Ila': ('Islay', 'Built in 1846 on the Sound of Islay near Port Askaig. It is the largest distillery on Islay, and most of its spirit is peated.'),
-    'Ledaig': ('Isle of Mull', 'Ledaig is the peated malt made at Tobermory Distillery on the Isle of Mull, founded in 1798. Tobermory is its unpeated twin.'),
-    'Lagavulin': ('Islay', 'On Islay’s south coast and legally distilling since 1816. Known for heavily peated malt and slow distillation.'),
-    'The Glenturret': ('Highlands', 'At Crieff in Perthshire. The distillery dates itself to 1763 and calls itself Scotland’s oldest working distillery.'),
-    'Torabhaig': ('Isle of Skye', 'A young distillery on Skye, built in a restored 19th-century farmstead. It began distilling in 2017 and makes peated malt.'),
-    'Benromach': ('Speyside', 'At Forres. Owned since 1993 by Gordon & MacPhail, who reopened it in 1998.'),
-    'Highland Park': ('Orkney', 'At Kirkwall on Orkney, founded in 1798. It malts some of its own barley over Orkney peat.'),
-    'Balvenie': ('Speyside', 'At Dufftown, beside Glenfiddich, and among the few distilleries still growing and malting some of their own barley.'),
-    'New Riff': ('Kentucky', 'In Newport, Kentucky, across the Ohio River from Cincinnati. It opened in 2014.'),
-    'Westland': ('Washington', 'An American single malt distillery in Seattle, opened in 2010.'),
+    'Macallan': ('Speyside, Scotland', 'Founded in 1824 at Easter Elchies above the River Spey near Craigellachie, among Scotland’s first licensed distilleries. Famous for tiny direct-fired-style stills and bespoke sherry-seasoned oak casks.'),
+    'Caol Ila': ('Islay, Scotland', 'Built in 1846 overlooking the Sound of Islay near Port Askaig. Islay’s largest distillery, prized by independent bottlers for its crisp, oily, maritime-peated spirit that shines in refill oak.'),
+    'Ledaig': ('Isle of Mull, Scotland', 'The heavily peated single malt distilled at Tobermory Distillery on the Isle of Mull (founded 1798). Known for earthy, briny smoke and waxy depth alongside unpeated Tobermory.'),
+    'Lagavulin': ('Islay, Scotland', 'On Islay’s southern Kildalton coast, legally distilling since 1816. Renowned for slow pear-shaped still distillation and rich, medicinal, campfire-smoky single malts.'),
+    'The Glenturret': ('Highlands, Scotland', 'At Crieff in Perthshire, tracing its heritage to 1763 as Scotland’s oldest working distillery. Still operates hand-mashed traditional production for both unpeated and peated Highland malts.'),
+    'Torabhaig': ('Isle of Skye, Scotland', 'Built inside a restored 19th-century stone farmstead on Skye’s Sleat peninsula. Distilling since 2017 with an exclusive focus on well-tempered, maritime peated single malt.'),
+    'Benromach': ('Speyside, Scotland', 'A handcrafted traditional Speyside distillery in Forres revived by Gordon & MacPhail in 1998. Uses lightly peated barley and worm-tub-influenced rich spirit styles.'),
+    'Highland Park': ('Orkney, Scotland', 'Founded in 1798 in Kirkwall, Orkney—one of Scotland’s northernmost distilleries. Floors-malts part of its barley over aromatic, heather-rich Orkney peat.'),
+    'Balvenie': ('Speyside, Scotland', 'In Dufftown, Speyside, founded in 1892. One of the rare Scottish distilleries maintaining its own malting floor, on-site cooperage and dedicated coppersmiths.'),
+    'New Riff': ('Kentucky, USA', 'Founded in 2014 in Newport, Kentucky across the Ohio River from Cincinnati. Every bourbon and rye is bottled-in-bond or single-barrel at cask strength without chill filtration.'),
+    'Westland': ('Washington, USA', 'Founded in Seattle in 2010 as a pioneer of American single malt whisky, using Pacific Northwest malts, brewer’s yeasts and Garryana or wine casks.'),
+    'Yamazaki': ('Kyoto, Japan', 'Japan’s oldest malt whisky distillery, founded in 1923 by Shinjiro Torii outside Kyoto. Uses varied pot stills and Japanese Mizunara, sherry and bourbon casks.'),
+    'Suntory': ('Japan', 'Pioneer of Japanese whisky blending since 1923, marrying malt whiskies from Yamazaki and Hakushu with grain whisky from Chita in expressions like Hibiki.'),
+    'Chichibu': ('Saitama, Japan', 'Founded in 2008 by Ichiro Akuto in the mountains northwest of Tokyo. Celebrated globally for meticulous small-scale craft and world-blended Malt & Grain bottlings.'),
+    'Heaven Hill': ('Kentucky, USA', 'Family-owned Kentucky distillery founded in 1935 in Bardstown, custodian of classic high-corn bourbon mash bills and Bottled-in-Bond heritage.'),
+    'Barrell Craft Spirits': ('Kentucky, USA', 'Independent Louisville blender and bottler founded in 2013, known for cask-strength multi-cask finishes and transparent proof labelling.'),
+    'Midleton': ('Cork, Ireland', 'Historic heart of modern Irish whiskey in County Cork, producing Jameson and experimental small-batch releases under Method and Madness.'),
+    'Bushmills': ('Antrim, Northern Ireland', 'Located on the north coast of Antrim with a royal distilling licence dating back to 1608, specializing in triple-distilled Irish whiskey.'),
 }
 
 BOTTLERS = [
-    ('Gordon & MacPhail', 'Elgin, Scotland', 'Founded in 1895 as a grocer and wine and spirit merchant in Elgin, and still family-owned. One of the oldest independent bottlers. It fills new spirit into its own casks at other distilleries, and has owned Benromach distillery since 1993.'),
-    ('Signatory Vintage', 'Perthshire, Scotland', 'Founded in Edinburgh in 1988 by Andrew Symington. Known for a huge range of single casks, and owner of Edradour distillery since 2002.'),
-    ('The Single Malts of Scotland', 'London, England', 'A range of single casks and small batches from Elixir Distillers, the independent bottler founded by Sukhinder and Rajbir Singh.'),
-    ('Single Cask Nation', 'New York, USA', 'An American independent bottler that releases single casks from Scotland and around the world, usually at cask strength.'),
-    ('Rare Character', 'Kentucky, USA', 'An independent bottler of American whiskey that releases single barrels and small batches.'),
+    ('Gordon & MacPhail', 'Elgin, Scotland', 'Founded in 1895 as a grocer and wine and spirit merchant in Elgin, and still family-owned. One of the world’s oldest independent bottlers—filling its own bespoke casks at distilleries across Scotland and owning Benromach since 1993.'),
+    ('Signatory Vintage', 'Perthshire, Scotland', 'Founded in Edinburgh in 1988 by Andrew Symington. Renowned for transparent single-cask releases with exact distillation/bottling dates and cask numbers, and owner of Edradour Distillery since 2002.'),
+    ('The Single Malts of Scotland', 'London, England', 'Single-cask and small-batch Scotch range from Elixir Distillers, founded by Sukhinder and Rajbir Singh. Prized for old-school warehouse picks bottled at natural colour and full strength.'),
+    ('Single Cask Nation', 'New York, USA', 'Independent American bottler selecting standout single casks from Scotland, the US and world distilleries—bottled at cask strength, non-chill filtered and natural colour.'),
+    ('Rare Character', 'Kentucky, USA', 'Independent American whiskey bottler focused on high-age, cask-strength single barrels and experimental finishes selected for enthusiasts and store groups.'),
 ]
 
+PRODUCERS_CATALOG = [
+    # Wineries, Breweries & Specialty Spirit Houses for full-store bottlers.html encyclopedia
+    {'name': 'Giacomo Borgogno & Figli', 'kind': 'winery', 'where': 'Barolo, Piedmont, Italy', 'founded': '1761', 'query': 'Borgogno',
+     'text': 'One of Piedmont’s oldest historic wine estates, farming classic Barolo crus including Cannubi, Liste and Fossati with long traditional ageing in large Slavonian oak casks.'},
+    {'name': 'Staglin Family Vineyard', 'kind': 'winery', 'where': 'Rutherford, Napa Valley, USA', 'founded': '1985', 'query': 'Staglin',
+     'text': 'Organic Rutherford Bench estate whose Salus label honours both estate-grown Chardonnay/Cabernet craftsmanship and charitable brain-health research.'},
+    {'name': 'Château Les Clauzots', 'kind': 'winery', 'where': 'Graves, Bordeaux, France', 'founded': '1850s', 'query': 'Clauzots',
+     'text': 'Family-run Graves estate crafting crisp, gravel-terroir Bordeaux Blanc from Sauvignon Blanc and Sémillon.'},
+    {'name': 'Duca di Salaparuta', 'kind': 'winery', 'where': 'Sicily, Italy', 'founded': '1824', 'query': 'Duca di Salaparuta',
+     'text': 'Historic Sicilian wine house championing indigenous Mediterranean varietals like Grillo and Nero d’Avola.'},
+    {'name': 'Maine Beer Company', 'kind': 'brewery', 'where': 'Freeport, Maine, USA', 'founded': '2009', 'query': 'Maine Beer Company',
+     'text': 'Independent New England brewery famed for crystal-clear, intensely aromatic American IPAs like Lunch, brewed with a strict "Do What’s Right" sustainability ethos.'},
+    {'name': 'Jack’s Abby Craft Lagers', 'kind': 'brewery', 'where': 'Framingham, Massachusetts, USA', 'founded': '2011', 'query': "Jack’s Abby",
+     'text': 'Massachusetts lager specialist brewing exclusively bottom-fermented beers—combining Bavarian lagering discipline with American hop character.'},
+    {'name': 'Lawson’s Finest Liquids', 'kind': 'brewery', 'where': 'Waitsfield, Vermont, USA', 'founded': '2008', 'query': "Lawson’s",
+     'text': 'Celebrated Vermont craft brewery known for fresh hop-forward ales and small-batch seasonal releases brewed with local Vermont maple.'},
+    {'name': 'L’Encantada', 'kind': 'spirits', 'where': 'Gascony, France', 'founded': '2011', 'query': "L’Encantada",
+     'text': 'Independent Armagnac bottler hunting forgotten, single-estate, uncut single casks across Bas-Armagnac—bringing whisky-level transparency to French brandy.'},
+    {'name': 'Raising Glasses', 'kind': 'spirits', 'where': 'Massachusetts, USA', 'founded': '2022', 'query': 'Raising Glasses',
+     'text': 'Independent Massachusetts-based micro-bottler curating rare cask-strength single-barrel rums and spirits with zero additives or chill filtration.'},
+    {'name': 'Dunnet Bay Distillers', 'kind': 'spirits', 'where': 'Caithness, Scottish Highlands', 'founded': '2014', 'query': 'Rock Rose',
+     'text': 'Mainland Britain’s most northerly distillery, crafting Rock Rose Gin in traditional copper stills with hand-foraged Caithness coastal botanicals.'},
+]
 
-# Whisky facts shown on cards. Sources, per field:
-#   region  - the distillery's public location (e.g. Caol Ila is on Islay; Ledaig is made at Tobermory on Mull, an island)
-#   abv/age - the product name or the snapshot
-#   cask    - the cask stated in the product name ("Sherry Oak Cask", "Madeira Cask Finish", "Refill Bourbon Hogshead"...)
-#   peated  - the product name ("Peat Smoke", "Peat Smoked") or a distillery whose whisky is peated by default (Caol Ila,
-#             Lagavulin, Ledaig, Torabhaig)
-# Nothing here is a tasting note; flavour profiles need the shop's own palate (see docs/research/WHISKEYLAB_ANALYSIS.md).
-REGION_COLOUR = {'Speyside': '#b4642a', 'Islay': '#4f6b73', 'Islands': '#5f7d6e', 'Highland': '#8a6a3a', 'Kentucky': '#9c3b1c', 'Texas': '#b0803c', 'Washington': '#56707f'}
-FACTS = {
-    'macallan-diamonds': dict(region='Speyside'),
-    'gm-speymalt-19': dict(region='Speyside', age=19, abv='56.8%', cask='sherry', terms=['independent']),
-    'new-riff-17918': dict(region='Kentucky', cask='oak', single=True),
-    '1791257': dict(region='Highland', age=10, peated=True),
-    '1711950': dict(region='Islay', age=11, cask='rum', peated=True),
-    '1595255': dict(region='Islands', age=17, abv='55.5%', peated=True),
-    '1595256': dict(region='Islay', age=11, abv='56.9%', cask='oak', peated=True),
-    '1877357': dict(region='Islands', abv='46%', peated=True),
-    '1533083': dict(region='Speyside', abv='46%', peated=True),
-    '1792517': dict(region='Highland', age=12),
-    '1863476': dict(region='Islands', abv='62.3%', cask='sherry', peated=True),
-    '15643': dict(region='Islands', abv='46.8%'),
-    '14390': dict(region='Speyside', age=14, abv='43%', cask='rum'),
-    '1763666': dict(region='Texas', cask='oak'),
-    '1702297': dict(region='Kentucky', age=13, abv='62.55%', cask='oak'),
-    '1698280': dict(region='Washington', abv='60.6%', cask='sherry'),
+REGION_COLOUR = {
+    'Speyside': '#b4642a', 'Islay': '#3d636e', 'Islands': '#2d6864', 'Highland': '#6c5a34',
+    'Highlands': '#6c5a34', 'Campbeltown': '#5a4a78', 'Lowlands': '#5c7448',
+    'Kentucky': '#9c3b1c', 'Texas': '#a66b24', 'Washington': '#435e70',
+    'Japan': '#3c5f56', 'Ireland': '#2d6640', 'Gascony': '#7a3f24',
+    'Barolo': '#6e1d32', 'Bordeaux': '#7d2838', 'Napa': '#7a2232', 'Paso Robles': '#7a2232',
+    'Sicily': '#946510', 'Marlborough': '#266150', 'Languedoc': '#4e6073',
+    'Massachusetts': '#255936', 'Maine': '#1f5446', 'Vermont': '#2a5c38', 'New Hampshire': '#35536b',
 }
 
-# Which bottle's producer card applies (distillery key in DISTILLERIES, bottler name in BOTTLERS)
+FACTS = {
+    'macallan-diamonds': dict(region='Speyside'),
+    'gm-speymalt-19': dict(region='Speyside', age=19, abv='56.8%', cask='sherry', terms=['independent'], ncf=True, naturalColor=True),
+    'new-riff-17918': dict(region='Kentucky', age=4, abv='56.3%', cask='bourbon', single=True, ncf=True),
+    '1791257': dict(region='Highland', age=10, abv='43%', peated=True),
+    '1711950': dict(region='Islay', age=11, abv='46%', cask='rum', peated=True),
+    '1595255': dict(region='Islands', age=17, abv='55.5%', peated=True, ncf=True, naturalColor=True),
+    '1595256': dict(region='Islay', age=11, abv='56.9%', cask='bourbon', peated=True, ncf=True, naturalColor=True),
+    '1877357': dict(region='Islands', abv='46%', peated=True, ncf=True, naturalColor=True),
+    '1723008': dict(region='Islands', abv='46%', cask='sherry', peated=True, ncf=True, naturalColor=True),
+    '1863064': dict(region='Islands', abv='60.2%', peated=True, ncf=True, naturalColor=True),
+    '1533083': dict(region='Speyside', age=9, abv='46%', cask='bourbon', peated=True),
+    '1792517': dict(region='Highland', age=12, abv='46%', cask='sherry'),
+    '1863476': dict(region='Islands', abv='62.3%', cask='wine', peated=True, ncf=True, naturalColor=True),
+    '15643': dict(region='Islands', abv='46.8%', peated=True),
+    '14390': dict(region='Speyside', age=14, abv='43%', cask='rum'),
+    '1763666': dict(region='Texas', abv='40%', cask='bourbon'),
+    '1702297': dict(region='Kentucky', age=13, abv='62.55%', cask='bourbon', ncf=True),
+    '1698280': dict(region='Washington', abv='60.6%', cask='wine', ncf=True, naturalColor=True),
+    '1575043': dict(region='Kentucky', age=16, abv='65.41%', cask='rum', ncf=True),
+    '1690221': dict(region='Kentucky', age=7, abv='50%', cask='bourbon'),
+    '1853890': dict(region='Kentucky', abv='42.5%', cask='bourbon'),
+    '1514746': dict(region='Ireland', abv='46%', cask='bourbon'),
+    '1453334': dict(region='Japan', age=12, abv='43%', cask='sherry'),
+    '1818129': dict(region='Japan', abv='46%', cask='wine'),
+    '13591': dict(region='Japan', abv='43%'),
+    '13611': dict(region='Japan', abv='46.5%', ncf=True, naturalColor=True),
+    '1562567': dict(region='Gascony', age=27, abv='48.8%', cask='wine', ncf=True, naturalColor=True),
+    '1567134': dict(region='Gascony', cask='wine', ncf=True, naturalColor=True),
+    '1655859': dict(region='Australia', age=16, cask='rum', ncf=True, naturalColor=True),
+}
+
 PRODUCERS = {
     'gm-speymalt-19': ('Macallan', 'Gordon & MacPhail'),
     'macallan-diamonds': ('Macallan', None),
@@ -156,6 +368,7 @@ PRODUCERS = {
     '1791257': ('The Glenturret', None),
     '1792517': ('The Glenturret', None),
     '1877357': ('Torabhaig', None),
+    '1723008': ('Torabhaig', None),
     '1863476': ('Torabhaig', None),
     '1863064': ('Torabhaig', None),
     '1533083': ('Benromach', None),
@@ -164,7 +377,16 @@ PRODUCERS = {
     'new-riff-17918': ('New Riff', None),
     '1698280': ('Westland', None),
     '1702297': (None, 'Rare Character'),
+    '1575043': ('Barrell Craft Spirits', None),
+    '1690221': ('Heaven Hill', None),
+    '1453334': ('Yamazaki', None),
+    '13591': ('Suntory', None),
+    '13611': ('Chichibu', None),
+    '1514746': ('Midleton', None),
+    '12391': ('Midleton', None),
+    '12392': ('Midleton', None),
+    '1575215': ('Bushmills', None),
 }
-# Product images that are not packshots: logos get a typographic panel, scenes are shown as photographs
+
 IMAGE_KIND = {'12391': 'none', '12392': 'none', '1691309': 'none', '1854243': 'none',
               '1688266': 'photo', '1688267': 'photo', '1818129': 'photo', '1863064': 'photo'}

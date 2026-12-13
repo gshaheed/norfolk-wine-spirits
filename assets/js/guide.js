@@ -45,4 +45,14 @@
     if (N.still) world.classList.add('is-in');
     else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { world.classList.add('is-in'); o.disconnect(); } }, { threshold: .15 }).observe(world);
   }
+
+  var tf = $('#term-filter');
+  if (tf) {
+    tf.addEventListener('input', function () {
+      var q = tf.value.trim().toLowerCase();
+      $$('[data-term-row]').forEach(function (row) {
+        row.hidden = !!q && row.getAttribute('data-term-row').indexOf(q) < 0;
+      });
+    });
+  }
 })();
