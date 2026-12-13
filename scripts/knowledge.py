@@ -45,7 +45,7 @@ FLAVOR_PROFILES = [
     },
     {
         'key': 'bright-fruity', 'name': 'Bright & Fruity', 'dept': 'whisky',
-        'color': '#946510', 'ink': '#ffffff',
+        'color': '#785008', 'ink': '#ffffff',
         'tagline': 'Orchard fruit, honey & citrus lift',
         'summary': 'Crisp green apple, poached pear, heather honey, lemon zest, apricot and delicate floral malt. Spirit-forward whiskies where distillate purity and refill or rum casks shine.',
         'casks': 'Ex-bourbon barrels, refill hogsheads, Caribbean rum finishes',
@@ -86,7 +86,7 @@ FLAVOR_PROFILES = [
     },
     {
         'key': 'rich-oaked-white', 'name': 'Rich & Oaked White', 'dept': 'wine',
-        'color': '#8a6318', 'ink': '#ffffff',
+        'color': '#75500d', 'ink': '#ffffff',
         'tagline': 'Creamy orchard fruit & toasted oak',
         'summary': 'Baked apple, ripe pear, lemon curd, hazelnut and subtle vanilla oak from barrel fermentation and lees stirring.',
         'casks': 'French oak barrels & sur-lie ageing',
@@ -119,7 +119,7 @@ FLAVOR_PROFILES = [
     },
     {
         'key': 'hazy-juicy', 'name': 'Hazy & Juicy', 'dept': 'beer',
-        'color': '#9c5c12', 'ink': '#ffffff',
+        'color': '#7f480a', 'ink': '#ffffff',
         'tagline': 'Tropical stone fruit & soft mouthfeel',
         'summary': 'New England-style unfiltered ales bursting with mango, tangerine, peach and low bitterness.',
         'casks': 'Late & dry-hopped unfiltered conditioning',
@@ -184,14 +184,14 @@ SCOTCH_REGIONS = [
 ]
 
 REGION_META = {
-    'Speyside': {'image': 'assets/img/editorial/regions/speyside.webp', 'accent': '#b4642a', 'signature': 'Honeyed fruit, orchard apple & sherry-cask richness', 'query': 'shop.html?drawer=scotch-whisky&region[]=Speyside', 'country': 'Scotland'},
-    'Islay': {'image': 'assets/img/editorial/regions/islay.webp', 'accent': '#3d636e', 'signature': 'Peat smoke, Atlantic sea spray & maritime iodine', 'query': 'shop.html?drawer=scotch-whisky&region[]=Islay', 'country': 'Scotland'},
-    'Highlands': {'image': 'assets/img/editorial/regions/highlands.webp', 'accent': '#6c5a34', 'signature': 'Heather honey, waxy fruit & mountain spice', 'query': 'shop.html?drawer=scotch-whisky&region[]=Highland', 'country': 'Scotland'},
-    'Islands': {'image': 'assets/img/editorial/regions/islands.webp', 'accent': '#2d6864', 'signature': 'Coastal brine, peppered smoke & wild sea air', 'query': 'shop.html?drawer=scotch-whisky&region[]=Islands', 'country': 'Scotland'},
-    'Campbeltown': {'image': 'assets/img/editorial/regions/campbeltown.webp', 'accent': '#5a4a78', 'signature': 'Oily texture, maritime brine & gentle dunnage smoke', 'query': 'shop.html?drawer=scotch-whisky&q=Campbeltown', 'country': 'Scotland'},
-    'Lowlands': {'image': 'assets/img/editorial/regions/speyside.webp', 'accent': '#5c7448', 'signature': 'Delicate cereal, grass, citrus blossom & triple-distilled poise', 'query': 'shop.html?drawer=scotch-whisky&q=Lowland', 'country': 'Scotland'},
-    'Kentucky': {'image': 'assets/img/editorial/regions/kentucky.webp', 'accent': '#9c3b1c', 'signature': 'Charred white oak, limestone water, caramel & rye spice', 'query': 'shop.html?drawer=bourbon', 'country': 'United States'},
-    'Japan': {'image': 'assets/img/editorial/regions/japan.webp', 'accent': '#3c5f56', 'signature': 'Precision blending, Mizunara sandalwood, mountain water & poise', 'query': 'shop.html?drawer=japanese', 'country': 'Japan'},
+    'Speyside': {'image': 'assets/img/editorial/regions/speyside.webp', 'accent': '#8e4816', 'signature': 'Honeyed fruit, orchard apple & sherry-cask richness', 'query': 'shop.html?drawer=scotch-whisky&region[]=Speyside', 'country': 'Scotland'},
+    'Islay': {'image': 'assets/img/editorial/regions/islay.webp', 'accent': '#325560', 'signature': 'Peat smoke, Atlantic sea spray & maritime iodine', 'query': 'shop.html?drawer=scotch-whisky&region[]=Islay', 'country': 'Scotland'},
+    'Highlands': {'image': 'assets/img/editorial/regions/highlands.webp', 'accent': '#5e4d29', 'signature': 'Heather honey, waxy fruit & mountain spice', 'query': 'shop.html?drawer=scotch-whisky&region[]=Highland', 'country': 'Scotland'},
+    'Islands': {'image': 'assets/img/editorial/regions/islands.webp', 'accent': '#255a56', 'signature': 'Coastal brine, peppered smoke & wild sea air', 'query': 'shop.html?drawer=scotch-whisky&region[]=Islands', 'country': 'Scotland'},
+    'Campbeltown': {'image': 'assets/img/editorial/regions/campbeltown.webp', 'accent': '#524270', 'signature': 'Oily texture, maritime brine & gentle dunnage smoke', 'query': 'shop.html?drawer=scotch-whisky&q=Campbeltown', 'country': 'Scotland'},
+    'Lowlands': {'image': 'assets/img/editorial/regions/speyside.webp', 'accent': '#486036', 'signature': 'Delicate cereal, grass, citrus blossom & triple-distilled poise', 'query': 'shop.html?drawer=scotch-whisky&q=Lowland', 'country': 'Scotland'},
+    'Kentucky': {'image': 'assets/img/editorial/regions/kentucky.webp', 'accent': '#8c3316', 'signature': 'Charred white oak, limestone water, caramel & rye spice', 'query': 'shop.html?drawer=bourbon', 'country': 'United States'},
+    'Japan': {'image': 'assets/img/editorial/regions/japan.webp', 'accent': '#32524a', 'signature': 'Precision blending, Mizunara sandalwood, mountain water & poise', 'query': 'shop.html?drawer=japanese', 'country': 'Japan'},
     'Wine Terroir': {'image': 'assets/img/editorial/regions/wine-terroir.webp', 'accent': '#6e1d32', 'signature': 'Barolo Crus, Graves limestone, Napa hillsides & Marlborough valleys', 'query': 'shop.html?drawer=wine', 'country': 'World'},
 }
 
@@ -318,13 +318,13 @@ PRODUCERS_CATALOG = [
 ]
 
 REGION_COLOUR = {
-    'Speyside': '#b4642a', 'Islay': '#3d636e', 'Islands': '#2d6864', 'Highland': '#6c5a34',
-    'Highlands': '#6c5a34', 'Campbeltown': '#5a4a78', 'Lowlands': '#5c7448',
-    'Kentucky': '#9c3b1c', 'Texas': '#a66b24', 'Washington': '#435e70',
-    'Japan': '#3c5f56', 'Ireland': '#2d6640', 'Gascony': '#7a3f24',
-    'Barolo': '#6e1d32', 'Bordeaux': '#7d2838', 'Napa': '#7a2232', 'Paso Robles': '#7a2232',
-    'Sicily': '#946510', 'Marlborough': '#266150', 'Languedoc': '#4e6073',
-    'Massachusetts': '#255936', 'Maine': '#1f5446', 'Vermont': '#2a5c38', 'New Hampshire': '#35536b',
+    'Speyside': '#8e4816', 'Islay': '#325560', 'Islands': '#255a56', 'Highland': '#5e4d29',
+    'Highlands': '#5e4d29', 'Campbeltown': '#524270', 'Lowlands': '#486036',
+    'Kentucky': '#8c3316', 'Texas': '#824f10', 'Washington': '#3a5364',
+    'Japan': '#32524a', 'Ireland': '#255936', 'Gascony': '#743a1f',
+    'Barolo': '#6e1d32', 'Bordeaux': '#732232', 'Napa': '#721f2e', 'Paso Robles': '#721f2e',
+    'Sicily': '#784e08', 'Marlborough': '#225948', 'Languedoc': '#445566',
+    'Massachusetts': '#225232', 'Maine': '#1d4d40', 'Vermont': '#255432', 'New Hampshire': '#2e4a60',
 }
 
 FACTS = {

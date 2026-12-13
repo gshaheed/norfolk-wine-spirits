@@ -34,14 +34,14 @@ def check_page(page, url, width, height, shot_name=None, full_page=True):
         OUT.mkdir(parents=True, exist_ok=True)
         if full_page:
             page.evaluate("""() => {
-              document.querySelectorAll('#site-top, .dos-nav, .pdp-shelf').forEach(el => {
+              document.querySelectorAll('#site-top, .dos-nav, .pdp-shelf, .shop-body .rail').forEach(el => {
                 el.dataset._prevPos = el.style.position;
-                el.style.position = 'relative';
+                el.style.position = 'static';
               });
             }""")
             page.screenshot(path=str(OUT / shot_name), full_page=True)
             page.evaluate("""() => {
-              document.querySelectorAll('#site-top, .dos-nav, .pdp-shelf').forEach(el => {
+              document.querySelectorAll('#site-top, .dos-nav, .pdp-shelf, .shop-body .rail').forEach(el => {
                 el.style.position = el.dataset._prevPos || '';
               });
             }""")

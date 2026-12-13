@@ -1,0 +1,258 @@
+{
+  "passed": [
+    "age modal rejects Escape and underage confirmation; adult consent persists",
+    "skip link and mobile menu keyboard flow",
+    "mobile filters modal and transition to desktop",
+    "sort, pagination and browser Back preserve catalog state",
+    "legacy search, no-match recovery and comma-containing facet survival",
+    "700 mL verified product, cart, MA restriction, test decline, cross-tab eligibility, approval and empty state",
+    "fixture account persistence and sign-out, real event archive and detail",
+    "local newsletter feedback, true 404, catalog alias redirects",
+    "320px reflow, no sampled runtime errors and no preview egress"
+  ],
+  "axe": [
+    {
+      "width": 320,
+      "path": "index.html",
+      "passes": 34,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 9,
+        "color-contrast": 75
+      }
+    },
+    {
+      "width": 320,
+      "path": "shop.html?drawer=scotch",
+      "passes": 31,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 12,
+        "color-contrast": 22
+      }
+    },
+    {
+      "width": 320,
+      "path": "product.html",
+      "passes": 36,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 4,
+        "color-contrast": 15
+      }
+    },
+    {
+      "width": 320,
+      "path": "tastings.html",
+      "passes": 27,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 8
+      }
+    },
+    {
+      "width": 320,
+      "path": "visit.html",
+      "passes": 29,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 1,
+        "color-contrast": 10
+      }
+    },
+    {
+      "width": 320,
+      "path": "info.html?page=shipping",
+      "passes": 25,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 320,
+      "path": "account.html",
+      "passes": 24,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 320,
+      "path": "cart.html",
+      "passes": 26,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 320,
+      "path": "checkout.html",
+      "passes": 27,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 390,
+      "path": "index.html",
+      "passes": 34,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 9,
+        "color-contrast": 75
+      }
+    },
+    {
+      "width": 390,
+      "path": "shop.html?drawer=scotch",
+      "passes": 31,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 12,
+        "color-contrast": 21
+      }
+    },
+    {
+      "width": 390,
+      "path": "product.html",
+      "passes": 36,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 4,
+        "color-contrast": 14
+      }
+    },
+    {
+      "width": 390,
+      "path": "tastings.html",
+      "passes": 27,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 8
+      }
+    },
+    {
+      "width": 390,
+      "path": "visit.html",
+      "passes": 29,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 1,
+        "color-contrast": 10
+      }
+    },
+    {
+      "width": 390,
+      "path": "info.html?page=shipping",
+      "passes": 25,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 390,
+      "path": "account.html",
+      "passes": 24,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 390,
+      "path": "cart.html",
+      "passes": 26,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 390,
+      "path": "checkout.html",
+      "passes": 27,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 1440,
+      "path": "index.html",
+      "passes": 35,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 9,
+        "color-contrast": 73
+      }
+    },
+    {
+      "width": 1440,
+      "path": "shop.html?drawer=scotch",
+      "passes": 30,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 12,
+        "color-contrast": 19
+      }
+    },
+    {
+      "width": 1440,
+      "path": "product.html",
+      "passes": 35,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 4,
+        "color-contrast": 9
+      }
+    },
+    {
+      "width": 1440,
+      "path": "tastings.html",
+      "passes": 30,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 8
+      }
+    },
+    {
+      "width": 1440,
+      "path": "visit.html",
+      "passes": 32,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 1,
+        "color-contrast": 10
+      }
+    },
+    {
+      "width": 1440,
+      "path": "info.html?page=shipping",
+      "passes": 29,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 1440,
+      "path": "account.html",
+      "passes": 28,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 1440,
+      "path": "cart.html",
+      "passes": 26,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 1440,
+      "path": "checkout.html",
+      "passes": 31,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,885 @@
+{
+  "passed": [
+    "age modal rejects Escape and underage confirmation; adult consent persists",
+    "skip link and mobile menu keyboard flow",
+    "mobile filters modal and transition to desktop",
+    "sort, pagination and browser Back preserve catalog state",
+    "legacy search, no-match recovery and comma-containing facet survival",
+    "700 mL verified product, cart, MA restriction, test decline, cross-tab eligibility, approval and empty state",
+    "fixture account persistence and sign-out, real event archive and detail",
+    "local newsletter feedback, true 404, catalog alias redirects",
+    "320px reflow, no sampled runtime errors and no preview egress"
+  ],
+  "axe": [
+    {
+      "width": 320,
+      "path": "index.html",
+      "passes": 34,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hero-obs__card > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"gm-speymalt-19\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"new-riff-17918\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595255\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595256\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1698280\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1562567\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1567134\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"staglin-salus\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"clauzots-graves-blanc\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"kados-grillo\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"borgogno-no-name\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13679\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13297\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1625663\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13626\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"14103\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13681\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ]
+          ]
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "article[data-id=\"gm-speymalt-19\"] > .icard-stage > .icard-badges-tl[aria-hidden=\"true\"] > .icard-badge:nth-child(1)"
+            ],
+            [
+              ".fcard:nth-child(3) > .fcard__head > .fcard__k"
+            ],
+            [
+              ".fcard:nth-child(3) > .fcard__head > p"
+            ],
+            [
+              "section[aria-labelledby=\"region-h\"] > .band-head > div > .band-eyebrow"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 9,
+        "color-contrast": 102
+      }
+    },
+    {
+      "width": 320,
+      "path": "shop.html?drawer=scotch",
+      "passes": 28,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": [
+            [
+              "article[data-id=\"gm-speymalt-19\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595255\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595256\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"macallan-diamonds\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1791257\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1711950\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1877357\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1533083\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1792517\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1723008\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1863476\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"15643\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ]
+          ]
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 12,
+        "color-contrast": 38
+      }
+    },
+    {
+      "width": 320,
+      "path": "product.html",
+      "passes": 24,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".pdp-chips"
+            ],
+            [
+              "article[data-id=\"macallan-diamonds\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1792517\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1698280\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1533083\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ]
+          ]
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 4,
+        "color-contrast": 14
+      }
+    },
+    {
+      "width": 320,
+      "path": "tastings.html",
+      "passes": 27,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": [
+            [
+              "#pt-phone"
+            ],
+            [
+              "#pt-notes"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {}
+    },
+    {
+      "width": 320,
+      "path": "visit.html",
+      "passes": 29,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 1
+      }
+    },
+    {
+      "width": 320,
+      "path": "info.html?page=shipping",
+      "passes": 21,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {}
+    },
+    {
+      "width": 320,
+      "path": "account.html",
+      "passes": 22,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              "#fixture-account"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 320,
+      "path": "cart.html",
+      "passes": 22,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {}
+    },
+    {
+      "width": 320,
+      "path": "checkout.html",
+      "passes": 23,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              "#payment"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 390,
+      "path": "index.html",
+      "passes": 34,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hero-obs__card > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              ".icard[data-id=\"gm-speymalt-19\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"new-riff-17918\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595255\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595256\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1698280\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1562567\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1567134\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"staglin-salus\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"clauzots-graves-blanc\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"kados-grillo\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"borgogno-no-name\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13679\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13297\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1625663\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13626\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"14103\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13681\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ]
+          ]
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".icard[data-id=\"gm-speymalt-19\"] > .icard-stage > .icard-badges-tl[aria-hidden=\"true\"] > .icard-badge:nth-child(1)"
+            ],
+            [
+              ".fcard:nth-child(3) > .fcard__head > .fcard__k"
+            ],
+            [
+              ".fcard:nth-child(3) > .fcard__head > p"
+            ],
+            [
+              "section[aria-labelledby=\"region-h\"] > .band-head > div > .band-eyebrow"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 9,
+        "color-contrast": 101
+      }
+    },
+    {
+      "width": 390,
+      "path": "shop.html?drawer=scotch",
+      "passes": 26,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ],
+            [
+              "#open-filters"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "color-contrast": 6
+      }
+    },
+    {
+      "width": 390,
+      "path": "product.html",
+      "passes": 30,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".pdp-taste-card__meta > .fpill--inline.fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"macallan-diamonds\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1792517\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1698280\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1533083\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ]
+          ]
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "article[data-id=\"macallan-diamonds\"] > .icard-stage > .icard-badges-tl[aria-hidden=\"true\"] > .icard-badge"
+            ],
+            [
+              "article[data-id=\"1533083\"] > .icard-stage > .icard-badges-tl[aria-hidden=\"true\"] > .icard-badge:nth-child(1)"
+            ]
+          ]
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".dos-nav"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 5,
+        "color-contrast": 10
+      }
+    },
+    {
+      "width": 390,
+      "path": "tastings.html",
+      "passes": 22,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {}
+    },
+    {
+      "width": 390,
+      "path": "visit.html",
+      "passes": 29,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 1
+      }
+    },
+    {
+      "width": 390,
+      "path": "info.html?page=shipping",
+      "passes": 25,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {}
+    },
+    {
+      "width": 390,
+      "path": "account.html",
+      "passes": 24,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 390,
+      "path": "cart.html",
+      "passes": 23,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {}
+    },
+    {
+      "width": 390,
+      "path": "checkout.html",
+      "passes": 23,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              ".hdr-search"
+            ]
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              "#payment"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 1440,
+      "path": "index.html",
+      "passes": 35,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".hero-obs__card > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              ".icard[data-id=\"gm-speymalt-19\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"new-riff-17918\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595255\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595256\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1698280\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1562567\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1567134\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"staglin-salus\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"clauzots-graves-blanc\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"kados-grillo\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"borgogno-no-name\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13679\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13297\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1625663\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13626\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"14103\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"13681\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".icard[data-id=\"gm-speymalt-19\"] > .icard-stage > .icard-badges-tl[aria-hidden=\"true\"] > .icard-badge:nth-child(1)"
+            ],
+            [
+              ".fcard:nth-child(3) > .fcard__head > .fcard__k"
+            ],
+            [
+              ".fcard:nth-child(3) > .fcard__head > p"
+            ],
+            [
+              "section[aria-labelledby=\"region-h\"] > .band-head > div > .band-eyebrow"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 9,
+        "color-contrast": 100
+      }
+    },
+    {
+      "width": 1440,
+      "path": "shop.html?drawer=scotch",
+      "passes": 28,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": [
+            [
+              "article[data-id=\"gm-speymalt-19\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595255\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1595256\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"macallan-diamonds\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1791257\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1711950\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1877357\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1533083\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1792517\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1723008\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1863476\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"15643\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 12,
+        "color-contrast": 42
+      }
+    },
+    {
+      "width": 1440,
+      "path": "product.html",
+      "passes": 24,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".pdp-chips"
+            ],
+            [
+              "article[data-id=\"macallan-diamonds\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1792517\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1698280\"] > .fpill > .fpill__dots[aria-label=\"Intensity 3 of 3\"]"
+            ],
+            [
+              "article[data-id=\"1533083\"] > .fpill > .fpill__dots[aria-label=\"Intensity 2 of 3\"]"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "aria-prohibited-attr": 4,
+        "color-contrast": 19
+      }
+    },
+    {
+      "width": 1440,
+      "path": "tastings.html",
+      "passes": 24,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 1440,
+      "path": "visit.html",
+      "passes": 32,
+      "violations": [],
+      "incomplete": {
+        "aria-prohibited-attr": 1
+      }
+    },
+    {
+      "width": 1440,
+      "path": "info.html?page=shipping",
+      "passes": 22,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 1440,
+      "path": "account.html",
+      "passes": 23,
+      "violations": [
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              "#fixture-account"
+            ]
+          ]
+        }
+      ],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    },
+    {
+      "width": 1440,
+      "path": "cart.html",
+      "passes": 26,
+      "violations": [],
+      "incomplete": {}
+    },
+    {
+      "width": 1440,
+      "path": "checkout.html",
+      "passes": 31,
+      "violations": [],
+      "incomplete": {
+        "color-contrast": 1
+      }
+    }
+  ]
+}

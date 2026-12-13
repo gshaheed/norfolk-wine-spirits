@@ -19,16 +19,23 @@
 <div id="site-top"></div>
 
 <main tabindex="-1" id="main">
-  <div class="wrap drawer-head" id="drawer-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"><li><a href="index.html">Home</a></li></ol></nav>
-    <div class="dh-face">
-      <h1><span id="dh-title">Whisky</span></h1>
-      <div><p id="dh-desc"></p><p class="dh-stats" id="dh-stats"></p></div>
+  <header class="shop-masthead drawer-head" id="drawer-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"><li><a href="index.html">Home</a></li></ol></nav>
+      <p class="band-eyebrow">Norfolk Wine &amp; Spirits · Curated Shelves</p>
+      <div class="dh-face">
+        <h1><span id="dh-title">Whisky</span></h1>
+        <div><p id="dh-desc"></p><p class="dh-stats" id="dh-stats"></p></div>
+      </div>
+      <figure class="wall" id="wall" hidden></figure>
     </div>
-    <figure class="wall" id="wall" hidden></figure>
-    <nav class="tabs tabs-rail dh-tabs" id="dh-tabs" aria-label="Product categories"></nav>
-    <div class="shop-flavor-bar" id="shop-flavors" role="group" aria-label="Filter by flavor profile" hidden></div>
-    <div class="category-index" id="category-index"><button type="button" class="category-toggle" id="category-toggle" aria-expanded="false" aria-controls="category-results">All subcategories</button><div id="category-results" class="subcats" hidden></div></div>
+  </header>
+  <div class="shop-subbar">
+    <div class="wrap">
+      <nav class="tabs tabs-rail dh-tabs" id="dh-tabs" aria-label="Product categories" tabindex="0"></nav>
+      <div class="shop-flavor-bar" id="shop-flavors" role="group" aria-label="Filter by flavor profile" hidden></div>
+      <div class="category-index" id="category-index"><button type="button" class="category-toggle" id="category-toggle" aria-expanded="false" aria-controls="category-results">All subcategories</button><div id="category-results" class="subcats" hidden></div></div>
+    </div>
   </div>
   <div class="wrap shop-body">
     <aside class="rail" id="rail" aria-label="Filters">

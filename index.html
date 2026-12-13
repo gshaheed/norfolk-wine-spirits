@@ -65,7 +65,7 @@
       <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-reduced" data-shelf="reduced" tabindex="-1">Reduced</button>
     </div>
     <div class="grid" id="shelf-grid" role="tabpanel" aria-labelledby="st-picks" tabindex="0"></div>
-    <p class="footnote">This preview shows a dated sample of 76 researched bottles. Category totals reflect the shop’s full listings.</p>
+    <p class="footnote">Curated sample of 76 researched bottles from Norfolk’s catalog — category totals reflect the live shelves on Dedham Street.</p>
   </section>
 
   <!-- 3. Editorial Storytelling Collage -->
@@ -83,7 +83,7 @@
       </div>
       <div class="story-collage__photos">
         <figure><img src="assets/img/editorial/craft/copper-stills.webp" width="1280" height="714" loading="lazy" decoding="async" alt="Tall swan-neck copper pot stills illuminated inside a stone distillery stillhouse"></figure>
-        <figure><img src="assets/img/editorial/norfolk-barrel-selection.webp" width="615" height="548" loading="lazy" decoding="async" alt="Norfolk Wine &amp; Spirits single-barrel picks standing on an oak barrel head"></figure>
+        <figure><img src="assets/img/editorial/regions/kentucky.webp" width="1280" height="714" loading="lazy" decoding="async" alt="Rows of charred American oak barrels maturing in a timber rickhouse"></figure>
         <figure><img src="assets/img/editorial/craft/sherry-casks.webp" width="1280" height="714" loading="lazy" decoding="async" alt="Dark mahogany sherry oak casks resting in a quiet stone dunnage warehouse"></figure>
       </div>
     </div>
@@ -183,7 +183,7 @@
       </div>
       <button type="button" class="btn btn-copper" data-open-finder>Launch Bottle Finder →</button>
     </div>
-    <div class="label-teaser">
+    <div class="label-teaser label-teaser--card">
       <figure><img src="assets/img/bottles/1595256.webp" width="236" height="903" alt="Single Cask Nation Caol Ila 11 year bottle" loading="lazy"></figure>
       <div>
         <p class="band-eyebrow">The Field Guide</p>
@@ -210,8 +210,9 @@
     </div>
     <div class="rail-row" id="rail" role="tabpanel" aria-labelledby="rt-wine" tabindex="0"></div>
     <div class="rail-bar" aria-hidden="true"><i></i></div>
-    <div style="margin-top:48px">
-      <h3 style="font-size:24px;margin-bottom:16px">All four departments</h3>
+    <div class="rooms-wrap">
+      <p class="band-eyebrow">Browse by Department</p>
+      <h3 class="rooms-wrap__h">All four <em>departments</em></h3>
       <ul class="rooms" data-rooms></ul>
     </div>
   </section>
@@ -237,11 +238,12 @@
 
   <!-- 12. Visit 206 Dedham St. -->
   <section class="band band--white" aria-labelledby="visit-h">
-    <div class="visit">
-      <img src="assets/img/editorial/norfolk-barrel-selection.webp" width="615" height="548" alt="Norfolk Wine &amp; Spirits single-barrel bottlings standing on a barrel head" loading="lazy" decoding="async">
-      <div>
-        <p class="status" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></p>
-        <h2 id="visit-h">206 Dedham St.<br>Norfolk, MA 02056</h2>
+    <div class="visit visit--card">
+      <figure class="visit__media"><img src="assets/img/editorial/norfolk-barrel-selection.webp" width="615" height="548" alt="Norfolk Wine &amp; Spirits single-barrel bottlings standing on a barrel head" loading="lazy" decoding="async"></figure>
+      <div class="visit__body">
+        <p class="band-eyebrow">Visit the Merchant</p>
+        <p class="status" data-live-wrap style="margin-top:4px"><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></p>
+        <h2 id="visit-h">206 Dedham St.<br><em>Norfolk, MA 02056</em></h2>
         <p class="visit__actions"><a class="btn btn-ink" href="visit.html#map">Hours &amp; directions</a><a class="arrow-link" href="tel:+15083840142">(508) 384-0142</a></p>
         <dl class="facts">
           <div><dt>Hours</dt><dd>Every day, 10 AM – 10 PM. Closed Thanksgiving and Christmas Day.</dd></div>

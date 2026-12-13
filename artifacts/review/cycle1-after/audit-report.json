@@ -1,0 +1,570 @@
+{
+  "pages": [
+    {
+      "slug": "home",
+      "route": "index.html",
+      "width": 1440,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 12458,
+      "axe": null
+    },
+    {
+      "slug": "home",
+      "route": "index.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 12458,
+      "axe": {
+        "passes": 35,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 9,
+          "color-contrast": 73
+        }
+      }
+    },
+    {
+      "slug": "home",
+      "route": "index.html",
+      "width": 768,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 16309,
+      "axe": null
+    },
+    {
+      "slug": "home",
+      "route": "index.html",
+      "width": 390,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 19311,
+      "axe": {
+        "passes": 34,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 9,
+          "color-contrast": 75
+        }
+      }
+    },
+    {
+      "slug": "home",
+      "route": "index.html",
+      "width": 320,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 22548,
+      "axe": null
+    },
+    {
+      "slug": "shop-whisky",
+      "route": "shop.html?drawer=whisky",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 5194,
+      "axe": {
+        "passes": 30,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 12,
+          "color-contrast": 27
+        }
+      }
+    },
+    {
+      "slug": "shop-whisky",
+      "route": "shop.html?drawer=whisky",
+      "width": 768,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 6858,
+      "axe": null
+    },
+    {
+      "slug": "shop-whisky",
+      "route": "shop.html?drawer=whisky",
+      "width": 390,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 6413,
+      "axe": {
+        "passes": 31,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 12,
+          "color-contrast": 21
+        }
+      }
+    },
+    {
+      "slug": "shop-whisky",
+      "route": "shop.html?drawer=whisky",
+      "width": 320,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 10545,
+      "axe": null
+    },
+    {
+      "slug": "shop-wine",
+      "route": "shop.html?drawer=wine",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 4192,
+      "axe": null
+    },
+    {
+      "slug": "shop-beer",
+      "route": "shop.html?drawer=beer",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 4129,
+      "axe": null
+    },
+    {
+      "slug": "pdp-whisky",
+      "route": "product.html?id=gm-speymalt-19",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 9200,
+      "axe": {
+        "passes": 35,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 4,
+          "color-contrast": 9
+        }
+      }
+    },
+    {
+      "slug": "pdp-whisky",
+      "route": "product.html?id=gm-speymalt-19",
+      "width": 768,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 11665,
+      "axe": null
+    },
+    {
+      "slug": "pdp-whisky",
+      "route": "product.html?id=gm-speymalt-19",
+      "width": 390,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 16126,
+      "axe": {
+        "passes": 36,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 4,
+          "color-contrast": 14
+        }
+      }
+    },
+    {
+      "slug": "pdp-wine",
+      "route": "product.html?id=borgogno-no-name",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 6421,
+      "axe": null
+    },
+    {
+      "slug": "pdp-beer",
+      "route": "product.html?id=1491291",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 6253,
+      "axe": {
+        "passes": 35,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 2,
+          "color-contrast": 11
+        }
+      }
+    },
+    {
+      "slug": "flavors",
+      "route": "flavors.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 4983,
+      "axe": {
+        "passes": 30,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 8,
+          "color-contrast": 18
+        }
+      }
+    },
+    {
+      "slug": "flavors",
+      "route": "flavors.html",
+      "width": 390,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 7927,
+      "axe": {
+        "passes": 29,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 8,
+          "color-contrast": 18
+        }
+      }
+    },
+    {
+      "slug": "regions",
+      "route": "regions.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 5085,
+      "axe": {
+        "passes": 30,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 56
+        }
+      }
+    },
+    {
+      "slug": "regions",
+      "route": "regions.html",
+      "width": 390,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 7287,
+      "axe": {
+        "passes": 27,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 56
+        }
+      }
+    },
+    {
+      "slug": "bottlers",
+      "route": "bottlers.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 6192,
+      "axe": {
+        "passes": 30,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 12
+        }
+      }
+    },
+    {
+      "slug": "bottlers",
+      "route": "bottlers.html",
+      "width": 390,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 14944,
+      "axe": {
+        "passes": 29,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 12
+        }
+      }
+    },
+    {
+      "slug": "guide",
+      "route": "guide.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 13305,
+      "axe": {
+        "passes": 32,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 12
+        }
+      }
+    },
+    {
+      "slug": "guide",
+      "route": "guide.html",
+      "width": 390,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 19134,
+      "axe": {
+        "passes": 29,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 13
+        }
+      }
+    },
+    {
+      "slug": "tastings",
+      "route": "tastings.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 3341,
+      "axe": {
+        "passes": 30,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 8
+        }
+      }
+    },
+    {
+      "slug": "tastings",
+      "route": "tastings.html",
+      "width": 768,
+      "full": false,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 3990,
+      "axe": null
+    },
+    {
+      "slug": "tastings",
+      "route": "tastings.html",
+      "width": 390,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 4511,
+      "axe": {
+        "passes": 27,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 8
+        }
+      }
+    },
+    {
+      "slug": "visit",
+      "route": "visit.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 2759,
+      "axe": {
+        "passes": 32,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 1,
+          "color-contrast": 10
+        }
+      }
+    },
+    {
+      "slug": "visit",
+      "route": "visit.html",
+      "width": 390,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 3976,
+      "axe": {
+        "passes": 29,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 1,
+          "color-contrast": 10
+        }
+      }
+    },
+    {
+      "slug": "cart",
+      "route": "cart.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 1577,
+      "axe": {
+        "passes": 26,
+        "violations": [],
+        "incomplete": {}
+      }
+    },
+    {
+      "slug": "cart",
+      "route": "cart.html",
+      "width": 390,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 1924,
+      "axe": {
+        "passes": 26,
+        "violations": [],
+        "incomplete": {}
+      }
+    },
+    {
+      "slug": "checkout",
+      "route": "checkout.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 2034,
+      "axe": {
+        "passes": 31,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 1
+        }
+      }
+    },
+    {
+      "slug": "checkout",
+      "route": "checkout.html",
+      "width": 390,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 2553,
+      "axe": {
+        "passes": 27,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 1
+        }
+      }
+    },
+    {
+      "slug": "account",
+      "route": "account.html",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 1618,
+      "axe": {
+        "passes": 28,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 1
+        }
+      }
+    },
+    {
+      "slug": "info-loyalty",
+      "route": "info.html?page=loyalty-program",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 2257,
+      "axe": {
+        "passes": 29,
+        "violations": [],
+        "incomplete": {}
+      }
+    },
+    {
+      "slug": "event",
+      "route": "event.html?id=0",
+      "width": 1440,
+      "full": true,
+      "overflow": 0,
+      "broken": [],
+      "scrollH": 1946,
+      "axe": {
+        "passes": 32,
+        "violations": [],
+        "incomplete": {}
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "name": "search-autocomplete",
+      "axe": {
+        "passes": 33,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 12,
+          "aria-valid-attr-value": 1,
+          "color-contrast": 45
+        }
+      }
+    },
+    {
+      "name": "cart-drawer",
+      "axe": {
+        "passes": 19,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 11
+        }
+      }
+    },
+    {
+      "name": "compare-modal",
+      "axe": {
+        "passes": 24,
+        "violations": [],
+        "incomplete": {
+          "color-contrast": 5
+        }
+      }
+    },
+    {
+      "name": "finder-results",
+      "axe": {
+        "passes": 17,
+        "violations": [],
+        "incomplete": {
+          "aria-prohibited-attr": 4,
+          "color-contrast": 4
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "outbound": []
+}

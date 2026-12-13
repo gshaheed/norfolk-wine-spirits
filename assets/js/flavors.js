@@ -8,7 +8,7 @@
   function renderProfiles() {
     var list = (KN.flavorProfiles || []).filter(function (f) { return f.dept === dept; });
     var grid = $('#flavor-cards');
-    grid.style.gridTemplateColumns = list.length >= 5 ? '' : 'repeat(' + Math.max(2, list.length) + ', minmax(0, 1fr))';
+    grid.setAttribute('data-cols', String(Math.min(5, Math.max(2, list.length))));
     grid.innerHTML = list.map(function (fp) {
       var matches = (window.CATALOG || []).filter(function (i) { return N.profileOf(i).family === fp.name; });
       return '<a class="fcard" href="shop.html?drawer=' + encodeURIComponent(dept) + '&amp;flavor%5B%5D=' + encodeURIComponent(fp.name) + '">' +

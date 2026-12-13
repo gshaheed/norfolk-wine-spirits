@@ -89,7 +89,7 @@
       (prof.kicker ? '<p class="icard-kicker" style="margin-bottom:6px">' + esc(prof.kicker) + (reg ? ' · ' + esc(reg) : '') + '</p>' : '') +
       '<h1>' + esc(name) + '</h1>' +
       (name !== item.name ? '<p class="pdp-full"><span>Full listing name:</span> ' + esc(item.name) + '</p>' : '') +
-      (chipsData.length ? '<div class="pdp-chips product-facts" aria-label="Key specifications">' + chipsData.map(function (c) { return '<span class="pdp-chip"><span>' + esc(c[0]) + '</span> ' + esc(c[1]) + '</span>'; }).join('') + '</div>' : '') +
+      (chipsData.length ? '<ul class="pdp-chips product-facts" aria-label="Key specifications">' + chipsData.map(function (c) { return '<li class="pdp-chip"><span>' + esc(c[0]) + '</span> ' + esc(c[1]) + '</li>'; }).join('') + '</ul>' : '') +
       tasteBox +
       '<div class="price-row"><span class="price">' + (item.price == null ? 'Price unavailable' : N.money(item.price)) + '</span>' + (item.wasPrice ? '<s><span class="vh">was </span>' + N.money(item.wasPrice) + '</s>' : '') + '</div>' + availLine() +
       (available ? '<div class="product-actions"><div class="stepper" role="group" aria-label="Quantity"><button type="button" id="q-minus" aria-label="Decrease quantity" disabled>' +
@@ -272,6 +272,14 @@
       profCards.push('<article class="prof-card prof-card--dark"><div class="prof-card__img"><img src="' + caskImg + '" width="1280" height="714" loading="lazy" alt="' + esc(C.name) + '"></div><span class="prof-card__k">Cask &amp; Maturation Profile</span><h3>' + esc(C.name) + '</h3><p>' + esc(C.what) + '</p><p class="prof-card__usual"><b>What this wood contributes</b>' + esc(C.usual) + '</p><a class="arrow-link" href="guide.html#casks">Cask Chemistry Guide</a></article>');
     } else if (item.category === 'wine') {
       profCards.push('<article class="prof-card prof-card--dark"><div class="prof-card__img"><img src="assets/img/editorial/regions/wine-terroir.webp" width="1280" height="714" loading="lazy" alt="Vineyard terroir"></div><span class="prof-card__k">Terroir &amp; Winemaking</span><h3>' + esc(reg || item.origin || 'Vineyard Craft') + '</h3>' + factDl(['appellation', 'vineyard', 'ageing', 'winemaking', 'oak']) + '<a class="arrow-link" href="regions.html">Explore World Terroir Atlas</a></article>');
+    } else if (item.category === 'beer') {
+      var beerFacts = factDl(['style', 'hops', 'malts', 'format / release', 'state']);
+      var bFp = (KN.flavorProfiles || []).filter(function (x) { return x.name === activeProf.family; })[0];
+      profCards.push('<article class="prof-card prof-card--dark"><div class="prof-card__img"><img src="assets/img/editorial/craft/copper-stills.webp" width="1280" height="714" loading="lazy" alt="New England craft brewing"></div><span class="prof-card__k">Style &amp; Brewing Profile</span><h3>' + esc((item.style && item.style[0]) || activeProf.family || 'Craft Beer') + '</h3>' + (bFp ? '<p>' + esc(bFp.summary) + '</p>' : '') + beerFacts + '<a class="arrow-link" href="flavors.html?dept=beer">Explore Beer &amp; Cider Profiles</a></article>');
+    } else if (item.category === 'spirits') {
+      var spFacts = factDl(['style', 'botanicals', 'distillation', 'base', 'ageing']);
+      var sFp = (KN.flavorProfiles || []).filter(function (x) { return x.name === activeProf.family; })[0];
+      profCards.push('<article class="prof-card prof-card--dark"><div class="prof-card__img"><img src="assets/img/editorial/craft/copper-stills.webp" width="1280" height="714" loading="lazy" alt="Copper pot still craft"></div><span class="prof-card__k">Distillation &amp; Style</span><h3>' + esc(activeProf.family || 'Specialty Spirit') + '</h3>' + (sFp ? '<p>' + esc(sFp.summary) + '</p>' : '') + spFacts + '<a class="arrow-link" href="flavors.html?dept=spirits">Explore Spirits Profiles</a></article>');
     }
 
     if (bottler && KN.bottlers[bottler]) {
@@ -289,7 +297,14 @@
     }
 
     if (profCards.length) {
-      var summaryLine = [distillery && 'Distilled at ' + distillery, bottler && 'independently bottled by ' + bottler, age && 'aged ' + age + ' years', abv && 'bottled at ' + abv + ' ABV'].filter(Boolean).join(' · ');
+      var makerVerb = item.category === 'beer' ? 'Brewed by ' : item.category === 'wine' ? 'Estate: ' : 'Crafted by ';
+      var summaryLine = [
+        distillery ? 'Distilled at ' + distillery : (houseMatch ? makerVerb + houseMatch.name : (item.maker ? makerVerb + item.maker : '')),
+        bottler ? 'independently bottled by ' + bottler : '',
+        !distillery && (reg || item.origin) ? (reg && item.origin && reg !== item.origin ? reg + ', ' + item.origin : (reg || item.origin)) : '',
+        age ? 'aged ' + age + ' years' : '',
+        abv ? abv + ' ABV' : ''
+      ].filter(Boolean).join(' · ');
       addSec('s-origin', 'Distillery & Cask',
         '<div class="dos-sec__head"><p class="band-eyebrow">Provenance &amp; Craft</p><h2>Where it <em>comes from</em></h2></div>' +
         '<div class="split-profiles">' + profCards.join('') + '</div>' +
@@ -398,7 +413,7 @@
 
     /* Render Dossier & Sticky Horizontal Jump Nav */
     dos.hidden = false;
-    dos.innerHTML = '<nav class="dos-nav" aria-label="On this page"><ol>' +
+    dos.innerHTML = '<nav class="dos-nav" aria-label="On this page" tabindex="0"><ol>' +
       sections.map(function (s) { return '<li><a href="#' + s.id + '">' + esc(s.label) + '</a></li>'; }).join('') +
       '</ol></nav><div class="dos-stack">' + sections.map(function (s) { return s.html; }).join('') + '</div>';
 

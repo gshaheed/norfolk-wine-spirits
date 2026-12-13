@@ -29,12 +29,15 @@
   function show(title, parent, intro, body, opts) {
     opts = opts || {};
     document.title = title + ' — Norfolk Wine & Spirits';
-    var head = '<header class="svc-head"><h1 class="svc-title">' + esc(title) + '</h1>' + (intro ? '<p class="lede">' + esc(intro) + '</p>' : '') + '</header>';
-    outlet.innerHTML = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li>' + directory('Home','index.html') +
+    var eyebrow = opts.eyebrow || (mode === 'event' ? 'Tastings & Events Archive' : mode === '404' ? 'Norfolk Wine & Spirits' : 'Store Information & Policies');
+    var hero = '<header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li>' + directory('Home','index.html') +
       '</li>' + parent + '<li aria-current="page">' + esc(opts.crumb || title) + '</li></ol></nav>' +
-      (opts.aside ? '<div class="event-layout"><div class="event-main">' + head + '<div class="svc-body">' + body + '</div></div>' + opts.aside + '</div>' :
-      opts.directory ? '<div class="info-layout">' + pageDirectory(opts.directory) + '<div class="info-main">' + head + '<div class="svc-body">' + body + '</div></div></div>' :
-        head + '<div class="svc-body">' + body + '</div>');
+      '<p class="band-eyebrow">' + esc(eyebrow) + '</p>' +
+      '<h1 class="svc-title">' + esc(title) + '</h1>' + (intro ? '<p class="lede">' + esc(intro) + '</p>' : '') + '</div></header>';
+    outlet.innerHTML = hero + '<div class="wrap document-page">' +
+      (opts.aside ? '<div class="event-layout"><div class="event-main"><div class="svc-body">' + body + '</div></div>' + opts.aside + '</div>' :
+      opts.directory ? '<div class="info-layout">' + pageDirectory(opts.directory) + '<div class="info-main"><div class="svc-body">' + body + '</div></div></div>' :
+        '<div class="svc-body">' + body + '</div>') + '</div>';
   }
   function unavailable() {
     show('We couldn’t find that page', '', 'Find the shop, the tasting calendar or directions to Norfolk.',

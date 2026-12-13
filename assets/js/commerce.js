@@ -14,12 +14,14 @@
   function announce(msg) { announcer.textContent = ''; setTimeout(function () { announcer.textContent = msg; }, 60); }
 
   var PAGE_NAMES = { cart: 'Cart', checkout: 'Checkout', account: 'Account' };
+  var PAGE_EYEBROW = { cart: 'Norfolk Wine & Spirits · Bag', checkout: 'Pickup & Massachusetts Shipping', account: 'Loyalty & Account Preview' };
   function template(title, intro, body, layout) {
-    outlet.innerHTML = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li>' +
+    outlet.innerHTML = '<header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li>' +
       (mode === 'checkout' ? '<li><a href="cart.html">Cart</a></li>' : '') +
       '<li aria-current="page">' + esc(PAGE_NAMES[mode] || title) + '</li></ol></nav>' +
-      '<header class="svc-head"><h1 class="svc-title">' + esc(title) + '</h1><p class="lede">' + esc(intro) + '</p></header>' +
-      '<div class="svc-body' + (layout ? ' ' + layout : '') + '">' + body + '</div>';
+      '<p class="band-eyebrow">' + esc(PAGE_EYEBROW[mode] || 'Norfolk Wine & Spirits') + '</p>' +
+      '<h1 class="svc-title">' + esc(title) + '</h1><p class="lede">' + esc(intro) + '</p></div></header>' +
+      '<div class="wrap document-page"><div class="svc-body' + (layout ? ' ' + layout : '') + '">' + body + '</div></div>';
   }
   function cartLines() {
     return N.Cart.get().map(function (line) {

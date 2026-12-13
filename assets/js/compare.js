@@ -63,7 +63,14 @@
     N.$$('[data-compare]').forEach(function (btn) {
       var on = list.indexOf(btn.getAttribute('data-compare')) > -1;
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (btn.classList.contains('icard-cmp')) btn.textContent = on ? 'Pinned ✓' : 'Compare';
+      if (btn.classList.contains('icard-cmp')) {
+        var lbl = btn.querySelector('.icard-cmp__lbl');
+        if (lbl) lbl.textContent = on ? 'Pinned' : 'Compare';
+        else btn.textContent = on ? 'Pinned ✓' : 'Compare';
+      } else if (btn.classList.contains('pdp-tool')) {
+        var sp = btn.querySelector('span:last-child');
+        if (sp) sp.textContent = on ? 'Pinned to compare' : 'Compare bottle';
+      }
     });
     var tray = ensureTray();
     if (!list.length) { tray.hidden = true; tray.innerHTML = ''; return; }

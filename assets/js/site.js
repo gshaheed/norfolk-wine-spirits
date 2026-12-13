@@ -170,7 +170,7 @@
   function flavorPill(prof, inline) {
     if (!prof || !prof.family) return '';
     var fm = flavorMeta(prof.family), inten = Math.max(1, Math.min(3, prof.intensity || 2));
-    var dots = '<span class="fpill__dots" aria-label="Intensity ' + inten + ' of 3">' + [1, 2, 3].map(function (k) { return '<i' + (k <= inten ? ' class="on"' : '') + '></i>'; }).join('') + '</span>';
+    var dots = '<span class="fpill__dots" aria-hidden="true">' + [1, 2, 3].map(function (k) { return '<i' + (k <= inten ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span class="vh"> (Intensity ' + inten + ' of 3)</span>';
     return '<span class="fpill' + (inline ? ' fpill--inline' : '') + '" style="--fp-bg:' + fm.color + ';--fp-ink:' + fm.ink + '"><span>' + esc(fm.name) + '</span>' + dots + '</span>';
   }
   /* Reusable crisp 5-axis SVG sensory radar chart (supports 1 bottle on PDP or up to 3 bottles overlaid in Compare modal). */
@@ -265,7 +265,6 @@
         (abvShow ? '<span class="icard-abv" aria-label="' + esc(abvShow) + ' ABV">' + esc(abvShow) + '</span>' : '') +
         '<a class="icard-pack' + (b.kind === 'photo' ? ' is-photo' : '') + (glow ? ' has-dram' : '') + '"' + (glow ? ' style="--dram:' + glow + '"' : '') + ' href="' + href + '" tabindex="-1" aria-hidden="true">' + bottleImg(it, '', seq < 2 ? 'high' : seq < (opts.eager || 4)) +
         (out ? '<span class="icard-out">Out of stock</span>' : '') + '</a>' +
-        (opts.compact ? '' : '<button type="button" class="icard-cmp" data-compare="' + esc(it.id) + '" aria-pressed="' + (cmpPinned ? 'true' : 'false') + '" aria-label="Compare ' + esc(name) + '">Compare</button>') +
       '</div>' +
       '<p class="icard-kicker">' + esc(kicker) + '</p>' +
       '<h3 class="icard-name"><a href="' + href + '">' + esc(name) + '</a></h3>' +
@@ -274,8 +273,10 @@
       '<div class="icard-price"><span class="pcol"><span class="prow"><span class="price' + (it.wasPrice ? ' is-sale' : '') + '">' + (it.price == null ? 'Price unavailable' : money(it.price)) + '</span>' +
       (it.wasPrice ? '<span class="flag flag--sale">Reduced</span>' : '') + '</span>' +
       (it.wasPrice ? '<s><span class="vh">was </span>' + money(it.wasPrice) + '</s>' : '') + '</span>' +
-      (opts.compact ? '' : '<button type="button" class="btn-add" data-add="' + esc(it.id) + '"' + (out ? ' disabled' : '') +
-        ' aria-label="' + (out ? 'Unavailable: ' + esc(name) : 'Add ' + esc(name) + ' to cart') + '">' + (out ? 'Unavailable' : 'Add') + '</button>') +
+      (opts.compact ? '' : '<div class="icard-actions">' +
+        '<button type="button" class="icard-cmp" data-compare="' + esc(it.id) + '" aria-pressed="' + (cmpPinned ? 'true' : 'false') + '" aria-label="Compare ' + esc(name) + '" title="Compare side by side">' + icon('scale') + '<span class="icard-cmp__lbl">' + (cmpPinned ? 'Pinned' : 'Compare') + '</span></button>' +
+        '<button type="button" class="btn-add" data-add="' + esc(it.id) + '"' + (out ? ' disabled' : '') +
+        ' aria-label="' + (out ? 'Unavailable: ' + esc(name) : 'Add ' + esc(name) + ' to cart') + '">' + (out ? 'Unavailable' : 'Add') + '</button></div>') +
       '</div></article>';
   }
 
@@ -422,7 +423,7 @@
       '<nav class="nav" aria-label="Primary">' + navLinks() + '</nav>' +
       '<span class="hdr-status">' + STATUS + '</span>' +
       '<div class="hdr-actions">' +
-      '<button type="button" class="hdr-search search-toggle" aria-expanded="false" aria-controls="searchbar"><span class="label">Search bottles, notes…</span><kbd aria-hidden="true">/</kbd>' + icon('search') + '</button>' +
+      '<button type="button" class="hdr-search search-toggle" aria-expanded="false" aria-controls="searchbar" aria-label="Search bottles, notes and regions"><span class="label">Search bottles, notes…</span><kbd aria-hidden="true">/</kbd>' + icon('search') + '</button>' +
       '<a class="icon-btn acct" href="account.html" aria-label="Your account">' + icon('user') + '</a>' +
       '<button type="button" class="icon-btn cart-btn" data-open-cart aria-haspopup="dialog">' + icon('shopping-bag') + '<span class="badge cart-badge" data-n="0" aria-hidden="true">0</span></button>' +
       '<button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">' + icon('menu') + '</button></div></div>' +

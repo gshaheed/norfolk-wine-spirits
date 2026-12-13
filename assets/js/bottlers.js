@@ -36,7 +36,7 @@
         var b = N.bottle(it);
         return '<a class="bcard__mini" href="product.html?id=' + encodeURIComponent(it.id) + '">' +
           (b.kind !== 'none' ? '<img src="' + esc(b.src) + '" alt="" loading="lazy">' : '') +
-          '<span>' + esc(N.cardName(it).slice(0, 34)) + '</span></a>';
+          '<span>' + esc(N.cardName(it)) + '</span></a>';
       }).join('');
       return '<article class="bcard">' +
         '<div class="bcard__top"><span class="bcard__pill">' + (bts.length ? bts.length + ' in preview' : 'On Norfolk’s shelves') + '</span><span class="bcard__kind">' + esc(e.kindLabel) + '</span></div>' +
