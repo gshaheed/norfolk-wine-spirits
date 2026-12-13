@@ -247,7 +247,14 @@
     /* 3. Contrasting White Distillery / Producer Card + Deep Obsidian Cask / Terroir Card */
     var profCards = [];
     function factDl(keys) {
-      var fs = (P.facts || []).filter(function (f) { return keys.indexOf(f.field) > -1; }).slice(0, 4);
+      var seen = {};
+      var fs = (P.facts || []).filter(function (f) {
+        if (keys.indexOf(f.field) < 0) return false;
+        var k = (f.field || f.label || '').toLowerCase();
+        if (seen[k]) return false;
+        seen[k] = true;
+        return true;
+      }).slice(0, 4);
       if (!fs.length) return '';
       return '<dl style="display:grid;gap:8px;margin-top:4px">' + fs.map(function (f) {
         return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding-bottom:6px;border-bottom:1px solid rgba(128,128,128,0.18)"><dt style="opacity:.75">' + esc(f.label) + '</dt><dd style="font-weight:600;text-align:right">' + esc(f.value) + sup(f.source) + '</dd></div>';
@@ -275,7 +282,7 @@
     } else if (item.category === 'beer') {
       var beerFacts = factDl(['style', 'hops', 'malts', 'format / release', 'state']);
       var bFp = (KN.flavorProfiles || []).filter(function (x) { return x.name === activeProf.family; })[0];
-      profCards.push('<article class="prof-card prof-card--dark"><div class="prof-card__img"><img src="assets/img/editorial/craft/copper-stills.webp" width="1280" height="714" loading="lazy" alt="New England craft brewing"></div><span class="prof-card__k">Style &amp; Brewing Profile</span><h3>' + esc((item.style && item.style[0]) || activeProf.family || 'Craft Beer') + '</h3>' + (bFp ? '<p>' + esc(bFp.summary) + '</p>' : '') + beerFacts + '<a class="arrow-link" href="flavors.html?dept=beer">Explore Beer &amp; Cider Profiles</a></article>');
+      profCards.push('<article class="prof-card prof-card--dark"><div class="prof-card__img"><img src="assets/img/editorial/craft/craft-brewing.webp" width="1280" height="714" loading="lazy" alt="Whole-cone hops, malted barley and stainless brewhouse tanks"></div><span class="prof-card__k">Style &amp; Brewing Profile</span><h3>' + esc((item.style && item.style[0]) || activeProf.family || 'Craft Beer') + '</h3>' + (bFp ? '<p>' + esc(bFp.summary) + '</p>' : '') + beerFacts + '<a class="arrow-link" href="flavors.html?dept=beer">Explore Beer &amp; Cider Profiles</a></article>');
     } else if (item.category === 'spirits') {
       var spFacts = factDl(['style', 'botanicals', 'distillation', 'base', 'ageing']);
       var sFp = (KN.flavorProfiles || []).filter(function (x) { return x.name === activeProf.family; })[0];
@@ -305,7 +312,8 @@
         age ? 'aged ' + age + ' years' : '',
         abv ? abv + ' ABV' : ''
       ].filter(Boolean).join(' · ');
-      addSec('s-origin', 'Distillery & Cask',
+      var originNav = item.category === 'whisky' ? 'Distillery & Cask' : item.category === 'wine' ? 'Estate & Terroir' : item.category === 'beer' ? 'Brewery & Style' : 'Producer & Craft';
+      addSec('s-origin', originNav,
         '<div class="dos-sec__head"><p class="band-eyebrow">Provenance &amp; Craft</p><h2>Where it <em>comes from</em></h2></div>' +
         '<div class="split-profiles">' + profCards.join('') + '</div>' +
         (summaryLine ? '<p class="pdp-banner" style="margin-top:20px"><em>' + esc(summaryLine) + '</em></p>' : ''));

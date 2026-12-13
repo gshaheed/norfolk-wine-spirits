@@ -539,7 +539,7 @@ window.NORFOLK_KNOWLEDGE = {
    "name": "New England Craft Brewing",
    "dept": "beer",
    "country": "MA · ME · VT · NH",
-   "image": "assets/img/editorial/craft/copper-stills.webp",
+   "image": "assets/img/editorial/craft/craft-brewing.webp",
    "accent": "#255936",
    "where": "Local and regional independent breweries across Massachusetts, Maine, Vermont and New Hampshire—from Framingham and Worcester to Freeport and Stowe.",
    "usual": "Fresh hop-forward IPAs, precision German-style lagers and pressed orchard ciders.",

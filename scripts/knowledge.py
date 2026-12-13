@@ -205,7 +205,7 @@ WORLD_TERROIRS = [
     {'name': 'Piedmont & Bordeaux', 'dept': 'wine', 'country': 'Italy & France', 'image': 'assets/img/editorial/regions/wine-terroir.webp', 'accent': '#6e1d32',
      'where': 'Historic European appellations—Nebbiolo from Barolo’s Cannubi, Liste and Fossati crus, plus crisp Graves Blanc from gravelly Bordeaux soils.',
      'usual': 'Expressive terroir, food-friendly acidity and cellar longevity.', 'href': 'shop.html?drawer=wine', 'catSlug': 'wine'},
-    {'name': 'New England Craft Brewing', 'dept': 'beer', 'country': 'MA · ME · VT · NH', 'image': 'assets/img/editorial/craft/copper-stills.webp', 'accent': '#255936',
+    {'name': 'New England Craft Brewing', 'dept': 'beer', 'country': 'MA · ME · VT · NH', 'image': 'assets/img/editorial/craft/craft-brewing.webp', 'accent': '#255936',
      'where': 'Local and regional independent breweries across Massachusetts, Maine, Vermont and New Hampshire—from Framingham and Worcester to Freeport and Stowe.',
      'usual': 'Fresh hop-forward IPAs, precision German-style lagers and pressed orchard ciders.', 'href': 'shop.html?drawer=beer', 'catSlug': 'beer'},
 ]

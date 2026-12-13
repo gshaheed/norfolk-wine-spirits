@@ -32,11 +32,18 @@ def shoot(page, path, full=True):
             el.dataset._prevPos = el.style.position;
             el.style.position = 'static';
           });
+          document.querySelectorAll('.pdp-buy, .cart-bar').forEach(el => {
+            el.dataset._prevDisp = el.style.display;
+            el.style.display = 'none';
+          });
         }""")
         page.screenshot(path=str(path), full_page=True)
         page.evaluate("""() => {
           document.querySelectorAll('#site-top, .dos-nav, .pdp-shelf, .side-panel, .directory, .table__side, .gtoc, .lab__bottle, .shop-body .rail').forEach(el => {
             el.style.position = el.dataset._prevPos || '';
+          });
+          document.querySelectorAll('.pdp-buy, .cart-bar').forEach(el => {
+            el.style.display = el.dataset._prevDisp || '';
           });
         }""")
     else:
@@ -82,6 +89,7 @@ def main():
         # Dismiss age gate once
         page.goto(urljoin(origin, "index.html"), wait_until="networkidle")
         page.get_by_role("button", name="I’m 21 or older").click()
+        page.mouse.move(0, 0)
         page.evaluate("localStorage.setItem('nws.cart', JSON.stringify([{id:'gm-speymalt-19',qty:1},{id:'borgogno-no-name',qty:1}]))")
 
         # Matrix: (slug, route, viewports [(w, h, full, axe)])
@@ -103,7 +111,8 @@ def main():
             ("checkout", "checkout.html", [(1440, 900, True, True), (390, 844, True, True)]),
             ("account", "account.html", [(1440, 900, True, True)]),
             ("info-loyalty", "info.html?page=loyalty-program", [(1440, 900, True, True)]),
-            ("event", "event.html?id=0", [(1440, 900, True, True)]),
+            ("event", "event.html?id=0", [(1440, 900, True, True), (390, 844, True, True)]),
+            ("not-found", "404.html", [(1440, 900, True, True), (390, 844, True, True)]),
         ]
 
         for slug, route, views in targets:

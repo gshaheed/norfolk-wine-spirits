@@ -18,3 +18,4 @@ Generated specifically for regional atlases, cask education, and distillery craf
 - `regions/wine-terroir.webp` — European hillside vineyard rows at golden hour
 - `craft/copper-stills.webp` — Traditional swan-neck copper pot stills
 - `craft/sherry-casks.webp` — Dunnage warehouse sherry oak casks in amber light
+- `craft/craft-brewing.webp` — Whole-cone hops, malted barley, and stainless brewhouse fermentation tanks in warm chiaroscuro light
