@@ -1,849 +1,1067 @@
-/* Homepage below the opening: flagship studio editorial architecture.
-   Six sections in order: .hs-dept, .hs-find, .hs-place, .hs-pick, .hs-shop, .hs-visit.
-   Every rule is scoped under body[data-look="vault"]. Each section aligns its content column cleanly to the header wordmark.
-   Typography: Cormorant Garamond 500 at display scale, Inter for interface & copy with lining numerals everywhere, >= 13px minimum. */
+/* Homepage below the opening: calm, unboxed editorial craft.
+   Only Cormorant Garamond (28px+, 500–600) and Inter (all UI, prices, facts, buttons).
+   Zero bordered/shadowed cards outside form controls; authentic bottles grounded on architectural ledges. */
 
-body[data-look="vault"] .hs {
-  --p: #f5f2eb; --p2: #ebe5d9; --card: #ffffff; --ink: #1b1712; --ink2: #574c3f; --rule: rgba(27, 23, 18, .13); --mark: #855218; --cu: #b87d3b; --cu-on: #d69c57;
-  --cw: calc(min(100vw, var(--wrap)) - 2 * var(--gut));
-  --cg: clamp(20px, 2.4vw, 32px);
-  position: relative; display: grid; isolation: isolate; overflow-x: clip;
-  grid-template-columns: [full-start] minmax(var(--gut), 1fr) [c-start] minmax(0, calc(var(--wrap) - 2 * var(--gut))) [c-end] minmax(var(--gut), 1fr) [full-end];
-  background: var(--p); color: var(--ink); padding-block: 56px;
-  font: 400 16px/1.6 var(--v-sans); font-variant-numeric: lining-nums; text-rendering: optimizeLegibility;
-}
-@media (min-width: 600px) { body[data-look="vault"] .hs { padding-block: clamp(64px, 7.5vw, 112px); } }
-body[data-look="vault"] .hs > * { grid-column: c-start / c-end; min-width: 0; }
-body[data-look="vault"] .hs > .hs-full { grid-column: full-start / full-end; }
-body[data-look="vault"] .hs *, body[data-look="vault"] .hs *::before, body[data-look="vault"] .hs *::after { box-sizing: border-box; }
-body[data-look="vault"] .hs :where(p, h2, h3, h4, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
-body[data-look="vault"] .hs :where(ul, ol) { list-style: none; }
-
-/* Unified editorial kicker (hairline + tracked uppercase >= 13px, WCAG AA contrast on both alabaster and obsidian). */
-body[data-look="vault"] .hs .hs-kicker {
-  display: inline-flex; align-items: center; gap: 11px; margin-bottom: 12px;
-  color: var(--mark); font: 600 13px/1.2 var(--v-sans); letter-spacing: .12em; text-transform: uppercase;
-}
-body[data-look="vault"] .hs .hs-kicker::before { content: ""; width: 22px; height: 1px; background: var(--cu); flex: none; }
-body[data-look="vault"] .hs .hs-kicker--light { color: var(--cu-on); }
-
-/* Harmonized display headings across the entire homepage. */
-body[data-look="vault"] .hs h2 {
-  font: 500 clamp(36px, 3.8vw, 54px)/1.06 var(--v-serif); letter-spacing: -.014em; font-variant-numeric: lining-nums; text-wrap: balance; color: var(--ink);
-}
-body[data-look="vault"] .hs :where(h3, h4) { font-family: var(--v-serif); font-weight: 500; font-variant-numeric: lining-nums; letter-spacing: -.005em; color: inherit; }
-body[data-look="vault"] .hs a { color: inherit; }
-body[data-look="vault"] .hs :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 1px; }
-body[data-look="vault"] :is(.hs-place, .hs-shop, .hs-console__env) :focus-visible { outline-color: var(--cu-on); }
-
-/* Architectural text links (clean subtle hover underline + CSS directional arrow so innerText stays exact). */
-body[data-look="vault"] .hs .hs-link {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer;
-  font: 500 15px/1.3 var(--v-sans); font-variant-numeric: lining-nums; color: var(--ink); text-align: left; text-decoration: none;
-  border-bottom: 1px solid rgba(184, 125, 59, .55); transition: color .2s, border-color .2s;
-}
-body[data-look="vault"] .hs .hs-link:hover { color: var(--mark); border-bottom-color: var(--mark); }
-body[data-look="vault"] .hs .hs-link--arrow::after {
-  content: ""; width: 13px; height: 13px; flex: none;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: transform .25s var(--v-ease);
-}
-body[data-look="vault"] .hs .hs-link--arrow:hover::after { transform: translateX(3px); }
-
-body[data-look="vault"] .hs .hs-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border: 1px solid rgba(27, 23, 18, .28); border-radius: 2px;
-  background: transparent; color: var(--ink); cursor: pointer; font: 500 15px/1 var(--v-sans); font-variant-numeric: lining-nums; text-decoration: none;
-  transition: background-color .22s var(--v-ease), border-color .22s, color .22s;
-}
-body[data-look="vault"] .hs .hs-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--p); }
-body[data-look="vault"] .hs .hs-btn--solid { background: var(--ink); border-color: var(--ink); color: var(--p); }
-body[data-look="vault"] .hs .hs-btn--solid:hover { background: #362c22; border-color: #362c22; }
-body[data-look="vault"] .hs .hs-btn:disabled { opacity: .5; cursor: not-allowed; }
-
-/* ==========================================================================
-   2. THE WHOLE SHOP — Four Craft-Environment Department Cards
-   ========================================================================== */
-body[data-look="vault"] .hs-dept { background: var(--p); border-bottom: 1px solid var(--rule); }
-body[data-look="vault"] .hs-dept__head {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: 40px; align-items: end;
-  margin-bottom: clamp(32px, 3.8vw, 52px);
-}
-body[data-look="vault"] .hs-dept__lead { font: 400 17px/1.55 var(--v-sans); font-variant-numeric: lining-nums; color: var(--ink2); max-width: 30em; padding-bottom: 4px; }
-
-body[data-look="vault"] .hs-dept__row {
-  --ov: .04; --bh: 190px;
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px;
-}
-body[data-look="vault"] .hs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (min-width: 1040px) {
-  body[data-look="vault"] .hs-dept__row { --bh: 212px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  body[data-look="vault"] .hs-pair { display: contents; }
+.hs {
+  --h-paper: #f8f6f1;
+  --h-stone: #f2ede4;
+  --h-mat: #ebe5d9;
+  --h-dark: #0f0e0c;
+  --h-ink: #171411;
+  --h-ink-2: #4c453c;
+  --h-muted: #655d52;
+  --h-line: rgba(23, 20, 17, .12);
+  --h-dark-line: rgba(245, 242, 235, .14);
+  --h-copper: #995f22;
+  --h-copper-on: #d69c57;
+  position: relative;
+  font-family: var(--v-sans);
+  font-variant-numeric: lining-nums;
+  color: var(--h-ink);
 }
 
-body[data-look="vault"] .hs-part {
-  display: flex; flex-direction: column; min-width: 0;
-  background: var(--card); border: 1px solid rgba(27, 23, 18, .12); border-radius: 2px; overflow: hidden;
-  box-shadow: 0 18px 40px -34px rgba(27, 23, 18, .35);
-  transition: border-color .25s, box-shadow .25s;
-}
-body[data-look="vault"] .hs-part:hover { border-color: rgba(184, 125, 59, .55); box-shadow: 0 24px 48px -32px rgba(27, 23, 18, .42); }
-
-/* Craft-origin environmental backdrop behind each department's authentic bottles. */
-body[data-look="vault"] .hs-part__stage {
-  position: relative; isolation: isolate; overflow: hidden;
-  padding: 26px 14px 18px; background-color: #16120e; background-size: cover; background-position: center;
-  border-bottom: 1px solid rgba(184, 125, 59, .35);
-}
-body[data-look="vault"] .hs-part[data-dept="whisky"] .hs-part__stage { background-image: url(../img/editorial/regions/kentucky.webp); background-position: center 48%; }
-body[data-look="vault"] .hs-part[data-dept="wine"] .hs-part__stage { background-image: url(../img/editorial/regions/wine-terroir.webp); background-position: center 42%; }
-body[data-look="vault"] .hs-part[data-dept="beer"] .hs-part__stage { background-image: url(../img/editorial/craft/craft-brewing.webp); }
-body[data-look="vault"] .hs-part[data-dept="spirits"] .hs-part__stage { background-image: url(../img/editorial/craft/copper-stills.webp); }
-
-body[data-look="vault"] .hs-part__stage::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 75% 68% at 50% 62%, rgba(255, 234, 200, .20), rgba(14, 11, 9, 0) 70%),
-    linear-gradient(180deg, rgba(14, 11, 9, .38) 0, rgba(14, 11, 9, .30) 48%, rgba(14, 11, 9, .88) 90%, rgba(14, 11, 9, .96) 100%);
-}
-body[data-look="vault"] .hs-part[data-dept="wine"] .hs-part__stage::before {
-  background:
-    radial-gradient(ellipse 72% 66% at 50% 62%, rgba(240, 214, 178, .22), rgba(14, 11, 9, 0) 70%),
-    linear-gradient(180deg, rgba(14, 11, 9, .54) 0, rgba(14, 11, 9, .44) 48%, rgba(14, 11, 9, .90) 90%, rgba(14, 11, 9, .97) 100%);
-}
-body[data-look="vault"] .hs-part__stage::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 1px; z-index: 0; pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(214, 156, 87, .48) 18%, rgba(214, 156, 87, .48) 82%, transparent);
+.hs__in {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(56px, 6.2vw, 88px) var(--gut);
 }
 
-body[data-look="vault"] .hs-part__bottles {
-  position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; height: var(--bh);
+.hs__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 40px;
+  margin-bottom: clamp(28px, 3.2vw, 42px);
 }
-body[data-look="vault"] .hs-b { position: relative; z-index: 0; flex: none; line-height: 0; }
-body[data-look="vault"] .hs-b + .hs-b { margin-left: calc(var(--bh) * var(--ov) * -1); }
-body[data-look="vault"] .hs-b:nth-child(2) { z-index: 1; }
-body[data-look="vault"] .hs-part[data-dept="beer"] .hs-b + .hs-b { margin-left: 5px; }
-body[data-look="vault"] .hs-b a { display: flex; justify-content: center; min-width: 44px; border-radius: 2px; transition: transform .42s var(--v-ease); }
-body[data-look="vault"] .hs-b img { display: block; width: auto; max-width: none; height: calc(var(--bh) * var(--s, 1)); filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .55)); }
-body[data-look="vault"] .hs-part[data-dept="beer"] .hs-b img { height: calc(var(--bh) * .68); }
-body[data-look="vault"] .hs-b::after {
-  content: ""; position: absolute; z-index: -1; left: 50%; bottom: -6px; width: 126%; height: 14px; transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0));
+.hs h2 {
+  font: 500 clamp(34px, 3.4vw, 50px)/1.04 var(--v-serif);
+  letter-spacing: -.015em;
+  color: inherit;
 }
-@media (hover: hover) { body[data-look="vault"] .hs-b a:hover { transform: translateY(-6px); } }
+.hs__aside {
+  max-width: 44ch;
+  font: 400 16px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
 
-body[data-look="vault"] .hs-part__body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 22px; }
-body[data-look="vault"] .hs-part__top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-body[data-look="vault"] .hs-part__name { font: 500 clamp(28px, 2.2vw, 34px)/1.08 var(--v-serif); font-variant-numeric: lining-nums; letter-spacing: -.01em; }
-body[data-look="vault"] .hs-part__name a { text-decoration: none; }
-body[data-look="vault"] .hs-part__name a:hover { color: var(--mark); }
-body[data-look="vault"] .hs-part__count {
-  flex: none; padding: 3px 9px; border-radius: 2px; background: #f3efe7; border: 1px solid rgba(27, 23, 18, .09);
-  color: var(--ink2); font: 500 13px/1.3 var(--v-sans); font-variant-numeric: tabular-nums; white-space: nowrap;
+/* Shared editorial links & buttons (no boxes) */
+.hs-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 15px/1.3 var(--v-sans);
+  color: var(--h-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--h-copper);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
 }
-body[data-look="vault"] .hs-part__desc { margin-top: 8px; color: var(--ink2); font-size: 14px; line-height: 1.5; }
-body[data-look="vault"] .hs-part__links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 14px; }
-body[data-look="vault"] .hs-part__links a {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 8px;
-  border: 1px solid rgba(27, 23, 18, .15); border-radius: 2px; background: #faf8f3;
-  color: var(--ink); font: 500 13px/1 var(--v-sans); font-variant-numeric: lining-nums; text-decoration: none;
-  transition: background-color .2s, border-color .2s, color .2s;
+.hs-link:hover { color: var(--h-copper); }
+.hs-link--dark {
+  color: var(--v-on);
+  text-decoration-color: var(--h-copper-on);
 }
-body[data-look="vault"] .hs-part__links a:hover { background: var(--ink); border-color: var(--ink); color: var(--p); }
-body[data-look="vault"] .hs-dept__note { margin-top: 24px; color: var(--ink2); font-size: 14px; line-height: 1.5; }
+.hs-link--dark:hover { color: var(--h-copper-on); }
 
-@media (max-width: 899px) {
-  body[data-look="vault"] .hs-dept__head { grid-template-columns: minmax(0, 1fr); row-gap: 12px; margin-bottom: 28px; }
+.hs-inline {
+  color: var(--h-copper-on);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
+.hs-inline:hover { color: var(--v-on); }
+.hs-inline-light {
+  color: var(--h-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--h-copper);
+  text-underline-offset: 4px;
+}
+.hs-inline-light:hover { color: var(--h-copper); }
+
+.hs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--h-ink);
+  border-radius: 2px;
+  background: var(--h-ink);
+  color: #f8f6f1;
+  font: 500 14.5px/1 var(--v-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.hs-btn:hover { background: var(--h-copper); border-color: var(--h-copper); }
+
+.hs-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(23, 20, 17, .24);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--h-ink);
+  font: 500 14px/1 var(--v-sans);
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.hs-add:hover { background: var(--h-ink); border-color: var(--h-ink); color: #f8f6f1; }
 
 /* ==========================================================================
-   3. FIND ME A BOTTLE — Connoisseur & Novice Palate Console + Sensory Cards
+   2. THE WHOLE SHOP — Continuous pale honed limestone ledge, 4 bottle pairs
    ========================================================================== */
-body[data-look="vault"] .hs-find { background: #fbf9f4; }
-body[data-look="vault"] .hs-find__head {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px;
-  margin-bottom: clamp(26px, 3vw, 40px);
-}
-body[data-look="vault"] .hs-find__more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.hs-dept { background: var(--h-stone); }
 
-/* Architectural obsidian-capped Sommelier Console */
-body[data-look="vault"] .hs-console {
-  border-radius: 2px; overflow: hidden; border: 1px solid rgba(27, 23, 18, .14);
-  box-shadow: 0 22px 50px -38px rgba(27, 23, 18, .38);
+.hs-dept__ledge {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
 }
-body[data-look="vault"] .hs-console__env {
-  position: relative; isolation: isolate; padding: 22px 24px; color: var(--v-on);
-  background: #14110d; border-bottom: 1px solid rgba(214, 156, 87, .28);
+.hs-d {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-body[data-look="vault"] .hs-console__env::before {
-  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background: url(../img/editorial/tasting-glasses.webp) center 54% / cover no-repeat;
-  opacity: .30; filter: saturate(.88);
+.hs-d__stage {
+  position: relative;
+  height: 276px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 14px 36px;
+  overflow: hidden;
+  background-image: url(../img/editorial/shop-ledge.webp);
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+  background-color: #ebe5d9;
 }
-body[data-look="vault"] .hs-console__env::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(16, 13, 10, .88) 0, rgba(16, 13, 10, .74) 55%, rgba(16, 13, 10, .86) 100%);
+/* Seamless panoramic alignment of Plate B across all four adjacent departments */
+.hs-d:nth-child(1) .hs-d__stage { background-position: 0% 100%; }
+.hs-d:nth-child(2) .hs-d__stage { background-position: 33.333% 100%; }
+.hs-d:nth-child(3) .hs-d__stage { background-position: 66.666% 100%; }
+.hs-d:nth-child(4) .hs-d__stage { background-position: 100% 100%; }
+
+.hs-d__b {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  text-decoration: none;
+  transition: transform .35s var(--v-ease);
+}
+.hs-d__b::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 78%;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(32, 24, 16, .34) 0%, rgba(32, 24, 16, .12) 55%, transparent 78%);
+  pointer-events: none;
+}
+.hs-d__b--lead img { height: 214px; width: auto; max-width: 112px; object-fit: contain; object-position: bottom; }
+.hs-d__b--sub img { height: 186px; width: auto; max-width: 104px; object-fit: contain; object-position: bottom; }
+/* Preserve realistic relative scale of 16 oz craft beer cans */
+.hs-d__stage--cans .hs-d__b--lead img { height: 150px; max-width: 96px; }
+.hs-d__stage--cans .hs-d__b--sub img { height: 136px; max-width: 90px; }
+.hs-d__b:hover { transform: translateY(-4px); }
+
+.hs-d__body {
+  padding: 20px 22px 6px 0;
+}
+.hs-d:not(:first-child) .hs-d__body {
+  padding-left: 20px;
+  border-left: 1px solid var(--h-line);
+}
+.hs-d__body h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 30px/1.1 var(--v-serif);
+}
+.hs-d__body h3 a {
+  text-decoration: none;
+  color: var(--h-ink);
+}
+.hs-d__body h3 a:hover { color: var(--h-copper); }
+.hs-d__count {
+  font: 400 13px/1 var(--v-sans);
+  color: var(--h-muted);
+  white-space: nowrap;
+}
+.hs-d__desc {
+  margin-top: 8px;
+  font: 400 14.5px/1.5 var(--v-sans);
+  color: var(--h-ink-2);
+}
+.hs-d__subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 12px;
+}
+.hs-d__subs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font: 500 13.5px/1 var(--v-sans);
+  color: var(--h-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(153, 95, 34, .45);
+  text-underline-offset: 4px;
+}
+.hs-d__subs a:hover { color: var(--h-copper); text-decoration-color: var(--h-copper); }
+
+.hs-dept__note {
+  margin-top: 24px;
+  font: 400 13px/1.4 var(--v-sans);
+  color: var(--h-muted);
 }
 
-body[data-look="vault"] .hs-palate-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-body[data-look="vault"] .hs-pill {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 15px;
-  border: 1px solid rgba(245, 242, 235, .24); border-radius: 2px; background: rgba(245, 242, 235, .05);
-  color: var(--v-on); font: 500 14px/1 var(--v-sans); cursor: pointer; white-space: nowrap;
-  transition: background-color .2s, border-color .2s, color .2s;
+/* ==========================================================================
+   3. ONE BARREL, READ FROM THE LABEL — Four Roses #116 pan-to-detail + Bottlers
+   ========================================================================== */
+.hs-barrel {
+  background: var(--h-dark);
+  color: var(--v-on);
 }
-body[data-look="vault"] .hs-pill:hover { border-color: var(--cu-on); color: var(--cu-on); }
-body[data-look="vault"] .hs-pill.is-on { background: var(--cu); border-color: var(--cu); color: #0b0a09; font-weight: 600; }
+.hs-barrel__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: start;
+}
+.hs-barrel__fig { margin: 0; }
+.hs-barrel__win {
+  position: relative;
+  overflow: hidden;
+  background: #141210;
+}
+/* Without JS: full uncropped photo; with JS: fixed 540px gallery window that pans cleanly without zooming */
+.hs-barrel.is-ready .hs-barrel__win {
+  height: 580px;
+}
+.hs-barrel__win img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hs-barrel.is-ready .hs-barrel__win img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 6%;
+  transition: object-position .55s var(--v-ease);
+}
+.hs-barrel__fig figcaption {
+  margin-top: 12px;
+  font: 400 13px/1.5 var(--v-sans);
+  color: var(--v-on-2);
+}
 
-body[data-look="vault"] .hs-palate-dossier {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
-  margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(245, 242, 235, .14);
-}
-body[data-look="vault"] .hs-dos__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 15px; color: var(--v-on); }
-body[data-look="vault"] .hs-dos__title strong { font: 500 22px/1.15 var(--v-serif); color: var(--cu-on); letter-spacing: .005em; }
-body[data-look="vault"] .hs-dos__title span { color: var(--v-on); font-weight: 400; }
-body[data-look="vault"] .hs-dos__casks { margin-top: 3px; color: var(--v-on-2); font-size: 13.5px; line-height: 1.45; }
-body[data-look="vault"] .hs-dos__notes { display: flex; flex-wrap: wrap; gap: 6px; }
-body[data-look="vault"] .hs-dos__notes li {
-  padding: 5px 10px; border-radius: 2px; border: 1px solid rgba(245, 242, 235, .18); background: rgba(245, 242, 235, .06);
-  color: var(--v-on); font: 400 13px/1.2 var(--v-sans);
+.hs-barrel__copy h2 { color: var(--v-on); }
+.hs-barrel__intro {
+  margin-top: 14px;
+  max-width: 52ch;
+  font: 400 16.5px/1.6 var(--v-sans);
+  color: var(--v-on-2);
 }
 
-/* Structured 3-column select controls */
-body[data-look="vault"] .hs-find__sentence {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--card);
-}
-body[data-look="vault"] .hs-selbox {
-  display: flex; flex-direction: column; gap: 4px; padding: 14px 20px 12px; min-width: 0;
-  border-right: 1px solid var(--rule);
-}
-body[data-look="vault"] .hs-selbox:last-child { border-right: 0; }
-body[data-look="vault"] .hs-selbox__lbl {
-  color: var(--ink2); font: 600 13px/1.2 var(--v-sans); letter-spacing: .08em; text-transform: uppercase;
-}
-body[data-look="vault"] .hs-find select {
-  appearance: none; -webkit-appearance: none; width: 100%; max-width: 100%; min-height: 44px; padding: 0 28px 0 0; border: 0; border-radius: 0;
-  background-color: transparent; color: var(--ink); cursor: pointer; text-overflow: ellipsis; text-transform: capitalize;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.4l5 5 5-5' fill='none' stroke='%23855218' stroke-width='1.7'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 4px center; background-size: 12px auto;
-  font: 500 22px/1.2 var(--v-serif); font-variant-numeric: lining-nums;
-}
-body[data-look="vault"] .hs-find select:hover { color: var(--mark); }
-body[data-look="vault"] .hs-find select option { font: 400 16px/1.4 var(--v-sans); color: #1b1712; background: #fff; }
-
-body[data-look="vault"] .hs-find__bar {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
+.hs-stops {
   margin-top: 24px;
 }
-body[data-look="vault"] .hs-find__status { padding: 0; background: none; border: 0; min-height: 1.5em; color: var(--ink); font: 500 15px/1.5 var(--v-sans); }
-body[data-look="vault"] .hs-find__hint { color: var(--ink2); font-size: 14px; line-height: 1.45; }
-
-/* Collector Bottle Cards (align-items: start so opening one sensory drawer never adds white voids to sibling cards) */
-body[data-look="vault"] .hs-find__answers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 20px; margin-top: 14px; }
-body[data-look="vault"] .hs-ans {
-  display: flex; flex-direction: column;
-  background: var(--card); border: 1px solid rgba(27, 23, 18, .12); border-radius: 2px; overflow: hidden;
-  box-shadow: 0 16px 36px -30px rgba(27, 23, 18, .3);
-  transition: border-color .25s, box-shadow .25s;
+.hs-stops__tabs {
+  border-top: 1px solid var(--h-dark-line);
 }
-body[data-look="vault"] .hs-ans:hover { border-color: rgba(184, 125, 59, .55); box-shadow: 0 22px 44px -30px rgba(27, 23, 18, .38); }
-
-body[data-look="vault"] .hs-ans__stage { position: relative; }
-body[data-look="vault"] .hs-ans__badges { position: absolute; z-index: 3; top: 10px; left: 10px; right: 78px; display: flex; flex-wrap: nowrap; gap: 5px; overflow: hidden; pointer-events: none; }
-body[data-look="vault"] .hs-ans__badge {
-  display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 2px; white-space: nowrap; flex: none;
-  background: var(--b-bg, #3d342a); color: #fff; font: 600 13px/1.2 var(--v-sans); letter-spacing: .01em;
-}
-body[data-look="vault"] .hs-ans__badge--peat { background: #262a2f; }
-body[data-look="vault"] .hs-ans__badge--pick { background: #7a4b14; }
-body[data-look="vault"] .hs-ans__abv {
-  position: absolute; z-index: 3; top: 10px; right: 10px; padding: 3px 8px; border-radius: 2px;
-  background: rgba(17, 14, 11, .84); color: #f5f2eb; font: 500 13px/1.2 var(--v-sans); font-variant-numeric: tabular-nums; pointer-events: none;
-}
-
-body[data-look="vault"] .hs-ans__pic { position: relative; display: block; height: clamp(244px, 21vw, 294px); overflow: hidden; background: #efe9de; }
-body[data-look="vault"] .hs-ans__pic.is-amber {
-  background: radial-gradient(ellipse 72% 62% at 50% 62%, rgba(206, 152, 86, .26), rgba(206, 152, 86, 0) 70%), linear-gradient(180deg, #f3ede2 0, #e6dccb 100%);
-}
-body[data-look="vault"] .hs-ans__pic.is-peat {
-  background: radial-gradient(ellipse 72% 62% at 50% 62%, rgba(74, 96, 106, .18), rgba(74, 96, 106, 0) 70%), linear-gradient(180deg, #efeee9 0, #e1dfd8 100%);
-}
-body[data-look="vault"] .hs-ans__pic.is-brew {
-  background: radial-gradient(ellipse 72% 62% at 50% 62%, rgba(182, 138, 66, .18), rgba(182, 138, 66, 0) 70%), linear-gradient(180deg, #f3f0e7 0, #e6e0d2 100%);
-}
-body[data-look="vault"] .hs-ans__pic.is-stone { background: linear-gradient(180deg, #f6f3ed 0, #ebe5da 100%); }
-body[data-look="vault"] .hs-ans__pic img { position: absolute; z-index: 1; left: 50%; top: 42px; bottom: 16px; width: auto; max-width: 74%; height: calc(100% - 58px); transform: translateX(-50%); object-fit: contain; object-position: 50% 100%; transition: transform .4s var(--v-ease); }
-body[data-look="vault"] .hs-ans:hover .hs-ans__pic img { transform: translateX(-50%) translateY(-4px); }
-body[data-look="vault"] .hs-ans__pic::after {
-  content: ""; position: absolute; z-index: 0; left: 50%; bottom: 10px; width: 56%; height: 14px; transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(closest-side, rgba(27, 23, 18, .34), rgba(27, 23, 18, 0));
-}
-body[data-look="vault"] .hs-ans__pic.is-photo { background: #fff; }
-body[data-look="vault"] .hs-ans__pic.is-photo img { top: 42px; left: 12px; right: 12px; bottom: 12px; width: calc(100% - 24px); max-width: calc(100% - 24px); height: calc(100% - 54px); transform: none; object-position: 50% 50%; }
-body[data-look="vault"] .hs-ans__pic.is-photo::after { display: none; }
-
-body[data-look="vault"] .hs-ans__body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
-body[data-look="vault"] .hs-ans__kicker { color: var(--mark); font: 600 13px/1.25 var(--v-sans); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body[data-look="vault"] .hs-ans__name { margin-top: 4px; font: 500 22px/1.18 var(--v-serif); font-variant-numeric: lining-nums; min-height: 2.36em; }
-body[data-look="vault"] .hs-ans__name a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 44px; text-decoration: none; }
-body[data-look="vault"] .hs-ans__name a:hover { color: var(--mark); }
-body[data-look="vault"] .hs-ans__facts { margin-top: 4px; color: var(--ink2); font-size: 13.5px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.45em; }
-body[data-look="vault"] .hs-ans__pill { margin-top: 10px; }
-body[data-look="vault"] .hs-ans__pill .fpill { width: auto; margin: 0; border-radius: 2px; font-size: 13px; padding: 5px 10px; }
-body[data-look="vault"] .hs-ans__notes {
-  margin-top: 8px; color: var(--ink2); font-size: 13.5px; line-height: 1.45; min-height: 2.9em;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
-
-/* Interactive per-bottle Sensory Profile & Serving Drawer */
-body[data-look="vault"] .hs-ans__dossier { margin-top: 10px; border-top: 1px solid var(--rule); }
-body[data-look="vault"] .hs-ans__toggle {
-  display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0;
-  cursor: pointer; list-style: none; color: var(--ink); font: 500 13.5px/1.2 var(--v-sans);
-}
-body[data-look="vault"] .hs-ans__toggle::-webkit-details-marker { display: none; }
-body[data-look="vault"] .hs-ans__toggle::after { content: "+"; font-size: 18px; line-height: 1; color: var(--mark); font-weight: 400; }
-body[data-look="vault"] .hs-ans__dossier[open] .hs-ans__toggle::after { content: "\2212"; }
-body[data-look="vault"] .hs-ans__drawer { padding: 4px 0 12px; }
-body[data-look="vault"] .hs-ans__radar { display: flex; justify-content: center; background: #faf8f3; border: 1px solid rgba(27, 23, 18, .08); border-radius: 2px; padding: 6px; margin-bottom: 8px; }
-body[data-look="vault"] .hs-ans__radar .radar-svg { width: 100%; max-width: 196px; height: auto; }
-body[data-look="vault"] .hs-ans__srv { font-size: 13px; line-height: 1.45; color: var(--ink2); margin-top: 4px; }
-body[data-look="vault"] .hs-ans__srv strong { color: var(--ink); font-weight: 600; }
-
-body[data-look="vault"] .hs-ans__foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); }
-body[data-look="vault"] .hs-ans__price { font: 500 28px/1 var(--v-serif); font-variant-numeric: lining-nums; color: var(--ink); }
-body[data-look="vault"] .hs-ans__buy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 12px; }
-body[data-look="vault"] .hs-ans__buy .hs-btn { width: 100%; padding: 0 12px; min-height: 44px; font-size: 14px; }
-body[data-look="vault"] .hs-ans__cmp {
-  justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px !important;
-  border: 1px solid rgba(27, 23, 18, .22) !important; border-radius: 2px !important; font-size: 13.5px !important;
-}
-body[data-look="vault"] .hs-ans__cmp:hover { border-color: var(--ink) !important; background: #f3efe7 !important; color: var(--ink) !important; }
-body[data-look="vault"] .hs-ans__cmp[aria-pressed="true"] { background: #1b1712 !important; border-color: #1b1712 !important; color: #f5f2eb !important; }
-
-@media (max-width: 1039px) {
-  body[data-look="vault"] .hs-find__answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 720px) {
-  body[data-look="vault"] .hs-find__sentence { grid-template-columns: minmax(0, 1fr); }
-  body[data-look="vault"] .hs-selbox { border-right: 0; border-bottom: 1px solid var(--rule); padding: 12px 16px 10px; }
-  body[data-look="vault"] .hs-selbox:last-child { border-bottom: 0; }
-}
-
-/* ==========================================================================
-   4. WHISKY BY PLACE — Unified Full-Bleed Obsidian World Terroir Atlas
-   ========================================================================== */
-body[data-look="vault"] .hs-place {
-  --pb: 176px;
-  padding-block: 0; background: #0d0b09; color: var(--v-on);
-}
-body[data-look="vault"] .hs-place__pic { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #0d0b09; }
-body[data-look="vault"] .hs-place__pic img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
-body[data-look="vault"] .hs-place__pic img.is-on { opacity: 1; }
-body[data-look="vault"] .hs-place__shade {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, rgba(11, 10, 9, .90) 0, rgba(11, 10, 9, .70) 44%, rgba(11, 10, 9, .30) 100%),
-    linear-gradient(180deg, rgba(11, 10, 9, .74) 0, rgba(11, 10, 9, .18) 24%, rgba(11, 10, 9, .22) 72%, rgba(11, 10, 9, .86) 100%);
-}
-body[data-look="vault"] .hs-place__cap {
-  position: absolute; left: max(var(--gut), calc((100% - var(--wrap)) / 2 + var(--gut))); bottom: 16px;
-  color: rgba(245, 242, 235, .74); font-size: 13px; line-height: 1;
-}
-
-body[data-look="vault"] .hs-place__inner {
-  position: relative; z-index: 2; padding-block: clamp(56px, 6.5vw, 96px) clamp(56px, 6.5vw, 88px);
-}
-body[data-look="vault"] .hs-place__head { padding-bottom: 24px; border-bottom: 1px solid rgba(245, 242, 235, .16); }
-body[data-look="vault"] .hs-place h2 { color: var(--v-on); }
-
-body[data-look="vault"] .hs-place__tabs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 20px 0 0 -12px; }
-body[data-look="vault"] .hs-place__tabs [role="tab"] {
-  position: relative; flex: none; min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 0; background: none; cursor: pointer; white-space: nowrap;
-  color: rgba(245, 242, 235, .76); font: 500 16px/1 var(--v-sans); font-variant-numeric: lining-nums; transition: color .2s;
-}
-body[data-look="vault"] .hs-place__tabs [role="tab"]:hover { color: #fff; }
-body[data-look="vault"] .hs-place__tabs [role="tab"][aria-selected="true"] { color: #fff; }
-body[data-look="vault"] .hs-place__tabs [role="tab"][aria-selected="true"]::after {
-  content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: var(--cu-on);
-}
-
-/* Balanced 2-column Terroir Copy + Illuminated Vitrine Shelf inside the dark stage (zero overlap!). */
-body[data-look="vault"] .hs-place__body {
-  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 36px clamp(28px, 4vw, 60px);
-  align-items: end; margin-top: clamp(32px, 3.8vw, 48px);
-}
-body[data-look="vault"] .hs-place__copy { min-width: 0; }
-body[data-look="vault"] .hs-place__panel { display: grid; }
-body[data-look="vault"] .hs-place__item { grid-area: 1 / 1; align-self: end; min-width: 0; }
-body[data-look="vault"] .hs-place__panel.is-multi .hs-place__item { opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
-body[data-look="vault"] .hs-place__panel.is-multi .hs-place__item.is-on { opacity: 1; visibility: visible; transition-delay: .06s, 0s; }
-
-body[data-look="vault"] .hs-place__country {
-  color: var(--cu-on); font: 600 13px/1.2 var(--v-sans); letter-spacing: .12em; text-transform: uppercase;
-}
-body[data-look="vault"] .hs-place__name {
-  margin-top: 8px; font: 500 clamp(44px, 5vw, 72px)/1.02 var(--v-serif); font-variant-numeric: lining-nums; letter-spacing: -.018em; color: #fff;
-}
-body[data-look="vault"] .hs-place__text { margin-top: 18px; max-width: 34em; color: rgba(245, 242, 235, .92); font-size: 17px; line-height: 1.62; text-wrap: pretty; }
-body[data-look="vault"] .hs-place__sig {
-  margin-top: 18px; padding-left: 14px; border-left: 2px solid var(--cu);
-  color: rgba(245, 242, 235, .86); font-size: 14.5px; line-height: 1.5; max-width: 34em;
-}
-body[data-look="vault"] .hs-place__sig span { display: block; color: var(--cu-on); font: 600 13px/1.2 var(--v-sans); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
-body[data-look="vault"] .hs-place__more { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; }
-body[data-look="vault"] .hs-place .hs-link { color: var(--v-on); border-bottom-color: rgba(214, 156, 87, .65); }
-body[data-look="vault"] .hs-place .hs-link:hover { color: var(--cu-on); border-bottom-color: var(--cu-on); }
-
-/* Illuminated obsidian-glass bottle vitrines cleanly inside the terroir environment (dynamic 2-up / 3-up columns) */
-body[data-look="vault"] .hs-place__shelf {
-  display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 14px; min-width: 0;
-}
-body[data-look="vault"] .hs-pb { min-width: 0; }
-body[data-look="vault"] .hs-pb a {
-  display: flex; flex-direction: column; align-items: center; height: 100%; min-width: 44px; padding: 18px 12px 16px;
-  border-radius: 2px; border: 1px solid rgba(245, 242, 235, .18);
-  background: linear-gradient(180deg, rgba(16, 13, 10, .72) 0, rgba(12, 10, 8, .90) 100%);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  color: var(--v-on); text-decoration: none; text-align: center;
-  transition: border-color .25s, transform .35s var(--v-ease);
-}
-body[data-look="vault"] .hs-pb a:hover { border-color: var(--cu-on); transform: translateY(-4px); }
-body[data-look="vault"] .hs-pb__img {
-  position: relative; display: flex; align-items: flex-end; justify-content: center; width: 100%; height: var(--pb);
-  background: radial-gradient(ellipse 68% 64% at 50% 72%, rgba(214, 156, 87, .24), rgba(214, 156, 87, 0) 72%);
-}
-body[data-look="vault"] .hs-pb__img img { display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .6)); }
-body[data-look="vault"] .hs-pb__name { margin-top: 14px; font: 500 14.5px/1.32 var(--v-sans); color: #fff; text-wrap: balance; }
-body[data-look="vault"] .hs-pb__meta { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--v-on-2); }
-body[data-look="vault"] .hs-pb__price { margin-top: auto; padding-top: 8px; font: 500 22px/1 var(--v-serif); font-variant-numeric: lining-nums; color: var(--cu-on); }
-
-@media (max-width: 960px) {
-  body[data-look="vault"] .hs-place__body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  body[data-look="vault"] .hs-place { --pb: 152px; }
-}
-@media (max-width: 859px) {
-  body[data-look="vault"] .hs-place__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gut)); padding-right: var(--gut); -webkit-overflow-scrolling: touch; }
-  body[data-look="vault"] .hs-place__tabs::-webkit-scrollbar { display: none; }
-}
-
-/* ==========================================================================
-   5. ONE BARREL, CHOSEN BY TASTE + CRAFT PRIMER + INDEPENDENT BOTTLERS
-   ========================================================================== */
-body[data-look="vault"] .hs-pick { background: var(--p); }
-body[data-look="vault"] .hs-pick__top {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px clamp(32px, 4.5vw, 68px); align-items: center;
-}
-body[data-look="vault"] .hs-frame {
-  padding: 10px; background: var(--card); border: 1px solid rgba(27, 23, 18, .12); border-radius: 2px;
-  box-shadow: 0 24px 52px -34px rgba(27, 23, 18, .35);
-}
-body[data-look="vault"] .hs-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #cdc4b3; filter: saturate(.86) contrast(1.03); }
-body[data-look="vault"] .hs-pick__photo figcaption { margin-top: 12px; color: var(--ink2); font-size: 13.5px; line-height: 1.45; }
-
-body[data-look="vault"] .hs-pick__text > p:not(.hs-kicker):not(:last-child) { margin-top: 18px; max-width: 36em; font-size: 16.5px; line-height: 1.65; color: var(--ink2); }
-body[data-look="vault"] .hs-pick__text > p:last-child { margin-top: 26px; }
-
-body[data-look="vault"] .hs-stats {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
-  margin-top: 24px; padding-block: 18px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-}
-body[data-look="vault"] .hs-stats dt { font: 500 clamp(26px, 2.4vw, 34px)/1.05 var(--v-serif); font-variant-numeric: lining-nums; color: var(--ink); }
-body[data-look="vault"] .hs-stats dd { margin-top: 4px; color: var(--ink2); font-size: 13.5px; line-height: 1.35; }
-
-body[data-look="vault"] .hs-quote { margin-top: 24px; padding-left: 22px; border-left: 2px solid var(--cu); max-width: 32em; }
-body[data-look="vault"] .hs-quote p { font: italic 500 clamp(24px, 2.2vw, 32px)/1.28 var(--v-serif); font-variant-numeric: lining-nums; color: var(--ink); text-wrap: pretty; }
-body[data-look="vault"] .hs-quote footer { margin-top: 6px; }
-body[data-look="vault"] .hs-quote a {
-  display: inline-flex; align-items: center; min-height: 44px; color: var(--mark); font-size: 14.5px; font-weight: 500;
-  text-decoration: underline; text-decoration-color: rgba(184, 125, 59, .55); text-underline-offset: 5px;
-}
-
-/* Novice-Accessible Craft Primer & Interactive Cask Guide */
-body[data-look="vault"] .hs-primer {
-  margin-top: clamp(48px, 6vw, 80px); padding: clamp(28px, 3.6vw, 44px); border-radius: 2px;
-  background: #14110d; color: var(--v-on); border: 1px solid rgba(214, 156, 87, .22);
-}
-body[data-look="vault"] .hs-primer .hs-kicker { color: var(--cu-on); margin-bottom: 0; }
-body[data-look="vault"] .hs-primer__intro { margin-top: 6px; color: var(--v-on-2); font-size: 15px; line-height: 1.5; max-width: 44em; }
-body[data-look="vault"] .hs-primer .hs-link { color: var(--v-on); border-bottom-color: rgba(214, 156, 87, .6); }
-body[data-look="vault"] .hs-primer .hs-link:hover { color: var(--cu-on); border-bottom-color: var(--cu-on); }
-body[data-look="vault"] .hs-primer :focus-visible { outline-color: var(--cu-on); }
-body[data-look="vault"] .hs-primer__head {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px;
-  padding-bottom: 20px; border-bottom: 1px solid rgba(245, 242, 235, .14);
-}
-body[data-look="vault"] .hs-primer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; margin-top: 24px; }
-body[data-look="vault"] .hs-primer__grid > li { display: flex; flex-direction: column; }
-body[data-look="vault"] .hs-primer__num { display: block; font: 400 26px/1 var(--v-serif); color: var(--cu-on); font-variant-numeric: lining-nums; }
-body[data-look="vault"] .hs-primer__title { margin-top: 8px; font: 500 22px/1.2 var(--v-serif); color: #fff; }
-body[data-look="vault"] .hs-primer__grid li p:not(.hs-primer__title) { margin-top: 8px; color: var(--v-on-2); font-size: 14.5px; line-height: 1.58; }
-body[data-look="vault"] .hs-primer__more {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: auto; padding-top: 6px; align-self: flex-start;
-  color: var(--cu-on); font: 500 14px/1.2 var(--v-sans); text-decoration: none; border-bottom: 1px solid rgba(214, 156, 87, .45);
+.hs-stop__btn {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 48px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--h-dark-line);
+  background: none;
+  color: var(--v-on-2);
+  text-align: left;
+  cursor: pointer;
   transition: color .2s, border-color .2s;
 }
-body[data-look="vault"] .hs-primer__more:hover { color: #fff; border-bottom-color: #fff; }
+.hs-stop__btn:hover,
+.hs-stop__btn.is-on { color: var(--v-on); }
+.hs-stop__btn.is-on { border-bottom-color: var(--h-copper-on); }
+.hs-stop__title {
+  font: 500 28px/1.1 var(--v-serif);
+  color: inherit;
+  white-space: nowrap;
+}
+.hs-stop__btn.is-on .hs-stop__title { color: var(--h-copper-on); }
+.hs-stop__cue {
+  font: 400 13.5px/1.3 var(--v-sans);
+  color: var(--v-on-2);
+  text-align: right;
+}
+.hs-stops__panels {
+  margin-top: 20px;
+  min-height: 76px;
+}
+.hs-stop__pan {
+  padding: 0 0 8px;
+}
+.hs-stop__pan p {
+  max-width: 54ch;
+  font: 400 16px/1.62 var(--v-sans);
+  color: var(--v-on);
+}
 
-/* Interactive Cask Guide anchored to Norfolk's real bottles */
-body[data-look="vault"] .hs-casklab {
-  margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(245, 242, 235, .14);
+.hs-barrel__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 22px;
 }
-body[data-look="vault"] .hs-casklab__top {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
-}
-body[data-look="vault"] .hs-casklab__eyebrow {
-  color: var(--cu-on); font: 600 13px/1.2 var(--v-sans); letter-spacing: .1em; text-transform: uppercase;
-}
-body[data-look="vault"] .hs-casklab__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-body[data-look="vault"] .hs-casklab__tab {
-  display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 15px;
-  border: 1px solid rgba(245, 242, 235, .24); border-radius: 2px; background: rgba(245, 242, 235, .04);
-  color: var(--v-on); font: 500 14px/1 var(--v-sans); cursor: pointer; white-space: nowrap;
-  transition: background-color .2s, border-color .2s, color .2s;
-}
-body[data-look="vault"] .hs-casklab__tab:hover { border-color: var(--cu-on); color: var(--cu-on); }
-body[data-look="vault"] .hs-casklab__tab[aria-selected="true"] { background: var(--cu); border-color: var(--cu); color: #0b0a09; font-weight: 600; }
-body[data-look="vault"] .hs-casklab__body {
-  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: 18px 28px; align-items: center;
-  margin-top: 18px; padding: 18px 20px; border-radius: 2px;
-  background: rgba(245, 242, 235, .04); border: 1px solid rgba(245, 242, 235, .12);
-}
-body[data-look="vault"] .hs-casklab__name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: 500 24px/1.15 var(--v-serif); color: #fff; }
-body[data-look="vault"] .hs-casklab__name span { font: 500 13px/1.2 var(--v-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--cu-on); }
-body[data-look="vault"] .hs-casklab__desc { margin-top: 8px; color: var(--v-on-2); font-size: 14.5px; line-height: 1.58; }
-body[data-look="vault"] .hs-casklab__ex {
-  display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 12px 14px; border-radius: 2px;
-  background: radial-gradient(ellipse 60% 80% at 18% 55%, rgba(197, 134, 61, .26), rgba(16, 13, 10, 0) 72%), rgba(10, 8, 6, .75);
-  border: 1px solid rgba(214, 156, 87, .28); color: var(--v-on); text-decoration: none;
-  transition: border-color .22s, transform .28s var(--v-ease);
-}
-body[data-look="vault"] .hs-casklab__ex:hover { border-color: var(--cu-on); transform: translateY(-2px); }
-body[data-look="vault"] .hs-casklab__img { flex: none; display: flex; align-items: center; justify-content: center; width: 38px; height: 74px; }
-body[data-look="vault"] .hs-casklab__img img { display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .6)); }
-body[data-look="vault"] .hs-casklab__meta { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
-body[data-look="vault"] .hs-casklab__lbl { color: var(--cu-on); font: 600 13px/1.2 var(--v-sans); letter-spacing: .06em; text-transform: uppercase; }
-body[data-look="vault"] .hs-casklab__meta strong { font: 500 18px/1.2 var(--v-serif); color: #fff; }
-body[data-look="vault"] .hs-casklab__sub { color: var(--v-on-2); font-size: 13px; line-height: 1.35; }
 
-/* Independent Bottlers 4-Column Collector House Gallery */
-body[data-look="vault"] .hs-bottlers { margin-top: clamp(52px, 6.5vw, 88px); }
-body[data-look="vault"] .hs-bottlers__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
-body[data-look="vault"] .hs-bottlers h3 { font: 500 clamp(32px, 3vw, 42px)/1.08 var(--v-serif); font-variant-numeric: lining-nums; color: var(--ink); }
-body[data-look="vault"] .hs-bottlers__lead { margin-top: 8px; color: var(--ink2); font-size: 16.5px; line-height: 1.55; max-width: 38em; }
-
-body[data-look="vault"] .hs-rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
-body[data-look="vault"] .hs-rows li {
-  display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
-  background: var(--card); border: 1px solid rgba(27, 23, 18, .12); border-radius: 2px; overflow: hidden;
-  box-shadow: 0 16px 34px -30px rgba(27, 23, 18, .3);
-  transition: border-color .25s, box-shadow .25s;
+/* Compact independent bottlers strip: header + link on top, 4 equal columns below (no orphan wrap) */
+.hs-bottlers-row {
+  margin-top: clamp(36px, 4.4vw, 52px);
+  padding-top: clamp(24px, 2.8vw, 32px);
+  border-top: 1px solid var(--h-dark-line);
 }
-body[data-look="vault"] .hs-rows li:hover { border-color: rgba(184, 125, 59, .55); box-shadow: 0 22px 44px -30px rgba(27, 23, 18, .38); }
-body[data-look="vault"] .hs-house__top { padding: 20px 20px 18px; }
-body[data-look="vault"] .hs-rows__place { color: var(--mark); font: 600 13px/1.2 var(--v-sans); letter-spacing: .1em; text-transform: uppercase; }
-body[data-look="vault"] .hs-rows h4 { margin-top: 6px; font: 500 26px/1.12 var(--v-serif); font-variant-numeric: lining-nums; color: var(--ink); }
-body[data-look="vault"] .hs-rows__text { margin-top: 10px; color: var(--ink2); font-size: 14.5px; line-height: 1.55; }
-
-/* Dark-vault representative bottle plinth inside every independent bottler card */
-body[data-look="vault"] .hs-rows__bottle {
-  display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 14px 16px; margin-top: auto;
-  background: radial-gradient(ellipse 65% 85% at 22% 55%, rgba(197, 134, 61, .26), rgba(20, 16, 12, 0) 72%), #16120e;
-  border-top: 1px solid rgba(214, 156, 87, .28); color: var(--v-on); text-decoration: none;
-  transition: background-color .2s;
+.hs-bottlers-row__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 16px;
 }
-body[data-look="vault"] .hs-rows__img { flex: none; display: flex; align-items: center; justify-content: center; width: 42px; height: 84px; }
-body[data-look="vault"] .hs-rows__bottle img { display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); transition: transform .35s var(--v-ease); }
-body[data-look="vault"] .hs-rows__lbl { font: 500 14px/1.4 var(--v-sans); color: var(--v-on); }
-body[data-look="vault"] .hs-rows__bottle:hover .hs-rows__lbl { color: var(--cu-on); }
-body[data-look="vault"] .hs-rows__bottle:hover img { transform: translateY(-3px); }
-
-@media (max-width: 1079px) {
-  body[data-look="vault"] .hs-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hs-bottlers-row__h {
+  font: 500 14px/1.4 var(--v-sans);
+  color: var(--v-on-2);
 }
-@media (max-width: 899px) {
-  body[data-look="vault"] .hs-pick__top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  body[data-look="vault"] .hs-primer__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  body[data-look="vault"] .hs-casklab__body { grid-template-columns: minmax(0, 1fr); }
+.hs-bottlers-row__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+.hs-bottlers-row__list a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--v-on);
+}
+.hs-bottlers-row__list strong {
+  font: 500 21px/1.15 var(--v-serif);
+  color: var(--v-on);
+}
+.hs-bottlers-row__list span {
+  font: 400 13px/1.3 var(--v-sans);
+  color: var(--v-on-2);
+}
+.hs-bottlers-row__list a:hover strong { color: var(--h-copper-on); }
+
+/* ==========================================================================
+   4. FIND ME A BOTTLE — Single plain sentence + 4 unboxed approachable bottles
+   ========================================================================== */
+.hs-find { background: var(--h-paper); }
+
+.hs-sent {
+  font: 500 clamp(28px, 2.8vw, 40px)/1.32 var(--v-serif);
+  color: var(--h-ink);
+  max-width: 38ch;
+}
+.hs-sel {
+  position: relative;
+  display: inline-block;
+  margin: 0 .06em;
+  vertical-align: baseline;
+}
+.hs-sel select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: 500 inherit var(--v-serif);
+  color: var(--h-copper);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--h-copper);
+  border-radius: 0;
+  padding: 0 24px 2px 2px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.hs-sel select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.hs-sel::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 52%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--h-copper);
+  border-bottom: 1.5px solid var(--h-copper);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.hs-find__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-top: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--h-line);
+}
+.hs-find__status {
+  font: 400 15px/1.4 var(--v-sans);
+  color: var(--h-ink-2);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.hs-find__answers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+.hs-ans {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hs-ans__pic {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 272px;
+  padding: 20px 16px 22px;
+  background: var(--h-mat);
+  text-decoration: none;
+  overflow: hidden;
+}
+.hs-ans__pic::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  width: 48%;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(23, 20, 17, .24) 0%, transparent 75%);
+  pointer-events: none;
+}
+.hs-ans__pic img {
+  position: relative;
+  z-index: 1;
+  max-height: 232px;
+  width: auto;
+  max-width: 78%;
+  object-fit: contain;
+  transition: transform .35s var(--v-ease);
+}
+.hs-ans__pic:hover img { transform: translateY(-4px); }
+
+.hs-ans__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 16px;
+}
+.hs-ans__name {
+  font: 500 22px/1.2 var(--v-serif);
+  color: var(--h-ink);
+}
+.hs-ans__name a { text-decoration: none; color: inherit; }
+.hs-ans__name a:hover { color: var(--h-copper); }
+.hs-ans__fact {
+  margin-top: 6px;
+  font: 400 13.5px/1.45 var(--v-sans);
+  color: var(--h-muted);
+}
+.hs-ans__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.hs-ans__price {
+  font: 500 17px/1 var(--v-sans);
+  color: var(--h-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hs-empty {
+  padding: 36px 0 12px;
+}
+.hs-empty p {
+  font: 400 17px/1.5 var(--v-sans);
+  color: var(--h-ink-2);
+}
+.hs-empty__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 18px;
 }
 
 /* ==========================================================================
-   6. AT THE SHOP — Composed Obsidian Salon & Collector Program
+   5. WHISKY BY PLACE — Unobstructed full-bleed landscape + grounded dark ledge
    ========================================================================== */
-body[data-look="vault"] .hs-shop {
-  background: #12100e; color: var(--v-on);
-  border-top: 1px solid rgba(214, 156, 87, .22);
+.hs-place {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 670px;
+  background: #0f0e0c;
+  color: var(--v-on);
+  overflow: clip;
+  isolation: isolate;
 }
-body[data-look="vault"] .hs-shop::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 320px; z-index: -1; pointer-events: none;
-  background: url(../img/editorial/tasting-glasses.webp) center 45% / cover no-repeat;
-  opacity: .12;
-  -webkit-mask-image: linear-gradient(180deg, #000 0, transparent 100%); mask-image: linear-gradient(180deg, #000 0, transparent 100%);
+.hs-place__pic {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
-body[data-look="vault"] .hs-shop__head {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 14px 40px; align-items: end;
-  margin-bottom: clamp(32px, 4vw, 48px);
+.hs-place__pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 42%;
+  opacity: 0;
+  transition: opacity .45s var(--v-ease);
 }
-body[data-look="vault"] .hs-shop h2 { color: var(--v-on); }
-body[data-look="vault"] .hs-shop__sub { color: var(--v-on-2); font-size: 16.5px; line-height: 1.55; padding-bottom: 4px; }
-
-body[data-look="vault"] .hs-shop__grid {
-  display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: 24px clamp(24px, 3vw, 36px); align-items: stretch;
-}
-body[data-look="vault"] .hs-shop__media, body[data-look="vault"] .hs-shop__stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-body[data-look="vault"] .hs-shop__stack .hs-shop__card { flex: 1; display: flex; flex-direction: column; }
-body[data-look="vault"] .hs-shop__stack .hs-shop__links { margin-top: auto; padding-top: 12px; }
-
-body[data-look="vault"] .hs-frame--dark {
-  background: #1a1612; border-color: rgba(245, 242, 235, .16); box-shadow: 0 24px 48px -30px rgba(0, 0, 0, .75);
-}
-body[data-look="vault"] .hs-shop__photo img { aspect-ratio: 4 / 3; object-fit: cover; filter: saturate(.86) contrast(1.04); }
-body[data-look="vault"] .hs-shop__photo figcaption { margin-top: 10px; color: var(--v-on-2); font-size: 13.5px; line-height: 1.45; }
-
-body[data-look="vault"] .hs-shop__card {
-  padding: 26px 28px; border-radius: 2px;
-  background: rgba(245, 242, 235, .035); border: 1px solid rgba(245, 242, 235, .12);
-}
-body[data-look="vault"] .hs-shop__card--accent { border-top: 2px solid var(--cu); }
-body[data-look="vault"] .hs-shop__card h3 { font: 500 30px/1.1 var(--v-serif); font-variant-numeric: lining-nums; color: #fff; margin-bottom: 12px; }
-body[data-look="vault"] .hs-shop__card > p:not(.hs-shop__links) { color: var(--v-on-2); font-size: 15.5px; line-height: 1.6; max-width: 34em; }
-body[data-look="vault"] .hs-shop .hs-link { color: var(--v-on); border-bottom-color: rgba(214, 156, 87, .65); }
-body[data-look="vault"] .hs-shop .hs-link:hover { color: var(--cu-on); border-bottom-color: var(--cu-on); }
-body[data-look="vault"] .hs-shop__links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 16px; }
-
-body[data-look="vault"] .hs-events__label { color: var(--cu-on); font: 600 13px/1.3 var(--v-sans); letter-spacing: .09em; text-transform: uppercase; }
-body[data-look="vault"] .hs-events { margin-top: 10px; border-bottom: 1px solid rgba(245, 242, 235, .12); }
-body[data-look="vault"] .hs-events li {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center;
-  border-top: 1px solid rgba(245, 242, 235, .12);
-}
-body[data-look="vault"] .hs-events a {
-  display: flex; align-items: center; min-height: 46px; padding-block: 8px; color: var(--v-on);
-  font: 500 15.5px/1.35 var(--v-sans); text-decoration: none; transition: color .2s;
-}
-body[data-look="vault"] .hs-events a:hover { color: var(--cu-on); }
-body[data-look="vault"] .hs-events time {
-  color: var(--v-on-2); font: 500 13px/1.2 var(--v-sans); font-variant-numeric: tabular-nums; white-space: nowrap;
+.hs-place__pic img.is-on { opacity: 1; }
+/* Local gradient strictly behind the left copy column — right 55%+ remains clear */
+.hs-place__pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 10, 9, .86) 0%, rgba(11, 10, 9, .62) 34%, rgba(11, 10, 9, .14) 52%, transparent 66%),
+    linear-gradient(180deg, rgba(11, 10, 9, .24) 0%, transparent 28%, transparent 72%, rgba(11, 10, 9, .78) 100%);
+  pointer-events: none;
 }
 
-body[data-look="vault"] .hs-lines { margin-top: 4px; }
-body[data-look="vault"] .hs-lines li {
-  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 16px; align-items: baseline;
-  padding: 13px 0; border-top: 1px solid rgba(245, 242, 235, .12); color: var(--v-on); font-size: 15px; line-height: 1.45;
+.hs-place__in {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-bottom: 72px;
 }
-body[data-look="vault"] .hs-lines li:first-child { border-top: 0; padding-top: 4px; }
-body[data-look="vault"] .hs-lines__key { font: 500 20px/1.1 var(--v-serif); color: var(--cu-on); font-variant-numeric: lining-nums; white-space: nowrap; }
+.hs-place__top {
+  max-width: 520px;
+}
+.hs-place__top h2 { color: var(--v-on); }
 
-@media (max-width: 899px) {
-  body[data-look="vault"] .hs-shop__head, body[data-look="vault"] .hs-shop__grid { grid-template-columns: minmax(0, 1fr); }
+.hs-place__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 18px;
+}
+.hs-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--v-on-2);
+  font: 500 15px/1 var(--v-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.hs-tab:hover { color: var(--v-on); }
+.hs-tab[aria-selected="true"] {
+  color: var(--v-on);
+  border-bottom-color: var(--h-copper-on);
+}
+
+.hs-place__panel {
+  display: grid;
+  margin-top: 24px;
+}
+.hs-place__item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s var(--v-ease), visibility 0s linear .3s;
+}
+.hs-place__item.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .32s var(--v-ease), visibility 0s;
+}
+.hs-place__item h3 {
+  font: 500 clamp(30px, 2.8vw, 40px)/1.06 var(--v-serif);
+  color: var(--v-on);
+}
+.hs-place__line {
+  margin-top: 12px;
+  font: 400 16px/1.6 var(--v-sans);
+  color: var(--v-on);
+}
+.hs-place__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 18px;
+}
+
+/* Solid grounded bottom ledge holding 1–2 bottles cleanly without boxes covering the landscape */
+.hs-place__ledge {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(11, 10, 9, .92) 0%, #0b0a09 100%);
+  border-top: 1px solid rgba(245, 242, 235, .14);
+}
+.hs-place__ledge-in {
+  padding-top: 18px;
+  padding-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.hs-place__shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px 44px;
+}
+.hs-pb a {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--v-on);
+}
+.hs-pb__img {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 152px;
+  margin-top: -54px;
+}
+.hs-pb__img::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 78%;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .82) 0%, transparent 75%);
+  pointer-events: none;
+}
+.hs-pb__img img {
+  position: relative;
+  z-index: 1;
+  height: 152px;
+  width: auto;
+  max-width: 82px;
+  object-fit: contain;
+  object-position: bottom;
+  transition: transform .3s var(--v-ease);
+}
+.hs-pb a:hover .hs-pb__img img { transform: translateY(-4px); }
+.hs-pb__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+.hs-pb__name {
+  font: 500 18px/1.2 var(--v-serif);
+  color: var(--v-on);
+}
+.hs-pb a:hover .hs-pb__name { color: var(--h-copper-on); }
+.hs-pb__price {
+  font: 400 14px/1 var(--v-sans);
+  color: var(--v-on-2);
+  font-variant-numeric: tabular-nums;
+}
+.hs-place__cap {
+  font: 400 13px/1.3 var(--v-sans);
+  color: var(--v-on-2);
+  padding-bottom: 6px;
+  padding-right: 64px;
 }
 
 /* ==========================================================================
-   7. VISIT — Merchant Concierge & Service Ledger
+   6. TASTINGS AT THE SHOP — Calm pale band, un-matted color-graded documentary photo
    ========================================================================== */
-body[data-look="vault"] .hs-visit { background: var(--p); }
-body[data-look="vault"] .hs-visit__in {
-  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 36px clamp(36px, 5vw, 84px); align-items: start;
+.hs-shop { background: var(--h-stone); }
+.hs-shop__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
 }
-body[data-look="vault"] .hs-visit .status {
-  display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 8px 14px;
-  border-radius: 2px; background: var(--card); border: 1px solid rgba(27, 23, 18, .12);
-  color: var(--ink); font: 500 15px/1.2 var(--v-sans); font-variant-numeric: lining-nums;
+.hs-shop__photo { margin: 0; }
+.hs-shop__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: saturate(.84) contrast(.96) sepia(.06);
 }
-body[data-look="vault"] .hs-visit .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink2); box-shadow: none; animation: none; flex: none; }
-body[data-look="vault"] .hs-visit .status.is-open .dot { background: var(--cu); }
-body[data-look="vault"] .hs-visit__desc { margin-top: 16px; color: var(--ink2); font-size: 16px; line-height: 1.6; max-width: 30em; }
-body[data-look="vault"] .hs-visit__go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 22px; }
-body[data-look="vault"] .hs-visit__more { margin-top: 8px; }
+.hs-shop__photo figcaption {
+  margin-top: 10px;
+  font: 400 13px/1.4 var(--v-sans);
+  color: var(--h-muted);
+}
 
-body[data-look="vault"] .hs-facts {
-  background: var(--card); border: 1px solid rgba(27, 23, 18, .12); border-radius: 2px; padding: 6px 28px;
-  box-shadow: 0 18px 40px -34px rgba(27, 23, 18, .3);
+.hs-shop__lead {
+  margin-top: 12px;
+  font: 400 16px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
 }
-body[data-look="vault"] .hs-facts > div {
-  display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: 8px 20px;
-  padding-block: 22px; border-top: 1px solid var(--rule);
-}
-body[data-look="vault"] .hs-facts > div:first-child { border-top: 0; }
-body[data-look="vault"] .hs-facts dt { font: 500 26px/1.1 var(--v-serif); font-variant-numeric: lining-nums; color: var(--ink); }
-body[data-look="vault"] .hs-facts dd { color: var(--ink2); font-size: 15.5px; line-height: 1.6; }
-body[data-look="vault"] .hs-facts dd .hs-link { margin-top: 4px; color: var(--ink); }
 
-@media (max-width: 899px) {
-  body[data-look="vault"] .hs-visit__in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  body[data-look="vault"] .hs-facts > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 18px; }
+.hs-ev { margin-top: 24px; }
+.hs-ev__sub {
+  font: 500 13px/1.2 var(--v-sans);
+  color: var(--h-muted);
+  margin-bottom: 8px;
+}
+.hs-ev__list + .hs-ev__sub { margin-top: 16px; }
+.hs-ev__list { border-top: 1px solid var(--h-line); }
+.hs-ev__list li { border-bottom: 1px solid var(--h-line); }
+.hs-ev__list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 48px;
+  padding: 11px 0;
+  text-decoration: none;
+  color: var(--h-ink);
+}
+.hs-ev__list strong { font: 500 15.5px/1.35 var(--v-sans); }
+.hs-ev__list span {
+  font: 400 13.5px/1 var(--v-sans);
+  color: var(--h-muted);
+  white-space: nowrap;
+}
+.hs-ev__list a:hover strong { color: var(--h-copper); }
+
+.hs-shop__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 18px;
+}
+.hs-shop__loyalty {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--h-line);
+  font: 400 14.5px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
+.hs-shop__loyalty strong { font-weight: 600; color: var(--h-ink); }
+
+/* ==========================================================================
+   7. VISIT — Plain ruled practical ending on the same pale band (no white card)
+   ========================================================================== */
+.hs-visit { background: var(--h-stone); }
+.hs-visit__in {
+  padding-top: 44px;
+  padding-bottom: clamp(56px, 6vw, 80px);
+  border-top: 1px solid var(--h-line);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+.hs-visit__status {
+  margin-top: 14px;
+  font: 500 14.5px/1.3 var(--v-sans);
+}
+.hs-visit__lead {
+  margin-top: 12px;
+  max-width: 40ch;
+  font: 400 15.5px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
+.hs-visit__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 22px;
+}
+
+.hs-visit__facts {
+  border-top: 1px solid var(--h-line);
+}
+.hs-visit__facts > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--h-line);
+}
+.hs-visit__facts dt {
+  font: 500 14px/1.5 var(--v-sans);
+  color: var(--h-ink);
+}
+.hs-visit__facts dd {
+  font: 400 14.5px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
+
+/* ==========================================================================
+   8. HOMEPAGE FOOTER — Obsidian + Norfolk Whisky Group Glencairn (no cropped wordmark)
+   ========================================================================== */
+body[data-surface="home"] .site-footer {
+  background: #0b0a09;
+  color: var(--v-on);
+  font-family: var(--v-sans);
+}
+body[data-surface="home"] .foot-news--glass {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+  gap: 28px 56px;
+  align-items: center;
+  padding: clamp(48px, 5.5vw, 72px) 0 clamp(36px, 4.5vw, 56px);
+  border-bottom: 1px solid var(--v-line);
+}
+body[data-surface="home"] .foot-news--glass h2 {
+  font: 500 clamp(36px, 3.8vw, 54px)/1.04 var(--v-serif);
+  color: var(--v-on);
+}
+body[data-surface="home"] .foot-news--glass h2 em {
+  font-style: italic;
+  color: var(--v-copper-2);
+}
+body[data-surface="home"] .foot-news--glass .news-form {
+  margin-top: 24px;
+  max-width: 480px;
+}
+body[data-surface="home"] .foot-news--glass .news-form input {
+  background: #161411;
+  border: 1px solid rgba(245, 242, 235, .24);
+  border-radius: 2px;
+  color: var(--v-on);
+}
+body[data-surface="home"] .foot-news--glass .news-form button {
+  background: var(--v-copper);
+  border-color: var(--v-copper);
+  border-radius: 2px;
+  color: #0b0a09;
+  font-family: var(--v-sans);
+}
+body[data-surface="home"] .foot-news--glass .news-form button:hover {
+  background: var(--v-copper-2);
+  border-color: var(--v-copper-2);
+}
+body[data-surface="home"] .foot-glass {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body[data-surface="home"] .foot-glass img {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+}
+body[data-surface="home"] .foot-cols {
+  padding: 40px 0 36px;
+}
+body[data-surface="home"] .foot-visit address {
+  font: 500 24px/1.2 var(--v-serif);
+}
+body[data-surface="home"] .foot-bottom {
+  border-top: 1px solid var(--v-line);
+}
+
+/* ==========================================================================
+   RESPONSIVE — Tablet (<= 1024px) and Phone (<= 767px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hs-dept__ledge {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+  .hs-d:nth-child(1) .hs-d__stage,
+  .hs-d:nth-child(3) .hs-d__stage { background-size: 200% 100%; background-position: 0% 100%; }
+  .hs-d:nth-child(2) .hs-d__stage,
+  .hs-d:nth-child(4) .hs-d__stage { background-size: 200% 100%; background-position: 100% 100%; }
+  .hs-d:nth-child(3) .hs-d__body { padding-left: 0; border-left: 0; }
+
+  .hs-barrel__grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 36px; }
+  .hs-barrel.is-ready .hs-barrel__win { height: 520px; }
+
+  .hs-find__answers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+
+  /* Stronger top & left scrim at tablet widths so every region tab and link holds >= 4.5:1 over bright skies/water */
+  .hs-place__pic::after {
+    background:
+      linear-gradient(180deg, rgba(11, 10, 9, .84) 0%, rgba(11, 10, 9, .54) 36%, rgba(11, 10, 9, .18) 64%, rgba(11, 10, 9, .86) 100%),
+      linear-gradient(90deg, rgba(11, 10, 9, .88) 0%, rgba(11, 10, 9, .68) 48%, rgba(11, 10, 9, .18) 76%, transparent 100%);
+  }
+  .hs-place__shelf {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+    gap: 16px 28px;
+    width: 100%;
+  }
+
+  .hs-shop__grid,
+  .hs-visit__in { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 900px) {
+  body[data-surface="home"] .foot-news--glass .news-form .slot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 767px) {
+  .hs__in { padding: 28px var(--gut); }
+  .hs__head { margin-bottom: 16px; gap: 6px 20px; }
+  .hs h2 { font-size: clamp(29px, 7.6vw, 35px); }
+
+  .hs-dept__ledge { row-gap: 20px; }
+  .hs-d__stage { height: 158px; padding: 12px 6px 20px; gap: 4px; }
+  .hs-d__b--lead img { height: 124px; max-width: 68px; }
+  .hs-d__b--sub img { height: 108px; max-width: 62px; }
+  .hs-d__stage--cans .hs-d__b--lead img { height: 90px; max-width: 58px; }
+  .hs-d__stage--cans .hs-d__b--sub img { height: 82px; max-width: 54px; }
+  .hs-d__body { padding: 10px 8px 2px 0; }
+  .hs-d:nth-child(2) .hs-d__body,
+  .hs-d:nth-child(4) .hs-d__body { padding-left: 10px; padding-right: 0; }
+  .hs-d__body h3 { font-size: 23px; flex-wrap: wrap; gap: 2px 8px; }
+  .hs-d__desc { margin-top: 5px; font-size: 13.5px; line-height: 1.42; }
+  .hs-d__subs { margin-top: 6px; gap: 0 12px; }
+  .hs-d__subs a { min-height: 30px; font-size: 13px; }
+  .hs-dept__note { margin-top: 16px; }
+
+  .hs-barrel__grid { grid-template-columns: 1fr; gap: 18px; }
+  .hs-barrel.is-ready .hs-barrel__win { height: 280px; }
+  .hs-barrel__intro { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+  .hs-stops { margin-top: 16px; }
+  .hs-stop__btn { min-height: 44px; padding: 6px 0; }
+  .hs-stop__title { font-size: 22px; }
+  .hs-stop__cue { font-size: 13px; }
+  .hs-stops__panels { margin-top: 12px; min-height: 58px; }
+  .hs-stop__pan p { font-size: 14.5px; line-height: 1.52; }
+  .hs-barrel__acts { margin-top: 12px; gap: 4px 20px; }
+  .hs-bottlers-row { margin-top: 22px; padding-top: 16px; gap: 8px; }
+  .hs-bottlers-row__list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .hs-bottlers-row__list a { flex-direction: column; gap: 2px; min-height: 40px; }
+  .hs-bottlers-row__list strong { font-size: 18px; }
+
+  .hs-sent { font-size: clamp(23px, 6.4vw, 28px); line-height: 1.35; }
+  .hs-find__bar { margin-top: 16px; padding-bottom: 10px; }
+  .hs-find__answers {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    gap: 14px;
+    margin: 16px calc(var(--gut) * -1) 0;
+    padding: 0 var(--gut) 4px;
+    scrollbar-width: none;
+  }
+  .hs-find__answers::-webkit-scrollbar { display: none; }
+  .hs-ans {
+    flex: 0 0 70vw;
+    max-width: 260px;
+    scroll-snap-align: start;
+  }
+  .hs-ans__pic { height: 196px; padding: 14px 12px 16px; }
+  .hs-ans__pic img { max-height: 166px; }
+  .hs-ans__body { padding-top: 12px; }
+  .hs-ans__foot { padding-top: 12px; }
+
+  .hs-place { min-height: 430px; }
+  .hs-place__in { padding-bottom: 32px; }
+  .hs-place__tabs { margin-top: 12px; gap: 0 12px; }
+  .hs-place__panel { margin-top: 16px; }
+  .hs-place__pic::after {
+    background:
+      linear-gradient(180deg, rgba(11, 10, 9, .90) 0%, rgba(11, 10, 9, .72) 52%, rgba(11, 10, 9, .46) 76%, rgba(11, 10, 9, .94) 100%);
+  }
+  .hs-place__ledge-in { padding-top: 14px; padding-bottom: 16px; gap: 10px 20px; }
+  .hs-place__shelf { grid-template-columns: 1fr; gap: 14px; }
+  .hs-pb__img { height: 88px; margin-top: 0; }
+  .hs-pb__img img { height: 88px; max-width: 52px; }
+
+  .hs-shop__grid { gap: 18px; }
+  .hs-shop__photo img { aspect-ratio: 4 / 3; }
+  .hs-ev { margin-top: 16px; }
+  .hs-shop__links { margin-top: 12px; }
+  .hs-shop__loyalty { margin-top: 12px; padding-top: 12px; }
+  .hs-visit__in { padding-top: 24px; padding-bottom: 28px; gap: 18px; }
+  .hs-visit__acts { margin-top: 14px; }
+  .hs-visit__facts > div { grid-template-columns: 1fr; gap: 3px; padding: 10px 0; }
+
+  body[data-surface="home"] .foot-news--glass {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 26px 0 20px;
+  }
+  body[data-surface="home"] .foot-glass img { max-width: 148px; }
+  body[data-surface="home"] .foot-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px 0 16px;
+    gap: 18px 16px;
+  }
+  body[data-surface="home"] .foot-visit { grid-column: 1 / -1; }
+  body[data-surface="home"] .foot-cols nav a { min-height: 30px; font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-look="vault"] .hs *, body[data-look="vault"] .hs *::before, body[data-look="vault"] .hs *::after { transition: none !important; animation: none !important; }
-}
-
-/* ==========================================================================
-   PHONES (< 600px) — Disciplined rhythm, swipeable rails, 44px targets, <= 8077px total height
-   ========================================================================== */
-@media (max-width: 599px) {
-  body[data-look="vault"] .hs { padding-block: 16px; }
-  body[data-look="vault"] .hs h2 { font-size: 30px; }
-  body[data-look="vault"] .hs .hs-kicker { margin-bottom: 4px; }
-
-  /* Departments: crisp 2x2 craft-environment cards */
-  body[data-look="vault"] .hs-dept__head { margin-bottom: 10px; row-gap: 4px; }
-  body[data-look="vault"] .hs-dept__lead { font-size: 14.5px; line-height: 1.4; }
-  body[data-look="vault"] .hs-dept__row { --bh: 88px; gap: 8px; }
-  body[data-look="vault"] .hs-pair { gap: 8px; }
-  body[data-look="vault"] .hs-part__stage { padding: 10px 6px 8px; }
-  body[data-look="vault"] .hs-part__stage::after { bottom: 8px; }
-  body[data-look="vault"] .hs-part__body { padding: 8px 8px 9px; }
-  body[data-look="vault"] .hs-part__top { flex-direction: column; gap: 2px; }
-  body[data-look="vault"] .hs-part__name { font-size: 22px; }
-  body[data-look="vault"] .hs-part__desc { display: none; }
-  body[data-look="vault"] .hs-part__links { gap: 4px; padding-top: 6px; }
-  body[data-look="vault"] .hs-part__links a { padding: 0 8px; font-size: 13px; }
-  body[data-look="vault"] .hs-dept__note { margin-top: 8px; font-size: 13px; }
-
-  /* Finder: compact console + swipeable horizontal collector cards */
-  body[data-look="vault"] .hs-find__head { margin-bottom: 8px; gap: 6px; }
-  body[data-look="vault"] .hs-find__more { gap: 4px 12px; }
-  body[data-look="vault"] .hs-console__env { padding: 10px 12px; }
-  body[data-look="vault"] .hs-palate-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -12px; padding-inline: 12px; }
-  body[data-look="vault"] .hs-palate-pills::-webkit-scrollbar { display: none; }
-  body[data-look="vault"] .hs-palate-dossier { margin-top: 8px; padding-top: 8px; gap: 4px; }
-  body[data-look="vault"] .hs-dos__title strong { font-size: 18px; }
-  body[data-look="vault"] .hs-dos__title { font-size: 13.5px; }
-  body[data-look="vault"] .hs-dos__casks { display: none; }
-  body[data-look="vault"] .hs-dos__notes { display: none; }
-  body[data-look="vault"] .hs-find__sentence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body[data-look="vault"] .hs-selbox { padding: 6px 10px 4px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  body[data-look="vault"] .hs-selbox:first-child { grid-column: 1 / -1; border-right: 0; }
-  body[data-look="vault"] .hs-selbox:nth-child(2) { border-bottom: 0; }
-  body[data-look="vault"] .hs-selbox:last-child { border-right: 0; border-bottom: 0; }
-  body[data-look="vault"] .hs-find select { font-size: 18px; }
-  body[data-look="vault"] .hs-find__bar { margin-top: 6px; }
-  body[data-look="vault"] .hs-find__hint { display: none; }
-  body[data-look="vault"] .hs-find__answers {
-    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
-    margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); scroll-padding-inline: var(--gut); margin-top: 6px;
-  }
-  body[data-look="vault"] .hs-find__answers::-webkit-scrollbar { display: none; }
-  body[data-look="vault"] .hs-find__answers > li { flex: 0 0 min(74vw, 276px); scroll-snap-align: start; min-width: 0; }
-  body[data-look="vault"] .hs-ans__pic { height: 146px; }
-  body[data-look="vault"] .hs-ans__pic img { top: 36px; bottom: 6px; height: calc(100% - 42px); }
-  body[data-look="vault"] .hs-ans__pic.is-photo img { top: 36px; left: 10px; right: 10px; bottom: 6px; width: calc(100% - 20px); max-width: calc(100% - 20px); height: calc(100% - 42px); }
-  body[data-look="vault"] .hs-ans__body { padding: 10px 11px 10px; }
-  body[data-look="vault"] .hs-ans__name { font-size: 19px; min-height: 2.36em; }
-  body[data-look="vault"] .hs-ans__pill { margin-top: 5px; }
-  body[data-look="vault"] .hs-ans__notes { display: none; min-height: 0; }
-  body[data-look="vault"] .hs-ans__dossier { margin-top: 4px; }
-  body[data-look="vault"] .hs-ans__foot { padding-top: 8px; }
-  body[data-look="vault"] .hs-ans__price { font-size: 23px; }
-  body[data-look="vault"] .hs-ans__buy { margin-top: 6px; }
-
-  /* Places: compact vertical atlas inside obsidian */
-  body[data-look="vault"] .hs-place { --pb: 86px; padding-block: 0; }
-  body[data-look="vault"] .hs-place__inner { padding-block: 18px 28px; }
-  body[data-look="vault"] .hs-place__head { padding-bottom: 6px; }
-  body[data-look="vault"] .hs-place__tabs { margin-top: 4px; }
-  body[data-look="vault"] .hs-place__body { margin-top: 10px; gap: 10px; }
-  body[data-look="vault"] .hs-place__name { font-size: 36px; margin-top: 3px; }
-  body[data-look="vault"] .hs-place__text { margin-top: 6px; font-size: 14.5px; line-height: 1.48; }
-  body[data-look="vault"] .hs-place__sig { margin-top: 8px; font-size: 13.5px; }
-  body[data-look="vault"] .hs-place__more { margin-top: 8px; }
-  body[data-look="vault"] .hs-place__shelf { gap: 8px; }
-  body[data-look="vault"] .hs-pb a { padding: 8px 6px 8px; }
-  body[data-look="vault"] .hs-pb__name { font-size: 13px; margin-top: 6px; }
-  body[data-look="vault"] .hs-pb__meta { display: none; }
-  body[data-look="vault"] .hs-pb__price { font-size: 17px; padding-top: 4px; }
-  body[data-look="vault"] .hs-place__cap { bottom: 10px; }
-
-  /* Picks, swipeable Craft Primer rail, Interactive Cask Guide & Independent Bottler rail */
-  body[data-look="vault"] .hs-pick__top { gap: 14px; }
-  body[data-look="vault"] .hs-frame { padding: 5px; }
-  body[data-look="vault"] .hs-frame img { aspect-ratio: 4 / 3; }
-  body[data-look="vault"] .hs-pick__photo figcaption { margin-top: 6px; }
-  body[data-look="vault"] .hs-pick__text > p:not(.hs-kicker):not(:last-child) { margin-top: 8px; font-size: 14.5px; line-height: 1.48; }
-  body[data-look="vault"] .hs-stats { margin-top: 8px; padding-block: 6px; gap: 8px; }
-  body[data-look="vault"] .hs-stats dt { font-size: 20px; }
-  body[data-look="vault"] .hs-quote { margin-top: 8px; padding-left: 14px; }
-  body[data-look="vault"] .hs-quote p { font-size: 19px; line-height: 1.24; }
-  body[data-look="vault"] .hs-pick__text > p:last-child { margin-top: 8px; }
-
-  body[data-look="vault"] .hs-primer { margin-top: 12px; padding: 11px 12px 11px; }
-  body[data-look="vault"] .hs-primer__head { padding-bottom: 6px; gap: 4px 12px; }
-  body[data-look="vault"] .hs-primer__intro { display: none; }
-  body[data-look="vault"] .hs-primer__grid {
-    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
-    margin: 8px -12px 0; padding-inline: 12px; scroll-padding-inline: 12px;
-  }
-  body[data-look="vault"] .hs-primer__grid::-webkit-scrollbar { display: none; }
-  body[data-look="vault"] .hs-primer__grid > li {
-    flex: 0 0 74%; max-width: 268px; scroll-snap-align: start; padding: 9px 11px 0;
-    background: rgba(245, 242, 235, .04); border: 1px solid rgba(245, 242, 235, .12); border-radius: 2px;
-  }
-  body[data-look="vault"] .hs-primer__num { font-size: 19px; }
-  body[data-look="vault"] .hs-primer__title { font-size: 17.5px; margin-top: 2px; }
-  body[data-look="vault"] .hs-primer__grid li p:not(.hs-primer__title) { margin-top: 4px; font-size: 13.5px; line-height: 1.38; }
-  body[data-look="vault"] .hs-primer__more { padding-top: 0; font-size: 13.5px; }
-  body[data-look="vault"] .hs-casklab { margin-top: 9px; padding-top: 9px; }
-  body[data-look="vault"] .hs-casklab__eyebrow { display: none; }
-  body[data-look="vault"] .hs-casklab__top { gap: 4px; }
-  body[data-look="vault"] .hs-casklab__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; width: calc(100% + 24px); }
-  body[data-look="vault"] .hs-casklab__tabs::-webkit-scrollbar { display: none; }
-  body[data-look="vault"] .hs-casklab__body { margin-top: 7px; padding: 9px 10px; gap: 7px; }
-  body[data-look="vault"] .hs-casklab__name { font-size: 18.5px; }
-  body[data-look="vault"] .hs-casklab__desc { font-size: 13.5px; line-height: 1.38; margin-top: 3px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  body[data-look="vault"] .hs-casklab__ex { padding: 6px 10px; gap: 10px; }
-  body[data-look="vault"] .hs-casklab__img { width: 24px; height: 44px; }
-  body[data-look="vault"] .hs-casklab__lbl { display: none; }
-  body[data-look="vault"] .hs-casklab__meta strong { font-size: 15.5px; }
-
-  body[data-look="vault"] .hs-bottlers { margin-top: 14px; }
-  body[data-look="vault"] .hs-bottlers__head { gap: 4px; }
-  body[data-look="vault"] .hs-bottlers h3 { font-size: 26px; }
-  body[data-look="vault"] .hs-bottlers__lead { margin-top: 3px; font-size: 14px; line-height: 1.42; }
-  body[data-look="vault"] .hs-rows {
-    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
-    margin: 10px calc(-1 * var(--gut)) 0; padding-inline: var(--gut); scroll-padding-inline: var(--gut);
-  }
-  body[data-look="vault"] .hs-rows::-webkit-scrollbar { display: none; }
-  body[data-look="vault"] .hs-rows > li { flex: 0 0 min(78vw, 286px); scroll-snap-align: start; }
-  body[data-look="vault"] .hs-house__top { padding: 12px 12px 10px; }
-  body[data-look="vault"] .hs-rows h4 { font-size: 22px; }
-  body[data-look="vault"] .hs-rows__text { margin-top: 5px; font-size: 13.5px; line-height: 1.44; }
-  body[data-look="vault"] .hs-rows__bottle { padding: 8px 12px; }
-  body[data-look="vault"] .hs-rows__img { width: 30px; height: 52px; }
-
-  /* At the shop (keep tasting-2017 photo 4:3 uncropped so no one is cut off) */
-  body[data-look="vault"] .hs-shop__head { margin-bottom: 10px; gap: 4px; }
-  body[data-look="vault"] .hs-shop__sub { font-size: 14px; line-height: 1.4; }
-  body[data-look="vault"] .hs-shop__grid, body[data-look="vault"] .hs-shop__media, body[data-look="vault"] .hs-shop__stack { gap: 8px; }
-  body[data-look="vault"] .hs-shop__photo img { aspect-ratio: 4 / 3; }
-  body[data-look="vault"] .hs-shop__card { padding: 10px 12px; }
-  body[data-look="vault"] .hs-shop__card h3 { font-size: 22px; margin-bottom: 3px; }
-  body[data-look="vault"] .hs-shop__card > p:not(.hs-shop__links) { font-size: 14px; line-height: 1.42; }
-  body[data-look="vault"] .hs-shop__links { margin-top: 4px; }
-  body[data-look="vault"] .hs-events { margin-top: 4px; }
-  body[data-look="vault"] .hs-events li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 2px; }
-  body[data-look="vault"] .hs-events a { min-height: 44px; padding-block: 4px; font-size: 14.5px; }
-  body[data-look="vault"] .hs-lines li { grid-template-columns: 64px minmax(0, 1fr); padding: 5px 0; font-size: 14px; line-height: 1.36; }
-  body[data-look="vault"] .hs-lines__key { font-size: 16px; }
-
-  /* Visit */
-  body[data-look="vault"] .hs-visit__in { gap: 10px; }
-  body[data-look="vault"] .hs-visit .status { margin-top: 6px; padding: 6px 10px; font-size: 14px; }
-  body[data-look="vault"] .hs-visit__desc { margin-top: 6px; font-size: 14px; line-height: 1.42; }
-  body[data-look="vault"] .hs-visit__go { margin-top: 10px; }
-  body[data-look="vault"] .hs-visit__more { margin-top: 2px; }
-  body[data-look="vault"] .hs-facts { padding: 0 12px; }
-  body[data-look="vault"] .hs-facts > div { padding-block: 8px; gap: 2px; }
-  body[data-look="vault"] .hs-facts dt { font-size: 21px; }
-  body[data-look="vault"] .hs-facts dd { font-size: 14px; line-height: 1.46; }
-}
-@media (max-width: 360px) {
-  body[data-look="vault"] .hs-place__shelf {
-    display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); scroll-padding-inline: var(--gut);
-  }
-  body[data-look="vault"] .hs-place__shelf::-webkit-scrollbar { display: none; }
-  body[data-look="vault"] .hs-pb { flex: 0 0 132px; scroll-snap-align: start; }
+  .hs-barrel__win img,
+  .hs-d__b,
+  .hs-ans__pic img,
+  .hs-place__pic img,
+  .hs-place__item,
+  .hs-pb__img img { transition: none !important; }
 }

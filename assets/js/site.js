@@ -417,7 +417,7 @@
     host.innerHTML =
       '<div class="util-bar"><div class="wrap util-bar__in">' +
         '<div class="util-bar__left">' + STATUS + '<a href="visit.html#map">206 Dedham St., Norfolk, MA</a></div>' +
-        '<div class="util-bar__right"><a href="info.html?page=in-store-and-curbside-pickup">24h Pickup &amp; MA Shipping</a><button type="button" class="util-link util-finder" data-open-finder>' + icon('compass') + 'Find Your Bottle</button></div>' +
+        '<div class="util-bar__right"><a href="info.html?page=in-store-and-curbside-pickup">In-store Pickup &amp; MA Shipping</a><button type="button" class="util-link util-finder" data-open-finder>' + icon('compass') + 'Find Your Bottle</button></div>' +
       '</div></div>' +
       '<header class="site-header" id="site-header"><div class="wrap hdr">' + WORDMARK +
       '<nav class="nav" aria-label="Primary">' + navLinks() + '</nav>' +
@@ -437,17 +437,19 @@
   }
   function buildBottom() {
     var host = $('#site-bottom'); if (!host) return;
-    var surface = doc.body.dataset.surface, quiet = surface === 'cart' || surface === 'checkout' || surface === 'account';
+    var surface = doc.body.dataset.surface, quiet = surface === 'cart' || surface === 'checkout' || surface === 'account', home = surface === 'home';
     host.innerHTML =
-      '<footer class="site-footer"><div class="wrap">' +
-      (quiet ? '' : '<div class="foot-news"><div><h2>Get the <em>tasting list</em></h2><p>Hear about tastings and events at the shop. In this preview the address is checked and nothing is sent.</p></div>' +
-      '<div><form class="news-form" id="news-form" novalidate><label for="news-email">Email address</label><div class="slot"><input type="email" id="news-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="news-msg"><button type="submit">Subscribe</button></div></form><p class="news-msg" id="news-msg" role="status" aria-live="polite"></p></div></div>') +
+      '<footer class="site-footer' + (home ? ' site-footer--home' : '') + '"><div class="wrap">' +
+      (quiet ? '' : '<div class="foot-news' + (home ? ' foot-news--glass' : '') + '"><div class="foot-news__copy"><h2>Get the <em>tasting list</em></h2><p>Hear about tastings and events at the shop. In this preview the address is checked and nothing is sent.</p>' +
+      (home ? '<form class="news-form" id="news-form" novalidate><label for="news-email">Email address</label><div class="slot"><input type="email" id="news-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="news-msg"><button type="submit">Subscribe</button></div></form><p class="news-msg" id="news-msg" role="status" aria-live="polite"></p></div>' +
+      '<div class="foot-glass" aria-hidden="true"><img src="assets/img/shop/nwg-glencairn.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></div></div>' :
+      '</div><div><form class="news-form" id="news-form" novalidate><label for="news-email">Email address</label><div class="slot"><input type="email" id="news-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="news-msg"><button type="submit">Subscribe</button></div></form><p class="news-msg" id="news-msg" role="status" aria-live="polite"></p></div></div>')) +
       '<div class="foot-cols"><div class="foot-visit"><h3>Visit the shop</h3><address>206 Dedham St<br>Norfolk, Massachusetts</address>' +
       '<p><a href="tel:+15083840142">(508) 384-0142</a> · Open daily 10 AM – 10 PM</p>' + STATUS + '</div>' +
-      '<nav aria-label="Shop"><details class="foot-col" open><summary>Shop</summary><div class="foot-links"><a href="shop.html?drawer=whisky">Whisky</a><a href="shop.html?drawer=wine">Wine</a><a href="shop.html?drawer=beer">Beer</a><a href="shop.html?drawer=spirits">Spirits</a><a href="shop.html?drawer=whisky&amp;picks=1">Norfolk Picks</a><a href="shop.html">All products</a></div></details></nav>' +
+      '<nav aria-label="Shop"><details class="foot-col" open><summary>Shop</summary><div class="foot-links"><a href="shop.html?drawer=whisky">Whisky</a><a href="shop.html?drawer=wine">Wine</a><a href="shop.html?drawer=beer">Beer</a><a href="shop.html?drawer=spirits">Spirits</a><a href="shop.html?picks=1">Norfolk Picks</a><a href="shop.html">All products</a></div></details></nav>' +
       '<nav aria-label="The shop"><details class="foot-col" open><summary>Explore</summary><div class="foot-links"><a href="flavors.html">Explore by Flavor</a><a href="regions.html">World Region Atlas</a><a href="bottlers.html">Bottlers &amp; Distilleries</a><a href="guide.html">The Field Guide</a><a href="tastings.html">Tastings &amp; Events</a><a href="info.html?page=loyalty-program">Loyalty program</a><a href="info.html?page=about-us">About Norfolk</a></div></details></nav>' +
       '<nav aria-label="Help"><details class="foot-col" open><summary>Help</summary><div class="foot-links"><a href="info.html?page=in-store-and-curbside-pickup">Pickup</a><a href="info.html?page=shipping">Shipping within MA</a><a href="info.html?page=local-delivery">Local delivery status</a><a href="info.html?page=returns-and-refunds">Returns &amp; refunds</a><a href="visit.html#contact">Contact</a></div></details></nav></div>' +
-      '<p class="foot-mark" aria-hidden="true" data-word="Norfolk"></p>' +
+      (home ? '' : '<p class="foot-mark" aria-hidden="true" data-word="Norfolk"></p>') +
       '<div class="foot-bottom"><div><p>You must be 21+ to purchase. Valid ID required at pickup. Please enjoy responsibly.</p><p>© 2016–2026 Norfolk Wine &amp; Spirits · <a href="info.html?page=privacy-policy">Privacy</a> · <a href="info.html?page=terms-and-conditions">Terms</a></p></div>' +
       '<div class="socials"><a href="https://www.facebook.com/norfolkwineandspirits/" rel="noopener" aria-label="Norfolk Wine &amp; Spirits on Facebook">' + icon('facebook') + '</a><a href="https://www.instagram.com/norfolkwineandspirits/" rel="noopener" aria-label="Norfolk Wine &amp; Spirits on Instagram">' + icon('instagram') + '</a></div></div>' +
       '</div></footer>' +

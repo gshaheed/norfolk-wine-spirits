@@ -36,8 +36,18 @@
   var facetAliases = {
     maker: { macallan: 'The Macallan' },
     origin: { usa: 'United States' },
-    region: {}
+    region: { highlands: 'Highland' }
   };
+  function itemFacetValues(key, i) {
+    var out = [];
+    if (i[key]) out.push((facetValue(key, i[key]) || '').toLowerCase());
+    if (key === 'region') {
+      var r1 = N.regionOf(i), r2 = N.profileOf(i) && N.profileOf(i).region;
+      if (r1) out.push((facetValue(key, r1) || '').toLowerCase());
+      if (r2) out.push((facetValue(key, r2) || '').toLowerCase());
+    }
+    return out;
+  }
   function facetValue(key, value) {
     if (!value) return value;
     var normalized = value.toLowerCase();
@@ -58,7 +68,7 @@
       unknown: drawer && !Object.hasOwn(D, drawer) ? drawer.slice(0, 80) : '',
       q: (params.get('q') || '').trim().slice(0, 160),
       maker: selections(params, 'maker').map(function (value) { return facetValue('maker', value); }),
-      origin: selections(params, 'origin').map(function (value) { return facetValue('origin', value); }), region: selections(params, 'region'),
+      origin: selections(params, 'origin').map(function (value) { return facetValue('origin', value); }), region: selections(params, 'region').map(function (value) { return facetValue('region', value); }),
       flavor: selections(params, 'flavor'),
       cask: selections(params, 'cask'),
       intensity: selections(params, 'intensity').filter(function (item) { return INTENSITIES.some(function (x) { return x.k === item; }); }),
@@ -83,8 +93,8 @@
   function passes(i, skip) {
     if (Object.keys(facets).some(function (key) {
       if (key === skip) return false;
-      var value = (facetValue(key, i[key]) || '').toLowerCase();
-      return state[key].length && !state[key].some(function (selected) { return selected.toLowerCase() === value; });
+      var vals = itemFacetValues(key, i);
+      return state[key].length && !state[key].some(function (selected) { return vals.indexOf(selected.toLowerCase()) > -1; });
     })) return false;
     if (state.independent && !i.independent) return false;
     var prof = N.profileOf(i);
@@ -151,7 +161,7 @@
     // The dram light belongs only behind whisky: whisky-family drawers and the Picks page, never search or empty results.
     $('#drawer-head').setAttribute('data-family', !state.q && (page || (FAM.whisky || []).indexOf(state.drawer) > -1) ? 'whisky' : 'other');
     $('#dh-title').classList.toggle('is-long', !!none);
-    $('#dh-desc').textContent = page ? 'Each pick is a single barrel or cask chosen by the Norfolk Whisky Group and bottled for this shop. The cask number, strength and cask type are part of the name. When a pick sells out, it’s finished.' : none ? 'Check the spelling, or try a distillery, a region or a style.' : state.q && state.drawer === 'all' ? 'Find a bottle by name, distillery, region or style.' : (state.q ? d.desc + ' Filtered by “' + state.q + '”.' : d.desc);
+    $('#dh-desc').textContent = page ? 'Selected by the Norfolk Whisky Group and bottled for this shop — mostly single barrels, alongside occasional exclusive blends. Cask numbers, strengths and finishes appear on each label. When a pick sells out, it’s gone.' : none ? 'Check the spelling, or try a distillery, a region or a style.' : state.q && state.drawer === 'all' ? 'Find a bottle by name, distillery, region or style.' : (state.q ? d.desc + ' Filtered by “' + state.q + '”.' : d.desc);
     var note = $('#shop-notice');
     note.hidden = !state.unknown;
     note.textContent = state.unknown ? 'We couldn’t find a category called “' + state.unknown + '”, so here is everything.' : '';

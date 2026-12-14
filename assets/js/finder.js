@@ -15,8 +15,16 @@
     return dlg;
   }
 
+  function withinBudget(price) {
+    return state.budget === 'any' ||
+      (state.budget === 'u40' && price < 40) ||
+      (state.budget === '40-80' && price >= 40 && price < 80) ||
+      (state.budget === '80-150' && price >= 80 && price < 150) ||
+      (state.budget === '150p' && price >= 150);
+  }
+
   function scoreMatches() {
-    var N = window.NWS, cat = (window.CATALOG || []).filter(function (i) { return i.stock !== 'out' && i.price != null && i.category === state.dept; });
+    var N = window.NWS, cat = (window.CATALOG || []).filter(function (i) { return i.stock !== 'out' && i.price != null && i.category === state.dept && withinBudget(i.price); });
     return cat.map(function (it) {
       var p = N.profileOf(it), sc = 0, reasons = [];
       if (state.flavor === 'any') { sc += 2; }
@@ -31,12 +39,7 @@
       var abv = parseFloat(N.abvOf(it) || p.abv || '0');
       if (state.intensity === '3' && abv >= 50) { sc += 3; reasons.push(abv + '% high strength'); }
 
-      var okPrice = state.budget === 'any' ||
-        (state.budget === 'u40' && it.price < 40) ||
-        (state.budget === '40-80' && it.price >= 40 && it.price < 80) ||
-        (state.budget === '80-150' && it.price >= 80 && it.price < 150) ||
-        (state.budget === '150p' && it.price >= 150);
-      if (okPrice) { sc += 6; if (state.budget !== 'any') reasons.push('Within budget'); }
+      if (state.budget !== 'any') reasons.push('Within budget');
       if (it.pick) { sc += 2; reasons.push('Norfolk Pick'); }
       if (!reasons.length) reasons.push((p.family || it.category) + ' selection');
       return { it: it, sc: sc, why: reasons.slice(0, 3).join(' · ') };

@@ -28,17 +28,17 @@ BOT = os.path.join(ROOT, 'assets', 'img', 'bottles')
 OUT = os.path.join(ROOT, 'assets', 'img', 'stage')
 SITE = os.path.join(ROOT, 'artifacts', 'research', 'photo-sourcing', 'norfolk-site')
 
-GLASS_ALPHA = 0.40     # opacity of clear, pale glass
+GLASS_ALPHA = 0.22     # opacity of clear, pale glass in empty necks (keeps dark rims & highlights opaque)
 MARGIN = 2
 
 # glass: (y0, y1) rows of the clear-glass neck zone in SOURCE pixels (None = no zone)
 SPECS = {
-    '1562567': dict(src=os.path.join(SITE, '1564807.jpg'), tol=6, rowbg=False, glass=(205, 335), out_h=904),
-    '1698280': dict(src=os.path.join(SITE, '1698282.jpeg'), tol=14, rowbg=True, glass=(505, 690), neck=(500, 700), shadow_from=1760, out_h=1200),
-    'gm-speymalt-19': dict(src=os.path.join(BOT, 'gm-speymalt-19.webp'), tol=22, rowbg=False, glass=(150, 235), out_h=904),
-    'new-riff-17918': dict(src=os.path.join(BOT, 'new-riff-17918.webp'), tol=22, rowbg=False, glass=None, out_h=904),
-    '1595255': dict(src=os.path.join(BOT, '1595255.webp'), tol=10, span=31, erode=4, rowbg=False, glass=(150, 290), out_h=904),
-    '1595256': dict(src=os.path.join(BOT, '1595256.webp'), tol=10, span=31, erode=4, rowbg=False, glass=(150, 290), out_h=904),
+    '1562567': dict(src=os.path.join(SITE, '1564807.jpg'), tol=8, erode=2, rowbg=False, glass=(205, 335), out_h=904),
+    '1698280': dict(src=os.path.join(SITE, '1698282.jpeg'), tol=22, erode=2, rowbg=True, glass=(505, 695), neck=(500, 700), shadow_from=1760, out_h=1200),
+    'gm-speymalt-19': dict(src=os.path.join(BOT, 'gm-speymalt-19.webp'), tol=22, erode=2, rowbg=False, glass=(145, 240), out_h=904),
+    'new-riff-17918': dict(src=os.path.join(BOT, 'new-riff-17918.webp'), tol=24, rowbg=False, erode=2, glass=None, out_h=904),
+    '1595255': dict(src=os.path.join(BOT, '1595255.webp'), tol=14, span=31, erode=5, rowbg=False, glass=(150, 290), out_h=904),
+    '1595256': dict(src=os.path.join(BOT, '1595256.webp'), tol=14, span=31, erode=5, rowbg=False, glass=(150, 290), out_h=904),
 }
 
 
@@ -198,7 +198,7 @@ def build(pid, spec):
     rgb, pad = load(spec)
     H, W, _ = rgb.shape
     mask = segment(rgb, spec['tol'], spec['rowbg'], spec.get('neck'), spec.get('shadow_from'), spec.get('span'), spec.get('erode', 1))
-    mask = defringe(rgb, mask)
+    mask = defringe(rgb, mask, passes=4)
     rgb = decontaminate(rgb, mask)
 
     alpha = ndi.gaussian_filter(mask.astype(float), 0.7)
@@ -222,10 +222,10 @@ def build(pid, spec):
         lum = rgb.mean(2)
         ref = ndi.gaussian_filter(lum, 10)
         dev = lum - ref
-        ga = np.clip(GLASS_ALPHA + np.where(dev < 0, -0.020 * dev, 0.010 * dev), GLASS_ALPHA - 0.08, 0.85)
+        ga = np.clip(GLASS_ALPHA + np.where(dev < 0, -0.024 * dev, 0.014 * dev), GLASS_ALPHA - 0.08, 0.88)
         factor = 1 - g * (1 - ga)
         alpha = alpha * factor
-        rgb = rgb * (1 - 0.18 * g)[..., None]
+        rgb = rgb * (1 - 0.36 * g)[..., None]
 
     ys, xs = np.where(mask)
     y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
