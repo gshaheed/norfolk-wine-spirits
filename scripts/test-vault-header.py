@@ -8,7 +8,7 @@ parser.add_argument("--url", default="http://127.0.0.1:8767/")
 parser.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
 args = parser.parse_args()
 origin = args.url
-WIDTHS = (320, 390, 430, 768, 1024, 1280, 1440, 1920)
+WIDTHS = (320, 390, 430, 768, 900, 940, 1024, 1180, 1260, 1280, 1440, 1920)
 PAGES = ("index.html", "product.html?id=gm-speymalt-19")
 failures = []
 

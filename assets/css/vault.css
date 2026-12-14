@@ -96,7 +96,7 @@ body[data-look="vault"] .hdr-search .label { position: absolute; width: 1px; hei
 body[data-look="vault"] .hdr-search kbd { display: none; }
 body[data-look="vault"] .hdr-search:hover { color: var(--v-copper-2); background: none; border-color: transparent; }
 body[data-look="vault"] .hdr-search:hover .ic { color: var(--v-copper-2); }
-@media (min-width: 1180px) {
+@media (min-width: 1260px) {
   body[data-look="vault"] .hdr-search { width: 244px; padding: 0 14px; gap: 10px; justify-content: flex-start; border: 1px solid var(--v-field); background: none; color: var(--v-on-2); }
   body[data-look="vault"] .hdr-search:hover { border-color: var(--v-on); color: var(--v-on); }
   body[data-look="vault"] .hdr-search:hover .ic { color: var(--v-on); }
@@ -120,7 +120,15 @@ body[data-look="vault"] .site-header .searchbar :focus-visible { outline: 2px so
 /* Menus that drop down stay light; make sure nothing inherits the header's light text. */
 body[data-look="vault"] .mega, body[data-look="vault"] .menu-panel, body[data-look="vault"] .searchbar { color: var(--ink); }
 
+/* The phone menu's finder link matches the plain rows beside it. */
+body[data-look="vault"] .menu-panel button.util-link { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0; border: 0; background: none; font-size: 16px; text-align: left; }
+
 /* ---------- Tablet and phone ---------- */
+@media (min-width: 900px) and (max-width: 979px) {
+  body[data-look="vault"] .hdr { gap: 14px; }
+  body[data-look="vault"] .wordmark b { font-size: 25px; }
+  body[data-look="vault"] .hdr-actions { gap: 0; }
+}
 @media (max-width: 1100px) {
   body[data-look="vault"] .hdr > .nav .department > summary, body[data-look="vault"] .hdr > .nav .nav-link { padding: 0 9px; }
 }
