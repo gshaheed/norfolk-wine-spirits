@@ -74,7 +74,11 @@ with sync_playwright() as pw:
     check("$399.99" in text, "Speymalt price shown")
     check("Recorded December 5, 2026" in text, "Recorded date shown")
     check("Notes from sister casks" in text, "notes line says sister casks")
-    check(item["name"] in text, "full listing name present")
+    check(item["name"] in page.locator("#pdp .vo__fold").text_content(), "full listing name present in the fold")
+    check(item["name"] not in text, "full listing name stays out of the first read")
+    page.locator("#pdp .vo__fold summary").click()
+    check(page.locator("#pdp .vo__full").is_visible() and "valid ID (21+)" in page.locator("#pdp .vo__fold").inner_text(), "fold opens to the listing name and ID rules")
+    page.locator("#pdp .vo__fold summary").click()
     check("Natural Colour" not in text and "Non-Chill Filtered" not in text, "no unsourced flags in the opening")
     check("700 mL" in page.locator(".product-facts").first.inner_text(), ".product-facts has 700 mL")
     check("Norfolk exclusive" in text, "Norfolk exclusive as plain text")
@@ -97,7 +101,7 @@ with sync_playwright() as pw:
 
     check(in_view(page, "#pdp .price"), "1440x900: price in view")
     check(in_view(page, "#add-pdp"), "1440x900: Add to cart in view")
-    bottle = page.locator("#zoom img").bounding_box()
+    bottle = page.locator("#zoom img").first.bounding_box()
     check(bottle and 560 <= bottle["height"] <= 720, "1440x900: bottle about 660 px high (got %s)" % (bottle and round(bottle["height"])))
     ok("1440x900 composition")
 
@@ -174,7 +178,7 @@ with sync_playwright() as pw:
     for sel in ("#zoom img", "#pdp h1", "#pdp .price", "#add-pdp"):
         r = page.locator(sel).first.bounding_box()
         check(r and r["y"] >= 0 and r["y"] + r["height"] <= 844, "390x844: %s ends at or above 844 (bottom %s)" % (sel, r and round(r["y"] + r["height"])))
-    bimg = page.locator("#zoom img").bounding_box()
+    bimg = page.locator("#zoom img").first.bounding_box()
     check(bimg and 260 <= bimg["height"] <= 340, "390x844: bottle about 300 px high (got %s)" % (bimg and round(bimg["height"])))
     check(page.evaluate("getComputedStyle(document.querySelector('.pdp-buy') || document.body).display") in ("none", "flex", "block"), "buy bar exists")
     bar_hidden = page.evaluate("(document.querySelector('.pdp-buy') || {hidden: true}).hidden")

@@ -12,7 +12,7 @@ body[data-look="vault"] .vo[data-tone="pale"] { --wall: #ece7dc; --t-ink: #1b171
 
 /* ---------- The stage (wall, floor, light) ---------- */
 body[data-look="vault"] .vo {
-  --floor: clamp(56px, 9svh, 92px);
+  --floor: clamp(72px, 14svh, 150px);
   --H: clamp(520px, calc(100svh - var(--chrome-h, 104px)), 900px);
   --bh: clamp(300px, calc(100svh - var(--chrome-h, 104px) - var(--floor) * .55 - 92px), 760px);
   --h: min(var(--bh), calc(var(--nat) * 1.5));
@@ -35,20 +35,18 @@ body[data-look="vault"] .vo__stage::after {
   background: linear-gradient(var(--horizon-line), var(--horizon-line)) top / 100% 1px no-repeat, linear-gradient(var(--horizon), var(--wall));
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
 }
-/* Wall light: a wide wash in the spirit's colour, a tighter core behind the liquid */
+/* The wall: a wide warm wash, so the bottle stands in a room and not in front of a lamp. The colour comes through the
+   spirit itself (.vo__spirit) and lands on the floor in front (.light). */
 body[data-look="vault"] .vo__stage::before {
-  content: ""; position: absolute; z-index: -2; left: 50%; top: 46%; width: calc(var(--h) * 2.1); height: calc(var(--h) * 1.5); transform: translate(-50%, -50%);
-  background:
-    radial-gradient(ellipse 22% 32% at 50% 50%, rgb(var(--gl) / .62), transparent 100%),
-    radial-gradient(closest-side, rgb(var(--gl) / .46), rgb(var(--gl) / .2) 50%, transparent 100%);
-  pointer-events: none;
+  content: ""; position: absolute; z-index: -4; left: 50%; top: 48%; width: calc(var(--h) * 2.5); height: calc(var(--h) * 1.7); transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(190, 132, 78, .46), rgba(160, 108, 62, .19) 50%, rgba(150, 106, 64, 0)); pointer-events: none;
 }
 body[data-look="vault"] .vo[data-tone="pale"] .vo__stage::before {
   background: radial-gradient(closest-side, #fcfaf5, rgba(252, 250, 245, .72) 48%, transparent 100%); width: calc(var(--h) * 1.7); height: calc(var(--h) * 1.25);
 }
 body[data-look="vault"] .vo__stage .light {
-  position: absolute; z-index: -1; left: 50%; top: 47%; width: calc(var(--h) * .95); height: calc(var(--h) * 1.02); transform: translate(-50%, -50%); opacity: .5; pointer-events: none;
-  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  position: absolute; z-index: -1; left: 50%; bottom: 0; width: calc(var(--h) * .9); height: calc(var(--floor) * .55 + 8px); transform: translateX(-50%); opacity: .95; pointer-events: none; filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 50% 96% at 50% 2%, #000 22%, transparent 100%); mask-image: radial-gradient(ellipse 50% 96% at 50% 2%, #000 22%, transparent 100%);
 }
 /* Pool on the floor and the contact shadow */
 body[data-look="vault"] .vo__pool { position: absolute; z-index: -1; left: 50%; bottom: calc(var(--floor) * .55 - var(--floor) * .3); width: min(110%, calc(var(--h) * .95)); height: calc(var(--floor) * .6); transform: translateX(-50%); pointer-events: none;
@@ -62,6 +60,8 @@ body[data-look="vault"] .vo[data-tone="pale"] .vo__pool::after { background: rad
 body[data-look="vault"] .vo__bottle {
   position: relative; display: block; flex: none; width: calc(var(--h) * max(.62, var(--ar))); max-width: 100%; height: var(--h); padding: 0; border: 0; background: none; cursor: zoom-in; color: inherit;
 }
+body[data-look="vault"] .vo__bottle { position: relative; }
+body[data-look="vault"] .vo__bottle .vo__spirit { position: absolute; inset: 0; filter: none !important; }
 body[data-look="vault"] .vo__bottle img {
   display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: var(--zx, 50%) var(--zy, 50%);
   transition: transform .5s var(--v-ease), opacity .7s ease; filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .45));
@@ -131,6 +131,11 @@ body[data-look="vault"] .vo__taste .v-link { min-height: 0; font-size: 16px; col
 body[data-look="vault"] .vo__full { margin: 0; font: 400 15px/1.45 var(--v-sans); color: var(--t-ink2); max-width: 40rem; }
 body[data-look="vault"] .vo__full span { color: var(--t-ink2); }
 body[data-look="vault"] .vo__fine { margin: 0; font: 400 14px/1.5 var(--v-sans); color: var(--t-ink2); max-width: 40rem; }
+body[data-look="vault"] .vo__fold summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font: 400 15px/1.3 var(--v-sans); color: var(--t-ink); }
+body[data-look="vault"] .vo__fold summary::-webkit-details-marker { display: none; }
+body[data-look="vault"] .vo__fold summary::after { content: ""; width: 7px; height: 7px; border: solid var(--t-mark); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--v-ease); }
+body[data-look="vault"] .vo__fold[open] summary::after { transform: translateY(2px) rotate(225deg); }
+body[data-look="vault"] .vo__fold div { display: grid; gap: 10px; padding: 4px 0 8px; }
 body[data-look="vault"] .vo__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin: 0; }
 body[data-look="vault"] .vo__links > span { display: inline-flex; align-items: center; margin: 0; padding: 0; line-height: 1; }
 body[data-look="vault"] .vo__links .v-link, body[data-look="vault"] .vo__more .v-link { color: var(--t-ink); font-size: 15px; }

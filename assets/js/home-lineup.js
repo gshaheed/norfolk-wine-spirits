@@ -23,7 +23,8 @@
       return '<button type="button" class="vh__tab" role="tab" id="vh-tab-' + esc(x.id) + '" data-id="' + esc(x.id) + '" aria-controls="vh-panel" aria-selected="false" tabindex="-1" aria-label="' + esc(x.o.name) + '">' +
         '<span class="vh__pool" aria-hidden="true" style="--d:' + d + '"></span>' +
         '<span class="vh__bottle" aria-hidden="true"><img class="vh__dim" src="' + esc(x.o.stage.src) + '" alt="" width="' + x.o.stage.w + '" height="' + x.o.stage.h + '" decoding="async" draggable="false">' +
-        '<img class="vh__lit" src="' + esc(x.o.stage.src) + '" alt="" width="' + x.o.stage.w + '" height="' + x.o.stage.h + '" decoding="async"' + (i === cur ? ' fetchpriority="high"' : '') + ' draggable="false"></span></button>';
+        '<img class="vh__lit" src="' + esc(x.o.stage.src) + '" alt="" width="' + x.o.stage.w + '" height="' + x.o.stage.h + '" decoding="async"' + (i === cur ? ' fetchpriority="high"' : '') + ' draggable="false">' +
+        '<img class="vh__spirit" src="' + esc(x.o.stage.src.replace('.webp', '-lit.webp')) + '" alt="" width="' + x.o.stage.w + '" height="' + x.o.stage.h + '" decoding="async" draggable="false"></span></button>';
     }).join('') + '</div>';
   var tablist = track.querySelector('[role=tablist]'), tabs = [].slice.call(tablist.children), canvas = track.querySelector('canvas');
 
@@ -50,7 +51,7 @@
   })();
 
   /* ---------- Light ---------- */
-  var light = N.makeLight(canvas, list[cur].o.dram, { w: 200, h: 230, cx: .5, cy: .5, rx: .5, ry: .5 });
+  var light = N.makeLight(canvas, list[cur].o.dram, { w: 260, h: 90, cx: .5, cy: .3, rx: .5, ry: .7, body: .5 });
   var visible = true;
   function paintLight() { if (N.still) { light.colour = N.warmDram(light.target); light.draw(4000); } }
   light.draw(4000);

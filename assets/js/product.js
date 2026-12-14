@@ -69,10 +69,11 @@
   var glow = brown ? N.warmDram(dram) : dram;
 
   var stage = pic === 'none' ? '' :
-    '<div class="vo__stage"' + (brown ? ' data-light="' + dram.join(',') + '" data-light-o=\'{"w":170,"h":200,"cx":0.5,"cy":0.5,"rx":0.5,"ry":0.5}\'' : '') + '>' +
+    '<div class="vo__stage"' + (brown ? ' data-light="' + dram.join(',') + '" data-light-o=\'{"w":260,"h":90,"cx":0.5,"cy":0.3,"rx":0.5,"ry":0.7,"body":0.5}\'' : '') + '>' +
       '<span class="vo__pool" aria-hidden="true"></span>' +
       '<button type="button" class="vo__bottle" id="zoom" aria-pressed="false" aria-label="Zoom into the label"' + (pic === 'photo' ? ' disabled' : '') + '>' +
-      '<img src="' + esc(st.src) + '" alt="' + esc(item.name) + '"' + (pic === 'photo' ? '' : ' width="' + st.w + '" height="' + st.h + '"') + ' fetchpriority="high" decoding="async"></button>' +
+      '<img src="' + esc(st.src) + '" alt="' + esc(item.name) + '"' + (pic === 'photo' ? '' : ' width="' + st.w + '" height="' + st.h + '"') + ' fetchpriority="high" decoding="async">' +
+      (op ? '<img class="vo__spirit" src="' + esc(st.src.replace('.webp', '-lit.webp')) + '" alt="" aria-hidden="true" width="' + st.w + '" height="' + st.h + '" decoding="async">' : '') + '</button>' +
     '</div>';
 
   var buy = available ?
@@ -97,14 +98,16 @@
       '<ul class="fulfil"><li>Pickup in Norfolk, usually ready within 24 business hours</li><li>' + esc(shipLine) + '</li></ul>' +
       (facts.length ? '<ul class="product-facts" aria-label="Key specifications">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="vo__more">' + tasteHtml +
-        (name !== item.name ? '<p class="vo__full"><span>Full listing name:</span> ' + esc(item.name) + '</p>' : '') +
-        '<p class="vo__fine">' + esc(fine) + '</p>' +
         '<div class="vo__links">' +
           '<button type="button" class="pdp-tool v-link" data-compare="' + esc(item.id) + '" aria-pressed="' + (cmpPinned ? 'true' : 'false') + '"><span>' + (cmpPinned ? 'Pinned to compare' : 'Compare bottle') + '</span></button>' +
           (pic === 'cutout' ? '<button type="button" class="v-link" id="zoom-btn">Zoom label</button>' : '') +
           '<span class="ask"><a class="v-link" href="' + esc(item.url) + '">See current price and availability at Norfolk</a></span>' +
         '</div>' +
-        '<p class="vo__fine">Questions about this bottle? Call <a href="tel:+15083840142">' + PHONE + '</a>, daily 10 AM – 10 PM. Preview catalogue snapshot.</p>' +
+        '<details class="vo__fold"><summary>Pickup rules, full listing name and phone</summary><div>' +
+          '<p class="vo__fine">' + esc(fine) + '</p>' +
+          (name !== item.name ? '<p class="vo__full"><span>Full listing name:</span> ' + esc(item.name) + '</p>' : '') +
+          '<p class="vo__fine">Questions about this bottle? Call <a href="tel:+15083840142">' + PHONE + '</a>, daily 10 AM – 10 PM. Preview catalogue snapshot.</p>' +
+        '</div></details>' +
       '</div>' +
     '</div></div></div>';
 
@@ -491,10 +494,10 @@
   var zoom = $('#zoom'), zoomBtn = $('#zoom-btn');
   if (zoom && b.kind === 'cutout') {
     var img = $('img', zoom);
-    var aim = function (e) { var r = zoom.getBoundingClientRect(); img.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%'); img.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%'); };
+    var aim = function (e) { var r = zoom.getBoundingClientRect(); zoom.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%'); zoom.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%'); };
     var toggleZoom = function (e) {
       var on = !zoom.classList.contains('is-zoomed');
-      if (on) { if (e && e.detail && e.currentTarget === zoom) aim(e); else { img.style.setProperty('--zx', '50%'); img.style.setProperty('--zy', '62%'); } }
+      if (on) { if (e && e.detail && e.currentTarget === zoom) aim(e); else { zoom.style.setProperty('--zx', '50%'); zoom.style.setProperty('--zy', '62%'); } }
       zoom.classList.toggle('is-zoomed', on); zoom.setAttribute('aria-pressed', on);
       if (on && e && e.currentTarget === zoomBtn) zoom.scrollIntoView({ block: 'center', behavior: N.still ? 'auto' : 'smooth' });
       if (zoomBtn) zoomBtn.textContent = on ? 'Reset zoom' : 'Zoom label';
