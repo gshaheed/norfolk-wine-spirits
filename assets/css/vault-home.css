@@ -1,0 +1,434 @@
+/* Homepage opening: six Norfolk single barrels resting on a smoked-oak architectural ledge.
+   Zero canvas loop, zero orange glow, fixed tab hit areas so hover never flickers. */
+
+section.vh {
+  position: relative !important;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--v-on);
+  background:
+    linear-gradient(90deg, rgba(11, 10, 9, .86) 0%, rgba(11, 10, 9, .58) 38%, rgba(11, 10, 9, .08) 64%, rgba(11, 10, 9, .18) 100%),
+    url(../img/editorial/hero-ledge.webp) 50% 100% / cover no-repeat,
+    #0b0a09;
+  font-variant-numeric: lining-nums;
+}
+
+.vh__in {
+  position: relative;
+  z-index: 1;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(28px, 3.6vw, 48px) var(--gut) clamp(32px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "head stage"
+    "panel stage"
+    "links stage";
+  column-gap: clamp(24px, 4vw, 64px);
+  min-height: clamp(620px, calc(100svh - 104px), 760px);
+}
+
+/* ---------- Editorial headline ---------- */
+.vh__head {
+  grid-area: head;
+  align-self: end;
+}
+.vh h1 {
+  font: 500 clamp(44px, 4.4vw, 68px)/.98 var(--v-serif);
+  letter-spacing: -.015em;
+  color: var(--v-on);
+}
+.vh h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--v-copper-2);
+}
+.vh__sub {
+  margin-top: 14px;
+  font: 400 16px/1.45 var(--v-sans);
+  color: var(--v-on-2);
+}
+
+/* ---------- Active bottle panel ---------- */
+.vh__panel {
+  grid-area: panel;
+  display: grid;
+  align-self: start;
+  margin-top: clamp(22px, 2.8vw, 34px);
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--v-line);
+}
+.vh__item {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .24s var(--v-ease), visibility 0s linear .24s;
+}
+.vh__item.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .26s var(--v-ease), visibility 0s;
+}
+.vh__maker {
+  font: 500 13.5px/1.2 var(--v-sans);
+  letter-spacing: .04em;
+  color: var(--v-copper-2);
+}
+.vh__item h2 {
+  margin-top: 8px;
+  font: 500 clamp(30px, 2.7vw, 40px)/1.06 var(--v-serif);
+  letter-spacing: -.01em;
+  color: var(--v-on);
+  text-wrap: balance;
+}
+.vh__facts {
+  margin-top: 12px;
+  font: 400 14.5px/1.45 var(--v-sans);
+  color: var(--v-on);
+}
+.vh__line {
+  margin-top: 10px;
+  max-width: 40ch;
+  font: 400 14.5px/1.55 var(--v-sans);
+  color: var(--v-on-2);
+}
+.vh__commerce {
+  margin-top: auto;
+  padding-top: clamp(18px, 2.2vw, 26px);
+}
+.vh__price {
+  font: 500 24px/1 var(--v-sans);
+  letter-spacing: -.01em;
+  color: var(--v-on);
+  font-variant-numeric: tabular-nums;
+}
+.vh__buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.vh__buy .v-btn,
+.vh__buy .v-btn--line {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.vh__links {
+  grid-area: links;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 14px;
+}
+.vh__links .v-link {
+  font-size: 14.5px;
+  color: var(--v-on-2);
+  text-decoration-color: rgba(214, 156, 87, .6);
+}
+.vh__links .v-link:hover {
+  color: var(--v-on);
+  text-decoration-color: var(--v-copper-2);
+}
+
+/* ---------- Six-bottle smoked-oak ledge stage ---------- */
+.vh__stage {
+  grid-area: stage;
+  align-self: end;
+  min-width: 0;
+  /* Rests all six bottle bases squarely on top of the smoked-oak tabletop (above the front wood lip) */
+  padding-bottom: clamp(78px, 9.2vh, 98px);
+}
+.vh__track {
+  position: relative;
+  width: 100%;
+}
+
+/* Fixed 6-slot grid so hover/selection never moves button hitboxes */
+.vh__list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: 100%;
+  align-items: stretch;
+  gap: clamp(4px, .9vw, 14px);
+  height: clamp(390px, 58svh, 540px);
+}
+.vh__tab {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+.vh__tab:focus-visible {
+  outline: 2px solid var(--v-copper-2);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+/* Grounded elliptical contact shadow tracking each bottle's depth step cleanly */
+.vh__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 72%;
+  height: 12px;
+  transform: translateX(-50%) scaleX(.76);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .42) 52%, transparent 78%);
+  opacity: .72;
+  transition: transform .26s var(--v-ease), bottom .26s var(--v-ease), opacity .26s var(--v-ease);
+  pointer-events: none;
+}
+.vh__tab[data-dist="1"] .vh__shadow {
+  bottom: 2px;
+  transform: translateX(-50%) scaleX(.88);
+}
+.vh__tab[data-dist="0"] .vh__shadow {
+  bottom: -2px;
+  transform: translateX(-50%) scaleX(1.04);
+  opacity: .96;
+}
+
+/* Depth scale: active bottle commands at 100%, neighbors 82%, outer bottles 70% */
+.vh__bottle {
+  position: relative;
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  transform-origin: center bottom;
+  transform: translateY(-10px) scale(.70);
+  filter: brightness(.58) saturate(.88);
+  transition: transform .28s var(--v-ease), filter .28s var(--v-ease);
+  pointer-events: none;
+}
+.vh__tab[data-dist="1"] .vh__bottle {
+  transform: translateY(-5px) scale(.82);
+  filter: brightness(.78) saturate(.95);
+}
+.vh__tab[data-dist="0"] .vh__bottle {
+  z-index: 3;
+  transform: translateY(0) scale(1);
+  filter: brightness(1.03) saturate(1.03);
+}
+.vh__tab[data-dist="0"] { z-index: 3; }
+.vh__tab[data-dist="1"] { z-index: 2; }
+.vh__tab:hover .vh__bottle {
+  filter: brightness(.92) saturate(1);
+}
+.vh__tab[data-dist="0"]:hover .vh__bottle {
+  filter: brightness(1.05) saturate(1.04);
+}
+
+.vh__bottle img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  margin: 0 auto;
+  user-select: none;
+}
+.vh__spirit {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity .3s var(--v-ease);
+}
+.vh__tab[data-dist="0"] .vh__spirit {
+  opacity: .55;
+}
+
+/* No-JS fallback */
+.vh__static {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: clamp(360px, 54svh, 520px);
+}
+.vh__static img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .75));
+}
+
+/* ---------- Short desktop laptop (1366x650) ---------- */
+@media (min-width: 960px) and (max-height: 700px) {
+  .vh__in {
+    min-height: 540px;
+    padding-top: 22px;
+    padding-bottom: 24px;
+  }
+  .vh h1 { font-size: clamp(38px, 3.8vw, 52px); }
+  .vh__panel { margin-top: 16px; padding-top: 16px; }
+  .vh__item h2 { font-size: clamp(26px, 2.2vw, 34px); }
+  .vh__line { display: none; }
+  .vh__commerce { padding-top: 14px; }
+  .vh__buy { margin-top: 12px; }
+  .vh__stage { padding-bottom: 66px; }
+  .vh__list { height: clamp(320px, 50svh, 410px); }
+}
+
+/* ---------- Tablet 768px–959px (smoked-oak ledge directly under the bottles) ---------- */
+@media (max-width: 959px) {
+  section.vh {
+    background: #0b0a09;
+  }
+  .vh__in {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "head"
+      "stage"
+      "panel"
+      "links";
+    padding: 24px var(--gut) 28px;
+    row-gap: 0;
+  }
+  .vh h1 { font-size: clamp(38px, 5.2vw, 52px); }
+  .vh__sub { margin-top: 8px; font-size: 15px; }
+  .vh__stage {
+    margin: 18px calc(var(--gut) * -1) 0;
+    padding: 18px var(--gut) 48px;
+    background:
+      linear-gradient(180deg, #0b0a09 0%, rgba(11, 10, 9, .14) 22%, rgba(11, 10, 9, .05) 78%, rgba(11, 10, 9, .55) 100%),
+      url(../img/editorial/hero-ledge.webp) 50% 100% / cover no-repeat;
+  }
+  .vh__list {
+    height: clamp(260px, 33svh, 330px);
+    gap: 8px;
+  }
+  .vh__panel {
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .vh__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 28px;
+    align-items: end;
+  }
+  .vh__line { display: none; }
+  .vh__commerce {
+    margin-top: 0;
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .vh__buy { margin-top: 0; }
+  .vh__links { margin-top: 14px; }
+}
+
+/* ---------- Phone <= 639px (swipeable center-snap lineup resting on visible smoked-oak ledge) ---------- */
+@media (max-width: 639px) {
+  section.vh {
+    background: #0b0a09;
+  }
+  .vh__in {
+    padding: 16px var(--gut) 20px;
+  }
+  .vh h1 { font-size: clamp(32px, 9.2vw, 40px); line-height: 1.02; }
+  .vh__sub { margin-top: 6px; font-size: 14px; }
+  .vh__stage {
+    margin: 12px calc(var(--gut) * -1) 0;
+    padding: 14px 0 36px;
+    background:
+      linear-gradient(180deg, #0b0a09 0%, rgba(11, 10, 9, .12) 20%, rgba(11, 10, 9, .05) 78%, rgba(11, 10, 9, .55) 100%),
+      url(../img/editorial/hero-ledge.webp) 50% 100% / cover no-repeat;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vh__stage::-webkit-scrollbar { display: none; }
+  .vh__track {
+    width: max-content;
+    padding: 0 calc(50vw - 56px);
+  }
+  .vh__list {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    height: clamp(230px, 31svh, 280px);
+  }
+  .vh__tab {
+    flex: none;
+    width: 108px;
+    height: 100%;
+    scroll-snap-align: center;
+  }
+  .vh__tab[data-dist="1"] .vh__bottle { transform: translateY(-4px) scale(.84); }
+  .vh__tab[data-dist="2"] .vh__bottle { transform: translateY(-8px) scale(.74); }
+  .vh__panel {
+    margin-top: 12px;
+    padding-top: 14px;
+  }
+  .vh__item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .vh__item h2 { font-size: clamp(28px, 7.6vw, 34px); margin-top: 4px; }
+  .vh__facts { margin-top: 6px; font-size: 13.5px; }
+  .vh__commerce {
+    margin-top: auto;
+    padding-top: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .vh__price { font-size: 21px; }
+  .vh__buy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .vh__buy .v-btn,
+  .vh__buy .v-btn--line {
+    padding: 0 12px;
+    min-height: 46px;
+    font-size: 14.5px;
+  }
+  .vh__links {
+    margin-top: 10px;
+    gap: 4px 20px;
+  }
+  .vh__links .v-link { min-height: 40px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vh__item, .vh__bottle, .vh__shadow, .vh__spirit { transition: none !important; }
+}

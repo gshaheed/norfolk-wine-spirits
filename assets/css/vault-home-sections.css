@@ -1,0 +1,1067 @@
+/* Homepage below the opening: calm, unboxed editorial craft.
+   Only Cormorant Garamond (28px+, 500–600) and Inter (all UI, prices, facts, buttons).
+   Zero bordered/shadowed cards outside form controls; authentic bottles grounded on architectural ledges. */
+
+.hs {
+  --h-paper: #f8f6f1;
+  --h-stone: #f2ede4;
+  --h-mat: #ebe5d9;
+  --h-dark: #0f0e0c;
+  --h-ink: #171411;
+  --h-ink-2: #4c453c;
+  --h-muted: #655d52;
+  --h-line: rgba(23, 20, 17, .12);
+  --h-dark-line: rgba(245, 242, 235, .14);
+  --h-copper: #995f22;
+  --h-copper-on: #d69c57;
+  position: relative;
+  font-family: var(--v-sans);
+  font-variant-numeric: lining-nums;
+  color: var(--h-ink);
+}
+
+.hs__in {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(56px, 6.2vw, 88px) var(--gut);
+}
+
+.hs__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 40px;
+  margin-bottom: clamp(28px, 3.2vw, 42px);
+}
+.hs h2 {
+  font: 500 clamp(34px, 3.4vw, 50px)/1.04 var(--v-serif);
+  letter-spacing: -.015em;
+  color: inherit;
+}
+.hs__aside {
+  max-width: 44ch;
+  font: 400 16px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
+
+/* Shared editorial links & buttons (no boxes) */
+.hs-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 15px/1.3 var(--v-sans);
+  color: var(--h-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--h-copper);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.hs-link:hover { color: var(--h-copper); }
+.hs-link--dark {
+  color: var(--v-on);
+  text-decoration-color: var(--h-copper-on);
+}
+.hs-link--dark:hover { color: var(--h-copper-on); }
+
+.hs-inline {
+  color: var(--h-copper-on);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hs-inline:hover { color: var(--v-on); }
+.hs-inline-light {
+  color: var(--h-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--h-copper);
+  text-underline-offset: 4px;
+}
+.hs-inline-light:hover { color: var(--h-copper); }
+
+.hs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--h-ink);
+  border-radius: 2px;
+  background: var(--h-ink);
+  color: #f8f6f1;
+  font: 500 14.5px/1 var(--v-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.hs-btn:hover { background: var(--h-copper); border-color: var(--h-copper); }
+
+.hs-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(23, 20, 17, .24);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--h-ink);
+  font: 500 14px/1 var(--v-sans);
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.hs-add:hover { background: var(--h-ink); border-color: var(--h-ink); color: #f8f6f1; }
+
+/* ==========================================================================
+   2. THE WHOLE SHOP — Continuous pale honed limestone ledge, 4 bottle pairs
+   ========================================================================== */
+.hs-dept { background: var(--h-stone); }
+
+.hs-dept__ledge {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.hs-d {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hs-d__stage {
+  position: relative;
+  height: 276px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 14px 36px;
+  overflow: hidden;
+  background-image: url(../img/editorial/shop-ledge.webp);
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+  background-color: #ebe5d9;
+}
+/* Seamless panoramic alignment of Plate B across all four adjacent departments */
+.hs-d:nth-child(1) .hs-d__stage { background-position: 0% 100%; }
+.hs-d:nth-child(2) .hs-d__stage { background-position: 33.333% 100%; }
+.hs-d:nth-child(3) .hs-d__stage { background-position: 66.666% 100%; }
+.hs-d:nth-child(4) .hs-d__stage { background-position: 100% 100%; }
+
+.hs-d__b {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  text-decoration: none;
+  transition: transform .35s var(--v-ease);
+}
+.hs-d__b::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 78%;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(32, 24, 16, .34) 0%, rgba(32, 24, 16, .12) 55%, transparent 78%);
+  pointer-events: none;
+}
+.hs-d__b--lead img { height: 214px; width: auto; max-width: 112px; object-fit: contain; object-position: bottom; }
+.hs-d__b--sub img { height: 186px; width: auto; max-width: 104px; object-fit: contain; object-position: bottom; }
+/* Preserve realistic relative scale of 16 oz craft beer cans */
+.hs-d__stage--cans .hs-d__b--lead img { height: 150px; max-width: 96px; }
+.hs-d__stage--cans .hs-d__b--sub img { height: 136px; max-width: 90px; }
+.hs-d__b:hover { transform: translateY(-4px); }
+
+.hs-d__body {
+  padding: 20px 22px 6px 0;
+}
+.hs-d:not(:first-child) .hs-d__body {
+  padding-left: 20px;
+  border-left: 1px solid var(--h-line);
+}
+.hs-d__body h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 30px/1.1 var(--v-serif);
+}
+.hs-d__body h3 a {
+  text-decoration: none;
+  color: var(--h-ink);
+}
+.hs-d__body h3 a:hover { color: var(--h-copper); }
+.hs-d__count {
+  font: 400 13px/1 var(--v-sans);
+  color: var(--h-muted);
+  white-space: nowrap;
+}
+.hs-d__desc {
+  margin-top: 8px;
+  font: 400 14.5px/1.5 var(--v-sans);
+  color: var(--h-ink-2);
+}
+.hs-d__subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 12px;
+}
+.hs-d__subs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font: 500 13.5px/1 var(--v-sans);
+  color: var(--h-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(153, 95, 34, .45);
+  text-underline-offset: 4px;
+}
+.hs-d__subs a:hover { color: var(--h-copper); text-decoration-color: var(--h-copper); }
+
+.hs-dept__note {
+  margin-top: 24px;
+  font: 400 13px/1.4 var(--v-sans);
+  color: var(--h-muted);
+}
+
+/* ==========================================================================
+   3. ONE BARREL, READ FROM THE LABEL — Four Roses #116 pan-to-detail + Bottlers
+   ========================================================================== */
+.hs-barrel {
+  background: var(--h-dark);
+  color: var(--v-on);
+}
+.hs-barrel__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: start;
+}
+.hs-barrel__fig { margin: 0; }
+.hs-barrel__win {
+  position: relative;
+  overflow: hidden;
+  background: #141210;
+}
+/* Without JS: full uncropped photo; with JS: fixed 540px gallery window that pans cleanly without zooming */
+.hs-barrel.is-ready .hs-barrel__win {
+  height: 580px;
+}
+.hs-barrel__win img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hs-barrel.is-ready .hs-barrel__win img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 6%;
+  transition: object-position .55s var(--v-ease);
+}
+.hs-barrel__fig figcaption {
+  margin-top: 12px;
+  font: 400 13px/1.5 var(--v-sans);
+  color: var(--v-on-2);
+}
+
+.hs-barrel__copy h2 { color: var(--v-on); }
+.hs-barrel__intro {
+  margin-top: 14px;
+  max-width: 52ch;
+  font: 400 16.5px/1.6 var(--v-sans);
+  color: var(--v-on-2);
+}
+
+.hs-stops {
+  margin-top: 24px;
+}
+.hs-stops__tabs {
+  border-top: 1px solid var(--h-dark-line);
+}
+.hs-stop__btn {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 48px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--h-dark-line);
+  background: none;
+  color: var(--v-on-2);
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.hs-stop__btn:hover,
+.hs-stop__btn.is-on { color: var(--v-on); }
+.hs-stop__btn.is-on { border-bottom-color: var(--h-copper-on); }
+.hs-stop__title {
+  font: 500 28px/1.1 var(--v-serif);
+  color: inherit;
+  white-space: nowrap;
+}
+.hs-stop__btn.is-on .hs-stop__title { color: var(--h-copper-on); }
+.hs-stop__cue {
+  font: 400 13.5px/1.3 var(--v-sans);
+  color: var(--v-on-2);
+  text-align: right;
+}
+.hs-stops__panels {
+  margin-top: 20px;
+  min-height: 76px;
+}
+.hs-stop__pan {
+  padding: 0 0 8px;
+}
+.hs-stop__pan p {
+  max-width: 54ch;
+  font: 400 16px/1.62 var(--v-sans);
+  color: var(--v-on);
+}
+
+.hs-barrel__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 22px;
+}
+
+/* Compact independent bottlers strip: header + link on top, 4 equal columns below (no orphan wrap) */
+.hs-bottlers-row {
+  margin-top: clamp(36px, 4.4vw, 52px);
+  padding-top: clamp(24px, 2.8vw, 32px);
+  border-top: 1px solid var(--h-dark-line);
+}
+.hs-bottlers-row__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+}
+.hs-bottlers-row__h {
+  font: 500 14px/1.4 var(--v-sans);
+  color: var(--v-on-2);
+}
+.hs-bottlers-row__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+.hs-bottlers-row__list a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--v-on);
+}
+.hs-bottlers-row__list strong {
+  font: 500 21px/1.15 var(--v-serif);
+  color: var(--v-on);
+}
+.hs-bottlers-row__list span {
+  font: 400 13px/1.3 var(--v-sans);
+  color: var(--v-on-2);
+}
+.hs-bottlers-row__list a:hover strong { color: var(--h-copper-on); }
+
+/* ==========================================================================
+   4. FIND ME A BOTTLE — Single plain sentence + 4 unboxed approachable bottles
+   ========================================================================== */
+.hs-find { background: var(--h-paper); }
+
+.hs-sent {
+  font: 500 clamp(28px, 2.8vw, 40px)/1.32 var(--v-serif);
+  color: var(--h-ink);
+  max-width: 38ch;
+}
+.hs-sel {
+  position: relative;
+  display: inline-block;
+  margin: 0 .06em;
+  vertical-align: baseline;
+}
+.hs-sel select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: 500 inherit var(--v-serif);
+  color: var(--h-copper);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--h-copper);
+  border-radius: 0;
+  padding: 0 24px 2px 2px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.hs-sel select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.hs-sel::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 52%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--h-copper);
+  border-bottom: 1.5px solid var(--h-copper);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.hs-find__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-top: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--h-line);
+}
+.hs-find__status {
+  font: 400 15px/1.4 var(--v-sans);
+  color: var(--h-ink-2);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.hs-find__answers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+.hs-ans {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hs-ans__pic {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 272px;
+  padding: 20px 16px 22px;
+  background: var(--h-mat);
+  text-decoration: none;
+  overflow: hidden;
+}
+.hs-ans__pic::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  width: 48%;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(23, 20, 17, .24) 0%, transparent 75%);
+  pointer-events: none;
+}
+.hs-ans__pic img {
+  position: relative;
+  z-index: 1;
+  max-height: 232px;
+  width: auto;
+  max-width: 78%;
+  object-fit: contain;
+  transition: transform .35s var(--v-ease);
+}
+.hs-ans__pic:hover img { transform: translateY(-4px); }
+
+.hs-ans__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 16px;
+}
+.hs-ans__name {
+  font: 500 22px/1.2 var(--v-serif);
+  color: var(--h-ink);
+}
+.hs-ans__name a { text-decoration: none; color: inherit; }
+.hs-ans__name a:hover { color: var(--h-copper); }
+.hs-ans__fact {
+  margin-top: 6px;
+  font: 400 13.5px/1.45 var(--v-sans);
+  color: var(--h-muted);
+}
+.hs-ans__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.hs-ans__price {
+  font: 500 17px/1 var(--v-sans);
+  color: var(--h-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hs-empty {
+  padding: 36px 0 12px;
+}
+.hs-empty p {
+  font: 400 17px/1.5 var(--v-sans);
+  color: var(--h-ink-2);
+}
+.hs-empty__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   5. WHISKY BY PLACE — Unobstructed full-bleed landscape + grounded dark ledge
+   ========================================================================== */
+.hs-place {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 670px;
+  background: #0f0e0c;
+  color: var(--v-on);
+  overflow: clip;
+  isolation: isolate;
+}
+.hs-place__pic {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hs-place__pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 42%;
+  opacity: 0;
+  transition: opacity .45s var(--v-ease);
+}
+.hs-place__pic img.is-on { opacity: 1; }
+/* Local gradient strictly behind the left copy column — right 55%+ remains clear */
+.hs-place__pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 10, 9, .86) 0%, rgba(11, 10, 9, .62) 34%, rgba(11, 10, 9, .14) 52%, transparent 66%),
+    linear-gradient(180deg, rgba(11, 10, 9, .24) 0%, transparent 28%, transparent 72%, rgba(11, 10, 9, .78) 100%);
+  pointer-events: none;
+}
+
+.hs-place__in {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-bottom: 72px;
+}
+.hs-place__top {
+  max-width: 520px;
+}
+.hs-place__top h2 { color: var(--v-on); }
+
+.hs-place__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 18px;
+}
+.hs-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--v-on-2);
+  font: 500 15px/1 var(--v-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.hs-tab:hover { color: var(--v-on); }
+.hs-tab[aria-selected="true"] {
+  color: var(--v-on);
+  border-bottom-color: var(--h-copper-on);
+}
+
+.hs-place__panel {
+  display: grid;
+  margin-top: 24px;
+}
+.hs-place__item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s var(--v-ease), visibility 0s linear .3s;
+}
+.hs-place__item.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .32s var(--v-ease), visibility 0s;
+}
+.hs-place__item h3 {
+  font: 500 clamp(30px, 2.8vw, 40px)/1.06 var(--v-serif);
+  color: var(--v-on);
+}
+.hs-place__line {
+  margin-top: 12px;
+  font: 400 16px/1.6 var(--v-sans);
+  color: var(--v-on);
+}
+.hs-place__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 18px;
+}
+
+/* Solid grounded bottom ledge holding 1–2 bottles cleanly without boxes covering the landscape */
+.hs-place__ledge {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(11, 10, 9, .92) 0%, #0b0a09 100%);
+  border-top: 1px solid rgba(245, 242, 235, .14);
+}
+.hs-place__ledge-in {
+  padding-top: 18px;
+  padding-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.hs-place__shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px 44px;
+}
+.hs-pb a {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--v-on);
+}
+.hs-pb__img {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 152px;
+  margin-top: -54px;
+}
+.hs-pb__img::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 78%;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .82) 0%, transparent 75%);
+  pointer-events: none;
+}
+.hs-pb__img img {
+  position: relative;
+  z-index: 1;
+  height: 152px;
+  width: auto;
+  max-width: 82px;
+  object-fit: contain;
+  object-position: bottom;
+  transition: transform .3s var(--v-ease);
+}
+.hs-pb a:hover .hs-pb__img img { transform: translateY(-4px); }
+.hs-pb__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+.hs-pb__name {
+  font: 500 18px/1.2 var(--v-serif);
+  color: var(--v-on);
+}
+.hs-pb a:hover .hs-pb__name { color: var(--h-copper-on); }
+.hs-pb__price {
+  font: 400 14px/1 var(--v-sans);
+  color: var(--v-on-2);
+  font-variant-numeric: tabular-nums;
+}
+.hs-place__cap {
+  font: 400 13px/1.3 var(--v-sans);
+  color: var(--v-on-2);
+  padding-bottom: 6px;
+  padding-right: 64px;
+}
+
+/* ==========================================================================
+   6. TASTINGS AT THE SHOP — Calm pale band, un-matted color-graded documentary photo
+   ========================================================================== */
+.hs-shop { background: var(--h-stone); }
+.hs-shop__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+.hs-shop__photo { margin: 0; }
+.hs-shop__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: saturate(.84) contrast(.96) sepia(.06);
+}
+.hs-shop__photo figcaption {
+  margin-top: 10px;
+  font: 400 13px/1.4 var(--v-sans);
+  color: var(--h-muted);
+}
+
+.hs-shop__lead {
+  margin-top: 12px;
+  font: 400 16px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
+
+.hs-ev { margin-top: 24px; }
+.hs-ev__sub {
+  font: 500 13px/1.2 var(--v-sans);
+  color: var(--h-muted);
+  margin-bottom: 8px;
+}
+.hs-ev__list + .hs-ev__sub { margin-top: 16px; }
+.hs-ev__list { border-top: 1px solid var(--h-line); }
+.hs-ev__list li { border-bottom: 1px solid var(--h-line); }
+.hs-ev__list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 48px;
+  padding: 11px 0;
+  text-decoration: none;
+  color: var(--h-ink);
+}
+.hs-ev__list strong { font: 500 15.5px/1.35 var(--v-sans); }
+.hs-ev__list span {
+  font: 400 13.5px/1 var(--v-sans);
+  color: var(--h-muted);
+  white-space: nowrap;
+}
+.hs-ev__list a:hover strong { color: var(--h-copper); }
+
+.hs-shop__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 18px;
+}
+.hs-shop__loyalty {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--h-line);
+  font: 400 14.5px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
+.hs-shop__loyalty strong { font-weight: 600; color: var(--h-ink); }
+
+/* ==========================================================================
+   7. VISIT — Plain ruled practical ending on the same pale band (no white card)
+   ========================================================================== */
+.hs-visit { background: var(--h-stone); }
+.hs-visit__in {
+  padding-top: 44px;
+  padding-bottom: clamp(56px, 6vw, 80px);
+  border-top: 1px solid var(--h-line);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+.hs-visit__status {
+  margin-top: 14px;
+  font: 500 14.5px/1.3 var(--v-sans);
+}
+.hs-visit__lead {
+  margin-top: 12px;
+  max-width: 40ch;
+  font: 400 15.5px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
+.hs-visit__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 22px;
+}
+
+.hs-visit__facts {
+  border-top: 1px solid var(--h-line);
+}
+.hs-visit__facts > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--h-line);
+}
+.hs-visit__facts dt {
+  font: 500 14px/1.5 var(--v-sans);
+  color: var(--h-ink);
+}
+.hs-visit__facts dd {
+  font: 400 14.5px/1.55 var(--v-sans);
+  color: var(--h-ink-2);
+}
+
+/* ==========================================================================
+   8. HOMEPAGE FOOTER — Obsidian + Norfolk Whisky Group Glencairn (no cropped wordmark)
+   ========================================================================== */
+body[data-surface="home"] .site-footer {
+  background: #0b0a09;
+  color: var(--v-on);
+  font-family: var(--v-sans);
+}
+body[data-surface="home"] .foot-news--glass {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+  gap: 28px 56px;
+  align-items: center;
+  padding: clamp(48px, 5.5vw, 72px) 0 clamp(36px, 4.5vw, 56px);
+  border-bottom: 1px solid var(--v-line);
+}
+body[data-surface="home"] .foot-news--glass h2 {
+  font: 500 clamp(36px, 3.8vw, 54px)/1.04 var(--v-serif);
+  color: var(--v-on);
+}
+body[data-surface="home"] .foot-news--glass h2 em {
+  font-style: italic;
+  color: var(--v-copper-2);
+}
+body[data-surface="home"] .foot-news--glass .news-form {
+  margin-top: 24px;
+  max-width: 480px;
+}
+body[data-surface="home"] .foot-news--glass .news-form input {
+  background: #161411;
+  border: 1px solid rgba(245, 242, 235, .24);
+  border-radius: 2px;
+  color: var(--v-on);
+}
+body[data-surface="home"] .foot-news--glass .news-form button {
+  background: var(--v-copper);
+  border-color: var(--v-copper);
+  border-radius: 2px;
+  color: #0b0a09;
+  font-family: var(--v-sans);
+}
+body[data-surface="home"] .foot-news--glass .news-form button:hover {
+  background: var(--v-copper-2);
+  border-color: var(--v-copper-2);
+}
+body[data-surface="home"] .foot-glass {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body[data-surface="home"] .foot-glass img {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+}
+body[data-surface="home"] .foot-cols {
+  padding: 40px 0 36px;
+}
+body[data-surface="home"] .foot-visit address {
+  font: 500 24px/1.2 var(--v-serif);
+}
+body[data-surface="home"] .foot-bottom {
+  border-top: 1px solid var(--v-line);
+}
+
+/* ==========================================================================
+   RESPONSIVE — Tablet (<= 1024px) and Phone (<= 767px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hs-dept__ledge {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+  .hs-d:nth-child(1) .hs-d__stage,
+  .hs-d:nth-child(3) .hs-d__stage { background-size: 200% 100%; background-position: 0% 100%; }
+  .hs-d:nth-child(2) .hs-d__stage,
+  .hs-d:nth-child(4) .hs-d__stage { background-size: 200% 100%; background-position: 100% 100%; }
+  .hs-d:nth-child(3) .hs-d__body { padding-left: 0; border-left: 0; }
+
+  .hs-barrel__grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 36px; }
+  .hs-barrel.is-ready .hs-barrel__win { height: 520px; }
+
+  .hs-find__answers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+
+  /* Stronger top & left scrim at tablet widths so every region tab and link holds >= 4.5:1 over bright skies/water */
+  .hs-place__pic::after {
+    background:
+      linear-gradient(180deg, rgba(11, 10, 9, .84) 0%, rgba(11, 10, 9, .54) 36%, rgba(11, 10, 9, .18) 64%, rgba(11, 10, 9, .86) 100%),
+      linear-gradient(90deg, rgba(11, 10, 9, .88) 0%, rgba(11, 10, 9, .68) 48%, rgba(11, 10, 9, .18) 76%, transparent 100%);
+  }
+  .hs-place__shelf {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+    gap: 16px 28px;
+    width: 100%;
+  }
+
+  .hs-shop__grid,
+  .hs-visit__in { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 900px) {
+  body[data-surface="home"] .foot-news--glass .news-form .slot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 767px) {
+  .hs__in { padding: 28px var(--gut); }
+  .hs__head { margin-bottom: 16px; gap: 6px 20px; }
+  .hs h2 { font-size: clamp(29px, 7.6vw, 35px); }
+
+  .hs-dept__ledge { row-gap: 20px; }
+  .hs-d__stage { height: 158px; padding: 12px 6px 20px; gap: 4px; }
+  .hs-d__b--lead img { height: 124px; max-width: 68px; }
+  .hs-d__b--sub img { height: 108px; max-width: 62px; }
+  .hs-d__stage--cans .hs-d__b--lead img { height: 90px; max-width: 58px; }
+  .hs-d__stage--cans .hs-d__b--sub img { height: 82px; max-width: 54px; }
+  .hs-d__body { padding: 10px 8px 2px 0; }
+  .hs-d:nth-child(2) .hs-d__body,
+  .hs-d:nth-child(4) .hs-d__body { padding-left: 10px; padding-right: 0; }
+  .hs-d__body h3 { font-size: 23px; flex-wrap: wrap; gap: 2px 8px; }
+  .hs-d__desc { margin-top: 5px; font-size: 13.5px; line-height: 1.42; }
+  .hs-d__subs { margin-top: 6px; gap: 0 12px; }
+  .hs-d__subs a { min-height: 30px; font-size: 13px; }
+  .hs-dept__note { margin-top: 16px; }
+
+  .hs-barrel__grid { grid-template-columns: 1fr; gap: 18px; }
+  .hs-barrel.is-ready .hs-barrel__win { height: 280px; }
+  .hs-barrel__intro { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+  .hs-stops { margin-top: 16px; }
+  .hs-stop__btn { min-height: 44px; padding: 6px 0; }
+  .hs-stop__title { font-size: 22px; }
+  .hs-stop__cue { font-size: 13px; }
+  .hs-stops__panels { margin-top: 12px; min-height: 58px; }
+  .hs-stop__pan p { font-size: 14.5px; line-height: 1.52; }
+  .hs-barrel__acts { margin-top: 12px; gap: 4px 20px; }
+  .hs-bottlers-row { margin-top: 22px; padding-top: 16px; gap: 8px; }
+  .hs-bottlers-row__list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .hs-bottlers-row__list a { flex-direction: column; gap: 2px; min-height: 40px; }
+  .hs-bottlers-row__list strong { font-size: 18px; }
+
+  .hs-sent { font-size: clamp(23px, 6.4vw, 28px); line-height: 1.35; }
+  .hs-find__bar { margin-top: 16px; padding-bottom: 10px; }
+  .hs-find__answers {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    gap: 14px;
+    margin: 16px calc(var(--gut) * -1) 0;
+    padding: 0 var(--gut) 4px;
+    scrollbar-width: none;
+  }
+  .hs-find__answers::-webkit-scrollbar { display: none; }
+  .hs-ans {
+    flex: 0 0 70vw;
+    max-width: 260px;
+    scroll-snap-align: start;
+  }
+  .hs-ans__pic { height: 196px; padding: 14px 12px 16px; }
+  .hs-ans__pic img { max-height: 166px; }
+  .hs-ans__body { padding-top: 12px; }
+  .hs-ans__foot { padding-top: 12px; }
+
+  .hs-place { min-height: 430px; }
+  .hs-place__in { padding-bottom: 32px; }
+  .hs-place__tabs { margin-top: 12px; gap: 0 12px; }
+  .hs-place__panel { margin-top: 16px; }
+  .hs-place__pic::after {
+    background:
+      linear-gradient(180deg, rgba(11, 10, 9, .90) 0%, rgba(11, 10, 9, .72) 52%, rgba(11, 10, 9, .46) 76%, rgba(11, 10, 9, .94) 100%);
+  }
+  .hs-place__ledge-in { padding-top: 14px; padding-bottom: 16px; gap: 10px 20px; }
+  .hs-place__shelf { grid-template-columns: 1fr; gap: 14px; }
+  .hs-pb__img { height: 88px; margin-top: 0; }
+  .hs-pb__img img { height: 88px; max-width: 52px; }
+
+  .hs-shop__grid { gap: 18px; }
+  .hs-shop__photo img { aspect-ratio: 4 / 3; }
+  .hs-ev { margin-top: 16px; }
+  .hs-shop__links { margin-top: 12px; }
+  .hs-shop__loyalty { margin-top: 12px; padding-top: 12px; }
+  .hs-visit__in { padding-top: 24px; padding-bottom: 28px; gap: 18px; }
+  .hs-visit__acts { margin-top: 14px; }
+  .hs-visit__facts > div { grid-template-columns: 1fr; gap: 3px; padding: 10px 0; }
+
+  body[data-surface="home"] .foot-news--glass {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 26px 0 20px;
+  }
+  body[data-surface="home"] .foot-glass img { max-width: 148px; }
+  body[data-surface="home"] .foot-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px 0 16px;
+    gap: 18px 16px;
+  }
+  body[data-surface="home"] .foot-visit { grid-column: 1 / -1; }
+  body[data-surface="home"] .foot-cols nav a { min-height: 30px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-barrel__win img,
+  .hs-d__b,
+  .hs-ans__pic img,
+  .hs-place__pic img,
+  .hs-place__item,
+  .hs-pb__img img { transition: none !important; }
+}

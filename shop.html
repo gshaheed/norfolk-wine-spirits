@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Norfolk Wine &amp; Spirits</title>
+<meta name="description" content="Browse whisky, wine, beer and spirits from Norfolk Wine &amp; Spirits. Order for in-store or curbside pickup, or ship within Massachusetts.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="assets/img/editorial/brand-mark.png">
+<link rel="preload" href="assets/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('pending')</script>
+</head>
+<body data-surface="shop">
+<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#results-heading">Skip to results</a>
+<div id="site-top"></div>
+
+<main tabindex="-1" id="main">
+  <header class="shop-masthead drawer-head" id="drawer-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"><li><a href="index.html">Home</a></li></ol></nav>
+      <p class="band-eyebrow">Norfolk Wine &amp; Spirits · Curated Shelves</p>
+      <div class="dh-face">
+        <h1><span id="dh-title">Whisky</span></h1>
+        <div><p id="dh-desc"></p><p class="dh-stats" id="dh-stats"></p></div>
+      </div>
+      <figure class="wall" id="wall" hidden></figure>
+    </div>
+  </header>
+  <div class="shop-subbar">
+    <div class="wrap">
+      <nav class="tabs tabs-rail dh-tabs" id="dh-tabs" aria-label="Product categories" tabindex="0"></nav>
+      <div class="shop-flavor-bar" id="shop-flavors" role="group" aria-label="Filter by flavor profile" hidden></div>
+      <div class="category-index" id="category-index"><button type="button" class="category-toggle" id="category-toggle" aria-expanded="false" aria-controls="category-results">All subcategories</button><div id="category-results" class="subcats" hidden></div></div>
+    </div>
+  </div>
+  <div class="wrap shop-body">
+    <aside class="rail" id="rail" aria-label="Filters">
+      <div class="rail-head"><h2 id="filter-title">Filters</h2><button type="button" class="text-button" id="clear-filters">Clear filters</button><button type="button" class="icon-btn rail-close" id="close-filters" aria-label="Close filters"><span data-icon="x"></span></button></div>
+      <form id="filters" onsubmit="return false"></form>
+      <div class="rail-actions">
+        <button type="button" class="btn btn-sm apply" id="apply-filters">Show products</button>
+      </div>
+    </aside>
+    <dialog id="filter-dialog" aria-labelledby="filter-title"></dialog>
+
+    <section aria-labelledby="results-heading"><h2 class="vh" id="results-heading" tabindex="-1">Products</h2>
+      <div class="results-bar">
+        <p class="n" id="result-n" tabindex="-1" aria-live="polite"></p>
+        <div class="result-controls">
+          <button type="button" class="btn btn-ghost btn-sm filters-btn" id="open-filters" aria-controls="filter-dialog" aria-expanded="false"><span data-icon="filter"></span><span id="fbtn-label">Filters</span></button>
+          <label class="sortbox" for="sort">Sort
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="abv-desc">ABV, high to low</option>
+              <option value="age-desc">Age, oldest first</option>
+              <option value="name">Name</option>
+              <option value="newest">Newest catalog records</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="active-chips" id="active-chips"></div>
+      <p class="shop-notice" id="shop-notice" role="status" hidden></p>
+      <div class="grid" id="grid"></div>
+      <nav class="pagination" id="page-controls" aria-label="Result pages" hidden></nav>
+      <p class="footnote">Preview selection from the merchant’s catalog. Prices and availability may have changed. <a id="source-category" href="https://norfolkwineandspirits.com/shop/" hidden>View this category on the live site.</a></p>
+    </section>
+  </div>
+  <section class="wrap ways-section" id="ways" aria-labelledby="ways-h" hidden>
+    <h2 id="ways-h">Ways into whisky</h2>
+    <div class="ways" id="ways-grid"></div>
+  </section>
+</main>
+
+<div id="site-bottom"></div>
+<script src="assets/data/catalog-snapshot.js"></script>
+<script src="assets/data/services.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/data/knowledge.js"></script>
+<script src="assets/data/bottles.js"></script>
+<script src="assets/data/profiles.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/compare.js"></script>
+<script src="assets/js/finder.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>

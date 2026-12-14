@@ -1,0 +1,158 @@
+/* Vault look: fonts, tokens, shared header and utility classes.
+   Loaded after site.css on index.html and product.html only. Every rule is scoped to body[data-look="vault"],
+   and the --v-* tokens are applied only in the header and in .v-* classes, so nothing below the opening changes. */
+
+@font-face { font-family: 'Cormorant Garamond'; src: url(../fonts/cormorant-garamond.woff2) format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url(../fonts/cormorant-garamond-italic.woff2) format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: Inter; src: url(../fonts/inter.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+body[data-look="vault"] {
+  --v-black: #0b0a09; --v-black-2: #15120f; --v-alab: #f5f2eb;
+  --v-on: #f5f2eb; --v-on-2: #c9c0b4;
+  --v-copper: #b87d3b; --v-copper-2: #d69c57;
+  --v-line: rgba(245, 242, 235, .14); --v-field: rgba(245, 242, 235, .42);
+  --v-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --v-sans: Inter, 'Helvetica Neue', Arial, sans-serif;
+  --serif: var(--v-serif);
+  --sans: var(--v-sans);
+  --font-type: var(--v-serif);
+  --font-ui: var(--v-sans);
+  --v-ease: cubic-bezier(.16, 1, .3, 1);
+  font-family: var(--v-sans);
+}
+
+/* ---------- Buttons and links (used by the openings) ---------- */
+body[data-look="vault"] .v-btn,
+body[data-look="vault"] .v-btn--line {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px;
+  border: 1px solid var(--v-copper); border-radius: 2px; font: 500 16px/1 var(--v-sans); letter-spacing: 0;
+  text-decoration: none; cursor: pointer; font-variant-numeric: lining-nums; transition: background-color .25s var(--v-ease), border-color .25s, color .25s;
+}
+body[data-look="vault"] .v-btn { background: var(--v-copper); color: var(--v-black); }
+body[data-look="vault"] .v-btn:hover { background: var(--v-copper-2); border-color: var(--v-copper-2); }
+body[data-look="vault"] .v-btn--line { background: transparent; color: var(--v-on); border-color: var(--v-field); }
+body[data-look="vault"] .v-btn--line:hover { border-color: var(--v-copper-2); color: var(--v-copper-2); }
+body[data-look="vault"] .v-link {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--v-on); font: 400 16px/1.3 var(--v-sans);
+  text-decoration: underline; text-decoration-color: var(--v-copper); text-decoration-thickness: 1px; text-underline-offset: 5px; background: none; border: 0; padding: 0;
+}
+body[data-look="vault"] .v-link:hover { color: var(--v-copper-2); text-decoration-color: var(--v-copper-2); }
+body[data-look="vault"] .v-btn:focus-visible, body[data-look="vault"] .v-btn--line:focus-visible, body[data-look="vault"] .v-link:focus-visible {
+  outline: 2px solid var(--v-copper-2); outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+body[data-look="vault"] #site-top { min-height: 104px; background: var(--v-black); font-variant-numeric: lining-nums; }
+body[data-look="vault"] #site-top:empty { background: var(--v-black); }
+
+/* Thin status line */
+body[data-look="vault"] .util-bar { background: var(--v-black); color: var(--v-on-2); border-bottom: 1px solid var(--v-line); font: 400 13px/1 var(--v-sans); }
+body[data-look="vault"] .util-bar__in { height: 31px; min-height: 31px; padding-top: 0; padding-bottom: 0; gap: 20px; flex-wrap: nowrap; }
+body[data-look="vault"] .util-bar__left, body[data-look="vault"] .util-bar__right { gap: 22px; flex-wrap: nowrap; white-space: nowrap; }
+body[data-look="vault"] .util-bar .status { color: var(--v-on); font: 400 13px/1 var(--v-sans); gap: 8px; }
+body[data-look="vault"] .util-bar .status .dot { width: 6px; height: 6px; background: var(--v-on-2); }
+body[data-look="vault"] .util-bar .status.is-open .dot { background: var(--v-copper-2); box-shadow: none; animation: none; }
+body[data-look="vault"] .util-bar a, body[data-look="vault"] .util-bar button.util-link {
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0; border: 0; border-radius: 0; background: none;
+  color: var(--v-on-2); font: 400 13px/1 var(--v-sans); letter-spacing: 0; text-transform: none; text-decoration: none; transition: color .2s;
+}
+body[data-look="vault"] .util-bar a:hover, body[data-look="vault"] .util-bar button.util-link:hover { color: var(--v-on); background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+body[data-look="vault"] .util-bar button.util-finder { color: var(--v-copper-2); font-weight: 500; }
+body[data-look="vault"] .util-bar button.util-finder:hover { color: var(--v-on); }
+body[data-look="vault"] .util-bar .ic { width: 15px; height: 15px; }
+@media (min-width: 900px) { body[data-look="vault"] .util-bar__right { display: flex; } }
+
+/* The band */
+body[data-look="vault"] .site-header { background: var(--v-black); border-bottom: 1px solid var(--v-line); box-shadow: none; transition: box-shadow .3s; }
+body[data-look="vault"].is-scrolled .site-header, body[data-look="vault"] .is-scrolled .site-header { box-shadow: 0 16px 30px -20px rgba(0, 0, 0, .8); }
+body[data-look="vault"] .hdr { height: 72px; gap: clamp(20px, 2.6vw, 44px); }
+body[data-look="vault"] .hdr-actions { margin-left: auto; gap: 4px; }
+
+/* Wordmark: the only tracked capitals */
+body[data-look="vault"] .wordmark { justify-content: center; min-height: 44px; color: var(--v-on); gap: 0; }
+body[data-look="vault"] .wordmark b { font: 500 29px/1 var(--v-serif); letter-spacing: .26em; text-transform: uppercase; margin-right: -.26em; color: var(--v-on); }
+body[data-look="vault"] .wordmark span { margin-top: 5px; font: 400 13px/1 var(--v-sans); letter-spacing: .01em; text-transform: none; color: var(--v-on-2); }
+
+/* Navigation: sentence case, 15px */
+body[data-look="vault"] .hdr > .nav { gap: 2px; }
+body[data-look="vault"] .hdr > .nav .department > summary,
+body[data-look="vault"] .hdr > .nav .nav-link {
+  height: 44px; padding: 0 12px; border-radius: 0; background: none; box-shadow: none; color: var(--v-on-2);
+  font: 400 15px/1 var(--v-sans); letter-spacing: 0; text-transform: none; transition: color .2s;
+}
+body[data-look="vault"] .hdr > .nav .department > summary:hover,
+body[data-look="vault"] .hdr > .nav .department[open] > summary,
+body[data-look="vault"] .hdr > .nav .nav-link:hover { color: var(--v-on); background: none; }
+body[data-look="vault"] .hdr > .nav .department > summary::after { opacity: .6; width: 6px; height: 6px; }
+body[data-look="vault"] .hdr > .nav .department > summary.active,
+body[data-look="vault"] .hdr > .nav .nav-link[aria-current="page"] {
+  color: var(--v-on); box-shadow: none;
+  background: linear-gradient(var(--v-copper), var(--v-copper)) no-repeat 12px calc(50% + 15px) / calc(100% - 24px) 1px;
+}
+body[data-look="vault"] .hdr > .nav .department > summary.active { background-size: calc(100% - 24px - 14px) 1px; }
+
+/* Search: outlined field on desktop, icon below */
+body[data-look="vault"] .hdr-search {
+  min-width: 0; width: 44px; height: 44px; padding: 0; justify-content: center; border: 0; border-radius: 2px; background: none;
+  color: var(--v-on); font: 400 15px/1 var(--v-sans);
+}
+body[data-look="vault"] .hdr-search .ic { margin: 0; color: var(--v-on); }
+body[data-look="vault"] .hdr-search .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body[data-look="vault"] .hdr-search kbd { display: none; }
+body[data-look="vault"] .hdr-search:hover { color: var(--v-copper-2); background: none; border-color: transparent; }
+body[data-look="vault"] .hdr-search:hover .ic { color: var(--v-copper-2); }
+@media (min-width: 1260px) {
+  body[data-look="vault"] .hdr-search { width: 244px; padding: 0 14px; gap: 10px; justify-content: flex-start; border: 1px solid var(--v-field); background: none; color: var(--v-on-2); }
+  body[data-look="vault"] .hdr-search:hover { border-color: var(--v-on); color: var(--v-on); }
+  body[data-look="vault"] .hdr-search:hover .ic { color: var(--v-on); }
+  body[data-look="vault"] .hdr-search .label { position: static; width: auto; height: auto; clip: auto; overflow: hidden; text-overflow: ellipsis; }
+  body[data-look="vault"] .hdr-search .label { flex: 1; text-align: left; white-space: nowrap; }
+  body[data-look="vault"] .hdr-search kbd { display: inline; border: 0; padding: 0; font: 400 13px/1 var(--v-sans); color: var(--v-on-2); }
+  body[data-look="vault"] .hdr-actions { gap: 6px; }
+  body[data-look="vault"] .hdr-actions .hdr-search { margin-right: 10px; }
+}
+body[data-look="vault"] .hdr-actions .icon-btn { color: var(--v-on); background: none; }
+body[data-look="vault"] .hdr-actions .icon-btn:hover { color: var(--v-copper-2); background: none; }
+body[data-look="vault"] .hdr-actions .badge.cart-badge { top: 5px; right: 1px; min-width: 20px; height: 20px; background: var(--v-copper-2); color: var(--v-black); font: 600 13px/1 var(--v-sans); }
+
+/* Focus on dark: warm copper, 8:1 against the band. Dropdown and panels are light and keep a dark ring. */
+body[data-look="vault"] .util-bar :focus-visible,
+body[data-look="vault"] .site-header .hdr :focus-visible { outline: 2px solid var(--v-copper-2); outline-offset: 2px; border-radius: 1px; }
+body[data-look="vault"] .site-header .mega :focus-visible,
+body[data-look="vault"] .site-header .menu-panel :focus-visible,
+body[data-look="vault"] .site-header .searchbar :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Menus that drop down stay light; make sure nothing inherits the header's light text. */
+body[data-look="vault"] .mega, body[data-look="vault"] .menu-panel, body[data-look="vault"] .searchbar { color: var(--ink); }
+
+/* The phone menu's finder link matches the plain rows beside it. */
+body[data-look="vault"] .menu-panel button.util-link { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0; border: 0; background: none; font-size: 16px; text-align: left; }
+
+/* ---------- Tablet and phone ---------- */
+@media (min-width: 900px) and (max-width: 979px) {
+  body[data-look="vault"] .hdr { gap: 14px; }
+  body[data-look="vault"] .wordmark b { font-size: 25px; }
+  body[data-look="vault"] .hdr-actions { gap: 0; }
+}
+@media (max-width: 1100px) {
+  body[data-look="vault"] .hdr > .nav .department > summary, body[data-look="vault"] .hdr > .nav .nav-link { padding: 0 9px; }
+}
+@media (max-width: 899px) {
+  body[data-look="vault"] #site-top { min-height: 96px; }
+  body[data-look="vault"] .hdr { height: 64px; gap: 8px; }
+  body[data-look="vault"] .wordmark b { font-size: 24px; letter-spacing: .24em; margin-right: -.24em; }
+  /* Status line: one line, 32px. The address is plain text here: the phone menu carries the link. */
+  body[data-look="vault"] .util-bar__in { gap: 12px; }
+  body[data-look="vault"] .util-bar__left { gap: 12px; min-width: 0; }
+  body[data-look="vault"] .util-bar__left > a { display: none; }
+  body[data-look="vault"] .util-bar__left::after { content: "206 Dedham St., Norfolk"; color: var(--v-on-2); font: 400 13px/1 var(--v-sans); }
+  body[data-look="vault"] .util-bar__right { display: none; }
+  body[data-look="vault"] .hdr-actions .menu-btn { display: inline-grid; }
+}
+@media (max-width: 380px) {
+  body[data-look="vault"] .util-bar__left::after { content: "206 Dedham St."; }
+  body[data-look="vault"] .util-bar__in, body[data-look="vault"] .hdr { padding-left: 14px; padding-right: 6px; }
+  body[data-look="vault"] .wordmark b { font-size: 20px; letter-spacing: .16em; margin-right: -.16em; }
+  body[data-look="vault"] .hdr-actions { gap: 0; }
+  body[data-look="vault"] .hdr { gap: 4px; }
+}
