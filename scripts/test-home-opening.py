@@ -82,6 +82,11 @@ def run():
             page.wait_for_function("() => [...document.querySelectorAll('section.vh[data-lineup] img')].every(i => i.complete)")
             page.wait_for_timeout(250)
 
+        def settled(page):
+            """The name and text cross-fade and slide 8px; wait until every transition in the opening has ended, however slow the browser is."""
+            page.wait_for_timeout(100)
+            page.wait_for_function("() => document.querySelector('section.vh').getAnimations({ subtree: true }).every(a => a.playState === 'finished')")
+
         def sel(page):
             return page.evaluate(STATE_JS)["selected"]
 
@@ -130,7 +135,7 @@ def run():
         # ---- click, link
         go(page)
         page.locator(SEL + " [role=tab][data-id='1595255']").click()
-        page.wait_for_timeout(700)
+        settled(page)
         check(sel(page) == ["1595255"], "click selects Ledaig")
         check(page.locator(SEL + " h2:visible").inner_text().strip() == "Ledaig, 17 Year", "Ledaig name")
         check(page.locator(SEL + " .vh__price:visible").inner_text().strip() == "$179.99", "Ledaig price")
@@ -146,15 +151,24 @@ def run():
         cy = lambda b: (b["t"] + b["b"]) / 2
         page.mouse.move(cx(tabs[2]), cy(tabs[2]))
         page.wait_for_timeout(250)
-        t0 = time.time()
-        page.mouse.move(cx(tabs[1]), cy(tabs[1]), steps=6)
-        page.mouse.move(cx(tabs[0]), cy(tabs[0]), steps=6)
-        page.mouse.move(cx(see), cy(see), steps=10)
-        took = time.time() - t0
+        # A hand sends a move every few milliseconds. The driver can take 150 ms a step in Firefox, which the page rightly reads as a rest,
+        # so the sweep runs inside the page: 24 moves, 16 ms apart, each sent to whatever is really under that point.
+        sweep = page.evaluate("""async (pts) => {
+          const path = []; for (let s = 0; s < pts.length - 1; s++) for (let k = 1; k <= 8; k++) path.push([pts[s][0] + (pts[s + 1][0] - pts[s][0]) * k / 8, pts[s][1] + (pts[s + 1][1] - pts[s][1]) * k / 8]);
+          const list = document.querySelector('.vh [role=tablist]'), crossed = new Set(); let inside = true, last = performance.now(), gap = 0;
+          for (const [x, y] of path) {
+            const el = document.elementFromPoint(x, y), o = { bubbles: true, pointerType: 'mouse', clientX: x, clientY: y }, now = list.contains(el);
+            if (inside && !now) list.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+            inside = now; el.dispatchEvent(new PointerEvent('pointermove', o));
+            const tab = el.closest('[role=tab]'); if (tab) crossed.add(tab.dataset.id);
+            gap = Math.max(gap, performance.now() - last); last = performance.now();
+            await new Promise(r => setTimeout(r, 16));
+          }
+          return { crossed: [...crossed], gap, end: !!document.elementFromPoint(...path[path.length - 1]).closest('.v-btn') };
+        }""", [[cx(tabs[2]), cy(tabs[2])], [cx(tabs[1]), cy(tabs[1])], [cx(tabs[0]), cy(tabs[0])], [cx(see), cy(see)]])
         page.wait_for_timeout(350)
-        # Firefox and WebKit receive driver mouse events more slowly; a slower sweep is the stricter case, so only Chromium is held to 600 ms.
-        check(took < 0.6 or args.engine != "chromium", f"sweep took {took:.2f}s")
-        check(sel(page) == ["gm-speymalt-19"], f"sweep to the button changed selection to {sel(page)}")
+        check({"1595255", "1698280"} <= set(sweep["crossed"]) and sweep["end"], f"sweep did not cross both bottles and reach the button {sweep}")
+        check(sel(page) == ["gm-speymalt-19"], f"sweep to the button changed selection to {sel(page)} (longest pause {sweep['gap']:.0f} ms)")
         page.mouse.move(cx(tabs[4]), cy(tabs[4]), steps=4)
         page.wait_for_timeout(220)
         check(sel(page) == ["1595256"], f"resting 200ms on Caol Ila gave {sel(page)}")
@@ -179,7 +193,7 @@ def run():
             seen_see, seen_add, floors = set(), set(), set()
             for bid in ORDER:
                 page.locator(SEL + f" [role=tab][data-id='{bid}']").evaluate("t => t.click()")
-                page.wait_for_timeout(650)
+                settled(page)
                 r = page.evaluate(RECTS_JS)
                 seen_see.add(round(r["see"]["t"])); seen_add.add(round(r["add"]["t"]))
                 floors.add(round(r["bottle"]["b"]))
@@ -246,7 +260,7 @@ def run():
         # ---- resize with a non-default selection; glow follows the bottle
         go(page, 1440, 900)
         page.locator(SEL + " [role=tab][data-id='1595255']").evaluate("t => t.click()")
-        page.wait_for_timeout(700)
+        settled(page)
         LIGHT_JS = """() => { const l = document.querySelector('section.vh .vh__light').getBoundingClientRect(), t = document.querySelector('section.vh [role=tab][aria-selected=true]').getBoundingClientRect(); return [(l.left + l.right) / 2 - (t.left + t.right) / 2, document.querySelector('section.vh [role=tab][aria-selected=true]').dataset.id]; }"""
         d = page.evaluate(LIGHT_JS)
         check(abs(d[0]) <= 3 and d[1] == "1595255", f"1440: glow offset {d}")

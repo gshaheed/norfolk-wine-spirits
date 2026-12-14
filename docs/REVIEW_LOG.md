@@ -54,3 +54,21 @@ Baseline checkpoint committed at `da489a4`; full before/after captures and axe-c
   4. **P1 Beer & Wine PDP accuracy:** Deduplicated `factDl()` by field in `product.js` (removing 3× duplicate `Style` rows on Maine Beer Company Lunch), made `#s-origin` jump-nav label category-aware (`Estate & Terroir` / `Brewery & Style` / `Producer & Craft`), and replaced whisky copper pot stills on Beer PDP & `regions.html` New England Craft Brewing with bespoke editorial `assets/img/editorial/craft/craft-brewing.webp` (hops, barley, stainless brewhouse).
   5. **P2 Card & Finder framing:** Kept desktop 4-up sale cards (`New Riff`) at uniform `47px` footer height alongside neighbors and switched `.finder-res-grid .icard-pack.is-photo img` to `object-fit: contain` so full-bleed photos aren't cropped vertically.
 - Local Chromium Web Vitals (`PerformanceObserver`): Home `LCP 176 ms / CLS 0.0113 / FCP 176 ms`, Whisky Shop `LCP 436 ms / CLS 0 / FCP 168 ms`, Speymalt PDP `LCP 288 ms / CLS 0 / FCP 140 ms`. (Full Lighthouse CLI binary is not installed locally; remains an explicit check for release verification.)
+
+## Vault homepage, whole page (`redesign/vault-first-screens`, page revision `a6bb77f`)
+
+The owner judged the first screen and asked for five fixes and the rest of the homepage. Spec: [Vault homepage design](superpowers/specs/2026-12-13-vault-homepage-design.md).
+
+| Owner-approved fix | Result |
+|---|---|
+| Homepage too dark | Lighter ground and resting bottles in the opening; the sections below alternate with light ones |
+| Says nothing about what else the shop sells | "The whole shop" follows the opening directly: whisky, other spirits, wine, beer |
+| Phone buttons too low | At 390x844 the headline, bottle, price and both buttons fit the first screen |
+| Product page text too long | Shortened |
+| Glow looked like a lamp behind the bottle | Light now comes through the spirit itself (`-lit.webp` layers), with colour only on the floor in front |
+
+Checks on `a6bb77f`: `test-home-sections`, `test-vault-header`, `test-product-opening`, `test-preview` and `test-home-opening` pass in Chromium, Firefox and WebKit; `verify-encyclopedia` passes in Chromium. Zero axe violations on the homepage at 390 and 1440. No sideways scroll at 320 to 1920. Full-page captures at five widths: `artifacts/review/vault-homepage/`.
+
+Two checks in `test-home-opening` first failed in Firefox and WebKit. The cause was in the test: the driver paused about 150 ms between mouse steps, past the page's 90 ms rest rule, and positions were measured before the half-second text transition had ended. The sweep now runs inside the page at 16 ms a step and measurements wait for transitions to end. Both checks were confirmed to fail when the rest rule or the reserved text height is broken on purpose. No page code changed.
+
+Open: touch swipe is checked in Chromium only, not on a real phone. Axe still reports text contrast on `shop.html?drawer=scotch` (`#dh-desc`, `#dh-stats`), which predates this work. The shop needs to confirm permission to show the people in the Four Roses and tasting photographs, and the Ledaig cask number (the label appears to read 35, the listing says 50).

@@ -1,6 +1,6 @@
 # Vault homepage: design
 
-Status: approved by the owner on December 13, 2026. First screen built; the rest waits for the owner to judge it. Companion to the [product page design](2026-12-13-vault-product-page-design.md), which sets the shared rules for colour, type, boxes, motion, phone, sourcing and testing. Those rules apply here too.
+Status: approved by the owner on December 13, 2026. The whole page is built (`a6bb77f`) and waits for the owner to judge it. Companion to the [product page design](2026-12-13-vault-product-page-design.md), which sets the shared rules for colour, type, boxes, motion, phone, sourcing and testing. Those rules apply here too.
 
 ## Why
 
