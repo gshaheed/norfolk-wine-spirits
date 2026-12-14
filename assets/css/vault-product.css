@@ -92,11 +92,12 @@ body[data-look="vault"] .vo .crumbs li[aria-current] { flex: 0 1 auto; min-width
 body[data-look="vault"] .vo .crumbs :focus-visible { outline: 2px solid var(--t-focus); outline-offset: 2px; }
 
 /* ---------- The column ---------- */
-body[data-look="vault"] .vo__maker { margin: 0; display: flex; flex-wrap: wrap; gap: 0 10px; font: 500 16px/1.4 var(--v-sans); color: var(--t-ink2); }
+body[data-look="vault"] .vo__maker { --sep: 24px; margin: 0 0 0 calc(-1 * var(--sep)); clip-path: inset(0 0 0 var(--sep)); display: flex; flex-wrap: wrap; font: 500 16px/1.4 var(--v-sans); color: var(--t-ink2); }
 body[data-look="vault"] .vo__mark { color: var(--t-mark); }
-body[data-look="vault"] .vo__maker span + span::before { content: "·"; margin-right: 10px; color: var(--t-ink2); }
+body[data-look="vault"] .vo__maker span { position: relative; padding-left: var(--sep); }
+body[data-look="vault"] .vo__maker span::before { content: "·"; position: absolute; left: 0; width: var(--sep); text-align: center; color: var(--t-ink2); }
 body[data-look="vault"] .vo h1 {
-  margin: 12px 0 0; font: 500 clamp(44px, 4.1vw, 64px)/1.04 var(--v-serif); letter-spacing: -.012em; color: var(--t-ink); text-wrap: balance; overflow-wrap: break-word; hyphens: manual;
+  margin: 12px 0 0; font: 500 clamp(44px, 4.1vw, 64px)/1.04 var(--v-serif); letter-spacing: -.012em; color: var(--t-ink); text-wrap: balance; overflow-wrap: break-word; hyphens: manual; font-variant-numeric: lining-nums;
 }
 body[data-look="vault"] .vo__line { margin: 18px 0 0; max-width: 34rem; font: 400 17px/1.55 var(--v-sans); color: var(--t-ink2); }
 body[data-look="vault"] .vo__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 26px 0 0; }
@@ -119,9 +120,9 @@ body[data-look="vault"] .vo__out a, body[data-look="vault"] .vo__more a:not(.v-l
 
 body[data-look="vault"] .vo .fulfil { margin: 28px 0 0; padding: 16px 0 0; border-top: 1px solid var(--t-line); display: grid; gap: 6px; list-style: none; }
 body[data-look="vault"] .vo .fulfil li { display: block; padding: 0; border: 0; font: 400 16px/1.45 var(--v-sans); color: var(--t-ink); }
-body[data-look="vault"] .vo .product-facts { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; font: 400 16px/1.5 var(--v-sans); color: var(--t-ink2); }
-body[data-look="vault"] .vo .product-facts li { white-space: nowrap; }
-body[data-look="vault"] .vo .product-facts li:not(:last-child)::after { content: "·"; margin: 0 .6em; }
+body[data-look="vault"] .vo .product-facts { --sep: 24px; margin: 14px 0 0 calc(-1 * var(--sep)); clip-path: inset(0 0 0 var(--sep)); padding: 0; list-style: none; display: flex; flex-wrap: wrap; font: 400 16px/1.5 var(--v-sans); color: var(--t-ink2); }
+body[data-look="vault"] .vo .product-facts li { position: relative; padding-left: var(--sep); white-space: nowrap; }
+body[data-look="vault"] .vo .product-facts li::before { content: "·"; position: absolute; left: 0; width: var(--sep); text-align: center; }
 @media (max-width: 380px) { body[data-look="vault"] .vo .product-facts li { white-space: normal; } }
 
 body[data-look="vault"] .vo__more { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--t-line); display: grid; gap: 10px; }
@@ -131,7 +132,7 @@ body[data-look="vault"] .vo__full { margin: 0; font: 400 15px/1.45 var(--v-sans)
 body[data-look="vault"] .vo__full span { color: var(--t-ink2); }
 body[data-look="vault"] .vo__fine { margin: 0; font: 400 14px/1.5 var(--v-sans); color: var(--t-ink2); max-width: 40rem; }
 body[data-look="vault"] .vo__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin: 0; }
-body[data-look="vault"] .vo__links > span { display: inline-flex; align-items: center; }
+body[data-look="vault"] .vo__links > span { display: inline-flex; align-items: center; margin: 0; padding: 0; line-height: 1; }
 body[data-look="vault"] .vo__links .v-link, body[data-look="vault"] .vo__more .v-link { color: var(--t-ink); font-size: 15px; }
 body[data-look="vault"] .vo__links .v-link:hover, body[data-look="vault"] .vo__more .v-link:hover { color: var(--t-mark); }
 body[data-look="vault"] .vo .pdp-tool, body[data-look="vault"] .vo .pdp-tool[aria-pressed="true"] { border-radius: 0; border: 0; background: none; padding: 0; color: var(--t-ink); font: 400 15px/1.3 var(--v-sans); }

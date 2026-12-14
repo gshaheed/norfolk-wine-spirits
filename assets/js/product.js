@@ -103,9 +103,8 @@
           '<button type="button" class="pdp-tool v-link" data-compare="' + esc(item.id) + '" aria-pressed="' + (cmpPinned ? 'true' : 'false') + '"><span>' + (cmpPinned ? 'Pinned to compare' : 'Compare bottle') + '</span></button>' +
           (pic === 'cutout' ? '<button type="button" class="v-link" id="zoom-btn">Zoom label</button>' : '') +
           '<span class="ask"><a class="v-link" href="' + esc(item.url) + '">See current price and availability at Norfolk</a></span>' +
-          '<span class="vo__help"><a class="v-link" href="tel:+15083840142">Questions? ' + PHONE + '</a></span>' +
         '</div>' +
-        '<p class="vo__fine">Preview catalogue snapshot. Questions about this bottle? Call ' + PHONE + ', daily 10 AM – 10 PM.</p>' +
+        '<p class="vo__fine">Questions about this bottle? Call <a href="tel:+15083840142">' + PHONE + '</a>, daily 10 AM – 10 PM. Preview catalogue snapshot.</p>' +
       '</div>' +
     '</div></div></div>';
 

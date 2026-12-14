@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/gambetta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/bottles/gm-speymalt-19.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/img/stage/gm-speymalt-19.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/vault.css">
 <link rel="stylesheet" href="assets/css/vault-home.css">
@@ -23,32 +23,29 @@
 <div id="site-top"></div>
 <main tabindex="-1" id="main">
 
-  <!-- 1. Flagship Obsidian Hero Stage -->
-  <section class="hero-obs" aria-labelledby="stage-h" data-stage>
-    <div class="hero-obs__grid">
-      <div>
-        <p class="band-eyebrow">Norfolk Whisky Group · Independent Merchant</p>
-        <h1 id="stage-h">Single barrels, <em>chosen in Norfolk.</em></h1>
-        <p class="lede">An encyclopedic destination for rare independent Scotch, single-barrel picks, fine wine and New England craft beer — curated on Dedham Street.</p>
-        <div class="hero-obs__ctas">
-          <a class="btn btn-copper" href="shop.html?drawer=whisky">Explore the Whisky Shelf</a>
-          <button type="button" class="btn btn-outline-light" data-open-finder>Find Your Bottle</button>
-        </div>
-        <div class="hero-obs__metrics" aria-label="Storefront selection overview">
-          <div><b>1,572</b><span>Whiskies listed</span></div>
-          <div><b>26</b><span>Whisky countries</span></div>
-          <div><b>714</b><span>Single malt Scotches</span></div>
+  <!-- 1. Norfolk's barrels: lit lineup (markup below is the no-JavaScript fallback; assets/js/home-lineup.js builds the full lineup) -->
+  <section class="vh" aria-labelledby="vh-h" data-lineup>
+    <h1 id="vh-h">Single barrels, <em>chosen in Norfolk.</em></h1>
+    <p class="vh__sub">116 barrels picked since 2014, <span>&ldquo;<a href="https://norfolkwineandspirits.com/shop/four-roses-single-barrel-barrel-strength-dlearyious-115-selected-by-norfolk-wine-spirits-11-years-1-month-59-abv/">simply by flavor.</a>&rdquo;</span></p>
+    <div class="vh__stage" data-stage>
+      <div class="vh__scroll" data-scroll>
+        <div class="vh__track" data-track>
+          <div class="vh__list" data-list>
+            <a class="vh__tab" href="product.html?id=gm-speymalt-19"><img src="assets/img/stage/gm-speymalt-19.webp" alt="Speymalt from Macallan, 19 Year" width="253" height="904" fetchpriority="high"></a>
+          </div>
         </div>
       </div>
-      <div class="stage__bottles" data-bottles aria-hidden="true">
-        <img src="assets/img/bottles/gm-speymalt-19.webp" alt="" width="252" height="904" class="is-on" fetchpriority="high">
+    </div>
+    <div class="vh__panel" data-panel>
+      <div class="vh__item is-on">
+        <p class="vh__maker">Gordon &amp; MacPhail</p>
+        <h2>Speymalt from Macallan, 19 Year</h2>
+        <ul class="vh__facts" aria-label="Key facts"><li>19 years</li><li>56.8% ABV</li><li>First-fill sherry hogshead</li><li>Speyside</li><li>700 mL</li></ul>
+        <div class="vh__buy"><a class="v-btn" href="product.html?id=gm-speymalt-19">See this bottle</a></div>
       </div>
-      <div class="hero-obs__card" data-card aria-live="off"></div>
     </div>
-    <div class="hero-obs__picker">
-      <div class="stage__picker" role="group" aria-label="Choose a Norfolk Pick" data-picker></div>
-      <a class="arrow-link" style="color:var(--honey-2)" href="shop.html?drawer=whisky&amp;picks=1">Every Norfolk Pick</a>
-    </div>
+    <a class="vh__more v-link" href="shop.html?drawer=whisky&amp;picks=1">Every Norfolk pick</a>
+    <p class="vh__scale">1,572 whiskies from 26 countries, listed as of December 5, 2026</p>
   </section>
 
   <!-- 2. Curated Shelf with Scannable WL+ Cards -->
@@ -269,6 +266,7 @@
 <script src="assets/js/site.js"></script>
 <script src="assets/js/compare.js"></script>
 <script src="assets/js/finder.js"></script>
+<script src="assets/js/home-lineup.js"></script>
 <script src="assets/js/home.js"></script>
 </body>
 </html>

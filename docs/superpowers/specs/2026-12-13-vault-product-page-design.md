@@ -1,6 +1,6 @@
 # Vault product page: design
 
-Status: waiting for the owner's approval. Covers the product page template. The [homepage](2026-12-13-vault-homepage-design.md) has its own design, and the collection follows later.
+Status: approved by the owner on December 13, 2026. First screen built; the rest waits for the owner to judge it. Covers the product page template. The [homepage](2026-12-13-vault-homepage-design.md) has its own design, and the collection follows later.
 
 ## Why
 
