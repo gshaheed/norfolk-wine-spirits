@@ -16,6 +16,16 @@
     return -1;
   }
   function href(id) { return 'product.html?id=' + encodeURIComponent(id); }
+  /* Listing names too long for a caption, shortened without changing what the bottle is. */
+  var SHORT = {
+    '14390': 'The Balvenie Caribbean Cask, 14 Year', '1533083': 'Benromach Peat Smoke, 2007', '1791257': 'The Glenturret 10 Year, Peat Smoked', '1792517': 'The Glenturret 12 Year',
+    '1711950': 'Lagavulin Offerman Edition, Rum Cask Finish', '1595256': 'Single Cask Nation Caol Ila, 11 Year', '1690221': 'Heaven Hill Bottled-in-Bond, 7 Year',
+    '1575043': 'Barrell Seagrass Rye, 16 Year', 'new-riff-17918': 'New Riff Single Barrel No. 17918', '1453334': 'Yamazaki 12 Year', '1535597': 'R.L. Seale’s Barbados Rum, 12 Year',
+    '13626': 'J. Lohr Seven Oaks Cabernet Sauvignon', '1567134': 'Bhakta 2707 Armagnac and Calvados'
+  };
+  function shortName(it) { return SHORT[it.id] || N.cardName(it); }
+  /* The shop's picture of this one is its label, not the bottle. */
+  var LABEL_ONLY = { '1655859': 1 };
   function ratio(it) { var b = N.bottle(it); return b.kind === 'cutout' && b.h ? b.w / b.h : .5; }
 
   /* Whisky by place: the six places and their bottles (used by the finder, which keeps the first place's bottles out of its default answer). */
@@ -28,7 +38,7 @@
       text: 'An island off the west coast with around ten working distilleries. Famous for heavily peated malts, though some make unpeated whisky too.' },
     { name: 'Islands', label: 'See island whisky', ids: ['1877357', '15643', '1723008'], alt: 'Illustration of sea stacks on a rocky coast at sunset',
       text: 'Not an official region: Orkney, Skye, Mull, Jura, Arran and the other islands. Varied, often with some peat smoke and a coastal edge.' },
-    { name: 'Kentucky', label: 'See bourbon', ids: ['1690221', '1702297', 'new-riff-17918'], alt: 'Illustration of barrels racked in a rickhouse, with shafts of light',
+    { name: 'Kentucky', label: 'See bourbon', ids: ['1690221', '1575043', 'new-riff-17918'], alt: 'Illustration of barrels racked in a rickhouse, with shafts of light',
       text: 'Bourbon country. The spirit ages in new charred oak, which gives it vanilla, caramel and spice.' },
     { name: 'Japan', label: 'See Japanese whisky', ids: ['1453334', '13591'], alt: 'Illustration of a misty cedar forest with a stream',
       text: 'Japanese whisky began in 1923, when Shinjiro Torii founded Yamazaki outside Kyoto.' }
@@ -45,7 +55,7 @@
     herbal: ['Botanical & Herbal'],
     'any style': null
   };
-  var DEFAULT = { taste: 'smoky', price: 'under $100', dept: 'any department' };
+  var DEFAULT = { taste: 'rich', price: 'under $100', dept: 'any department' };
   var DEPTS = ['whisky', 'wine', 'beer', 'spirits'];
 
   function priceOk(p, w) {
@@ -59,7 +69,7 @@
     return p.secondary && fams.indexOf(p.secondary) > -1 ? .5 : 0;
   }
   function usable(it) {
-    return it && it.price != null && it.stock !== 'out' && N.bottle(it).kind !== 'none' && !/50\s*mL/i.test(it.name);
+    return it && it.price != null && it.stock !== 'out' && N.bottle(it).kind !== 'none' && !LABEL_ONLY[it.id] && !/50\s*mL/i.test(it.name);
   }
   function area(it) { var b = N.bottle(it); return (b.w || 0) * (b.h || 0); }
 
@@ -112,7 +122,7 @@
     return [age && age + ' years', abv && (/ABV/i.test(abv) ? abv : abv + ' ABV'), where, p.family].filter(Boolean).slice(0, 3).join(' · ');
   }
   function answerHtml(it) {
-    var name = N.cardName(it), b = N.bottle(it), link = href(it.id), pinned = window.NWSCompare && window.NWSCompare.has(it.id);
+    var name = shortName(it), b = N.bottle(it), link = href(it.id), pinned = window.NWSCompare && window.NWSCompare.has(it.id);
     return '<li><article class="hs-ans" data-id="' + esc(it.id) + '">' +
       '<a class="hs-ans__pic' + (b.kind === 'photo' ? ' is-photo' : '') + '" href="' + link + '" tabindex="-1" aria-hidden="true">' + N.bottleImg(it, '', false) + '</a>' +
       '<h3 class="hs-ans__name"><a href="' + link + '">' + esc(name) + '</a></h3>' +
@@ -136,7 +146,7 @@
       var cs = getComputedStyle(s), text = s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : '';
       if (!ctx || !cs.fontSize) return;
       ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-      s.style.width = Math.ceil(ctx.measureText(text).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 8) + 'px';
+      s.style.width = Math.ceil(ctx.measureText(text).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 10) + 'px';
     };
     var fitAll = function () { selects.forEach(fitSelect); };
     var current = function () {
@@ -164,13 +174,13 @@
   /* ---------- Whisky by place ---------- */
   function placeLink(p) { var m = (KN.regionMeta || {})[p.name]; return m ? m.query : 'shop.html?drawer=whisky'; }
   function shelf(p) {
-    var items = p.ids.map(N.find).filter(Boolean), sum = 0;
+    var items = p.ids.map(N.find).filter(Boolean), sum = 0, sump = 0;
     var html = items.map(function (it) {
-      var b = N.bottle(it), name = N.cardName(it); sum += ratio(it);
+      var b = N.bottle(it), name = shortName(it); sum += ratio(it); sump += Math.max(ratio(it), .52); /* phones: a slim bottle still needs room for its name */
       return '<li class="hs-pb" data-id="' + esc(it.id) + '"><a href="' + href(it.id) + '"><span class="hs-pb__img"><img src="' + esc(b.src) + '" alt="" width="' + b.w + '" height="' + b.h + '" loading="lazy" decoding="async"></span>' +
         '<span class="hs-pb__name">' + esc(name) + '</span><span class="hs-pb__price">' + N.money(it.price) + '</span></a></li>';
     }).join('');
-    return { html: html, sum: Math.round(sum * 100) / 100 };
+    return { html: html, sum: Math.round(sum * 100) / 100, sump: Math.round(sump * 100) / 100 };
   }
 
   var places = $('[data-places]');
@@ -203,7 +213,7 @@
 
     var setShelf = function (p) {
       var s = shelf(p);
-      shelfEl.innerHTML = s.html; shelfEl.style.setProperty('--sum', s.sum); places.style.setProperty('--sum', s.sum);
+      shelfEl.innerHTML = s.html; places.style.setProperty('--sum', s.sum); places.style.setProperty('--sump', s.sump);
       shelfEl.setAttribute('aria-label', 'Bottles from ' + p.name);
     };
     var showPic = function (p) {

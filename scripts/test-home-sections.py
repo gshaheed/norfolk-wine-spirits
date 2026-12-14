@@ -30,7 +30,7 @@ PLACES = {
     "Highlands": ("The largest region: most of the mainland north of the Lowlands that isn’t Speyside. It has the widest range, from light and floral to rich, waxy or smoky.", ["1791257", "1792517"], "See Highland whisky"),
     "Islay": ("An island off the west coast with around ten working distilleries. Famous for heavily peated malts, though some make unpeated whisky too.", ["1711950", "1595256"], "See Islay whisky"),
     "Islands": ("Not an official region: Orkney, Skye, Mull, Jura, Arran and the other islands. Varied, often with some peat smoke and a coastal edge.", ["1877357", "15643", "1723008"], "See island whisky"),
-    "Kentucky": ("Bourbon country. The spirit ages in new charred oak, which gives it vanilla, caramel and spice.", ["1690221", "1702297", "new-riff-17918"], "See bourbon"),
+    "Kentucky": ("Bourbon country. The spirit ages in new charred oak, which gives it vanilla, caramel and spice.", ["1690221", "1575043", "new-riff-17918"], "See bourbon"),
     "Japan": ("Japanese whisky began in 1923, when Shinjiro Torii founded Yamazaki outside Kyoto.", ["1453334", "13591"], "See Japanese whisky"),
 }
 DEPT_BOTTLES = {"whisky": ["1453334", "1690221", "1514746"], "wine": ["staglin-salus", "borgogno-no-name", "kados-grillo"],
@@ -118,7 +118,7 @@ def run():
         check(page.locator(".hs-dept h2").inner_text().strip() == "The whole shop", "dept h2")
         check(page.locator(".hs-dept .hs-dept__lead").inner_text().strip() == "Wine for tonight, beer for the weekend, and spirits from Armagnac to mezcal.", "dept lead")
         check(page.locator(".hs-dept .hs-dept__note").inner_text().strip() == "Counts from Norfolk’s list, December 5, 2026.", "dept note")
-        main_text = page.locator("main").inner_text()
+        main_text = page.locator("main").inner_text().replace("\u00a0", " ")
         import re
         check(not re.search(r"\b76\b", main_text), "main still mentions 76")
         for bad in ("largest", "never see"):
@@ -155,7 +155,7 @@ def run():
         allids = ids["dept"] + ids["find"] + ids["place"] + OPENING
         dupes = sorted({i for i in allids if allids.count(i) > 1})
         check(not dupes, f"products shown twice at the default state: {dupes}")
-        dm = page.evaluate("() => window.NWSHome.match({ taste: 'smoky', price: 'under $100', dept: 'any department' })")
+        dm = page.evaluate("() => window.NWSHome.match({ taste: 'rich', price: 'under $100', dept: 'any department' })")
         check([i["id"] for i in dm["items"]] == ids["find"], f"static answers {ids['find']} differ from match() {[i['id'] for i in dm['items']]}")
         ok("no bottle repeats at the default state; static answers equal the default match")
 
