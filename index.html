@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/vault.css">
 <link rel="stylesheet" href="assets/css/vault-home.css">
+<link rel="stylesheet" href="assets/css/vault-home-sections.css">
 </head>
 <body data-surface="home" data-look="vault">
 <a class="skip" href="#main">Skip to content</a>
@@ -48,210 +49,200 @@
     <p class="vh__scale">1,572 whiskies from 26 countries, listed as of December 5, 2026</p>
   </section>
 
-  <!-- 2. Curated Shelf with Scannable WL+ Cards -->
-  <section class="band band--ivory" aria-labelledby="shelf-h">
-    <div class="band-head">
-      <div>
-        <p class="band-eyebrow">On the shelf right now</p>
-        <h2 id="shelf-h">Compare every bottle <em>at a glance</em></h2>
-        <p style="margin-top:8px;color:var(--ink-2)">Region, ABV, cask, flavor profile and intensity on every card — pin up to three bottles to compare side by side.</p>
+  <!-- 2. The whole shop. The bottle groups between the gen markers are written by the page's data (names, sizes), not by hand. -->
+  <section class="hs hs-dept" aria-labelledby="hs-dept-h">
+    <div class="hs-dept__head">
+      <h2 id="hs-dept-h">The whole shop</h2>
+      <p class="hs-dept__lead">Wine for tonight, beer for the weekend, and spirits from Armagnac to mezcal.</p>
+    </div>
+<!--gen:dept-->
+    <div class="hs-dept__row" style="--sum:1.14">
+      <div class="hs-pair">
+      <div class="hs-part" data-dept="whisky">
+        <ul class="hs-part__bottles" aria-label="Whisky bottles">
+        <li class="hs-b"><a href="product.html?id=1453334" data-id="1453334"><img src="assets/img/bottles/1453334.webp" alt="Yamazaki 12 Years Old" width="232" height="723" loading="lazy" decoding="async"></a></li>
+        <li class="hs-b"><a href="product.html?id=1690221" data-id="1690221"><img src="assets/img/bottles/1690221.webp" alt="Heaven Hill Bottled-In-Bond Kentucky Straight Bourbon Whiskey 7 Years Old" width="324" height="944" loading="lazy" decoding="async"></a></li>
+        <li class="hs-b"><a href="product.html?id=1514746" data-id="1514746"><img src="assets/img/bottles/1514746.webp" alt="Method and Madness Single Grain Irish Whiskey" width="420" height="1273" loading="lazy" decoding="async"></a></li>
+        </ul>
+        <h3 class="hs-part__name"><a href="shop.html?drawer=whisky">Whisky</a></h3>
+        <p class="hs-part__count">1,572 listed</p>
+        <ul class="hs-part__links" aria-label="Whisky shortcuts"><li><a href="shop.html?drawer=scotch-whisky">Scotch</a></li><li><a href="shop.html?drawer=bourbon-whiskey">Bourbon</a></li><li><a href="shop.html?drawer=irish-whiskey">Irish</a></li><li><a href="shop.html?drawer=japanese-whisky">Japanese</a></li></ul>
       </div>
-      <a class="arrow-link" href="shop.html?drawer=whisky">All 1,572 whiskies</a>
+      <div class="hs-part" data-dept="wine">
+        <ul class="hs-part__bottles" aria-label="Wine bottles">
+        <li class="hs-b"><a href="product.html?id=staglin-salus" data-id="staglin-salus"><img src="assets/img/bottles/staglin-salus.webp" alt="Staglin Family Vineyards ‘Salus’ Estate Chardonnay 2017" width="188" height="686" loading="lazy" decoding="async"></a></li>
+        <li class="hs-b"><a href="product.html?id=borgogno-no-name" data-id="borgogno-no-name"><img src="assets/img/bottles/borgogno-no-name.webp" alt="Borgogno No Name Langhe Nebbiolo" width="211" height="776" loading="lazy" decoding="async"></a></li>
+        <li class="hs-b"><a href="product.html?id=kados-grillo" data-id="kados-grillo"><img src="assets/img/bottles/kados-grillo.webp" alt="Duca di Salaparuta Grillo Kados 2018" width="166" height="588" loading="lazy" decoding="async"></a></li>
+        </ul>
+        <h3 class="hs-part__name"><a href="shop.html?drawer=wine">Wine</a></h3>
+        <p class="hs-part__count">645 listed</p>
+        <ul class="hs-part__links" aria-label="Wine shortcuts"><li><a href="shop.html?drawer=red-wine">Red</a></li><li><a href="shop.html?drawer=white-wine">White</a></li><li><a href="shop.html?drawer=sparkling-wine">Sparkling</a></li><li><a href="shop.html?drawer=rose-blush-wine">Rosé</a></li></ul>
+      </div>
+      </div>
+      <div class="hs-pair">
+      <div class="hs-part" data-dept="beer">
+        <ul class="hs-part__bottles" aria-label="Beer bottles">
+        <li class="hs-b" style="--s:.54"><a href="product.html?id=medusa-archaism" data-id="medusa-archaism"><img src="assets/img/bottles/medusa-archaism.webp" alt="Medusa Brewing Company Archaism (4 Pack, 16 Oz, Cans)" width="367" height="901" loading="lazy" decoding="async"></a></li>
+        <li class="hs-b" style="--s:.54"><a href="product.html?id=stoneface-frostwork" data-id="stoneface-frostwork"><img src="assets/img/bottles/stoneface-frostwork.webp" alt="Stoneface Brewing Co. Frostwork (4 Pack, 16 Oz, Cans)" width="350" height="902" loading="lazy" decoding="async"></a></li>
+        <li class="hs-b" style="--s:.54"><a href="product.html?id=lawsons-mad-river-maple" data-id="lawsons-mad-river-maple"><img src="assets/img/bottles/lawsons-mad-river-maple.webp" alt="Lawson’s Finest Liquids Mad River Maple (4 Pack, 16 Oz, Cans)" width="353" height="902" loading="lazy" decoding="async"></a></li>
+        </ul>
+        <h3 class="hs-part__name"><a href="shop.html?drawer=beer">Beer</a></h3>
+        <p class="hs-part__count">210 listed</p>
+        <ul class="hs-part__links" aria-label="Beer shortcuts"><li><a href="shop.html?drawer=craft-beer">Craft beer</a></li><li><a href="shop.html?drawer=beer&amp;q=cider">Cider</a></li><li><a href="shop.html?drawer=hard-seltzer">Hard seltzer</a></li></ul>
+      </div>
+      <div class="hs-part" data-dept="spirits">
+        <ul class="hs-part__bottles" aria-label="Spirits bottles">
+        <li class="hs-b"><a href="product.html?id=1556774" data-id="1556774"><img src="assets/img/bottles/1556774.webp" alt="Foursquare Exceptional Cask Selection Mark XVII – 2009" width="331" height="900" loading="lazy" decoding="async"></a></li>
+        <li class="hs-b"><a href="product.html?id=1699190" data-id="1699190"><img src="assets/img/bottles/1699190.webp" alt="Mi Casa Tequila Blanco" width="341" height="900" loading="lazy" decoding="async"></a></li>
+        <li class="hs-b"><a href="product.html?id=1558916" data-id="1558916"><img src="assets/img/bottles/1558916.webp" alt="Rock Rose Gin Navy Strength" width="278" height="706" loading="lazy" decoding="async"></a></li>
+        </ul>
+        <h3 class="hs-part__name"><a href="shop.html?drawer=spirits">Spirits</a></h3>
+        <p class="hs-part__count">986 listed</p>
+        <ul class="hs-part__links" aria-label="Spirits shortcuts"><li><a href="shop.html?drawer=rum-cane-sugar">Rum</a></li><li><a href="shop.html?drawer=tequila-agave">Tequila and mezcal</a></li><li><a href="shop.html?drawer=gin">Gin</a></li><li><a href="shop.html?drawer=brandy">Brandy</a></li></ul>
+      </div>
+      </div>
     </div>
-    <div class="shelf-tabs" role="tablist" aria-label="Curated shelf" data-shelf-tabs>
-      <button type="button" role="tab" aria-selected="true" aria-controls="shelf-grid" id="st-picks" data-shelf="picks">Norfolk Picks</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-scotch" data-shelf="scotch" tabindex="-1">Scotch</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-american" data-shelf="american" tabindex="-1">American</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-cask" data-shelf="cask" tabindex="-1">Cask strength</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="shelf-grid" id="st-reduced" data-shelf="reduced" tabindex="-1">Reduced</button>
-    </div>
-    <div class="grid" id="shelf-grid" role="tabpanel" aria-labelledby="st-picks" tabindex="0"></div>
-    <p class="footnote">Curated sample of 76 researched bottles from Norfolk’s catalog — category totals reflect the live shelves on Dedham Street.</p>
+<!--/gen:dept-->
+    <p class="hs-dept__note">Counts from Norfolk&rsquo;s list, December 5, 2026.</p>
   </section>
 
-  <!-- 3. Editorial Storytelling Collage -->
-  <section class="band band--white" aria-labelledby="story-h">
-    <div class="story-collage">
-      <div>
-        <p class="band-eyebrow">What sets Norfolk apart</p>
-        <h2 id="story-h">The single casks ordinary liquor stores <em>never see</em></h2>
-        <p class="lede" style="margin-top:16px">“A candy store for adults.” Norfolk carries the largest selection of independent bottlings in Massachusetts alongside single barrels selected directly by the Norfolk Whisky Group.</p>
-        <p style="margin-top:14px;color:var(--ink-2);line-height:1.7">Independent bottlers walk Scottish warehouses, taste straight from the wood, and bottle standout casks uncut, uncoloured and non-chill filtered. Every bottle on this site carries a full encyclopedic dossier — distillery history, cask chemistry, published tasting notes, and pour economics.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
-          <a class="btn btn-ink" href="bottlers.html">Meet the Bottlers &amp; Distilleries</a>
-          <a class="btn btn-ghost" href="guide.html">Read the Field Guide</a>
-        </div>
-      </div>
-      <div class="story-collage__photos">
-        <figure><img src="assets/img/editorial/craft/copper-stills.webp" width="1280" height="714" loading="lazy" decoding="async" alt="Tall swan-neck copper pot stills illuminated inside a stone distillery stillhouse"></figure>
-        <figure><img src="assets/img/editorial/regions/kentucky.webp" width="1280" height="714" loading="lazy" decoding="async" alt="Rows of charred American oak barrels maturing in a timber rickhouse"></figure>
-        <figure><img src="assets/img/editorial/craft/sherry-casks.webp" width="1280" height="714" loading="lazy" decoding="async" alt="Dark mahogany sherry oak casks resting in a quiet stone dunnage warehouse"></figure>
-      </div>
+  <!-- 3. Find me a bottle -->
+  <section class="hs hs-find" aria-labelledby="hs-find-h" data-finder>
+    <h2 id="hs-find-h">Find me a bottle</h2>
+    <p class="hs-find__sentence">I&rsquo;d like something
+      <select aria-label="Taste" data-sel="taste"><option>rich</option><option selected>smoky</option><option>spicy</option><option>fruity</option><option>crisp</option><option>hoppy</option><option>herbal</option><option>any style</option></select>,
+      <select aria-label="Price" data-sel="price"><option>under $25</option><option>under $60</option><option selected>under $100</option><option>$100 or more</option><option>at any price</option></select>, from
+      <select aria-label="Department" data-sel="dept"><option selected>any department</option><option>whisky</option><option>wine</option><option>beer</option><option>spirits</option></select>.</p>
+    <p class="hs-find__status" role="status" data-status></p>
+    <ul class="hs-find__answers" data-answers>
+<!--gen:answers-->
+      <li><article class="hs-ans" data-id="1723008"><a class="hs-ans__pic" href="product.html?id=1723008" tabindex="-1" aria-hidden="true"><img src="assets/img/bottles/card/1723008.webp" alt="" width="268" height="480" decoding="async" loading="lazy"></a><h3 class="hs-ans__name"><a href="product.html?id=1723008">Torabhaig Cnoc Na Moine</a></h3><p class="hs-ans__facts">46% ABV · Islands · Smoke &amp; Peat</p><p class="hs-ans__price">$64.99</p><div class="hs-ans__buy"><button type="button" class="hs-btn" data-add="1723008" aria-label="Add to cart: Torabhaig Cnoc Na Moine">Add to cart</button><button type="button" class="hs-link" data-compare="1723008" aria-pressed="false" aria-label="Compare Torabhaig Cnoc Na Moine">Compare</button></div></article></li>
+      <li><article class="hs-ans" data-id="1791257"><a class="hs-ans__pic" href="product.html?id=1791257" tabindex="-1" aria-hidden="true"><img src="assets/img/bottles/card/1791257.webp" alt="" width="311" height="480" decoding="async" loading="lazy"></a><h3 class="hs-ans__name"><a href="product.html?id=1791257">The Glenturret 10 Years Old Peat Smoked (2023 Release)</a></h3><p class="hs-ans__facts">10 years · 43% ABV · Highland</p><p class="hs-ans__price">$49.99</p><div class="hs-ans__buy"><button type="button" class="hs-btn" data-add="1791257" aria-label="Add to cart: The Glenturret 10 Years Old Peat Smoked (2023 Release)">Add to cart</button><button type="button" class="hs-link" data-compare="1791257" aria-pressed="false" aria-label="Compare The Glenturret 10 Years Old Peat Smoked (2023 Release)">Compare</button></div></article></li>
+      <li><article class="hs-ans" data-id="1711950"><a class="hs-ans__pic" href="product.html?id=1711950" tabindex="-1" aria-hidden="true"><img src="assets/img/bottles/card/1711950.webp" alt="" width="269" height="480" decoding="async" loading="lazy"></a><h3 class="hs-ans__name"><a href="product.html?id=1711950">Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years</a></h3><p class="hs-ans__facts">11 years · 46% ABV · Islay</p><p class="hs-ans__price">$99.99</p><div class="hs-ans__buy"><button type="button" class="hs-btn" data-add="1711950" aria-label="Add to cart: Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years">Add to cart</button><button type="button" class="hs-link" data-compare="1711950" aria-pressed="false" aria-label="Compare Lagavulin Offerman Edition: Caribbean Rum Cask Finish Aged 11 Years">Compare</button></div></article></li>
+      <li><article class="hs-ans" data-id="1877357"><a class="hs-ans__pic" href="product.html?id=1877357" tabindex="-1" aria-hidden="true"><img src="assets/img/bottles/card/1877357.webp" alt="" width="226" height="480" decoding="async" loading="lazy"></a><h3 class="hs-ans__name"><a href="product.html?id=1877357">Torabhaig Taigh</a></h3><p class="hs-ans__facts">46% ABV · Islands · Smoke &amp; Peat</p><p class="hs-ans__price">$49.99</p><div class="hs-ans__buy"><button type="button" class="hs-btn" data-add="1877357" aria-label="Add to cart: Torabhaig Taigh">Add to cart</button><button type="button" class="hs-link" data-compare="1877357" aria-pressed="false" aria-label="Compare Torabhaig Taigh">Compare</button></div></article></li>
+<!--/gen:answers-->
+    </ul>
+    <p class="hs-find__more"><button type="button" class="hs-link" data-open-finder>Answer four questions instead</button><a class="hs-link" href="flavors.html">Browse by flavor</a></p>
+  </section>
+
+  <!-- 4. Whisky by place: one landscape; the tabs are added by home.js -->
+  <section class="hs hs-place" aria-labelledby="hs-place-h" data-places>
+    <div class="hs-place__pic hs-full" aria-hidden="true" data-pic>
+      <img class="is-on" src="assets/img/editorial/regions/speyside.webp" alt="" width="1280" height="714" loading="lazy" decoding="async" data-place="Speyside">
+      <span class="hs-place__shade"></span>
+      <span class="hs-place__cap">Illustration</span>
     </div>
-  </section>
-
-  <!-- 4. Obsidian 3-Beat Manifesto -->
-  <section class="band band--obsidian" aria-labelledby="why-h">
-    <p class="band-eyebrow">Independent bottling &amp; store picks</p>
-    <h2 id="why-h">What makes a Norfolk Pick <em>different</em></h2>
-    <ol class="manifesto-grid">
-      <li class="manifesto-item"><span class="manifesto-item__num">01</span><h3>Somebody tasted this cask</h3><p>Each store pick is a single barrel chosen by the Norfolk Whisky Group and bottled exclusively for this shop — never a mass-market vatting.</p></li>
-      <li class="manifesto-item"><span class="manifesto-item__num">02</span><h3>Complete label transparency</h3><p>Distillery, bottler, exact age, cask type, cask number and bottling strength — plus full sourced tasting profiles and pour math on every product page.</p></li>
-      <li class="manifesto-item"><span class="manifesto-item__num">03</span><h3>Once a cask is gone, it’s gone</h3><p>One <button type="button" data-term="Single cask / single barrel">single barrel</button> yields a finite outturn of bottles. When the last bottle leaves Dedham Street, that exact dram never repeats.</p></li>
-    </ol>
-  </section>
-
-  <!-- 5. Explore by Flavor Strip -->
-  <section class="band band--ivory" aria-labelledby="flavor-h">
-    <div class="band-head">
-      <div>
-        <p class="band-eyebrow">Sensory taxonomy</p>
-        <h2 id="flavor-h">Explore by <em>Flavor Profile</em></h2>
-        <p style="margin-top:8px;color:var(--ink-2)">Every bottle is mapped to a clear tasting family and 1–3 intensity scale, backed by published producer and critic notes.</p>
-      </div>
-      <a class="arrow-link" href="flavors.html">Full Flavor Atlas &amp; Note Search</a>
-    </div>
-    <div class="flavor-grid" id="home-flavors"></div>
-  </section>
-
-  <!-- 6. Photographic Explore by Region Strip -->
-  <section class="band band--obsidian" aria-labelledby="region-h">
-    <div class="band-head">
-      <div>
-        <p class="band-eyebrow">26 Countries · World Terroir</p>
-        <h2 id="region-h">Explore by <em>Region</em></h2>
-        <p class="lede" style="margin-top:8px">From peated Hebridean coasts and Speyside glens to Kentucky rickhouses, Kyoto mountains and Barolo hillsides.</p>
-      </div>
-      <a class="arrow-link" href="regions.html">Open the World Atlas</a>
-    </div>
-    <div class="region-grid" id="home-regions"></div>
-  </section>
-
-  <!-- 7. Independent Bottlers & Houses -->
-  <section class="band band--ivory" aria-labelledby="houses-h">
-    <div class="band-head">
-      <div>
-        <p class="band-eyebrow">Independent houses</p>
-        <h2 id="houses-h">The independent bottlers <em>on our shelf</em></h2>
-        <p style="margin-top:8px;color:var(--ink-2)">Historic Scottish and American cask specialists bottled under their own banner, alongside iconic distilleries, wineries and local breweries.</p>
-      </div>
-      <a class="arrow-link" href="bottlers.html">All Bottlers &amp; Producers</a>
-    </div>
-    <div class="house-grid" id="home-houses"></div>
-  </section>
-
-  <!-- 8. Obsidian & Gold Loyalty & Rare Allocation Showcase -->
-  <section class="band band--obsidian-2" aria-labelledby="loyal-h">
-    <div class="loyalty-obs">
-      <div>
-        <p class="band-eyebrow">Norfolk Loyalty &amp; Allocations</p>
-        <h2 id="loyal-h">Earn on every bottle. <em>Unlock rare allocations.</em></h2>
-        <p class="lede" style="margin-top:14px">One point for every eligible dollar spent in the shop or online. Points never expire — and they are your entry into Norfolk’s allocated rare-bottle raffles.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
-          <a class="btn btn-copper" href="info.html?page=loyalty-program">Read the Full Program Rules</a>
-          <a class="btn btn-outline-light" href="account.html">Preview Your Account</a>
-        </div>
-      </div>
-      <div class="loyalty-card">
-        <div class="loyalty-card__top">
-          <span class="loyalty-card__brand">Norfolk Wine &amp; Spirits</span>
-          <span class="loyalty-card__tag">Loyalty &amp; Raffles</span>
-        </div>
-        <h3>The Collector’s Ledger</h3>
-        <p class="loyalty-card__sub">Join free at checkout · In-store or online</p>
-        <div class="loyalty-steps">
-          <div><b>01 · Earn</b><span>1 point per eligible dollar. Lottery, tobacco &amp; shipping excluded.</span></div>
-          <div><b>02 · Enter</b><span>Spend points on rare-bottle raffles. Non-winning points return automatically.</span></div>
-          <div><b>03 · Win</b><span>Winning entries claim the allocation with one week to purchase.</span></div>
+    <div class="hs-place__copy">
+      <h2 id="hs-place-h">Whisky by place</h2>
+      <div class="hs-place__panel" data-panel>
+        <div class="hs-place__item is-on" data-place="Speyside">
+          <h3 class="hs-place__name">Speyside</h3>
+          <p class="hs-place__text">The valley of the River Spey in north-east Scotland, home to more malt distilleries than any other region. Often fruity and elegant, and many are matured in sherry casks.</p>
+          <p class="hs-place__more"><a class="hs-link" href="shop.html?drawer=scotch-whisky&amp;region[]=Speyside">See Speyside whisky</a><a class="hs-link" href="regions.html">All regions</a></p>
         </div>
       </div>
     </div>
-    <div class="loyalty-metrics">
-      <div><b>1 pt</b><strong>Per Eligible Dollar</strong><p>Accrues automatically in the shop on Dedham Street and online.</p></div>
-      <div><b>∞</b><strong>Points Never Expire</strong><p>Save your balance for the allocated bottles that matter most to you.</p></div>
-      <div><b>100%</b><strong>Returned If Unselected</strong><p>Only winning raffle entries redeem points; non-winners keep theirs.</p></div>
-      <div><b>VIP</b><strong>Events &amp; Priority</strong><p>Discounts, exclusive tastings and priority access to selected casks.</p></div>
+<!--gen:shelf-->
+    <ul class="hs-place__shelf" style="--sum:1.44" aria-label="Bottles from Speyside"><li class="hs-pb" data-id="14390"><a href="product.html?id=14390"><span class="hs-pb__img"><img src="assets/img/bottles/14390.webp" alt="" width="307" height="902" loading="lazy" decoding="async"></span><span class="hs-pb__name">The Balvenie Caribbean Cask Aged 14 Years</span><span class="hs-pb__price">$99.99</span></a></li>
+      <li class="hs-pb" data-id="1533083"><a href="product.html?id=1533083"><span class="hs-pb__img"><img src="assets/img/bottles/1533083.webp" alt="" width="543" height="901" loading="lazy" decoding="async"></span><span class="hs-pb__name">Benromach Peat Smoke Distilled 2007</span><span class="hs-pb__price">$59.99</span></a></li>
+      <li class="hs-pb" data-id="macallan-diamonds"><a href="product.html?id=macallan-diamonds"><span class="hs-pb__img"><img src="assets/img/bottles/macallan-diamonds.webp" alt="" width="443" height="899" loading="lazy" decoding="async"></span><span class="hs-pb__name">The Macallan Diamonds Are Forever</span><span class="hs-pb__price">$749.99</span></a></li></ul>
+<!--/gen:shelf-->
+  </section>
+
+  <!-- 5. What a Norfolk pick is -->
+  <section class="hs hs-pick" aria-labelledby="hs-pick-h">
+    <div class="hs-pick__top hs-full">
+      <figure class="hs-pick__photo">
+        <img src="assets/img/shop/four-roses-2023-900.webp" srcset="assets/img/shop/four-roses-2023-900.webp 900w, assets/img/shop/four-roses-2023.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw" width="1920" height="1440" loading="lazy" decoding="async"
+          alt="Six people from Norfolk Wine &amp; Spirits beside barrels at Four Roses, under a screen that welcomes the shop by name">
+        <figcaption>Norfolk&rsquo;s group at Four Roses in Kentucky, March 2023</figcaption>
+      </figure>
+      <div class="hs-pick__text">
+        <h2 id="hs-pick-h">One barrel, chosen by taste</h2>
+        <p>A Norfolk pick is a single barrel chosen by the Norfolk Whisky Group and bottled for this shop. The group picked its first in 2014 and has chosen 116 since. Once a barrel&rsquo;s bottles are sold, that whisky is gone.</p>
+        <blockquote class="hs-quote">
+          <p>&ldquo;Every barrel is chosen the same way: not by mashbill, yeast strain, age, ABV, rarity, or reputation&mdash;but simply by flavor.&rdquo;</p>
+          <footer><a href="https://norfolkwineandspirits.com/shop/four-roses-single-barrel-barrel-strength-dlearyious-115-selected-by-norfolk-wine-spirits-11-years-1-month-59-abv/">Norfolk, on its 115th barrel</a></footer>
+        </blockquote>
+        <p><a class="hs-btn hs-btn--solid" href="shop.html?drawer=whisky&amp;picks=1">See every Norfolk pick</a></p>
+      </div>
+    </div>
+    <div class="hs-bottlers">
+      <h3>The independent bottlers</h3>
+      <p class="hs-bottlers__lead">They buy single casks from distilleries and bottle them under their own name.</p>
+      <ul class="hs-rows">
+<!--gen:bottlers-->
+        <li>
+          <div><h4>Gordon &amp; MacPhail</h4><p class="hs-rows__place">Elgin</p></div>
+          <p class="hs-rows__text">Founded in 1895 as a grocer and wine and spirit merchant. Owner of the Benromach distillery since 1993.</p>
+          <a class="hs-rows__bottle" href="product.html?id=gm-speymalt-19"><img src="assets/img/bottles/gm-speymalt-19.webp" alt="" width="252" height="904" loading="lazy" decoding="async"><span>Speymalt from Macallan, 19 Year, $399.99</span></a>
+        </li>
+        <li>
+          <div><h4>The Single Malts of Scotland</h4><p class="hs-rows__place">London</p></div>
+          <p class="hs-rows__text">Single casks and small batches from Elixir Distillers.</p>
+          <a class="hs-rows__bottle" href="product.html?id=1595255"><img src="assets/img/bottles/1595255.webp" alt="" width="234" height="903" loading="lazy" decoding="async"><span>Ledaig, 17 Year, $179.99</span></a>
+        </li>
+        <li>
+          <div><h4>Single Cask Nation</h4><p class="hs-rows__place">New York</p></div>
+          <p class="hs-rows__text">An American bottler choosing casks in Scotland, the United States and beyond.</p>
+          <a class="hs-rows__bottle" href="product.html?id=1595256"><img src="assets/img/bottles/1595256.webp" alt="" width="236" height="903" loading="lazy" decoding="async"><span>Caol Ila, 11 Year, $114.99</span></a>
+        </li>
+        <li>
+          <div><h4>Rare Character</h4><p class="hs-rows__place">Kentucky</p></div>
+          <p class="hs-rows__text">Single barrels of American whiskey at cask strength, and experimental finishes.</p>
+          <a class="hs-rows__bottle" href="product.html?id=1702297"><img src="assets/img/bottles/1702297.webp" alt="" width="904" height="1753" loading="lazy" decoding="async"><span>Rare Character Exceptional Series, $229.99</span></a>
+        </li>
+<!--/gen:bottlers-->
+      </ul>
+      <p><a class="hs-link" href="bottlers.html">All bottlers and producers</a></p>
     </div>
   </section>
 
-  <!-- 9. Guided Bottle Finder Banner + Interactive Label Teaser -->
-  <section class="band band--ivory" aria-labelledby="guide-h">
-    <div class="finder-banner" style="margin-bottom:52px">
-      <div>
-        <p class="band-eyebrow" style="color:var(--honey-2)">Interactive Concierge</p>
-        <h2>Not sure which bottle fits the moment?</h2>
-        <p>Answer four quick questions on flavor profile, intensity and budget — we’ll match you with real bottles on our shelf and explain why each one fits.</p>
-      </div>
-      <button type="button" class="btn btn-copper" data-open-finder>Launch Bottle Finder →</button>
-    </div>
-    <div class="label-teaser label-teaser--card">
-      <figure><img src="assets/img/bottles/1595256.webp" width="236" height="903" alt="Single Cask Nation Caol Ila 11 year bottle" loading="lazy"></figure>
-      <div>
-        <p class="band-eyebrow">The Field Guide</p>
-        <h2 id="guide-h" style="margin:8px 0 18px">Every word on a label <em>means something</em></h2>
-        <p class="lab-name" data-label-teaser></p>
-        <p style="margin-top:20px;color:var(--ink-2);max-width:56ch">Bottler, distillery, age, cask type, cask number, who chose it and exact bottling strength. The Field Guide decodes this Norfolk Pick piece by piece, then breaks down regions, cask chemistry and label promises.</p>
-        <p style="margin-top:16px"><a class="arrow-link" href="guide.html">Open the Field Guide</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. Four Rooms + Beyond Whisky Rail -->
-  <section class="band band--white" aria-labelledby="more-h">
-    <div class="band-head">
-      <div>
-        <p class="band-eyebrow">Full-Store Encyclopedia</p>
-        <h2 id="more-h">Beyond whisky: <em>Wine, Beer &amp; Spirits</em></h2>
-      </div>
-      <div class="shelf-tabs" role="tablist" aria-label="Beyond whisky" style="margin:0;border:0" data-rail-tabs>
-        <button type="button" role="tab" aria-selected="true" aria-controls="rail" id="rt-wine" data-rail="wine">Wine</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="rail" id="rt-beer" data-rail="beer" tabindex="-1">Beer &amp; cider</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="rail" id="rt-spirits" data-rail="spirits" tabindex="-1">Other spirits</button>
-      </div>
-    </div>
-    <div class="rail-row" id="rail" role="tabpanel" aria-labelledby="rt-wine" tabindex="0"></div>
-    <div class="rail-bar" aria-hidden="true"><i></i></div>
-    <div class="rooms-wrap">
-      <p class="band-eyebrow">Browse by Department</p>
-      <h3 class="rooms-wrap__h">All four <em>departments</em></h3>
-      <ul class="rooms" data-rooms></ul>
-    </div>
-  </section>
-
-  <!-- 11. At the Tasting Table -->
-  <section class="band band--ivory" aria-labelledby="table-h">
-    <div class="table">
-      <div class="table__side">
-        <figure class="table__photo"><img src="assets/img/editorial/tasting-glasses.webp" width="620" height="333" loading="lazy" decoding="async" alt="Four tasting glasses in a row on a dark wooden bar, holding whisky from pale gold to deep red-brown."></figure>
-        <div class="table__more">
-          <a href="tastings.html#private"><b>Private tastings</b><span>Wine, whisky, rum or tequila, in person or virtual, for your group.</span></a>
-          <a href="tastings.html#archive"><b>Past tastings archive</b><span>Real tastings hosted at the shop, from local beer to independent distilleries.</span></a>
+  <!-- 6. At the shop -->
+  <section class="hs hs-shop" aria-labelledby="hs-shop-h">
+    <figure class="hs-shop__photo hs-full">
+      <img src="assets/img/shop/tasting-2017-900.webp" srcset="assets/img/shop/tasting-2017-900.webp 900w, assets/img/shop/tasting-2017.webp 1920w" sizes="100vw" width="1920" height="1440" loading="lazy" decoding="async"
+        alt="About thirty people at a whisky tasting among the shelves at Norfolk, raising their glasses">
+      <figcaption>A tasting in the shop, December 2017</figcaption>
+    </figure>
+    <h2 id="hs-shop-h">At the shop</h2>
+    <div class="hs-shop__cols">
+      <div class="hs-shop__col">
+        <h3>Tastings</h3>
+        <div data-events>
+<!--gen:events-->
+          <p class="hs-events__label">Recent tastings:</p>
+          <ul class="hs-events"><li><a href="event.html?id=%2Fevent%2Fjoin-elias-aoude-for-an-afternoon-tasting-of-local-beers-and-ciders%2F">Beers &amp; ciders with Elias Aoude</a><time datetime="2026-11-28">Nov 28, 2026</time></li><li><a href="event.html?id=%2Fevent%2F%25F0%259F%25A5%2583-irishamerican-whiskey-tasting-with-distiller-and-director-sean-mckay-and-bikram-singh%2F">IrishAmerican whiskey tasting</a><time datetime="2026-11-28">Nov 28, 2026</time></li><li><a href="event.html?id=%2Fevent%2Fsaturday-november-28-2026-1000-1130-am-tasting-with-robert-bob-couto%2F">A stroll through independent distilleries</a><time datetime="2026-11-28">Nov 28, 2026</time></li></ul>
+<!--/gen:events-->
         </div>
+        <p class="hs-shop__links"><a class="hs-link" href="tastings.html">All tastings</a><a class="hs-link" href="https://norfolkwineandspirits.com/events/">Norfolk&rsquo;s live calendar</a></p>
       </div>
-      <div>
-        <p class="band-eyebrow">Weekly &amp; Private Events</p>
-        <h2 id="table-h">At the <em>tasting table</em></h2>
-        <p class="lede" style="margin-top:12px">Taste before you buy at our weekly shop pours, or book a private guided flight for friends, family or corporate teams.</p>
-        <div class="table__events" id="home-events"></div>
+      <div class="hs-shop__col">
+        <h3>Private tastings</h3>
+        <p>Whisky, wine, rum or tequila for friends, family or a company, in the shop or online.</p>
+        <p class="hs-shop__links"><a class="hs-link" href="tastings.html#private">Ask about a private tasting</a></p>
+      </div>
+      <div class="hs-shop__col">
+        <h3>Loyalty</h3>
+        <ul class="hs-lines"><li>1 point for each eligible dollar</li><li>Points never expire</li><li>Points come back if your raffle entry isn&rsquo;t drawn</li></ul>
+        <p class="hs-shop__links"><a class="hs-link" href="info.html?page=loyalty-program">How the program works</a></p>
       </div>
     </div>
   </section>
 
-  <!-- 12. Visit 206 Dedham St. -->
-  <section class="band band--white" aria-labelledby="visit-h">
-    <div class="visit visit--card">
-      <figure class="visit__media"><img src="assets/img/editorial/norfolk-barrel-selection.webp" width="615" height="548" alt="Norfolk Wine &amp; Spirits single-barrel bottlings standing on a barrel head" loading="lazy" decoding="async"></figure>
-      <div class="visit__body">
-        <p class="band-eyebrow">Visit the Merchant</p>
-        <p class="status" data-live-wrap style="margin-top:4px"><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM – 10 PM</span></p>
-        <h2 id="visit-h">206 Dedham St.<br><em>Norfolk, MA 02056</em></h2>
-        <p class="visit__actions"><a class="btn btn-ink" href="visit.html#map">Hours &amp; directions</a><a class="arrow-link" href="tel:+15083840142">(508) 384-0142</a></p>
-        <dl class="facts">
-          <div><dt>Hours</dt><dd>Every day, 10 AM – 10 PM. Closed Thanksgiving and Christmas Day.</dd></div>
-          <div><dt><a href="info.html?page=in-store-and-curbside-pickup">Pickup</a></dt><dd>In-store and curbside, usually ready within 24 business hours. Bring your confirmation email and valid ID (21+). Held 21 days.</dd></div>
-          <div><dt><a href="info.html?page=shipping">Shipping</a></dt><dd>Eligible wine and spirits ship within Massachusetts. An adult signature (21+) is required.</dd></div>
-        </dl>
-      </div>
+  <!-- 7. Visit -->
+  <section class="hs hs-visit" aria-labelledby="hs-visit-h">
+    <div class="hs-visit__in">
+    <div class="hs-visit__main">
+      <h2 id="hs-visit-h">206 Dedham St., Norfolk</h2>
+      <p class="status" data-live-wrap><span class="dot" aria-hidden="true"></span><span data-live-status>Open daily 10 AM &ndash; 10 PM</span></p>
+      <p class="hs-visit__go"><a class="hs-btn hs-btn--solid" href="https://www.google.com/maps/search/?api=1&amp;query=206+Dedham+St+Norfolk+MA+02056" rel="noopener">Get directions</a><a class="hs-link" href="tel:+15083840142">(508) 384-0142</a></p>
+    </div>
+    <dl class="hs-facts">
+      <div><dt>Hours</dt><dd>Every day, 10 AM to 10 PM. Closed Thanksgiving and Christmas Day.</dd></div>
+      <div><dt>Pickup</dt><dd>In the shop or at the curb, usually ready within 24 business hours. Bring your confirmation email and valid ID (21+). Held for 21 days.<br><a class="hs-link" href="info.html?page=in-store-and-curbside-pickup">Pickup details</a></dd></div>
+      <div><dt>Shipping</dt><dd>Wine and spirits, within Massachusetts only. $35 for the first bottle and $5 for each one after. An adult (21+) must sign.<br><a class="hs-link" href="info.html?page=shipping">Shipping details</a></dd></div>
+    </dl>
     </div>
   </section>
 </main>
