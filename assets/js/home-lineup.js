@@ -6,6 +6,27 @@
   var N = window.NWS, O = window.NORFOLK_OPENINGS, root = document.querySelector('section.vh[data-lineup]');
   if (!N || !O || !root) return;
   var esc = N.esc;
+  function curly(s) { return String(s == null ? '' : s).replace(/'/g, '\u2019'); }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  /* Verified, listing-sourced cask provenance per hero barrel (preserving sister-cask distinctions on Speymalt 19
+     and avoiding unattributed distillery-style critic notes on individual single barrels). */
+  var PROVENANCE = {
+    '1698280': 'NWG #100 \u00b7 4.5 yrs rye oak, 4 yrs Madeira finish',
+    '1595255': 'NWG #65 \u00b7 Unchillfiltered, natural color',
+    'gm-speymalt-19': 'Distilled 2005, bottled 2024 \u00b7 Cask strength',
+    'new-riff-17918': 'Norfolk notes: toasty cinnamon, baking spice, deep rye',
+    '1595256': 'Distilled Aug 2010 \u00b7 240 bottles at cask strength',
+    '1562567': 'Domaine Artigaux \u00b7 Cask #23 Wet Cellar'
+  };
+  function notePreview(it) {
+    var p = N.profileOf ? N.profileOf(it) : {};
+    var parts = [];
+    if (p.family) parts.push(curly(p.family));
+    if (PROVENANCE[it.id]) parts.push(curly(PROVENANCE[it.id]));
+    else if (p.caskFamily) parts.push(curly(p.caskFamily) + ' maturation');
+    return parts.join(' \u00b7 ');
+  }
+
   var ORDER = ['1698280', '1595255', 'gm-speymalt-19', 'new-riff-17918', '1595256', '1562567'];
   var FIRST = 'gm-speymalt-19', REST_MS = 90, SETTLE_MS = 140, PROG_MS = 1000;
 
@@ -20,7 +41,7 @@
   track.innerHTML = '<div class="vh__floor" aria-hidden="true"></div><canvas class="vh__light" aria-hidden="true"></canvas>' +
     '<div class="vh__list" role="tablist" aria-label="Norfolk picks">' + list.map(function (x, i) {
       var d = N.warmDram(x.o.dram).join(' ');
-      return '<button type="button" class="vh__tab" role="tab" id="vh-tab-' + esc(x.id) + '" data-id="' + esc(x.id) + '" aria-controls="vh-panel" aria-selected="false" tabindex="-1" aria-label="' + esc(x.o.name) + '">' +
+      return '<button type="button" class="vh__tab" role="tab" id="vh-tab-' + esc(x.id) + '" data-id="' + esc(x.id) + '" aria-controls="vh-panel" aria-selected="false" tabindex="-1" aria-label="' + esc(curly(x.o.name)) + '">' +
         '<span class="vh__pool" aria-hidden="true" style="--d:' + d + '"></span>' +
         '<span class="vh__bottle" aria-hidden="true"><img class="vh__dim" src="' + esc(x.o.stage.src) + '" alt="" width="' + x.o.stage.w + '" height="' + x.o.stage.h + '" decoding="async" draggable="false">' +
         '<img class="vh__lit" src="' + esc(x.o.stage.src) + '" alt="" width="' + x.o.stage.w + '" height="' + x.o.stage.h + '" decoding="async"' + (i === cur ? ' fetchpriority="high"' : '') + ' draggable="false">' +
@@ -29,15 +50,16 @@
   var tablist = track.querySelector('[role=tablist]'), tabs = [].slice.call(tablist.children), canvas = track.querySelector('canvas');
 
   panel.id = 'vh-panel'; panel.setAttribute('role', 'tabpanel');
-  panel.innerHTML = list.map(function (x) {
-    var it = x.it, buyable = it.price != null && it.stock !== 'out';
+  panel.innerHTML = list.map(function (x, i) {
+    var it = x.it, buyable = it.price != null && it.stock !== 'out', notes = notePreview(it);
     return '<div class="vh__item" data-id="' + esc(x.id) + '">' +
-      '<div class="vh__text"><p class="vh__maker">' + esc(x.o.maker) + '</p>' +
-      '<h2>' + esc(x.o.name) + '</h2>' +
-      '<ul class="vh__facts" aria-label="Key facts">' + x.o.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="vh__text"><div class="vh__meta"><p class="vh__maker">' + esc(curly(x.o.maker)) + '</p><span class="vh__idx" aria-hidden="true">' + pad2(i + 1) + ' / ' + pad2(list.length) + '</span></div>' +
+      '<h2>' + esc(curly(x.o.name)) + '</h2>' +
+      '<ul class="vh__facts" aria-label="Key facts">' + x.o.facts.map(function (f) { return '<li>' + esc(curly(f)) + '</li>'; }).join('') + '</ul>' +
+      (notes ? '<p class="vh__notes">' + esc(notes) + '</p>' : '') + '</div>' +
       (it.price != null ? '<p class="vh__price">' + N.money(it.price) + '</p>' : '') +
       '<div class="vh__buy"><a class="v-btn" href="product.html?id=' + encodeURIComponent(x.id) + '">See this bottle</a>' +
-      (buyable ? '<button type="button" class="v-btn--line" data-add="' + esc(x.id) + '" aria-label="Add to cart: ' + esc(x.o.name) + '">Add to cart</button>' : '') + '</div></div>';
+      (buyable ? '<button type="button" class="v-btn--line" data-add="' + esc(x.id) + '" aria-label="Add to cart: ' + esc(curly(x.o.name)) + '">Add to cart</button>' : '') + '</div></div>';
   }).join('');
   var items = [].slice.call(panel.children);
 
