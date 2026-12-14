@@ -11,7 +11,8 @@
     return;
   }
 
-  var name = N.cardName(item);
+  var op = (window.NORFOLK_OPENINGS || {})[item.id] || null;
+  var name = op ? op.name : N.cardName(item);
   var prof = N.profileOf(item);
   document.title = name + ' — Norfolk Wine & Spirits';
   var desc = $('meta[name=description]');
@@ -33,77 +34,90 @@
 
   var cats = (item.categories || []).join(' ');
   var brown = item.category === 'whisky' || /^(rum|agave|brandy)$/.test(item.drawer || '') || /armagnac|cognac|brandy|\brum\b|tequila|mezcal|agave/.test(cats);
-  var DRAM = { 'gm-speymalt-19': [140, 48, 22], 'new-riff-17918': [204, 116, 26], '1595255': [226, 180, 70], '1595256': [206, 192, 108], '1562567': [146, 66, 42] };
-  var dram = DRAM[item.id] || (b.dram ? b.dram.map(function (v, i) { return Math.round(v * .45 + [200, 132, 52][i] * .55); }) : [200, 132, 52]);
+  var dram = op ? op.dram : (b.dram ? b.dram.map(function (v, i) { return Math.round(v * .45 + [200, 132, 52][i] * .55); }) : [200, 132, 52]);
 
-  var abvNum = parseFloat(abv);
   var spirit = item.category === 'whisky' || item.category === 'spirits';
-  var chipsData = [
-    ['Region', reg && item.origin && reg !== item.origin ? reg + ', ' + item.origin : (reg || item.origin)],
-    distillery ? ['Distillery', distillery] : (item.maker ? ['Producer', item.maker] : null),
-    bottler ? ['Bottler', bottler] : null,
-    age ? ['Age', age + ' years'] : null,
-    abv ? ['ABV', abv + (spirit && abvNum ? ' (' + (Math.round(abvNum * 20) / 10) + ' proof)' : '')] : null,
-    prof.caskFamily ? ['Cask', prof.caskFamily] : (item.style && item.style.length ? ['Style', item.style[0]] : null),
-    size ? ['Volume', size] : null
-  ].filter(function (f) { return f && f[1]; });
-
-  var flags = (item.pick ? '<span class="icard-badge icard-badge--pick">Norfolk Pick</span>' : '') +
-    (item.exclusive ? '<span class="icard-badge" style="--b-bg:var(--emerald)">Norfolk Exclusive</span>' : '') +
-    (prof.peated ? '<span class="icard-badge icard-badge--peat">Peated</span>' : '') +
-    (prof.ncf ? '<span class="icard-badge" style="--b-bg:#474037">Non-Chill Filtered</span>' : '') +
-    (prof.naturalColor ? '<span class="icard-badge" style="--b-bg:#7a4d19">Natural Colour</span>' : '') +
-    (item.wasPrice ? '<span class="icard-badge" style="--b-bg:var(--sale)">Reduced</span>' : '');
-
   function capturedOn() {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(window.CATALOG_DATE || '');
     if (!m) return 'the catalogue snapshot';
     return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
   }
-  function availLine() {
-    if (item.stock === 'in') return '<p class="avail">In stock as of ' + esc(capturedOn()) + ' · Pickup ready within 24 business hours</p>';
-    if (item.stock === 'out') return '<p class="avail">Out of stock in this preview snapshot</p>';
-    return '';
+
+  /* ---------- The opening: one bottle on a stage, then a calm column ---------- */
+  var PHONE = '(508) 384-0142';
+  var pic = b.kind === 'cutout' ? 'cutout' : b.kind === 'photo' ? 'photo' : 'none';
+  var tone = brown ? 'dark' : 'pale';
+  var maker = op ? op.maker : (bottler || item.maker || distillery || '');
+  var mark = item.exclusive ? 'Norfolk exclusive' : item.pick ? 'Norfolk pick' : '';
+
+  var facts = op ? op.facts.slice() : [];
+  if (!op) {
+    var abvText = abv ? (/abv/i.test(abv) ? abv : abv + ' ABV') : '';
+    [age && age + ' years', abvText, prof.peated ? 'Peated' : '', item.style && item.style.length ? item.style[0] : '', reg || item.origin, size].forEach(function (f) {
+      if (f && facts.every(function (x) { return x.toLowerCase() !== String(f).toLowerCase(); })) facts.push(f);
+    });
   }
 
-  var picture = b.kind === 'none' ? N.subject(item) :
-    '<button type="button" class="pdp-bottle' + (b.kind === 'photo' ? ' is-photo' : '') + '" id="zoom" aria-pressed="false" aria-label="Zoom into the label"' + (b.kind === 'photo' ? ' disabled' : '') + '>' +
-    '<img src="' + esc(b.src) + '" alt="' + esc(item.name) + '" width="' + (b.w || 600) + '" height="' + (b.h || 600) + '" fetchpriority="high" decoding="async"></button>';
+  var notes = (prof.topNotes || []).slice(0, 4);
+  var tasteHtml = prof.family || notes.length ? '<p class="vo__taste">' + (prof.family ? '<a class="v-link" href="#s-taste">' + esc(prof.family) + '</a>' : '') +
+    (notes.length ? (prof.family ? ' · ' : '') + esc((op && op.notesFrom ? 'Notes from ' + op.notesFrom : 'Published notes') + ': ' + notes.join(', ')) : '') + '</p>' : '';
 
+  var availText = item.price != null ? 'Recorded ' + capturedOn() + (item.stock === 'in' ? ' · In stock' : item.stock === 'out' ? ' · Out of stock in this preview snapshot' : '') :
+    (item.stock === 'out' ? 'Out of stock in this preview snapshot' : '');
   var cmpPinned = window.NWSCompare && window.NWSCompare.has(item.id);
-  var tasteBox = prof.family ? '<div class="pdp-taste-card"><div class="pdp-taste-card__left"><div class="pdp-taste-card__meta">' +
-    N.flavorPill(prof, true) + (prof.secondary ? '<span class="pdp-taste-card__sec">Secondary: <b>' + esc(prof.secondary) + '</b></span>' : '') + '</div>' +
-    (prof.topNotes && prof.topNotes.length ? '<div class="pdp-taste-card__tags">' + prof.topNotes.slice(0, 5).map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>' : '') +
-    '</div><a class="arrow-link" href="#s-taste" style="font-size:13.5px;min-height:32px">Tasting Studio</a></div>' : '';
+  var st = op ? op.stage : pic === 'photo' ? { src: b.src, w: 300, h: 300 } : { src: b.src, w: b.w || 600, h: b.h || 600 };
+  var glow = brown ? N.warmDram(dram) : dram;
 
-  page.innerHTML = '<div class="pdp">' +
-    '<div class="pdp-shelf"' + (brown ? ' data-light="' + dram.join(',') + '" data-light-o=\'{"w":170,"h":200,"cx":0.5,"cy":0.52,"rx":0.5,"ry":0.5}\'' : '') + '>' +
-      picture +
-      '<div class="pdp-toolbar">' +
-        (b.kind === 'cutout' ? '<button type="button" class="pdp-tool" id="zoom-btn">Zoom label</button>' : '') +
-        '<button type="button" class="pdp-tool" data-compare="' + esc(item.id) + '" aria-pressed="' + (cmpPinned ? 'true' : 'false') + '">' + N.icon('scale') + '<span>' + (cmpPinned ? 'Pinned to compare' : 'Compare bottle') + '</span></button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="pdp-main">' +
-      (flags ? '<p class="pdp-flags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' + flags + '</p>' : '') +
-      (prof.kicker ? '<p class="icard-kicker" style="margin-bottom:6px">' + esc(prof.kicker) + (reg ? ' · ' + esc(reg) : '') + '</p>' : '') +
+  var stage = pic === 'none' ? '' :
+    '<div class="vo__stage"' + (brown ? ' data-light="' + dram.join(',') + '" data-light-o=\'{"w":170,"h":200,"cx":0.5,"cy":0.5,"rx":0.5,"ry":0.5}\'' : '') + '>' +
+      '<span class="vo__pool" aria-hidden="true"></span>' +
+      '<button type="button" class="vo__bottle" id="zoom" aria-pressed="false" aria-label="Zoom into the label"' + (pic === 'photo' ? ' disabled' : '') + '>' +
+      '<img src="' + esc(st.src) + '" alt="' + esc(item.name) + '"' + (pic === 'photo' ? '' : ' width="' + st.w + '" height="' + st.h + '"') + ' fetchpriority="high" decoding="async"></button>' +
+    '</div>';
+
+  var buy = available ?
+    '<div class="product-actions"><div class="stepper" role="group" aria-label="Quantity"><button type="button" id="q-minus" aria-label="Decrease quantity" disabled>' +
+      N.icon('minus') + '</button><output id="qty" aria-live="polite">1</output><button type="button" id="q-plus" aria-label="Increase quantity">' + N.icon('plus') +
+      '</button></div><button type="button" class="v-btn" id="add-pdp">Add to cart</button></div><p class="qty-note" id="qty-note" aria-live="polite"></p>' :
+    '<p class="vo__out" role="status"><b>' + (item.stock === 'out' ? 'Out of stock in this preview.' : 'Price unavailable in this preview.') + '</b> Call the shop: <a href="tel:+15083840142">' + PHONE + '</a>.</p>';
+
+  var shipLine = ship ? 'Ships within Massachusetts: $35 for the first bottle, $5 for each additional bottle' : 'Pickup only';
+  var fine = 'In-store or curbside. Bring your confirmation email and valid ID (21+).' + (ship ? ' Adult (21+) signature required on shipped orders.' : ' Beer, cider, seltzer and malt beverages are pickup-only.');
+
+  page.innerHTML = '<div class="vo" data-tone="' + tone + '" data-pic="' + pic + '" style="--gl:' + glow.join(' ') + ';--nat:' + st.h + 'px;--ar:' + (st.w / st.h).toFixed(4) + '">' +
+    '<div class="vo__in">' + stage +
+    '<div class="vo__col">' +
+      (maker || mark ? '<p class="vo__maker">' + (maker ? '<span>' + esc(maker) + '</span>' : '') + (mark ? '<span class="vo__mark">' + mark + '</span>' : '') + '</p>' : '') +
       '<h1>' + esc(name) + '</h1>' +
-      (name !== item.name ? '<p class="pdp-full"><span>Full listing name:</span> ' + esc(item.name) + '</p>' : '') +
-      (chipsData.length ? '<ul class="pdp-chips product-facts" aria-label="Key specifications">' + chipsData.map(function (c) { return '<li class="pdp-chip"><span>' + esc(c[0]) + '</span> ' + esc(c[1]) + '</li>'; }).join('') + '</ul>' : '') +
-      tasteBox +
-      '<div class="price-row"><span class="price">' + (item.price == null ? 'Price unavailable' : N.money(item.price)) + '</span>' + (item.wasPrice ? '<s><span class="vh">was </span>' + N.money(item.wasPrice) + '</s>' : '') + '</div>' + availLine() +
-      (available ? '<div class="product-actions"><div class="stepper" role="group" aria-label="Quantity"><button type="button" id="q-minus" aria-label="Decrease quantity" disabled>' +
-        N.icon('minus') + '</button><output id="qty" aria-live="polite">1</output><button type="button" id="q-plus" aria-label="Increase quantity">' + N.icon('plus') +
-        '</button></div><button type="button" class="btn btn-ink" id="add-pdp">Add to cart</button></div>' +
-        '<p class="qty-note fine" id="qty-note" aria-live="polite"></p>'
-        : '<div class="empty" style="padding:18px 0 0;margin-top:16px"><p role="status"><b>Out of stock in this preview.</b> Call the shop: <a href="tel:+15083840142">(508) 384-0142</a>.</p></div>') +
-      '<ul class="fulfil">' +
-        '<li>' + N.icon('map-pin') + '<span><b>Pickup in Norfolk</b>In-store or curbside, usually ready within 24 business hours. Bring your confirmation email and valid ID (21+).</span></li>' +
-        '<li>' + N.icon('shopping-bag') + '<span><b>' + (ship ? 'Ships within Massachusetts' : 'Pickup only') + '</b>' + (ship ? '$35 for the first bottle and $5 for each additional bottle. Adult (21+) signature required.' : 'Beer, cider, seltzer and malt beverages are pickup-only.') + '</span></li>' +
-        '<li>' + N.icon('phone') + '<span><b>Questions about this bottle?</b>Call <a href="tel:+15083840142">(508) 384-0142</a>, daily 10 AM – 10 PM.</span></li>' +
-      '</ul>' +
-      '<p class="ask">Preview catalogue snapshot. <a href="' + esc(item.url) + '">See current price and availability at Norfolk</a></p>' +
-    '</div></div>';
+      (op ? '<p class="vo__line">' + esc(op.line) + '</p>' : '') +
+      '<div class="vo__price"><span class="price">' + (item.price == null ? 'Price unavailable' : N.money(item.price)) + '</span>' +
+        (item.wasPrice && item.price != null ? '<s><span class="vh">was </span>' + N.money(item.wasPrice) + '</s>' : '') + '</div>' +
+      (availText ? '<p class="avail">' + esc(availText) + '</p>' : '') +
+      buy +
+      '<ul class="fulfil"><li>Pickup in Norfolk, usually ready within 24 business hours</li><li>' + esc(shipLine) + '</li></ul>' +
+      (facts.length ? '<ul class="product-facts" aria-label="Key specifications">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="vo__more">' + tasteHtml +
+        (name !== item.name ? '<p class="vo__full"><span>Full listing name:</span> ' + esc(item.name) + '</p>' : '') +
+        '<p class="vo__fine">' + esc(fine) + '</p>' +
+        '<div class="vo__links">' +
+          '<button type="button" class="pdp-tool v-link" data-compare="' + esc(item.id) + '" aria-pressed="' + (cmpPinned ? 'true' : 'false') + '"><span>' + (cmpPinned ? 'Pinned to compare' : 'Compare bottle') + '</span></button>' +
+          (pic === 'cutout' ? '<button type="button" class="v-link" id="zoom-btn">Zoom label</button>' : '') +
+          '<span class="ask"><a class="v-link" href="' + esc(item.url) + '">See current price and availability at Norfolk</a></span>' +
+          '<span class="vo__help"><a class="v-link" href="tel:+15083840142">Questions? ' + PHONE + '</a></span>' +
+        '</div>' +
+        '<p class="vo__fine">Preview catalogue snapshot. Questions about this bottle? Call ' + PHONE + ', daily 10 AM – 10 PM.</p>' +
+      '</div>' +
+    '</div></div></div>';
+
+  /* The breadcrumb belongs to the opening: it sits above the right column (and is the back link on a phone). */
+  var crumbEl = $('#crumbs'), vin = $('.vo__in', page);
+  if (crumbEl && vin) vin.insertBefore(crumbEl, vin.firstChild);
+  var heroImg = $('.vo__bottle img', page), vo = $('.vo', page);
+  if (heroImg && !(heroImg.complete && heroImg.naturalWidth)) {
+    vo.classList.add('is-wait');
+    var ready = function () { vo.classList.remove('is-wait'); };
+    heroImg.addEventListener('load', ready); heroImg.addEventListener('error', ready);
+  }
 
   /* Structured data JSON-LD */
   var ld = document.createElement('script'); ld.type = 'application/ld+json';
@@ -483,12 +497,14 @@
       var on = !zoom.classList.contains('is-zoomed');
       if (on) { if (e && e.detail && e.currentTarget === zoom) aim(e); else { img.style.setProperty('--zx', '50%'); img.style.setProperty('--zy', '62%'); } }
       zoom.classList.toggle('is-zoomed', on); zoom.setAttribute('aria-pressed', on);
+      if (on && e && e.currentTarget === zoomBtn) zoom.scrollIntoView({ block: 'center', behavior: N.still ? 'auto' : 'smooth' });
       if (zoomBtn) zoomBtn.textContent = on ? 'Reset zoom' : 'Zoom label';
     };
     zoom.addEventListener('click', toggleZoom);
     if (zoomBtn) zoomBtn.addEventListener('click', toggleZoom);
     zoom.addEventListener('pointermove', function (e) { if (zoom.classList.contains('is-zoomed')) aim(e); });
-    zoom.addEventListener('keydown', function (e) { if (e.key === 'Escape' && zoom.classList.contains('is-zoomed')) toggleZoom(); });
+    /* Escape resets the zoom wherever focus is, so the keyboard is never held inside it. */
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && zoom.classList.contains('is-zoomed')) toggleZoom(); });
   }
 
   /* Quantity stepper & Add to cart + Mobile sticky buy bar */
@@ -515,7 +531,7 @@
     var bar = document.createElement('div');
     bar.className = 'pdp-buy'; bar.hidden = true;
     bar.innerHTML = '<span class="pdp-buy__name">' + esc(name) + '</span><span class="pdp-buy__price num">' + N.money(item.price) + '</span>' +
-      '<button type="button" class="btn btn-ink" aria-label="Add ' + esc(name) + ' to cart">Add</button>';
+      '<button type="button" class="v-btn" aria-label="Add ' + esc(name) + ' to cart">Add</button>';
     document.body.appendChild(bar);
     document.body.classList.add('has-buy');
     var small = matchMedia('(max-width: 760px)'), addOut = false;
